@@ -80,16 +80,16 @@ function initAppointments() {
 
     if (passContainer) {
       passContainer.innerHTML = `
-        <div style="font-size: 2.2rem; color: #16a34a; margin-bottom: 0.5rem;"><i class="fa-solid fa-circle-check"></i></div>
+        <div style="font-size: 2.2rem; color: #8A6116; margin-bottom: 0.5rem;"><i class="fa-solid fa-circle-check"></i></div>
         <h4>Appointment Requested Successfully!</h4>
-        <p style="color: #166534; font-size: 0.9rem; margin-bottom: 0.5rem;">Your meeting request has been recorded. Please save your reference pass:</p>
+        <p style="color: #8A6116; font-size: 0.9rem; margin-bottom: 0.5rem;">Your meeting request has been recorded. Please save your reference pass:</p>
         <div class="apt-pass-id">${aptId}</div>
-        <div style="text-align: left; background: #ffffff; padding: 1rem 1.25rem; border-radius: 12px; margin-top: 1rem; font-size: 0.85rem; color: #334155; line-height: 1.6;">
+        <div style="text-align: left; background: #FFFFFF; padding: 1rem 1.25rem; border-radius: 12px; margin-top: 1rem; font-size: 0.85rem; color: #4A5568; line-height: 1.6;">
           <div><strong>Official:</strong> ${official}</div>
           <div><strong>Date &amp; Time:</strong> ${date} (${timeSlot})</div>
           <div><strong>Visitor:</strong> ${name} (${phone})</div>
           <div><strong>Purpose:</strong> ${purpose}</div>
-          <div style="margin-top: 0.5rem; color: #15803d; font-weight: 700;"><i class="fa-solid fa-bell"></i> An SMS confirmation has been scheduled for your mobile number.</div>
+          <div style="margin-top: 0.5rem; color: #8A6116; font-weight: 700;"><i class="fa-solid fa-bell"></i> An SMS confirmation has been scheduled for your mobile number.</div>
         </div>
         <button type="button" class="btn btn-outline btn-sm" id="btnBookAnotherApt" style="margin-top: 1rem;">
           <i class="fa-solid fa-rotate-left"></i> Book Another Appointment
@@ -740,42 +740,42 @@ function initStatusChecker() {
         </div>
 
         ${isApproved ? `
-          <div style="background: #FFFFFF; border-radius: 12px; padding: 1.35rem; border: 2px solid #10b981; margin-bottom: 1.25rem; box-shadow: 0 4px 14px rgba(16,185,129,0.12);">
+          <div style="background: #FFFFFF; border-radius: 12px; padding: 1.35rem; border: 2px solid #B48327; margin-bottom: 1.25rem; box-shadow: 0 4px 14px rgba(180, 131, 39, 0.12);">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem; flex-wrap: wrap; gap: 0.5rem;">
-              <span style="font-size: 0.82rem; font-weight: 700; color: #047857; text-transform: uppercase; letter-spacing: 0.5px;">Official Admission Decision</span>
-              <span style="background: #ecfdf5; color: #059669; font-weight: 700; padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.85rem; border: 1px solid rgba(16,185,129,0.3);">
+              <span style="font-size: 0.82rem; font-weight: 700; color: #8A6116; text-transform: uppercase; letter-spacing: 0.5px;">Official Admission Decision</span>
+              <span style="background: #FBF3DB; color: #8A6116; font-weight: 700; padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.85rem; border: 1px solid rgba(180, 131, 39, 0.3);">
                 <i class="fa-solid fa-circle-check"></i> Approved & Confirmed
               </span>
             </div>
-            <div style="font-size: 1.2rem; font-weight: 800; color: #059669; margin-bottom: 0.75rem;">
+            <div style="font-size: 1.2rem; font-weight: 800; color: #8A6116; margin-bottom: 0.75rem;">
               <i class="fa-solid fa-award" style="margin-right: 0.4rem;"></i> ${match.status || 'Approved by Principal / Vice Principal - Admission Confirmed'}
             </div>
-            <div style="background: #f0fdf4; border-left: 4px solid #10b981; padding: 0.9rem 1.1rem; border-radius: 6px; font-size: 0.92rem; color: #065f46; line-height: 1.6;">
+            <div style="background: #FBF3DB; border-left: 4px solid #B48327; padding: 0.9rem 1.1rem; border-radius: 6px; font-size: 0.92rem; color: #8A6116; line-height: 1.6;">
               <strong>Confirmation Notice:</strong> Congratulations! Your application has been approved by the <strong>${approverText}</strong>. Your admission is officially confirmed to go forward in Sri Vidya E.M High School! Please visit the administrative office to complete enrollment formalities, fee payment, and collect your uniform & textbook kit.
             </div>
           </div>
         ` : `
-          <div style="background: #FFFFFF; border-radius: 12px; padding: 1.35rem; border: 2px solid #f59e0b; margin-bottom: 1.25rem; box-shadow: 0 4px 14px rgba(245,158,11,0.08);">
+          <div style="background: #FFFFFF; border-radius: 12px; padding: 1.35rem; border: 2px solid #B48327; margin-bottom: 1.25rem; box-shadow: 0 4px 14px rgba(180, 131, 39, 0.08);">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem; flex-wrap: wrap; gap: 0.5rem;">
-              <span style="font-size: 0.82rem; font-weight: 700; color: #b45309; text-transform: uppercase; letter-spacing: 0.5px;">Current Admission Status</span>
-              <span style="background: #fffbeb; color: #d97706; font-weight: 700; padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.85rem; border: 1px solid rgba(245,158,11,0.3);">
+              <span style="font-size: 0.82rem; font-weight: 700; color: #8A6116; text-transform: uppercase; letter-spacing: 0.5px;">Current Admission Status</span>
+              <span style="background: #FBF3DB; color: #B48327; font-weight: 700; padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.85rem; border: 1px solid rgba(180, 131, 39, 0.3);">
                 <i class="fa-solid fa-clock"></i> Verification In Progress
               </span>
             </div>
             <div style="font-size: 1.15rem; font-weight: 700; color: var(--color-text-dark); margin-bottom: 0.75rem;">
-              <i class="fa-solid fa-file-circle-check" style="color: #f59e0b; margin-right: 0.4rem;"></i> ${match.status || 'Pending Principal / VP Verification'}
+              <i class="fa-solid fa-file-circle-check" style="color: #B48327; margin-right: 0.4rem;"></i> ${match.status || 'Pending Principal / VP Verification'}
             </div>
-            <div style="background: #fffbeb; border-left: 4px solid #f59e0b; padding: 0.9rem 1.1rem; border-radius: 6px; font-size: 0.92rem; color: #92400e; line-height: 1.6;">
+            <div style="background: #FBF3DB; border-left: 4px solid #B48327; padding: 0.9rem 1.1rem; border-radius: 6px; font-size: 0.92rem; color: #8A6116; line-height: 1.6;">
               <strong>Next Action Required:</strong> After filling this form, please go to school and contact the Principal (Smt. Gorle Varalakshmi) or Vice Principal (Sri Navva Anand) with your Application Reference Number (<strong>${match.appId || match.applicationNumber}</strong>) for the confirmation of your admission. Once they approve your application, your admission will go forward in Sri Vidya E.M High School.
             </div>
           </div>
         `}
 
         <div style="display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 700; color: var(--color-text-muted); text-align: center; gap: 0.5rem;">
-          <div style="flex: 1; padding: 0.55rem; border-radius: 6px; background: ${statusStep >= 1 ? '#ECFDF5; color: #047857;' : '#F3F4F6;'}">1. Submitted</div>
-          <div style="flex: 1; padding: 0.55rem; border-radius: 6px; background: ${statusStep >= 2 ? '#ECFDF5; color: #047857;' : '#F3F4F6;'}">2. Verification</div>
-          <div style="flex: 1; padding: 0.55rem; border-radius: 6px; background: ${statusStep >= 3 ? '#ECFDF5; color: #047857;' : '#F3F4F6;'}">3. Interaction</div>
-          <div style="flex: 1; padding: 0.55rem; border-radius: 6px; background: ${statusStep >= 4 ? '#ECFDF5; color: #047857;' : '#F3F4F6;'}">4. Enrolled</div>
+          <div style="flex: 1; padding: 0.55rem; border-radius: 6px; background: ${statusStep >= 1 ? '#FBF3DB; color: #8A6116;' : '#F4EFE6;'}">1. Submitted</div>
+          <div style="flex: 1; padding: 0.55rem; border-radius: 6px; background: ${statusStep >= 2 ? '#FBF3DB; color: #8A6116;' : '#F4EFE6;'}">2. Verification</div>
+          <div style="flex: 1; padding: 0.55rem; border-radius: 6px; background: ${statusStep >= 3 ? '#FBF3DB; color: #8A6116;' : '#F4EFE6;'}">3. Interaction</div>
+          <div style="flex: 1; padding: 0.55rem; border-radius: 6px; background: ${statusStep >= 4 ? '#FBF3DB; color: #8A6116;' : '#F4EFE6;'}">4. Enrolled</div>
         </div>
       `;
       showToast(`Record found for ${match.studentName || match.name}`);
@@ -974,8 +974,8 @@ const NOTICE_DOCUMENTS_DATABASE = {
 
         <div class="notice-doc-callout urgent">
           <strong><i class="fa-solid fa-headset"></i> Admissions Desk & Helpline:</strong><br>
-          • <strong>Campus Walk-ins & Offline Inquiries:</strong> Sri Navva Anand (Vice Principal): <a href="tel:+919398578584" style="color: #991B1B; font-weight: 700;">+91 93985 78584</a><br>
-          • <strong>School Reception & Principal's Appointments:</strong> <a href="tel:8106636230" style="color: #991B1B; font-weight: 700;">8106636230</a> / <a href="tel:9966422096" style="color: #991B1B; font-weight: 700;">9966422096</a> (Mon–Sat: 8:30 AM – 5:30 PM)<br>
+          • <strong>Campus Walk-ins & Offline Inquiries:</strong> Sri Navva Anand (Vice Principal): <a href="tel:+919398578584" style="color: #8A6116; font-weight: 700;">+91 93985 78584</a><br>
+          • <strong>School Reception & Principal's Appointments:</strong> <a href="tel:8106636230" style="color: #8A6116; font-weight: 700;">8106636230</a> / <a href="tel:9966422096" style="color: #8A6116; font-weight: 700;">9966422096</a> (Mon–Sat: 8:30 AM – 5:30 PM)<br>
           • <strong>Official Email:</strong> srividyaschools2017@gmail.com
         </div>
 

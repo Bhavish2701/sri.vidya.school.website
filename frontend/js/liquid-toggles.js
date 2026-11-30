@@ -75,7 +75,7 @@
       ripple.style.left = input.checked ? 'calc(100% - 21px)' : '7px';
       ripple.style.background = input.checked
         ? 'rgba(255, 255, 255, 0.65)'
-        : 'rgba(59, 130, 246, 0.45)';
+        : 'rgba(19, 41, 75, 0.45)';
       ripple.style.transform = 'scale(0.5)';
       ripple.style.opacity = '1';
       ripple.style.transition = 'transform 0.4s ease-out, opacity 0.4s ease-out';

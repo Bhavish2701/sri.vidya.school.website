@@ -382,7 +382,7 @@ const PortalAuth = {
 
     const toast = document.createElement('div');
     toast.className = 'login-toast';
-    if (isError) toast.style.background = '#DC2626';
+    if (isError) toast.style.background = '#8A6116';
     toast.innerHTML = `<i class="fa-solid ${icon}"></i> <span>${msg}</span>`;
     document.body.appendChild(toast);
 
@@ -504,24 +504,24 @@ const PortalAuth = {
 
       resBox.style.display = 'block';
       resBox.innerHTML = `
-        <div style="background:rgba(16,185,129,0.1); border:1px solid #10b981; border-radius:8px; padding:14px; text-align:left;">
-          <div style="display:flex; align-items:center; gap:8px; color:#047857; font-weight:800; font-size:0.95rem; margin-bottom:8px;">
+        <div style="background:rgba(180, 131, 39, 0.1); border:1px solid #B48327; border-radius:8px; padding:14px; text-align:left;">
+          <div style="display:flex; align-items:center; gap:8px; color:#8A6116; font-weight:800; font-size:0.95rem; margin-bottom:8px;">
             <i class="fa-solid fa-circle-check"></i> Verification Confirmed! Credentials Dispatched
           </div>
-          <p style="font-size:0.83rem; color:#0f172a; margin-bottom:12px; line-height:1.45;">
+          <p style="font-size:0.83rem; color:#13294B; margin-bottom:12px; line-height:1.45;">
             Welcome <strong>${teacher.name}</strong>! Your official login credentials have been generated and dispatched to <strong>${enteredEmail}</strong>.
           </p>
-          <div style="background:#fff; border:1px dashed #cbd5e1; border-radius:6px; padding:10px 14px; margin-bottom:12px;">
+          <div style="background:#FFFFFF; border:1px dashed #EAE2D3; border-radius:6px; padding:10px 14px; margin-bottom:12px;">
             <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
-              <span style="font-size:0.8rem; color:#64748b;">Your School Teacher ID:</span>
-              <span class="teacher-id-badge" style="font-size:0.88rem; font-weight:800; color:#2563eb; background:#eff6ff; padding:2px 8px; border-radius:4px; font-family:monospace;">${schoolId}</span>
+              <span style="font-size:0.8rem; color:#4A5568;">Your School Teacher ID:</span>
+              <span class="teacher-id-badge" style="font-size:0.88rem; font-weight:800; color:#13294B; background:#EAE2D3; padding:2px 8px; border-radius:4px; font-family:monospace;">${schoolId}</span>
             </div>
             <div style="display:flex; justify-content:space-between;">
-              <span style="font-size:0.8rem; color:#64748b;">Temporary Default Password:</span>
-              <code style="font-weight:700; color:#0f172a; font-size:0.88rem;">${defaultPass}</code>
+              <span style="font-size:0.8rem; color:#4A5568;">Temporary Default Password:</span>
+              <code style="font-weight:700; color:#13294B; font-size:0.88rem;">${defaultPass}</code>
             </div>
           </div>
-          <button type="button" class="btn btn-primary btn-sm" onclick="PortalAuth.prefillTeacherLogin('${schoolId}', '${defaultPass}')" style="width:100%; font-weight:700; padding:0.5rem; background:#10b981; border:none; color:#fff; border-radius:6px; cursor:pointer;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="PortalAuth.prefillTeacherLogin('${schoolId}', '${defaultPass}')" style="width:100%; font-weight:700; padding:0.5rem; background:#B48327; border:none; color:#FFFFFF; border-radius:6px; cursor:pointer;">
             <i class="fa-solid fa-right-to-bracket"></i> Sign In with School ID (${schoolId})
           </button>
         </div>
@@ -531,14 +531,14 @@ const PortalAuth = {
     } else {
       resBox.style.display = 'block';
       resBox.innerHTML = `
-        <div style="background:rgba(239,68,68,0.1); border:1px solid #ef4444; border-radius:8px; padding:14px; text-align:left;">
-          <div style="display:flex; align-items:center; gap:8px; color:#b91c1c; font-weight:800; font-size:0.95rem; margin-bottom:6px;">
+        <div style="background:rgba(180, 131, 39, 0.1); border:1px solid #B48327; border-radius:8px; padding:14px; text-align:left;">
+          <div style="display:flex; align-items:center; gap:8px; color:#8A6116; font-weight:800; font-size:0.95rem; margin-bottom:6px;">
             <i class="fa-solid fa-triangle-exclamation"></i> Personal Email Not Authorized
           </div>
-          <p style="font-size:0.82rem; color:#7f1d1d; line-height:1.45; margin-bottom:8px;">
+          <p style="font-size:0.82rem; color:#8A6116; line-height:1.45; margin-bottom:8px;">
             The email <strong>${enteredEmail}</strong> was not found in Sri Vidya E.M High School's authorized faculty directory.
           </p>
-          <p style="font-size:0.8rem; color:#475569; margin:0; line-height:1.4;">
+          <p style="font-size:0.8rem; color:#4A5568; margin:0; line-height:1.4;">
             Only teachers whose names and personal emails have been officially registered by <strong>Principal Smt. Gorle Varalakshmi</strong> or <strong>Vice Principal Sri Navva Anand</strong> can receive credentials. Please contact the Principal or Vice Principal to be added.
           </p>
         </div>
@@ -1539,7 +1539,7 @@ const PortalAuth = {
     if (options.authorizedUrl && options.authorizedLabel) {
       actionsHtml += `
         <div style="margin-top: 0.5rem; display: flex; gap: 0.65rem; flex-wrap: wrap;">
-          <a href="${options.authorizedUrl}" style="display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 700; color: #1D4ED8; text-decoration: underline; font-size: 0.8rem;">
+          <a href="${options.authorizedUrl}" style="display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 700; color: #13294B; text-decoration: underline; font-size: 0.8rem;">
             <i class="fa-solid fa-arrow-right"></i> ${options.authorizedLabel}
           </a>
         </div>

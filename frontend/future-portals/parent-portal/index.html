@@ -33,11 +33,11 @@
         </div>
       </div>
       <div style="display:flex; gap:0.65rem; align-items:center; flex-wrap:wrap;">
-        <div style="display:inline-flex; align-items:center; gap:0.45rem; background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0; padding:0.35rem 0.85rem; border-radius:20px; font-weight:700; font-size:0.85rem;">
+        <div style="display:inline-flex; align-items:center; gap:0.45rem; background:#FBF3DB; color:#8A6116; border:1px solid #FBF3DB; padding:0.35rem 0.85rem; border-radius:20px; font-weight:700; font-size:0.85rem;">
           <i class="fa-regular fa-clock"></i>
           <span id="parentLiveTime">--:--:-- -- IST</span>
         </div>
-        <div style="display:inline-flex; align-items:center; gap:0.45rem; background:#f1f5f9; color:#475569; border:1px solid #e2e8f0; padding:0.35rem 0.85rem; border-radius:20px; font-weight:600; font-size:0.85rem;">
+        <div style="display:inline-flex; align-items:center; gap:0.45rem; background:#F4EFE6; color:#4A5568; border:1px solid #EAE2D3; padding:0.35rem 0.85rem; border-radius:20px; font-weight:600; font-size:0.85rem;">
           <i class="fa-regular fa-calendar"></i>
           <span id="parentLiveDate">--</span>
         </div>
@@ -47,14 +47,14 @@
       </div>
     </header>
 
-    <div style="background: linear-gradient(135deg, #065f46 0%, #059669 100%); color:#fff; border-radius:var(--radius-lg); padding: 1.5rem 2rem; margin-bottom: 2rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1.25rem;">
+    <div style="background: linear-gradient(135deg, #8A6116 0%, #8A6116 100%); color:#FFFFFF; border-radius:var(--radius-lg); padding: 1.5rem 2rem; margin-bottom: 2rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1.25rem;">
       <div>
-        <span class="portal-badge" style="background:rgba(255,255,255,0.2); color:#fff;"><i class="fa-solid fa-shield-cat"></i> Enrolled Ward Details</span>
+        <span class="portal-badge" style="background:rgba(255, 255, 255, 0.2); color:#FFFFFF;"><i class="fa-solid fa-shield-cat"></i> Enrolled Ward Details</span>
         <h3 style="margin:0.5rem 0 0.25rem; font-size:1.4rem;" id="ppGuardianName">Parent / Guardian Portal</h3>
-        <p style="margin:0; color:#d1fae5; font-size:0.92rem;" id="ppStudentMeta">Sign in via <a href="/login" style="color:#fff;text-decoration:underline;">ERP Login</a> to view linked ward records.</p>
+        <p style="margin:0; color:#FBF3DB; font-size:0.92rem;" id="ppStudentMeta">Sign in via <a href="/login" style="color:#FFFFFF;text-decoration:underline;">ERP Login</a> to view linked ward records.</p>
       </div>
       <div style="text-align:right;">
-        <span class="portal-badge badge-success" style="background:#fff; color:#065f46; font-weight:700;"><i class="fa-solid fa-bell"></i> Gate In-Time: 08:24 AM (On-Time)</span>
+        <span class="portal-badge badge-success" style="background:#FFFFFF; color:#8A6116; font-weight:700;"><i class="fa-solid fa-bell"></i> Gate In-Time: 08:24 AM (On-Time)</span>
       </div>
     </div>
 
@@ -122,26 +122,26 @@
       </div>
 
       <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:1rem;">
-        <div style="padding:1rem; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; display:flex; justify-content:space-between; align-items:center;">
+        <div style="padding:1rem; background:#F4EFE6; border:1px solid #EAE2D3; border-radius:8px; display:flex; justify-content:space-between; align-items:center;">
           <div>
-            <strong style="display:block; font-size:0.88rem; color:#1e293b;">SMS Attendance &amp; Emergency Alerts</strong>
-            <span style="font-size:0.75rem; color:#64748b;">Instant gate scan &amp; emergency broadcasts</span>
+            <strong style="display:block; font-size:0.88rem; color:#1A202C;">SMS Attendance &amp; Emergency Alerts</strong>
+            <span style="font-size:0.75rem; color:#4A5568;">Instant gate scan &amp; emergency broadcasts</span>
           </div>
           <input type="checkbox" id="parentConsentSms" checked onchange="handleParentConsentToggle('COMMUNICATION_SMS', this.checked)" style="transform: scale(1.3); cursor: pointer;">
         </div>
 
-        <div style="padding:1rem; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; display:flex; justify-content:space-between; align-items:center;">
+        <div style="padding:1rem; background:#F4EFE6; border:1px solid #EAE2D3; border-radius:8px; display:flex; justify-content:space-between; align-items:center;">
           <div>
-            <strong style="display:block; font-size:0.88rem; color:#1e293b;">WhatsApp Circulars &amp; Marks Slips</strong>
-            <span style="font-size:0.75rem; color:#64748b;">Official PDF circulars and report notifications</span>
+            <strong style="display:block; font-size:0.88rem; color:#1A202C;">WhatsApp Circulars &amp; Marks Slips</strong>
+            <span style="font-size:0.75rem; color:#4A5568;">Official PDF circulars and report notifications</span>
           </div>
           <input type="checkbox" id="parentConsentWhatsApp" checked onchange="handleParentConsentToggle('MARKETING_WHATSAPP', this.checked)" style="transform: scale(1.3); cursor: pointer;">
         </div>
 
-        <div style="padding:1rem; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; display:flex; justify-content:space-between; align-items:center;">
+        <div style="padding:1rem; background:#F4EFE6; border:1px solid #EAE2D3; border-radius:8px; display:flex; justify-content:space-between; align-items:center;">
           <div>
-            <strong style="display:block; font-size:0.88rem; color:#1e293b;">Essential Academic Telemetry</strong>
-            <span style="font-size:0.75rem; color:#64748b;">Strictly local telemetry; zero 3rd-party cookies</span>
+            <strong style="display:block; font-size:0.88rem; color:#1A202C;">Essential Academic Telemetry</strong>
+            <span style="font-size:0.75rem; color:#4A5568;">Strictly local telemetry; zero 3rd-party cookies</span>
           </div>
           <input type="checkbox" id="parentConsentTelemetry" checked onchange="handleParentConsentToggle('TELEMETRY_ANALYTICS', this.checked)" style="transform: scale(1.3); cursor: pointer;">
         </div>

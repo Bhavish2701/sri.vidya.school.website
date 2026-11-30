@@ -45,8 +45,8 @@ const defaultConfigs = {
         { name: 'Sri K. Rama Rao', designation: 'Trust Correspondent', signatureUrl: '', isPrimary: false, active: true }
       ],
       branding: {
-        primaryColor: '#1E3A8A',
-        accentColor: '#F59E0B',
+        primaryColor: '#13294B',
+        accentColor: '#B48327',
         crestUrl: '/assets/images/crest.png',
         headerTitle: 'SRI VIDYA ENGLISH MEDIUM HIGH SCHOOL',
         headerSubtitle: 'Recognized by Govt. of Andhra Pradesh • Affiliated to AP State SSC Board'

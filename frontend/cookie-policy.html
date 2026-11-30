@@ -13,17 +13,17 @@
 
   <style>
     :root {
-      --sv-primary: #1D4ED8;
-      --sv-navy: #0B192C;
-      --sv-border: #E2E8F0;
-      --sv-text: #0F172A;
-      --sv-text-muted: #475569;
+      --sv-primary: #13294B;
+      --sv-navy: #0C1B33;
+      --sv-border: #EAE2D3;
+      --sv-text: #13294B;
+      --sv-text-muted: #4A5568;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background: #0B1329 linear-gradient(180deg, #0B1329 0%, #0F172A 100%);
+      background: #0C1B33 linear-gradient(180deg, #0C1B33 0%, #13294B 100%);
       font-family: 'Plus Jakarta Sans', sans-serif;
       color: var(--sv-text);
       min-height: 100vh;
@@ -36,8 +36,8 @@
       background: #FFFFFF;
       border-radius: 20px;
       padding: 44px 48px;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.1);
-      border: 1px solid #CBD5E1;
+      box-shadow: 0 25px 50px -12px rgba(12, 27, 51, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.1);
+      border: 1px solid #EAE2D3;
     }
 
     @media (max-width: 640px) { .policy-container { padding: 28px 20px; } }
@@ -46,7 +46,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 2px solid #E2E8F0;
+      border-bottom: 2px solid #EAE2D3;
       padding-bottom: 20px;
       margin-bottom: 28px;
       flex-wrap: wrap;
@@ -57,16 +57,16 @@
     .brand-crest {
       width: 52px; height: 52px; background: #FFFFFF; border-radius: 12px;
       display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08); border: 1px solid #CBD5E1;
+      box-shadow: 0 4px 10px rgba(12, 27, 51, 0.08); border: 1px solid #EAE2D3;
     }
 
-    .brand-title h1 { font-size: 1.25rem; font-weight: 800; color: #0F172A; }
-    .brand-title p { font-size: 0.78rem; color: #0284C7; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+    .brand-title h1 { font-size: 1.25rem; font-weight: 800; color: #13294B; }
+    .brand-title p { font-size: 0.78rem; color: #13294B; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
 
     .nav-back-btn {
       display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px;
-      background: #EFF6FF; color: var(--sv-primary); border-radius: 8px;
-      font-size: 0.84rem; font-weight: 700; text-decoration: none; border: 1px solid #BFDBFE;
+      background: #EAE2D3; color: var(--sv-primary); border-radius: 8px;
+      font-size: 0.84rem; font-weight: 700; text-decoration: none; border: 1px solid #FBF3DB;
     }
 
     .cookie-table {
@@ -77,24 +77,24 @@
     }
 
     .cookie-table th {
-      background: #F1F5F9;
-      color: #1E293B;
+      background: #F4EFE6;
+      color: #1A202C;
       text-align: left;
       padding: 12px 14px;
-      border: 1px solid #CBD5E1;
+      border: 1px solid #EAE2D3;
       font-weight: 700;
     }
 
     .cookie-table td {
       padding: 12px 14px;
-      border: 1px solid #E2E8F0;
-      color: #475569;
+      border: 1px solid #EAE2D3;
+      color: #4A5568;
       line-height: 1.5;
     }
 
     .cookie-pref-box {
-      background: linear-gradient(180deg, #F8FAFC 0%, #EFF6FF 100%);
-      border: 1.5px solid #BFDBFE;
+      background: linear-gradient(180deg, #F4EFE6 0%, #EAE2D3 100%);
+      border: 1.5px solid #FBF3DB;
       border-radius: 14px;
       padding: 24px;
       margin: 28px 0;
@@ -103,10 +103,10 @@
 
     .btn-skeuo-primary {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 12px 24px; background: linear-gradient(180deg, #2563EB 0%, #1D4ED8 100%);
+      padding: 12px 24px; background: linear-gradient(180deg, #13294B 0%, #13294B 100%);
       color: #FFFFFF; font-size: 0.92rem; font-weight: 700; border-radius: 9px;
       border: none; cursor: pointer; text-decoration: none;
-      box-shadow: 0 4px 10px rgba(29, 78, 216, 0.28);
+      box-shadow: 0 4px 10px rgba(19, 41, 75, 0.28);
     }
   </style>
 </head>
@@ -115,7 +115,7 @@
     <div class="brand-header">
       <div class="brand-left">
         <div class="brand-crest">
-          <img src="/assets/images/favicon.ico" alt="Crest" style="width: 32px; height: 32px; object-fit: contain;" onerror="this.outerHTML='<i class=\'fa-solid fa-cookie-bite\' style=\'color:#1D4ED8; font-size:1.5rem;\'></i>'">
+          <img src="/assets/images/favicon.ico" alt="Crest" style="width: 32px; height: 32px; object-fit: contain;" onerror="this.outerHTML='<i class=\'fa-solid fa-cookie-bite\' style=\'color:#13294B; font-size:1.5rem;\'></i>'">
         </div>
         <div class="brand-title">
           <h1>SRI VIDYA E.M HIGH SCHOOL</h1>
@@ -128,15 +128,15 @@
       </a>
     </div>
 
-    <p style="font-size: 0.94rem; color: #475569; line-height: 1.65; margin-bottom: 20px;">
+    <p style="font-size: 0.94rem; color: #4A5568; line-height: 1.65; margin-bottom: 20px;">
       Sri Vidya English Medium High School employs limited cookies and browser storage technologies strictly to operate the School ERP platform securely, authenticate authorized staff and parents, and maintain session continuity. In compliance with the Indian DPDP Act 2023 and GDPR Article 7, we strictly forbid third-party advertising, commercial tracking, or behavioural profiling of minor students.
     </p>
 
     <div class="cookie-pref-box">
-      <h3 style="font-size: 1.15rem; font-weight: 800; color: #0F172A; margin-bottom: 8px;">
-        <i class="fa-solid fa-sliders" style="color: #1D4ED8;"></i> Cookie Preferences &amp; Consent Manager
+      <h3 style="font-size: 1.15rem; font-weight: 800; color: #13294B; margin-bottom: 8px;">
+        <i class="fa-solid fa-sliders" style="color: #13294B;"></i> Cookie Preferences &amp; Consent Manager
       </h3>
-      <p style="font-size: 0.88rem; color: #64748B; margin-bottom: 18px;">
+      <p style="font-size: 0.88rem; color: #4A5568; margin-bottom: 18px;">
         You can inspect, customize, or revoke your consent preferences at any time.
       </p>
       <button class="btn-skeuo-primary" onclick="if(window.CookieConsent) CookieConsent.openModal(); else alert('Cookie preferences dialog initialized.');">
@@ -144,8 +144,8 @@
       </button>
     </div>
 
-    <h2 style="font-size: 1.15rem; font-weight: 800; color: #0F172A; margin: 28px 0 12px 0;">
-      <i class="fa-solid fa-table-list" style="color: #1D4ED8;"></i> Categories of Cookies &amp; Storage Used
+    <h2 style="font-size: 1.15rem; font-weight: 800; color: #13294B; margin: 28px 0 12px 0;">
+      <i class="fa-solid fa-table-list" style="color: #13294B;"></i> Categories of Cookies &amp; Storage Used
     </h2>
 
     <table class="cookie-table">
@@ -164,33 +164,33 @@
           <td>JWT Bearer tokens, CSRF protection, session integrity, and user authorization state. Essential for portal security.</td>
           <td>Encrypted LocalStorage / SessionStorage (`sv_token_access`)</td>
           <td>Contractual Necessity &amp; Statutory Security</td>
-          <td><span style="color: #15803D; font-weight: 700;">Always Active</span></td>
+          <td><span style="color: #8A6116; font-weight: 700;">Always Active</span></td>
         </tr>
         <tr>
           <td><strong>Functional Preferences</strong></td>
           <td>Remembers dashboard active subview, sidebar toggle state, and high-contrast accessibility preferences.</td>
           <td>LocalStorage (`sv_theme`, `sv_pref`)</td>
           <td>Legitimate Educational Interest</td>
-          <td><span style="color: #0369A1; font-weight: 700;">Optional</span></td>
+          <td><span style="color: #13294B; font-weight: 700;">Optional</span></td>
         </tr>
         <tr>
           <td><strong>Performance &amp; Telemetry</strong></td>
           <td>Measures API latency, detects frontend JavaScript runtime errors, and monitors platform stability. Zero PII or external ad networks.</td>
           <td>Session-scoped memory &amp; In-House MongoDB Telemetry</td>
           <td>Explicit Consent (DPDP Act 2023)</td>
-          <td><span style="color: #0369A1; font-weight: 700;">Optional</span></td>
+          <td><span style="color: #13294B; font-weight: 700;">Optional</span></td>
         </tr>
       </tbody>
     </table>
 
-    <h2 style="font-size: 1.15rem; font-weight: 800; color: #0F172A; margin: 28px 0 12px 0;">
-      <i class="fa-solid fa-ban" style="color: #DC2626;"></i> Strict Prohibition on Third-Party Commercial Tracking
+    <h2 style="font-size: 1.15rem; font-weight: 800; color: #13294B; margin: 28px 0 12px 0;">
+      <i class="fa-solid fa-ban" style="color: #8A6116;"></i> Strict Prohibition on Third-Party Commercial Tracking
     </h2>
-    <p style="font-size: 0.92rem; color: #475569; line-height: 1.65;">
+    <p style="font-size: 0.92rem; color: #4A5568; line-height: 1.65;">
       Under Section 9 of the Digital Personal Data Protection Act 2023, data fiduciaries operating educational software for minor students must never track their online habits or target behavioral advertisements. Sri Vidya ERP embeds zero Google Ads, Meta Pixels, or external ad-tracking scripts.
     </p>
 
-    <div style="border-top: 2px solid #E2E8F0; padding-top: 20px; margin-top: 36px; display: flex; justify-content: space-between; font-size: 0.82rem; color: #64748B;">
+    <div style="border-top: 2px solid #EAE2D3; padding-top: 20px; margin-top: 36px; display: flex; justify-content: space-between; font-size: 0.82rem; color: #4A5568;">
       <span>&copy; 2026 Sri Vidya English Medium High School</span>
       <div>
         <a href="/privacy" style="color: var(--sv-primary); text-decoration: none; margin-right: 14px; font-weight: 700;">Privacy Policy</a>

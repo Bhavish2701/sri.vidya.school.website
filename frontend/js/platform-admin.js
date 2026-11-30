@@ -111,8 +111,8 @@ const platformApp = (function () {
           attendanceMode: 'Twice Daily (Morning & Afternoon)'
         },
         branding: {
-          primaryColor: '#1E3A8A',
-          accentColor: '#F59E0B'
+          primaryColor: '#13294B',
+          accentColor: '#B48327'
         },
         metrics: {
           students: 855,
@@ -175,8 +175,8 @@ const platformApp = (function () {
           attendanceMode: 'Per-Lecture Attendance'
         },
         branding: {
-          primaryColor: '#059669',
-          accentColor: '#10B981'
+          primaryColor: '#8A6116',
+          accentColor: '#B48327'
         },
         metrics: {
           students: 320,
@@ -239,8 +239,8 @@ const platformApp = (function () {
           attendanceMode: 'Morning Check-in'
         },
         branding: {
-          primaryColor: '#D97706',
-          accentColor: '#FBBF24'
+          primaryColor: '#B48327',
+          accentColor: '#B48327'
         },
         metrics: {
           students: 140,
@@ -854,8 +854,8 @@ const platformApp = (function () {
     const items = list || state.institutions;
 
     if (items.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="10" style="text-align: center; padding: 3rem; color: #64748B;">' +
-        '<div style="font-size: 2.5rem; color: #CBD5E1; margin-bottom: 0.75rem;"><i class="fa-solid fa-school-circle-xmark"></i></div>' +
+      tbody.innerHTML = '<tr><td colspan="10" style="text-align: center; padding: 3rem; color: #4A5568;">' +
+        '<div style="font-size: 2.5rem; color: #EAE2D3; margin-bottom: 0.75rem;"><i class="fa-solid fa-school-circle-xmark"></i></div>' +
         '<strong style="font-size: 1.05rem; color: var(--color-text-main);">No institutions match the filter criteria.</strong>' +
         '<p style="margin: 0.35rem 0 1rem; font-size: 0.85rem;">Try adjusting your search terms or clearing the filter fields.</p>' +
         '<button type="button" class="btn-pa btn-pa-secondary" onclick="platformApp.resetInstitutionFilters()">' +
@@ -916,29 +916,29 @@ const platformApp = (function () {
         : '<span class="domain-dns-badge dns-badge-pending"><i class="fa-solid fa-clock"></i> Pending DNS</span>';
 
       const toggleAction = status === 'Suspended'
-        ? '<a href="javascript:void(0)" onclick="platformApp.reactivateInstitutionFromDetail(\'' + instId + '\'); platformApp.closeAllRowDropdowns();" style="display: flex; align-items: center; gap: 0.5rem; padding: 6px 12px; font-size: 0.78rem; color: #059669; text-decoration: none;"><i class="fa-solid fa-circle-check"></i> Reactivate Access</a>'
-        : '<a href="javascript:void(0)" onclick="platformApp.openSuspendFromDetail(\'' + instId + '\'); platformApp.closeAllRowDropdowns();" style="display: flex; align-items: center; gap: 0.5rem; padding: 6px 12px; font-size: 0.78rem; color: #DC2626; text-decoration: none;"><i class="fa-solid fa-ban"></i> Suspend Access</a>';
+        ? '<a href="javascript:void(0)" onclick="platformApp.reactivateInstitutionFromDetail(\'' + instId + '\'); platformApp.closeAllRowDropdowns();" style="display: flex; align-items: center; gap: 0.5rem; padding: 6px 12px; font-size: 0.78rem; color: #8A6116; text-decoration: none;"><i class="fa-solid fa-circle-check"></i> Reactivate Access</a>'
+        : '<a href="javascript:void(0)" onclick="platformApp.openSuspendFromDetail(\'' + instId + '\'); platformApp.closeAllRowDropdowns();" style="display: flex; align-items: center; gap: 0.5rem; padding: 6px 12px; font-size: 0.78rem; color: #8A6116; text-decoration: none;"><i class="fa-solid fa-ban"></i> Suspend Access</a>';
 
       return '<tr>' +
-        '<td><span style="font-family: monospace; font-size: 0.85rem; font-weight: 700; color: var(--pa-primary, #4F46E5); background: rgba(79, 70, 229, 0.08); padding: 2px 6px; border-radius: 4px;">' + instId + '</span></td>' +
-        '<td><div style="font-weight: 700; color: var(--color-text-main); font-size: 0.92rem; display: flex; align-items: center; gap: 0.4rem;"><i class="fa-solid fa-school" style="color: var(--pa-primary, #4F46E5); font-size: 0.85rem;"></i><span>' + name + '</span></div><div style="font-size: 0.75rem; color: #64748B; margin-top: 2px;">' + (inst.trust || 'Sri Vidya Educational Trust') + ' • UDISE: ' + (inst.udise || 'Statutory') + '</div></td>' +
+        '<td><span style="font-family: monospace; font-size: 0.85rem; font-weight: 700; color: var(--pa-primary, #13294B); background: rgba(19, 41, 75, 0.08); padding: 2px 6px; border-radius: 4px;">' + instId + '</span></td>' +
+        '<td><div style="font-weight: 700; color: var(--color-text-main); font-size: 0.92rem; display: flex; align-items: center; gap: 0.4rem;"><i class="fa-solid fa-school" style="color: var(--pa-primary, #13294B); font-size: 0.85rem;"></i><span>' + name + '</span></div><div style="font-size: 0.75rem; color: #4A5568; margin-top: 2px;">' + (inst.trust || 'Sri Vidya Educational Trust') + ' • UDISE: ' + (inst.udise || 'Statutory') + '</div></td>' +
         '<td><span class="inst-code-badge">' + code + '</span></td>' +
-        '<td><span style="font-size: 0.82rem; font-weight: 600; color: #334155;">' + type + '</span><div style="font-size: 0.72rem; color: #64748B;">' + (inst.category || 'Dual-Wing') + '</div></td>' +
-        '<td><div><a href="http://' + domain + '" target="_blank" style="color: var(--pa-primary, #4F46E5); text-decoration: none; font-weight: 600; font-size: 0.82rem;">' + domain + '</a></div><div style="margin-top: 3px;">' + dnsBadge + '</div></td>' +
-        '<td><div style="font-size: 0.82rem; font-weight: 600; color: var(--color-text-main);">' + adminName + '</div><div style="font-size: 0.74rem; color: #64748B;">' + adminEmail + '</div></td>' +
+        '<td><span style="font-size: 0.82rem; font-weight: 600; color: #4A5568;">' + type + '</span><div style="font-size: 0.72rem; color: #4A5568;">' + (inst.category || 'Dual-Wing') + '</div></td>' +
+        '<td><div><a href="http://' + domain + '" target="_blank" style="color: var(--pa-primary, #13294B); text-decoration: none; font-weight: 600; font-size: 0.82rem;">' + domain + '</a></div><div style="margin-top: 3px;">' + dnsBadge + '</div></td>' +
+        '<td><div style="font-size: 0.82rem; font-weight: 600; color: var(--color-text-main);">' + adminName + '</div><div style="font-size: 0.74rem; color: #4A5568;">' + adminEmail + '</div></td>' +
         '<td><span class="inst-setup-badge ' + setupBadgeClass + '"><i class="fa-solid ' + setupIcon + '"></i> ' + setupStatus + '</span></td>' +
         '<td><span class="inst-status-badge ' + statusBadgeClass + '"><i class="fa-solid ' + statusIcon + '"></i> ' + status + '</span></td>' +
-        '<td><span style="font-size: 0.8rem; color: #475569; white-space: nowrap;">' + formattedDate + '</span></td>' +
+        '<td><span style="font-size: 0.8rem; color: #4A5568; white-space: nowrap;">' + formattedDate + '</span></td>' +
         '<td style="text-align: center;"><div style="display: inline-flex; align-items: center; gap: 0.35rem;">' +
         '<button type="button" class="btn-pa btn-pa-secondary" style="padding: 0.28rem 0.55rem; font-size: 0.75rem;" onclick="platformApp.viewInstitution(\'' + instId + '\')" title="View Full 10-Tab Dossier"><i class="fa-solid fa-eye mr-1"></i> View</button>' +
         '<button type="button" class="btn-pa btn-pa-secondary" style="padding: 0.28rem 0.55rem; font-size: 0.75rem;" onclick="platformApp.openConfigureFromDetail(\'' + instId + '\')" title="Configure Institution"><i class="fa-solid fa-sliders"></i></button>' +
         '<div class="dropdown" style="position: relative; display: inline-block;">' +
         '<button type="button" class="btn-pa btn-pa-secondary" style="padding: 0.28rem 0.45rem; font-size: 0.75rem;" onclick="platformApp.toggleRowDropdown(event, \'' + instId + '\')" title="More Operations"><i class="fa-solid fa-ellipsis-vertical"></i></button>' +
-        '<div class="pa-dropdown-menu" id="dropdown-' + instId + '" style="display: none; position: absolute; right: 0; top: 100%; z-index: 50; background: #fff; border: 1px solid #E2E8F0; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); min-width: 160px; padding: 4px 0; margin-top: 4px;">' +
-        '<a href="javascript:void(0)" onclick="platformApp.viewInstitution(\'' + instId + '\'); platformApp.closeAllRowDropdowns();" style="display: flex; align-items: center; gap: 0.5rem; padding: 6px 12px; font-size: 0.78rem; color: #1E293B; text-decoration: none;"><i class="fa-solid fa-circle-info text-primary"></i> Full Dossier</a>' +
-        '<a href="javascript:void(0)" onclick="platformApp.openInviteAdminForDetail(\'' + instId + '\'); platformApp.closeAllRowDropdowns();" style="display: flex; align-items: center; gap: 0.5rem; padding: 6px 12px; font-size: 0.78rem; color: #1E293B; text-decoration: none;"><i class="fa-solid fa-user-shield text-indigo"></i> Invite Administrator</a>' +
-        '<a href="javascript:void(0)" onclick="platformApp.verifyDomainFromDetail(\'' + domain + '\'); platformApp.closeAllRowDropdowns();" style="display: flex; align-items: center; gap: 0.5rem; padding: 6px 12px; font-size: 0.78rem; color: #1E293B; text-decoration: none;"><i class="fa-solid fa-globe text-emerald"></i> Probe DNS Records</a>' +
-        '<div style="height: 1px; background: #F1F5F9; margin: 4px 0;"></div>' +
+        '<div class="pa-dropdown-menu" id="dropdown-' + instId + '" style="display: none; position: absolute; right: 0; top: 100%; z-index: 50; background: #FFFFFF; border: 1px solid #EAE2D3; border-radius: 8px; box-shadow: 0 4px 12px rgba(12, 27, 51, 0.1); min-width: 160px; padding: 4px 0; margin-top: 4px;">' +
+        '<a href="javascript:void(0)" onclick="platformApp.viewInstitution(\'' + instId + '\'); platformApp.closeAllRowDropdowns();" style="display: flex; align-items: center; gap: 0.5rem; padding: 6px 12px; font-size: 0.78rem; color: #1A202C; text-decoration: none;"><i class="fa-solid fa-circle-info text-primary"></i> Full Dossier</a>' +
+        '<a href="javascript:void(0)" onclick="platformApp.openInviteAdminForDetail(\'' + instId + '\'); platformApp.closeAllRowDropdowns();" style="display: flex; align-items: center; gap: 0.5rem; padding: 6px 12px; font-size: 0.78rem; color: #1A202C; text-decoration: none;"><i class="fa-solid fa-user-shield text-indigo"></i> Invite Administrator</a>' +
+        '<a href="javascript:void(0)" onclick="platformApp.verifyDomainFromDetail(\'' + domain + '\'); platformApp.closeAllRowDropdowns();" style="display: flex; align-items: center; gap: 0.5rem; padding: 6px 12px; font-size: 0.78rem; color: #1A202C; text-decoration: none;"><i class="fa-solid fa-globe text-emerald"></i> Probe DNS Records</a>' +
+        '<div style="height: 1px; background: #F4EFE6; margin: 4px 0;"></div>' +
         toggleAction +
         '</div></div></div></td></tr>';
     }).join('');
@@ -1056,8 +1056,8 @@ const platformApp = (function () {
   }
 
   function updateWizardBrandingPreview() {
-    const primary = document.getElementById('wizPrimaryColor')?.value || '#1E3A8A';
-    const accent = document.getElementById('wizAccentColor')?.value || '#F59E0B';
+    const primary = document.getElementById('wizPrimaryColor')?.value || '#13294B';
+    const accent = document.getElementById('wizAccentColor')?.value || '#B48327';
     const code = document.getElementById('wizPrimaryHexCode');
     const accentCode = document.getElementById('wizAccentHexCode');
     if (code) code.textContent = primary;
@@ -1082,13 +1082,13 @@ const platformApp = (function () {
     const probeEl = document.getElementById('wizDnsProbeStatus');
     if (probeEl) {
       probeEl.innerHTML = '<i class="fa-solid fa-spinner fa-spin text-primary mr-1"></i> Probing DNS A &amp; CNAME records for ' + domain + '...';
-      probeEl.style.color = '#4F46E5';
+      probeEl.style.color = '#13294B';
     }
 
     setTimeout(() => {
       if (probeEl) {
         probeEl.innerHTML = '<i class="fa-solid fa-circle-check text-emerald mr-1"></i> DNS Verification Succeeded! Host ' + domain + ' resolves cleanly to Cloud Gateway.';
-        probeEl.style.color = '#059669';
+        probeEl.style.color = '#8A6116';
       }
       showToast('DNS Verification check passed for ' + domain, 'success');
     }, 900);
@@ -1277,7 +1277,7 @@ const platformApp = (function () {
           '<td style="font-weight: 700; color: var(--color-text-main);">' + adm.name + '</td>' +
           '<td>' + adm.email + '</td>' +
           '<td>' + (adm.phone || 'N/A') + '</td>' +
-          '<td><span style="font-weight: 600; font-size: 0.8rem; color: #4F46E5;">' + adm.role + '</span></td>' +
+          '<td><span style="font-weight: 600; font-size: 0.8rem; color: #13294B;">' + adm.role + '</span></td>' +
           '<td><span class="inst-status-badge inst-badge-active"><i class="fa-solid fa-check"></i> ' + (adm.status || 'Active') + '</span></td>' +
           '<td style="text-align: right;"><button type="button" class="btn-pa btn-pa-secondary" style="padding: 0.2rem 0.5rem; font-size: 0.72rem;" onclick="platformApp.resendAdminInvite(\'' + adm.email + '\')"><i class="fa-solid fa-paper-plane mr-1"></i> Resend Invite</button></td></tr>';
       }).join('');
@@ -1571,18 +1571,18 @@ const platformApp = (function () {
       <tr>
         <td>
           <div style="font-weight: 700; color: var(--color-text-main);">${op.name}</div>
-          <div style="font-size: 0.78rem; color: #64748B;"><i class="fa-regular fa-envelope"></i> ${op.email}</div>
+          <div style="font-size: 0.78rem; color: #4A5568;"><i class="fa-regular fa-envelope"></i> ${op.email}</div>
         </td>
         <td>
           <span class="badge-operator">${op.role}</span>
         </td>
         <td>${op.institution}</td>
         <td>
-          <span style="font-size: 0.8rem; color: #059669; font-weight: 600;">
+          <span style="font-size: 0.8rem; color: #8A6116; font-weight: 600;">
             <i class="fa-solid fa-shield-check"></i> ${op.mfa}
           </span>
         </td>
-        <td style="font-size: 0.8rem; color: #64748B;">${op.lastLogin}</td>
+        <td style="font-size: 0.8rem; color: #4A5568;">${op.lastLogin}</td>
         <td>
           <div style="display: flex; gap: 0.35rem;">
             <button class="btn-pa btn-pa-secondary" style="padding: 0.3rem 0.55rem; font-size: 0.75rem;" onclick="platformApp.invalidateSession('${op.name}')" title="Invalidate Session Tokens">
@@ -1611,9 +1611,9 @@ const platformApp = (function () {
         </td>
         <td>
           <strong style="color: var(--color-text-main); font-size: 0.85rem;">${log.action}</strong>
-          <div style="font-size: 0.75rem; color: #64748B;">Target: ${log.target}</div>
+          <div style="font-size: 0.75rem; color: #4A5568;">Target: ${log.target}</div>
         </td>
-        <td style="font-size: 0.8rem; color: #64748B;">${log.details}</td>
+        <td style="font-size: 0.8rem; color: #4A5568;">${log.details}</td>
         <td style="font-size: 0.78rem; font-family: monospace;">${log.ip}</td>
         <td>
           <span class="badge-active" style="padding: 0.15rem 0.5rem; font-size: 0.72rem;">${log.status}</span>
@@ -1627,10 +1627,10 @@ const platformApp = (function () {
     if (!tbody) return;
     tbody.innerHTML = state.supportTickets.map(tk => `
       <tr>
-        <td style="font-weight: 700; color: #4F46E5;">#${tk.id}</td>
+        <td style="font-weight: 700; color: #13294B;">#${tk.id}</td>
         <td>
           <div style="font-weight: 600; font-size: 0.875rem;">${tk.subject}</div>
-          <div style="font-size: 0.75rem; color: #64748B;">Reported by: ${tk.reportedBy} • ${tk.institution}</div>
+          <div style="font-size: 0.75rem; color: #4A5568;">Reported by: ${tk.reportedBy} • ${tk.institution}</div>
         </td>
         <td>
           <span style="font-size: 0.78rem; font-weight: 600; background: var(--color-bg-subtle); padding: 0.2rem 0.6rem; border-radius: 6px;">
@@ -1638,7 +1638,7 @@ const platformApp = (function () {
           </span>
         </td>
         <td>
-          <span style="font-size: 0.75rem; font-weight: 700; color: ${tk.priority === 'High' ? '#DC2626' : tk.priority === 'Medium' ? '#D97706' : '#2563EB'};">
+          <span style="font-size: 0.75rem; font-weight: 700; color: ${tk.priority === 'High' ? '#8A6116' : tk.priority === 'Medium' ? '#B48327' : '#13294B'};">
             ${tk.priority} Priority
           </span>
         </td>
@@ -1865,11 +1865,11 @@ const platformApp = (function () {
           const statusCls = inst.status === 'Active' ? 'badge-active' : 'badge-operator';
           return `<div style="border: 1px solid var(--color-border); border-radius: 12px; padding: 1.35rem; background: var(--color-bg-subtle);">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem;">
-              <span class="badge-operator" style="${isMain ? 'background:#4F46E5; color:#fff;' : ''}">${inst.code || inst.institutionId || 'CAMPUS'}</span>
+              <span class="badge-operator" style="${isMain ? 'background:#13294B; color:#FFFFFF;' : ''}">${inst.code || inst.institutionId || 'CAMPUS'}</span>
               <span class="${statusCls}">${inst.status || 'Active'}</span>
             </div>
             <h4 style="margin: 0.25rem 0; font-size: 1.05rem;">${inst.name || inst.displayName || 'Institution'}</h4>
-            <p style="margin: 0 0 0.75rem; font-size: 0.8rem; color: #64748B;">UDISE: ${inst.udise || '--'} • ${inst.category || inst.board || 'State Board'}</p>
+            <p style="margin: 0 0 0.75rem; font-size: 0.8rem; color: #4A5568;">UDISE: ${inst.udise || '--'} • ${inst.category || inst.board || 'State Board'}</p>
             <div style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 1rem; padding: 0.5rem 0; border-top: 1px dashed var(--color-border); border-bottom: 1px dashed var(--color-border);">
               <span>Students: <strong>${inst.activeStudentsCount ?? inst.students ?? '--'}</strong></span>
               <span>Staff: <strong>${inst.activeTeachersCount ?? inst.staff ?? '--'}</strong></span>
@@ -1906,16 +1906,16 @@ const platformApp = (function () {
             <div style="font-weight: 700; color: var(--color-text-main); font-size: 0.9rem;">
               <i class="fa-solid fa-list-check text-primary mr-1"></i> ${task.title}
             </div>
-            <div style="font-size: 0.76rem; color: #64748B;">ID: ${task.id}</div>
+            <div style="font-size: 0.76rem; color: #4A5568;">ID: ${task.id}</div>
           </td>
           <td>
             <span style="font-size: 0.82rem; font-weight: 600;">${task.institution}</span>
           </td>
           <td>
-            <span style="font-size: 0.8rem; color: #475569;">${task.assignedTo || 'SysAdmin'}</span>
+            <span style="font-size: 0.8rem; color: #4A5568;">${task.assignedTo || 'SysAdmin'}</span>
           </td>
           <td>
-            <span class="badge-active" style="background:#f1f5f9; color:#334155; border:1px solid #cbd5e1;">${task.status}</span>
+            <span class="badge-active" style="background:#F4EFE6; color:#4A5568; border:1px solid #EAE2D3;">${task.status}</span>
           </td>
           <td>
             <span class="${priorityClass}" style="font-size:0.75rem;">${task.priority}</span>
@@ -1936,7 +1936,7 @@ const platformApp = (function () {
     tbody.innerHTML = activities.map(act => {
       let outcomeBadge = '<span class="badge-active"><i class="fa-solid fa-circle-check"></i> Success</span>';
       if (act.outcome === 'Warning') {
-        outcomeBadge = '<span class="badge-active" style="background:#fef3c7; color:#b45309; border-color:#fde68a;"><i class="fa-solid fa-triangle-exclamation"></i> Warning</span>';
+        outcomeBadge = '<span class="badge-active" style="background:#FBF3DB; color:#8A6116; border-color:#FBF3DB;"><i class="fa-solid fa-triangle-exclamation"></i> Warning</span>';
       } else if (act.outcome === 'Failed') {
         outcomeBadge = '<span class="badge-operator"><i class="fa-solid fa-circle-xmark"></i> Failed</span>';
       }
@@ -1947,7 +1947,7 @@ const platformApp = (function () {
         <tr>
           <td>
             <div style="font-weight: 700; color: var(--color-text-main); font-size: 0.88rem;">${act.activity}</div>
-            <div style="font-size: 0.76rem; color: #64748B;">${act.details || 'Operational record logged'}</div>
+            <div style="font-size: 0.76rem; color: #4A5568;">${act.details || 'Operational record logged'}</div>
           </td>
           <td>
             <span style="font-size: 0.82rem; font-weight: 600;">${act.institution || 'Platform Global'}</span>
@@ -1958,7 +1958,7 @@ const platformApp = (function () {
             </span>
           </td>
           <td>
-            <span style="font-size: 0.8rem; color: #64748B;">${timeStr}</span>
+            <span style="font-size: 0.8rem; color: #4A5568;">${timeStr}</span>
           </td>
           <td>
             ${outcomeBadge}
@@ -1998,30 +1998,30 @@ const platformApp = (function () {
       container.innerHTML = `
         <div style="display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.85rem;">
           <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--color-border); padding-bottom: 0.5rem;">
-            <span style="color: #64748B;">Event ID:</span>
+            <span style="color: #4A5568;">Event ID:</span>
             <strong>${act.id}</strong>
           </div>
           <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--color-border); padding-bottom: 0.5rem;">
-            <span style="color: #64748B;">Action / Activity:</span>
+            <span style="color: #4A5568;">Action / Activity:</span>
             <strong>${act.activity}</strong>
           </div>
           <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--color-border); padding-bottom: 0.5rem;">
-            <span style="color: #64748B;">Target Institution:</span>
+            <span style="color: #4A5568;">Target Institution:</span>
             <span>${act.institution}</span>
           </div>
           <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--color-border); padding-bottom: 0.5rem;">
-            <span style="color: #64748B;">Responsible User (Masked):</span>
-            <span style="font-family: monospace; color: #4F46E5;">${act.responsibleUser}</span>
+            <span style="color: #4A5568;">Responsible User (Masked):</span>
+            <span style="font-family: monospace; color: #13294B;">${act.responsibleUser}</span>
           </div>
           <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--color-border); padding-bottom: 0.5rem;">
-            <span style="color: #64748B;">Outcome Status:</span>
+            <span style="color: #4A5568;">Outcome Status:</span>
             <span class="badge-active">${act.outcome}</span>
           </div>
           <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--color-border); padding-bottom: 0.5rem;">
-            <span style="color: #64748B;">Compliance Reason:</span>
+            <span style="color: #4A5568;">Compliance Reason:</span>
             <span>${act.details}</span>
           </div>
-          <div style="background: rgba(79, 70, 229, 0.06); border: 1px solid rgba(79, 70, 229, 0.2); border-radius: 8px; padding: 0.65rem 0.85rem; font-size: 0.78rem; color: #4F46E5;">
+          <div style="background: rgba(19, 41, 75, 0.06); border: 1px solid rgba(19, 41, 75, 0.2); border-radius: 8px; padding: 0.65rem 0.85rem; font-size: 0.78rem; color: #13294B;">
             <i class="fa-solid fa-lock"></i> Cryptographic Privacy Guard: Passwords, private keys, hashes, and student PII are permanently masked in platform operator views.
           </div>
         </div>`;
@@ -2086,8 +2086,8 @@ const platformApp = (function () {
           { role: 'Trustee', name: 'Sri P. Venkatasubba Rao', designation: 'Managing Trustee, Sri Vidya Educational Trust', isMandatoryForCertificates: false }
         ],
         branding: {
-          primaryColor: '#1e3a8a',
-          accentColor: '#d97706',
+          primaryColor: '#13294B',
+          accentColor: '#B48327',
           headerTitle: 'SRI VIDYA HIGH SCHOOL',
           headerSubtitle: 'Affiliated to AP SSC Board • UDISE: 28131500412 • Estd 1994'
         },
@@ -2266,10 +2266,10 @@ const platformApp = (function () {
     setVal('cfgOfficialEmailDomain', p.contact?.domain);
     setVal('cfgWebsiteUrl', p.contact?.website);
 
-    setVal('cfgBrandPrimary', p.branding?.primaryColor || '#1e3a8a');
-    setVal('cfgBrandPrimaryText', p.branding?.primaryColor || '#1e3a8a');
-    setVal('cfgBrandAccent', p.branding?.accentColor || '#d97706');
-    setVal('cfgBrandAccentText', p.branding?.accentColor || '#d97706');
+    setVal('cfgBrandPrimary', p.branding?.primaryColor || '#13294B');
+    setVal('cfgBrandPrimaryText', p.branding?.primaryColor || '#13294B');
+    setVal('cfgBrandAccent', p.branding?.accentColor || '#B48327');
+    setVal('cfgBrandAccentText', p.branding?.accentColor || '#B48327');
     setVal('cfgHeaderTitle', p.branding?.headerTitle || p.officialName);
     setVal('cfgHeaderSubtitle', p.branding?.headerSubtitle || '');
 
@@ -2345,28 +2345,28 @@ const platformApp = (function () {
     if (!body) return;
 
     body.innerHTML = `
-      <div class="pa-letterhead-container" style="border: 2px solid #cbd5e1; border-radius: 8px; padding: 2.5rem; background: #ffffff; color: #0f172a; box-shadow: 0 4px 15px rgba(0,0,0,0.05); font-family: 'Inter', serif;">
-        <div class="d-flex justify-content-between align-items-center border-bottom pb-4 mb-4" style="border-color: ${p.branding?.primaryColor || '#1e3a8a'} !important; border-bottom-width: 3px !important;">
-          <div style="width: 75px; height: 75px; border-radius: 50%; background: ${p.branding?.primaryColor || '#1e3a8a'}; display: flex; align-items: center; justify-content: center; color: #ffffff; font-size: 1.8rem; font-weight: 800;">
+      <div class="pa-letterhead-container" style="border: 2px solid #EAE2D3; border-radius: 8px; padding: 2.5rem; background: #FFFFFF; color: #13294B; box-shadow: 0 4px 15px rgba(12, 27, 51, 0.05); font-family: 'Inter', serif;">
+        <div class="d-flex justify-content-between align-items-center border-bottom pb-4 mb-4" style="border-color: ${p.branding?.primaryColor || '#13294B'} !important; border-bottom-width: 3px !important;">
+          <div style="width: 75px; height: 75px; border-radius: 50%; background: ${p.branding?.primaryColor || '#13294B'}; display: flex; align-items: center; justify-content: center; color: #FFFFFF; font-size: 1.8rem; font-weight: 800;">
             <i class="fa-solid fa-graduation-cap"></i>
           </div>
           <div class="text-center flex-grow-1 px-3">
-            <div style="font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase; color: #64748b; font-weight: 700;">SRI VIDYA EDUCATIONAL TRUST</div>
-            <h2 style="font-size: 1.7rem; font-weight: 800; color: ${p.branding?.primaryColor || '#1e3a8a'}; margin: 0.15rem 0;">${p.officialName || 'Sri Vidya High School'}</h2>
-            <div style="font-size: 0.85rem; color: #475569; font-weight: 600;">${p.branding?.headerSubtitle || 'Affiliated to AP SSC Board • UDISE: 28131500412 • Estd 1994'}</div>
-            <div style="font-size: 0.8rem; color: #64748b; margin-top: 0.25rem;">${p.address?.street}, ${p.address?.city}, ${p.address?.state} - ${p.address?.pincode} • Phone: ${p.contact?.phone} • Email: ${p.contact?.email}</div>
+            <div style="font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase; color: #4A5568; font-weight: 700;">SRI VIDYA EDUCATIONAL TRUST</div>
+            <h2 style="font-size: 1.7rem; font-weight: 800; color: ${p.branding?.primaryColor || '#13294B'}; margin: 0.15rem 0;">${p.officialName || 'Sri Vidya High School'}</h2>
+            <div style="font-size: 0.85rem; color: #4A5568; font-weight: 600;">${p.branding?.headerSubtitle || 'Affiliated to AP SSC Board • UDISE: 28131500412 • Estd 1994'}</div>
+            <div style="font-size: 0.8rem; color: #4A5568; margin-top: 0.25rem;">${p.address?.street}, ${p.address?.city}, ${p.address?.state} - ${p.address?.pincode} • Phone: ${p.contact?.phone} • Email: ${p.contact?.email}</div>
           </div>
-          <div style="width: 75px; height: 75px; border: 2px dashed #cbd5e1; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 0.65rem; color: #94a3b8; text-align: center;">
+          <div style="width: 75px; height: 75px; border: 2px dashed #EAE2D3; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 0.65rem; color: #4A5568; text-align: center;">
             <i class="fa-solid fa-stamp mb-1"></i> Official Seal
           </div>
         </div>
 
-        <div style="min-height: 200px; padding: 1.5rem 0; color: #334155; line-height: 1.8; font-size: 0.95rem;">
+        <div style="min-height: 200px; padding: 1.5rem 0; color: #4A5568; line-height: 1.8; font-size: 0.95rem;">
           <div class="d-flex justify-content-between mb-4">
             <div><strong>Ref No:</strong> SVES/OFF/2026/0412</div>
             <div><strong>Date:</strong> ${new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'long', year: 'numeric' })}</div>
           </div>
-          <div class="text-center my-3" style="font-size: 1.15rem; font-weight: 700; text-decoration: underline; color: ${p.branding?.primaryColor || '#1e3a8a'};">
+          <div class="text-center my-3" style="font-size: 1.15rem; font-weight: 700; text-decoration: underline; color: ${p.branding?.primaryColor || '#13294B'};">
             OFFICIAL INSTITUTIONAL SPECIMEN LETTERHEAD
           </div>
           <p>
@@ -2374,14 +2374,14 @@ const platformApp = (function () {
           </p>
         </div>
 
-        <div class="d-flex justify-content-between align-items-end pt-5 mt-4 border-top" style="border-color: #f1f5f9 !important;">
+        <div class="d-flex justify-content-between align-items-end pt-5 mt-4 border-top" style="border-color: #F4EFE6 !important;">
           ${(p.signatories || []).map(s => `
             <div class="text-center" style="min-width: 160px;">
-              <div style="height: 45px; border-bottom: 1px dotted #94a3b8; margin-bottom: 0.4rem; display: flex; align-items: flex-end; justify-content: center; color: #94a3b8; font-style: italic; font-size: 0.75rem;">
+              <div style="height: 45px; border-bottom: 1px dotted #4A5568; margin-bottom: 0.4rem; display: flex; align-items: flex-end; justify-content: center; color: #4A5568; font-style: italic; font-size: 0.75rem;">
                 [Digitally Verified Signature]
               </div>
-              <div style="font-weight: 700; font-size: 0.85rem; color: #1e293b;">${s.name}</div>
-              <div style="font-size: 0.75rem; color: #64748b;">${s.designation || s.role}</div>
+              <div style="font-weight: 700; font-size: 0.85rem; color: #1A202C;">${s.name}</div>
+              <div style="font-size: 0.75rem; color: #4A5568;">${s.designation || s.role}</div>
             </div>
           `).join('')}
         </div>
@@ -2464,8 +2464,8 @@ const platformApp = (function () {
         website: getVal('cfgWebsiteUrl')
       },
       branding: {
-        primaryColor: getVal('cfgBrandPrimary') || '#1e3a8a',
-        accentColor: getVal('cfgBrandAccent') || '#d97706',
+        primaryColor: getVal('cfgBrandPrimary') || '#13294B',
+        accentColor: getVal('cfgBrandAccent') || '#B48327',
         headerTitle: getVal('cfgHeaderTitle'),
         headerSubtitle: getVal('cfgHeaderSubtitle')
       }
@@ -2718,15 +2718,15 @@ const platformApp = (function () {
     if (modalTitle) modalTitle.innerHTML = `<i class="fa-solid fa-file-shield text-primary me-2"></i> Document Specimen: ${tpl.templateName} (${tpl.version})`;
 
     modalBody.innerHTML = `
-      <div style="border: 1px solid #cbd5e1; border-radius: 8px; padding: 2rem; background: #ffffff; color: #1e293b; font-family: 'Inter', sans-serif;">
+      <div style="border: 1px solid #EAE2D3; border-radius: 8px; padding: 2rem; background: #FFFFFF; color: #1A202C; font-family: 'Inter', sans-serif;">
         <div class="text-center border-bottom pb-3 mb-4">
-          <div style="font-size: 0.75rem; letter-spacing: 2px; color: #64748b; font-weight: 700;">SRI VIDYA EDUCATIONAL TRUST</div>
-          <h3 style="font-weight: 800; color: ${p.branding?.primaryColor || '#1e3a8a'}; margin: 0.2rem 0;">${p.officialName}</h3>
-          <div style="font-size: 0.8rem; color: #64748b;">${p.address?.street}, ${p.address?.city} • Affiliation: ${p.affiliation?.code} • UDISE: ${p.affiliation?.udiseCode}</div>
+          <div style="font-size: 0.75rem; letter-spacing: 2px; color: #4A5568; font-weight: 700;">SRI VIDYA EDUCATIONAL TRUST</div>
+          <h3 style="font-weight: 800; color: ${p.branding?.primaryColor || '#13294B'}; margin: 0.2rem 0;">${p.officialName}</h3>
+          <div style="font-size: 0.8rem; color: #4A5568;">${p.address?.street}, ${p.address?.city} • Affiliation: ${p.affiliation?.code} • UDISE: ${p.affiliation?.udiseCode}</div>
           <div class="mt-2 badge bg-primary text-white" style="font-size: 0.85rem; padding: 0.35rem 0.85rem; letter-spacing: 1px;">${tpl.documentType.toUpperCase()}</div>
         </div>
 
-        <div style="min-height: 220px; line-height: 1.8; font-size: 0.9rem; color: #334155;">
+        <div style="min-height: 220px; line-height: 1.8; font-size: 0.9rem; color: #4A5568;">
           <div class="d-flex justify-content-between mb-3 text-muted small">
             <span><strong>Template Code:</strong> ${tpl.templateId}</span>
             <span><strong>Effective Date:</strong> ${tpl.effectiveDate || '2026-06-01'}</span>
@@ -2740,7 +2740,7 @@ const platformApp = (function () {
             </p>
           </div>
 
-          <div style="border: 2px dashed #e2e8f0; padding: 1.5rem; text-align: center; border-radius: 6px; background: #fafafa;">
+          <div style="border: 2px dashed #EAE2D3; padding: 1.5rem; text-align: center; border-radius: 6px; background: #FFFFFF;">
             <i class="fa-solid ${getTemplateIcon(tpl.templateId)} fa-3x mb-2" style="opacity: 0.7;"></i>
             <h5 class="fw-bold">${tpl.templateName}</h5>
             <p class="small text-muted mb-0">Specimen document layout rendered with official institutional signatories, branding primary color, barcode placement, and legal disclaimer footer.</p>
@@ -2918,8 +2918,8 @@ const platformApp = (function () {
       <tr>
         <td><strong class="font-mono text-primary">${p.jobId || p.id}</strong></td>
         <td><strong>${p.institutionName || p.campus}</strong></td>
-        <td><span class="badge" style="background: #EEF2FF; color: #4338CA;">${p.dataType || 'Students'}</span></td>
-        <td><span class="badge" style="background: #F1F5F9; color: #334155;">${p.sourceFormat || p.sourceFileName || 'Excel'}</span></td>
+        <td><span class="badge" style="background: #EAE2D3; color: #0C1B33;">${p.dataType || 'Students'}</span></td>
+        <td><span class="badge" style="background: #F4EFE6; color: #4A5568;">${p.sourceFormat || p.sourceFileName || 'Excel'}</span></td>
         <td><strong>${p.recordsIngested || (p.validRows + ' / ' + p.totalRows + ' Records')}</strong></td>
         <td>
           <span class="badge ${(p.status === 'completed' || p.status === 'Live Certified') ? 'bg-success text-white' : 'bg-info-subtle text-info'}">
@@ -3010,10 +3010,10 @@ const platformApp = (function () {
           </div>
           <div>
             <div style="display: flex; align-items: center; gap: 0.5rem;">
-              <span style="font-weight: 700; font-size: 0.92rem; color: #1E293B;">${idx + 1}. ${it.label}</span>
-              <span class="badge" style="background: #F1F5F9; color: #475569; font-size: 0.7rem;">${it.category || 'General'}</span>
+              <span style="font-weight: 700; font-size: 0.92rem; color: #1A202C;">${idx + 1}. ${it.label}</span>
+              <span class="badge" style="background: #F4EFE6; color: #4A5568; font-size: 0.7rem;">${it.category || 'General'}</span>
             </div>
-            <div style="font-size: 0.78rem; color: #64748B; margin-top: 3px;">
+            <div style="font-size: 0.78rem; color: #4A5568; margin-top: 3px;">
               <i class="fa-solid fa-user-shield me-1 text-primary"></i> ${it.completedBy || 'Responsible Staff'} &bull;
               <span>${it.notes || 'Institutional requirement'}</span>
             </div>
@@ -3076,7 +3076,7 @@ const platformApp = (function () {
     }
 
     if (filtered.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="10" style="text-align: center; padding: 2rem; color: #64748B;">No data import jobs found matching the selected filter.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="10" style="text-align: center; padding: 2rem; color: #4A5568;">No data import jobs found matching the selected filter.</td></tr>';
       return;
     }
 
@@ -3084,8 +3084,8 @@ const platformApp = (function () {
       <tr>
         <td><strong class="font-mono text-primary">${j.jobId}</strong></td>
         <td><strong>${j.institutionName || 'Sri Vidya School'}</strong></td>
-        <td><span class="badge" style="background: #EEF2FF; color: #4338CA;">${j.dataType}</span></td>
-        <td><span class="badge" style="background: #F8FAFC; border: 1px solid #E2E8F0; color: #334155;">${j.sourceFileName}</span></td>
+        <td><span class="badge" style="background: #EAE2D3; color: #0C1B33;">${j.dataType}</span></td>
+        <td><span class="badge" style="background: #F4EFE6; border: 1px solid #EAE2D3; color: #4A5568;">${j.sourceFileName}</span></td>
         <td><strong>${j.totalRows || 0}</strong></td>
         <td><span class="text-success fw-bold">${j.validRows || 0}</span></td>
         <td><span class="${(j.rejectedRows > 0) ? 'text-danger fw-bold' : 'text-muted'}">${j.rejectedRows || 0}</span></td>
@@ -3255,7 +3255,7 @@ const platformApp = (function () {
               <tr>
                 <td><strong>${r.admNo}</strong></td>
                 <td>${r.name}</td>
-                <td><span class="badge" style="background:#f1f5f9; color:#334155;">${r.class}</span></td>
+                <td><span class="badge" style="background:#F4EFE6; color:#4A5568;">${r.class}</span></td>
                 <td>${r.phone}</td>
                 <td><span class="pa-preview-badge-valid">Valid</span></td>
               </tr>
@@ -3277,7 +3277,7 @@ const platformApp = (function () {
           </thead>
           <tbody>
             ${rej.map(r => `
-              <tr style="background: rgba(239,68,68,0.03);">
+              <tr style="background: rgba(180, 131, 39, 0.03);">
                 <td><strong>#${r.rowNumber}</strong></td>
                 <td><span class="font-mono text-danger">${r.identifier || 'N/A'}</span></td>
                 <td><strong class="text-danger">${r.reason}</strong></td>
@@ -3532,7 +3532,7 @@ const platformApp = (function () {
     if (!tbody) return;
 
     if (list.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="9" style="text-align: center; padding: 2.5rem; color: #64748B;">No user accounts match the selected filter criteria.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="9" style="text-align: center; padding: 2.5rem; color: #4A5568;">No user accounts match the selected filter criteria.</td></tr>';
       return;
     }
 
@@ -3558,19 +3558,19 @@ const platformApp = (function () {
             <div style="display: flex; align-items: center; gap: 0.65rem;">
               <div class="pa-user-avatar">${initials}</div>
               <div>
-                <strong style="color: #1E293B;">${u.name}</strong>
-                ${u.employeeRecordId ? '<div style="font-size: 0.72rem; color: #64748B;"><i class="fa-solid fa-id-badge me-1"></i>' + u.employeeRecordId + '</div>' : ''}
+                <strong style="color: #1A202C;">${u.name}</strong>
+                ${u.employeeRecordId ? '<div style="font-size: 0.72rem; color: #4A5568;"><i class="fa-solid fa-id-badge me-1"></i>' + u.employeeRecordId + '</div>' : ''}
               </div>
             </div>
           </td>
           <td>
-            <div style="font-size: 0.82rem; color: #334155;">${u.email}</div>
-            <div style="font-size: 0.72rem; color: #10B981;"><i class="fa-solid fa-shield-check me-1"></i> Verified Domain</div>
+            <div style="font-size: 0.82rem; color: #4A5568;">${u.email}</div>
+            <div style="font-size: 0.72rem; color: #B48327;"><i class="fa-solid fa-shield-check me-1"></i> Verified Domain</div>
           </td>
-          <td><span class="badge" style="background: #F1F5F9; color: #334155;">${u.institutionName || u.institutionId}</span></td>
+          <td><span class="badge" style="background: #F4EFE6; color: #4A5568;">${u.institutionName || u.institutionId}</span></td>
           <td>
             <div style="display: flex; flex-wrap: wrap; gap: 3px;">
-              ${(u.roles || []).map(r => '<span class="badge" style="background: #EEF2FF; color: #4338CA; font-size: 0.72rem;">' + r + '</span>').join('')}
+              ${(u.roles || []).map(r => '<span class="badge" style="background: #EAE2D3; color: #0C1B33; font-size: 0.72rem;">' + r + '</span>').join('')}
             </div>
           </td>
           <td><span class="${statusClass}">${u.status}</span></td>
@@ -3721,7 +3721,7 @@ const platformApp = (function () {
     const rolesContainer = document.getElementById('dossierRolesList');
     if (rolesContainer) {
       rolesContainer.innerHTML = (user.roles || []).map(r => `
-        <span class="badge" style="background: #EEF2FF; color: #4338CA; padding: 0.5rem 0.85rem; font-size: 0.85rem; border-radius: 6px;">
+        <span class="badge" style="background: #EAE2D3; color: #0C1B33; padding: 0.5rem 0.85rem; font-size: 0.85rem; border-radius: 6px;">
           <i class="fa-solid fa-id-card-clip me-1"></i> ${r}
         </span>
       `).join('');
@@ -3744,7 +3744,7 @@ const platformApp = (function () {
         sessBox.innerHTML = sessions.map(s => `
           <div class="pa-session-card">
             <div style="display: flex; align-items: center; gap: 1rem;">
-              <div style="width: 40px; height: 40px; border-radius: 8px; background: #EEF2FF; color: #4F46E5; display: flex; align-items: center; justify-content: center; font-size: 1.1rem;">
+              <div style="width: 40px; height: 40px; border-radius: 8px; background: #EAE2D3; color: #13294B; display: flex; align-items: center; justify-content: center; font-size: 1.1rem;">
                 <i class="fa-solid fa-desktop"></i>
               </div>
               <div>
@@ -3752,10 +3752,10 @@ const platformApp = (function () {
                   <strong>${s.device}</strong>
                   ${s.isCurrent ? '<span class="pa-session-badge-current">This Session</span>' : ''}
                 </div>
-                <div style="font-size: 0.78rem; color: #64748B;">
+                <div style="font-size: 0.78rem; color: #4A5568;">
                   ${s.browser} on ${s.os} &bull; IP: ${s.ipAddress} &bull; Auth: ${s.authMethod}
                 </div>
-                <div style="font-size: 0.72rem; color: #94A3B8; margin-top: 2px;">
+                <div style="font-size: 0.72rem; color: #4A5568; margin-top: 2px;">
                   Logged in: ${new Date(s.loginTime).toLocaleString()} &bull; Last Activity: ${new Date(s.lastActivity).toLocaleTimeString()}
                 </div>
               </div>
@@ -4287,21 +4287,21 @@ const platformApp = (function () {
         <tr>
           <td>
             <div style="display: flex; align-items: center; gap: 0.65rem;">
-              <div class="pa-user-avatar" style="width: 36px; height: 36px; font-size: 0.85rem; background: ${isPlatform ? '#EEF2FF' : '#ECFDF5'}; color: ${isPlatform ? '#4F46E5' : '#059669'}; border-color: ${isPlatform ? '#C7D2FE' : '#A7F3D0'};">
+              <div class="pa-user-avatar" style="width: 36px; height: 36px; font-size: 0.85rem; background: ${isPlatform ? '#EAE2D3' : '#FBF3DB'}; color: ${isPlatform ? '#13294B' : '#8A6116'}; border-color: ${isPlatform ? '#FBF3DB' : '#FBF3DB'};">
                 <i class="fa-solid ${isPlatform ? 'fa-shield-halved' : 'fa-user-tie'}"></i>
               </div>
               <div>
                 <div style="font-weight: 700; color: var(--color-text-main); font-size: 0.92rem;">
                   ${r.name} ${safeguardBadge}
                 </div>
-                <div style="font-size: 0.75rem; color: #64748B; font-family: monospace;">
+                <div style="font-size: 0.75rem; color: #4A5568; font-family: monospace;">
                   ${r.roleId} &bull; ${statusPill}
                 </div>
               </div>
             </div>
           </td>
           <td>${scopeBadge}</td>
-          <td style="max-width: 280px; font-size: 0.82rem; color: #475569; line-height: 1.35;">
+          <td style="max-width: 280px; font-size: 0.82rem; color: #4A5568; line-height: 1.35;">
             ${r.description}
           </td>
           <td>
@@ -4310,7 +4310,7 @@ const platformApp = (function () {
             </button>
           </td>
           <td>${typeBadge}</td>
-          <td style="font-size: 0.8rem; color: #64748B;">
+          <td style="font-size: 0.8rem; color: #4A5568;">
             ${updatedStr}
           </td>
           <td>
@@ -5424,31 +5424,31 @@ const platformApp = (function () {
           </td>
           <td style="font-size: 0.8rem; white-space: nowrap;">
             <div style="font-weight: 600; color: var(--color-text-main);">${formattedDate}</div>
-            <div style="font-family: monospace; font-size: 0.72rem; color: #64748B;">${formattedTime} IST</div>
+            <div style="font-family: monospace; font-size: 0.72rem; color: #4A5568;">${formattedTime} IST</div>
           </td>
           <td>
             <div style="font-weight: 700; font-size: 0.85rem; color: var(--color-text-main);">
               ${e.actor?.name || 'Unknown Actor'}
             </div>
-            <div style="font-size: 0.72rem; color: #64748B;">
+            <div style="font-size: 0.72rem; color: #4A5568;">
               ${e.actor?.role || 'Operator'} &bull; <span class="font-mono">${e.actor?.ipAddress || ''}</span>
             </div>
           </td>
           <td>
-            <span class="badge" style="background: #F1F5F9; color: #334155; font-size: 0.72rem; border: 1px solid #E2E8F0;">
+            <span class="badge" style="background: #F4EFE6; color: #4A5568; font-size: 0.72rem; border: 1px solid #EAE2D3;">
               ${instShort}
             </span>
           </td>
           <td>
-            <span class="badge" style="background: rgba(79,70,229,0.08); color: #4F46E5; font-size: 0.73rem; font-family: monospace; font-weight: 700; border: 1px solid rgba(79,70,229,0.2);">
+            <span class="badge" style="background: rgba(19, 41, 75, 0.08); color: #13294B; font-size: 0.73rem; font-family: monospace; font-weight: 700; border: 1px solid rgba(19, 41, 75, 0.2);">
               ${e.action}
             </span>
           </td>
           <td style="max-width: 200px;">
-            <div style="font-size: 0.82rem; font-weight: 600; color: #1E293B; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${e.targetEntity?.displayName || ''}">
+            <div style="font-size: 0.82rem; font-weight: 600; color: #1A202C; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${e.targetEntity?.displayName || ''}">
               ${e.targetEntity?.displayName || e.targetEntity?.entityId || 'N/A'}
             </div>
-            <div style="font-size: 0.7rem; color: #64748B; font-family: monospace;">
+            <div style="font-size: 0.7rem; color: #4A5568; font-family: monospace;">
               ${e.targetEntity?.entityId || ''}
             </div>
           </td>
@@ -7258,7 +7258,7 @@ const platformApp = (function () {
             </div>
           </div>
 
-          <div class="d-flex justify-content-between align-items-center pt-1 border-top" style="font-size: 0.72rem; color: #64748B;">
+          <div class="d-flex justify-content-between align-items-center pt-1 border-top" style="font-size: 0.72rem; color: #4A5568;">
             <span>Last checked: <strong class="font-mono">${formatHlthDateTime(svc.lastChecked)}</strong></span>
             <span class="badge bg-white border text-secondary font-mono">Uptime 99.98%</span>
           </div>
@@ -12881,7 +12881,7 @@ const platformApp = (function () {
 
       case 'SUSPEND_INSTITUTION': {
         return `
-          <div class="alert alert-secondary py-2 px-3 small mb-2" style="background:#FEF2F2; border: 1px solid #FCA5A5; color:#991B1B;">
+          <div class="alert alert-secondary py-2 px-3 small mb-2" style="background:#FBF3DB; border: 1px solid #FBF3DB; color:#8A6116;">
             <i class="fa-solid fa-shield-halved me-1"></i>
             <strong>Zero-Record Deletion Mandate:</strong> Student grades, historical attendance, fees, and audit trails remain permanently immutable in the database.
           </div>
@@ -13223,8 +13223,8 @@ const platformApp = (function () {
     const time = new Date().toLocaleTimeString('en-IN', { hour12: false });
     const logLine = document.createElement('div');
     logLine.style.padding = '2px 0';
-    logLine.style.borderBottom = '1px solid rgba(255,255,255,0.06)';
-    logLine.innerHTML = `<span style="color:#64748B;">[${time}]</span> ${entry}`;
+    logLine.style.borderBottom = '1px solid rgba(255, 255, 255, 0.06)';
+    logLine.innerHTML = `<span style="color:#4A5568;">[${time}]</span> ${entry}`;
     stream.appendChild(logLine);
     stream.scrollTop = stream.scrollHeight;
   }
@@ -13434,7 +13434,7 @@ const platformApp = (function () {
       const data = await res.json();
 
       if (consoleEl) {
-        consoleEl.innerHTML += `\n<div style="color:#10B981;">// [ROLLBACK-SUCCESS] ${data.message} Restored: ${data.restoredVersion}</div>`;
+        consoleEl.innerHTML += `\n<div style="color:#B48327;">// [ROLLBACK-SUCCESS] ${data.message} Restored: ${data.restoredVersion}</div>`;
       }
       if (btnRollback) btnRollback.style.display = 'none';
 

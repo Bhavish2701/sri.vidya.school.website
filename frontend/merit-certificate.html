@@ -13,22 +13,22 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
     :root {
-      --navy: #0d1b40;
-      --gold: #b8860b;
-      --gold-lt: #d4af37;
-      --gold-hl: #f5d870;
-      --cream: #fefaf0;
-      --cream-dk: #f5edda;
-      --border-gold: #c9a227;
-      --text-dark: #1a1a2e;
-      --text-body: #2d2d2d;
-      --text-muted: #6b6b6b;
+      --navy: #0C1B33;
+      --gold: #8A6116;
+      --gold-lt: #B48327;
+      --gold-hl: #B48327;
+      --cream: #FFFFFF;
+      --cream-dk: #F4EFE6;
+      --border-gold: #B48327;
+      --text-dark: #0C1B33;
+      --text-body: #1A202C;
+      --text-muted: #4A5568;
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
-      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      background: linear-gradient(135deg, #0C1B33 0%, #0C1B33 50%, #13294B 100%);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -61,35 +61,35 @@
     }
 
     .ctrl-btn.primary {
-      background: linear-gradient(135deg, #d4af37, #b8860b);
-      color: #fff;
-      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+      background: linear-gradient(135deg, #B48327, #8A6116);
+      color: #FFFFFF;
+      box-shadow: 0 4px 15px rgba(180, 131, 39, 0.4);
     }
 
-    .ctrl-btn.primary:hover { box-shadow: 0 6px 20px rgba(212,175,55,0.6); transform: translateY(-2px); }
+    .ctrl-btn.primary:hover { box-shadow: 0 6px 20px rgba(180, 131, 39, 0.6); transform: translateY(-2px); }
 
     .ctrl-btn.secondary {
-      background: rgba(255,255,255,0.1);
-      color: #fff;
-      border: 1.5px solid rgba(255,255,255,0.25);
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
       backdrop-filter: blur(8px);
     }
 
-    .ctrl-btn.secondary:hover { background: rgba(255,255,255,0.2); }
+    .ctrl-btn.secondary:hover { background: rgba(255, 255, 255, 0.2); }
 
     .cert-toast {
       position: fixed;
       bottom: 25px;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
-      background: rgba(13, 27, 64, 0.95);
-      color: #f5d870;
-      border: 1.5px solid #d4af37;
+      background: rgba(12, 27, 51, 0.95);
+      color: #B48327;
+      border: 1.5px solid #B48327;
       padding: 0.65rem 1.4rem;
       border-radius: 50px;
       font-size: 0.85rem;
       font-weight: 600;
-      box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+      box-shadow: 0 8px 25px rgba(12, 27, 51, 0.5);
       opacity: 0;
       pointer-events: none;
       transition: all 0.3s ease;
@@ -108,9 +108,9 @@
     .cert-frame-outer {
       position: relative;
       padding: 6px;
-      background: linear-gradient(135deg, #d4af37, #b8860b, #f5d870, #b8860b, #d4af37);
+      background: linear-gradient(135deg, #B48327, #8A6116, #B48327, #8A6116, #B48327);
       border-radius: 6px;
-      box-shadow: 0 0 0 1px rgba(180,130,30,0.4), 0 25px 70px rgba(0,0,0,0.75), 0 0 120px rgba(180,130,30,0.12);
+      box-shadow: 0 0 0 1px rgba(180, 131, 39, 0.4), 0 25px 70px rgba(12, 27, 51, 0.75), 0 0 120px rgba(180, 131, 39, 0.12);
     }
 
     .cert-frame-inner {
@@ -124,7 +124,7 @@
       content: '';
       position: absolute;
       inset: 10px;
-      border: 1px solid rgba(180,130,30,0.35);
+      border: 1px solid rgba(180, 131, 39, 0.35);
       border-radius: 2px;
       pointer-events: none;
       z-index: 5;
@@ -179,9 +179,9 @@
       object-fit: contain;
       border-radius: 50%;
       border: 3px solid var(--border-gold);
-      box-shadow: 0 0 0 4px rgba(180,130,30,0.12), 0 4px 12px rgba(0,0,0,0.15);
+      box-shadow: 0 0 0 4px rgba(180, 131, 39, 0.12), 0 4px 12px rgba(12, 27, 51, 0.15);
       flex-shrink: 0;
-      background: #fff;
+      background: #FFFFFF;
     }
 
     .cert-school-info { flex: 1; text-align: center; }
@@ -252,7 +252,7 @@
       color: var(--navy);
       letter-spacing: 4px; text-transform: uppercase;
       line-height: 1; margin: 0.15rem 0;
-      text-shadow: 0 2px 4px rgba(0,0,0,0.08);
+      text-shadow: 0 2px 4px rgba(12, 27, 51, 0.08);
     }
 
     .cert-subtitle {
@@ -266,12 +266,12 @@
     .rank-medal {
       display: inline-flex;
       align-items: center; gap: 0.6rem;
-      background: linear-gradient(135deg, var(--navy) 0%, #1e3a8a 100%);
-      color: #fff;
+      background: linear-gradient(135deg, var(--navy) 0%, #13294B 100%);
+      color: #FFFFFF;
       padding: 0.45rem 1.75rem;
       border-radius: 50px;
       border: 2px solid var(--border-gold);
-      box-shadow: 0 4px 14px rgba(13,27,64,0.35), inset 0 1px 0 rgba(255,255,255,0.08);
+      box-shadow: 0 4px 14px rgba(12, 27, 51, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
     .rank-medal .medal-icon { font-size: 1.25rem; }
@@ -313,8 +313,8 @@
 
     .detail-pill {
       display: flex; align-items: center; gap: 0.5rem;
-      background: rgba(13,27,64,0.05);
-      border: 1px solid rgba(180,130,30,0.3);
+      background: rgba(12, 27, 51, 0.05);
+      border: 1px solid rgba(180, 131, 39, 0.3);
       border-radius: 50px; padding: 0.32rem 0.95rem;
     }
 
@@ -323,7 +323,7 @@
     .detail-pill .dp-value { font-family: 'EB Garamond', serif; font-size: 0.9rem; font-weight: 700; color: var(--navy); }
 
     .achievement-banner {
-      background: linear-gradient(135deg, var(--navy) 0%, #1e3a8a 100%);
+      background: linear-gradient(135deg, var(--navy) 0%, #13294B 100%);
       border: 2px solid var(--border-gold);
       border-radius: 6px; padding: 0.7rem 2rem;
       text-align: center; margin: 0.65rem 0;
@@ -333,11 +333,11 @@
     .achievement-banner::before {
       content: '';
       position: absolute; top: 0; left: 0; right: 0; bottom: 0;
-      background: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.018) 10px, rgba(255,255,255,0.018) 20px);
+      background: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255, 255, 255, 0.018) 10px, rgba(255, 255, 255, 0.018) 20px);
     }
 
     .ach-label { font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--gold-lt); margin-bottom: 0.15rem; position: relative; }
-    .ach-text { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: #fff; position: relative; }
+    .ach-text { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: #FFFFFF; position: relative; }
     .ach-score { font-family: 'Cinzel', serif; font-size: 1.1rem; font-weight: 900; color: var(--gold-hl); margin-top: 0.2rem; letter-spacing: 2px; position: relative; }
 
     .cert-body-text {
@@ -365,7 +365,7 @@
       border-radius: 50%;
       background: var(--navy);
       border: 3px solid var(--gold);
-      box-shadow: 0 0 0 2px rgba(180,130,30,0.3), 0 4px 18px rgba(0,0,0,0.28);
+      box-shadow: 0 0 0 2px rgba(180, 131, 39, 0.3), 0 4px 18px rgba(12, 27, 51, 0.28);
       display: flex; flex-direction: column;
       align-items: center; justify-content: center;
       padding: 0.5rem; position: relative; overflow: hidden;
@@ -373,7 +373,7 @@
 
     .official-seal::before {
       content: ''; position: absolute; inset: 5px;
-      border-radius: 50%; border: 1.5px dashed rgba(212,175,55,0.45);
+      border-radius: 50%; border: 1.5px dashed rgba(180, 131, 39, 0.45);
     }
 
     .seal-logo {
@@ -392,7 +392,7 @@
 
     .cert-footer-band {
       margin-top: 0.75rem; padding: 0.85rem 1.25rem;
-      background: linear-gradient(90deg, var(--navy) 0%, #1e3a8a 50%, var(--navy) 100%);
+      background: linear-gradient(90deg, var(--navy) 0%, #13294B 50%, var(--navy) 100%);
       display: flex; align-items: center; justify-content: space-between; gap: 1rem;
       border-top: 2.5px solid var(--border-gold);
     }
@@ -401,7 +401,7 @@
 
     .footer-contact {
       font-family: 'EB Garamond', serif;
-      font-size: 0.78rem; color: rgba(255,255,255,0.8);
+      font-size: 0.78rem; color: rgba(255, 255, 255, 0.8);
       display: flex; align-items: center; gap: 0.4rem;
     }
 
@@ -409,12 +409,12 @@
 
     .footer-center { text-align: center; flex: 1; }
     .footer-stamp-text { font-family: 'Cinzel', serif; font-size: 0.65rem; font-weight: 700; color: var(--gold-lt); letter-spacing: 2px; text-transform: uppercase; }
-    .footer-verify-text { font-size: 0.6rem; color: rgba(255,255,255,0.45); margin-top: 0.15rem; font-style: italic; }
+    .footer-verify-text { font-size: 0.6rem; color: rgba(255, 255, 255, 0.45); margin-top: 0.15rem; font-style: italic; }
 
     .footer-right { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; }
 
     .qr-container {
-      width: 76px; height: 76px; background: #fff;
+      width: 76px; height: 76px; background: #FFFFFF;
       padding: 4px; border-radius: 4px; border: 2px solid var(--gold-lt);
     }
 
@@ -439,7 +439,7 @@
         max-height: 289mm !important;
         margin: 0 !important;
         padding: 0 !important;
-        background: #ffffff !important;
+        background: #FFFFFF !important;
         overflow: hidden !important;
       }
 
@@ -808,48 +808,48 @@
 
           <div class="corner-ornament tl">
             <svg viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M8 8 L38 8" stroke="#b8860b" stroke-width="2.5" stroke-linecap="round"/>
-              <path d="M8 8 L8 38" stroke="#b8860b" stroke-width="2.5" stroke-linecap="round"/>
-              <path d="M8 8 Q8 32 32 32" stroke="#d4af37" stroke-width="1.2" fill="none"/>
-              <path d="M8 8 Q8 22 22 22" stroke="#d4af37" stroke-width="0.8" fill="none" opacity="0.6"/>
-              <circle cx="8" cy="8" r="3.5" fill="#d4af37"/>
-              <circle cx="38" cy="8" r="2" fill="#d4af37" opacity="0.5"/>
-              <circle cx="8" cy="38" r="2" fill="#d4af37" opacity="0.5"/>
-              <path d="M14 8 L14 20" stroke="#d4af37" stroke-width="0.6" opacity="0.45"/>
-              <path d="M8 14 L20 14" stroke="#d4af37" stroke-width="0.6" opacity="0.45"/>
-              <path d="M20 8 L20 14" stroke="#d4af37" stroke-width="0.6" opacity="0.35"/>
-              <path d="M8 20 L14 20" stroke="#d4af37" stroke-width="0.6" opacity="0.35"/>
+              <path d="M8 8 L38 8" stroke="#8A6116" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M8 8 L8 38" stroke="#8A6116" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M8 8 Q8 32 32 32" stroke="#B48327" stroke-width="1.2" fill="none"/>
+              <path d="M8 8 Q8 22 22 22" stroke="#B48327" stroke-width="0.8" fill="none" opacity="0.6"/>
+              <circle cx="8" cy="8" r="3.5" fill="#B48327"/>
+              <circle cx="38" cy="8" r="2" fill="#B48327" opacity="0.5"/>
+              <circle cx="8" cy="38" r="2" fill="#B48327" opacity="0.5"/>
+              <path d="M14 8 L14 20" stroke="#B48327" stroke-width="0.6" opacity="0.45"/>
+              <path d="M8 14 L20 14" stroke="#B48327" stroke-width="0.6" opacity="0.45"/>
+              <path d="M20 8 L20 14" stroke="#B48327" stroke-width="0.6" opacity="0.35"/>
+              <path d="M8 20 L14 20" stroke="#B48327" stroke-width="0.6" opacity="0.35"/>
             </svg>
           </div>
           <div class="corner-ornament tr">
             <svg viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M8 8 L38 8" stroke="#b8860b" stroke-width="2.5" stroke-linecap="round"/>
-              <path d="M8 8 L8 38" stroke="#b8860b" stroke-width="2.5" stroke-linecap="round"/>
-              <path d="M8 8 Q8 32 32 32" stroke="#d4af37" stroke-width="1.2" fill="none"/>
-              <path d="M8 8 Q8 22 22 22" stroke="#d4af37" stroke-width="0.8" fill="none" opacity="0.6"/>
-              <circle cx="8" cy="8" r="3.5" fill="#d4af37"/>
-              <circle cx="38" cy="8" r="2" fill="#d4af37" opacity="0.5"/>
-              <circle cx="8" cy="38" r="2" fill="#d4af37" opacity="0.5"/>
+              <path d="M8 8 L38 8" stroke="#8A6116" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M8 8 L8 38" stroke="#8A6116" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M8 8 Q8 32 32 32" stroke="#B48327" stroke-width="1.2" fill="none"/>
+              <path d="M8 8 Q8 22 22 22" stroke="#B48327" stroke-width="0.8" fill="none" opacity="0.6"/>
+              <circle cx="8" cy="8" r="3.5" fill="#B48327"/>
+              <circle cx="38" cy="8" r="2" fill="#B48327" opacity="0.5"/>
+              <circle cx="8" cy="38" r="2" fill="#B48327" opacity="0.5"/>
             </svg>
           </div>
           <div class="corner-ornament bl">
             <svg viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M8 8 L38 8" stroke="#b8860b" stroke-width="2.5" stroke-linecap="round"/>
-              <path d="M8 8 L8 38" stroke="#b8860b" stroke-width="2.5" stroke-linecap="round"/>
-              <path d="M8 8 Q8 32 32 32" stroke="#d4af37" stroke-width="1.2" fill="none"/>
-              <circle cx="8" cy="8" r="3.5" fill="#d4af37"/>
-              <circle cx="38" cy="8" r="2" fill="#d4af37" opacity="0.5"/>
-              <circle cx="8" cy="38" r="2" fill="#d4af37" opacity="0.5"/>
+              <path d="M8 8 L38 8" stroke="#8A6116" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M8 8 L8 38" stroke="#8A6116" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M8 8 Q8 32 32 32" stroke="#B48327" stroke-width="1.2" fill="none"/>
+              <circle cx="8" cy="8" r="3.5" fill="#B48327"/>
+              <circle cx="38" cy="8" r="2" fill="#B48327" opacity="0.5"/>
+              <circle cx="8" cy="38" r="2" fill="#B48327" opacity="0.5"/>
             </svg>
           </div>
           <div class="corner-ornament br">
             <svg viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M8 8 L38 8" stroke="#b8860b" stroke-width="2.5" stroke-linecap="round"/>
-              <path d="M8 8 L8 38" stroke="#b8860b" stroke-width="2.5" stroke-linecap="round"/>
-              <path d="M8 8 Q8 32 32 32" stroke="#d4af37" stroke-width="1.2" fill="none"/>
-              <circle cx="8" cy="8" r="3.5" fill="#d4af37"/>
-              <circle cx="38" cy="8" r="2" fill="#d4af37" opacity="0.5"/>
-              <circle cx="8" cy="38" r="2" fill="#d4af37" opacity="0.5"/>
+              <path d="M8 8 L38 8" stroke="#8A6116" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M8 8 L8 38" stroke="#8A6116" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M8 8 Q8 32 32 32" stroke="#B48327" stroke-width="1.2" fill="none"/>
+              <circle cx="8" cy="8" r="3.5" fill="#B48327"/>
+              <circle cx="38" cy="8" r="2" fill="#B48327" opacity="0.5"/>
+              <circle cx="8" cy="38" r="2" fill="#B48327" opacity="0.5"/>
             </svg>
           </div>
 
@@ -864,9 +864,9 @@
                 <div class="school-name-main">Sri Vidya</div>
                 <div class="school-name-sub">English Medium High School</div>
                 <div class="school-address-line">
-                  <i class="fa-solid fa-location-dot" style="color:#b8860b;font-size:0.7rem;"></i>
+                  <i class="fa-solid fa-location-dot" style="color:#8A6116;font-size:0.7rem;"></i>
                   Guntur District, Andhra Pradesh &nbsp;&bull;&nbsp;
-                  <i class="fa-solid fa-phone" style="color:#b8860b;font-size:0.7rem;"></i>
+                  <i class="fa-solid fa-phone" style="color:#8A6116;font-size:0.7rem;"></i>
                   +91 93985 78584
                 </div>
                 <div class="school-motto">&ldquo;Vidyathe Vijayam &mdash; Knowledge Brings Victory&rdquo;</div>
@@ -954,9 +954,9 @@
                 <div class="sign-svg-area">
                   <svg width="170" height="60" viewBox="0 0 170 60" xmlns="http://www.w3.org/2000/svg">
                     <path d="M10,45 C28,42 35,18 55,22 S78,46 100,40 S122,18 148,26 S158,44 165,40"
-                          stroke="#0d1b40" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/>
+                          stroke="#0C1B33" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/>
                     <path d="M18,50 C55,46 95,50 135,47"
-                          stroke="#b8860b" stroke-width="1.1" fill="none" stroke-linecap="round" opacity="0.5"/>
+                          stroke="#8A6116" stroke-width="1.1" fill="none" stroke-linecap="round" opacity="0.5"/>
                   </svg>
                 </div>
                 <div class="sign-line"></div>
@@ -976,12 +976,12 @@
               <div class="sign-block">
                 <div class="sign-svg-area">
                   <svg width="170" height="60" viewBox="0 0 170 60" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M10,30 C8,17 18,8 30,10 S42,20 38,30 S28,38 24,30 L29,28" stroke="#0d1b40" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-                    <path d="M45,12 L57,36 L68,12" stroke="#0d1b40" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M70,22 C80,8 90,40 100,22 S112,8 122,22" stroke="#0d1b40" stroke-width="2" fill="none" stroke-linecap="round"/>
-                    <path d="M120,22 C134,16 150,30 162,24" stroke="#0d1b40" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-                    <path d="M8,48 C55,44 110,50 162,46" stroke="#b8860b" stroke-width="1.3" fill="none" stroke-linecap="round" opacity="0.65"/>
-                    <circle cx="78" cy="8" r="2.8" fill="#0d1b40" opacity="0.55"/>
+                    <path d="M10,30 C8,17 18,8 30,10 S42,20 38,30 S28,38 24,30 L29,28" stroke="#0C1B33" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                    <path d="M45,12 L57,36 L68,12" stroke="#0C1B33" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M70,22 C80,8 90,40 100,22 S112,8 122,22" stroke="#0C1B33" stroke-width="2" fill="none" stroke-linecap="round"/>
+                    <path d="M120,22 C134,16 150,30 162,24" stroke="#0C1B33" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+                    <path d="M8,48 C55,44 110,50 162,46" stroke="#8A6116" stroke-width="1.3" fill="none" stroke-linecap="round" opacity="0.65"/>
+                    <circle cx="78" cy="8" r="2.8" fill="#0C1B33" opacity="0.55"/>
                   </svg>
                 </div>
                 <div class="sign-line"></div>
@@ -1010,9 +1010,9 @@
 
             <div class="footer-center">
               <div class="footer-stamp-text">&#10022; Authenticated &amp; Officially Issued &#10022;</div>
-              <div style="color:rgba(255,255,255,0.75);font-size:0.68rem;margin-top:0.25rem;font-family:'EB Garamond',serif;">
-                Cert. No: <strong id="footerCertNo" style="color:#f5d870;">MC-2025-001</strong>
-                &nbsp;&bull;&nbsp; Issued: <span id="footerDate" style="color:#f5d870;"></span>
+              <div style="color:rgba(255, 255, 255, 0.75);font-size:0.68rem;margin-top:0.25rem;font-family:'EB Garamond',serif;">
+                Cert. No: <strong id="footerCertNo" style="color:#B48327;">MC-2025-001</strong>
+                &nbsp;&bull;&nbsp; Issued: <span id="footerDate" style="color:#B48327;"></span>
               </div>
               <div class="footer-verify-text">Scan QR Code to verify this certificate online</div>
             </div>
@@ -1061,7 +1061,7 @@
         toast.className = 'cert-toast';
         document.body.appendChild(toast);
       }
-      toast.innerHTML = '<i class="fa-solid fa-circle-check" style="color:#4ade80;"></i> ' + msg;
+      toast.innerHTML = '<i class="fa-solid fa-circle-check" style="color:#B48327;"></i> ' + msg;
       toast.classList.add('show');
       setTimeout(() => { toast.classList.remove('show'); }, 2200);
     }
@@ -1111,7 +1111,7 @@
       let generated = false;
       if (typeof QRCode !== 'undefined') {
         try {
-          new QRCode(qrEl, { text: qrUrl, width: 68, height: 68, colorDark: '#0d1b40', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
+          new QRCode(qrEl, { text: qrUrl, width: 68, height: 68, colorDark: '#0C1B33', colorLight: '#FFFFFF', correctLevel: QRCode.CorrectLevel.M });
           generated = true;
         } catch(e) {
           generated = false;
@@ -1124,7 +1124,7 @@
         fallbackImg.style.width = '100%';
         fallbackImg.style.height = '100%';
         fallbackImg.onerror = function() {
-          qrEl.innerHTML = '<div style="padding:4px;font-size:0.5rem;color:#b8860b;font-weight:700;text-align:center;">VERIFIED<br>' + certNo + '</div>';
+          qrEl.innerHTML = '<div style="padding:4px;font-size:0.5rem;color:#8A6116;font-weight:700;text-align:center;">VERIFIED<br>' + certNo + '</div>';
         };
         qrEl.appendChild(fallbackImg);
       }
@@ -1137,7 +1137,7 @@
       const qrBox = document.querySelector('.qr-container');
       if (qrBox) {
         qrBox.style.transition = 'all 0.3s ease';
-        qrBox.style.boxShadow = '0 0 16px #d4af37';
+        qrBox.style.boxShadow = '0 0 16px #B48327';
         qrBox.style.transform = 'scale(1.08)';
       }
 

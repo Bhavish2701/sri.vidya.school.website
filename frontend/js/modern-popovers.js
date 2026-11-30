@@ -193,7 +193,7 @@
       ${isMobile || window.innerWidth <= 768 ? '<div class="sv-sheet-drag-handle"></div>' : ''}
       <div class="sv-context-menu-title">
         <span><i class="fa-solid fa-bolt mr-1"></i> ${escapeHtml(title)}</span>
-        <span style="font-size: 0.68rem; color: #94A3B8;">${escapeHtml(recordId || recordName)}</span>
+        <span style="font-size: 0.68rem; color: #4A5568;">${escapeHtml(recordId || recordName)}</span>
       </div>
       <button type="button" class="sv-context-menu-item" data-action="view">
         <span class="sv-context-menu-item-left"><i class="fa-solid fa-eye"></i> View Details</span>
@@ -395,7 +395,7 @@
         </div>
         <div class="sv-dp-footer">
           <button type="button" class="sv-dp-quick-btn sv-dp-today-btn">Today</button>
-          <button type="button" class="sv-dp-quick-btn sv-dp-clear-btn" style="color:#DC2626;">Clear</button>
+          <button type="button" class="sv-dp-quick-btn sv-dp-clear-btn" style="color:#8A6116;">Clear</button>
         </div>
       `;
 

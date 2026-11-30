@@ -73,8 +73,8 @@ const schoolConfigSchema = new mongoose.Schema({
     officialEmailDomain: { type: String, default: 'srividya.edu.in' },
     signatories: [signatorySchema],
     branding: {
-      primaryColor: { type: String, default: '#1E3A8A' },
-      accentColor: { type: String, default: '#F59E0B' },
+      primaryColor: { type: String, default: '#13294B' },
+      accentColor: { type: String, default: '#B48327' },
       crestUrl: { type: String, default: '/assets/images/crest.png' },
       headerTitle: { type: String, default: 'SRI VIDYA ENGLISH MEDIUM HIGH SCHOOL' },
       headerSubtitle: { type: String, default: 'Recognized by Govt. of Andhra Pradesh' }

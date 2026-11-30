@@ -90,8 +90,8 @@
       overlay.innerHTML = `
         <div class="skeuo-session-modal">
           <div class="session-countdown-circle" id="sessionCountdownValue">120</div>
-          <h3 style="font-size: 1.25rem; font-weight: 800; color: #0F172A; margin-bottom: 8px;">Session Inactivity Notice</h3>
-          <p style="font-size: 0.88rem; color: #64748B; line-height: 1.5; margin-bottom: 22px;">
+          <h3 style="font-size: 1.25rem; font-weight: 800; color: #13294B; margin-bottom: 8px;">Session Inactivity Notice</h3>
+          <p style="font-size: 0.88rem; color: #4A5568; line-height: 1.5; margin-bottom: 22px;">
             For security safeguarding under Sri Vidya ERP policy, your session will automatically terminate due to inactivity.
           </p>
           <div style="display: flex; gap: 10px;">
@@ -455,14 +455,14 @@
         <div class="skeuo-session-modal" style="max-width: 480px; text-align: left;">
           <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
             <div style="display: flex; align-items: center; gap: 10px;">
-              <div style="width: 40px; height: 40px; border-radius: 10px; background: #EFF6FF; color: #1D4ED8; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+              <div style="width: 40px; height: 40px; border-radius: 10px; background: #EAE2D3; color: #13294B; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
                 <i class="fa-solid fa-envelope-circle-check"></i>
               </div>
-              <h4 style="font-size: 1.15rem; font-weight: 800; color: #0F172A; margin: 0;">Verify Email Address</h4>
+              <h4 style="font-size: 1.15rem; font-weight: 800; color: #13294B; margin: 0;">Verify Email Address</h4>
             </div>
-            <button type="button" onclick="ProductionSuite.closeEmailVerificationModal()" style="background: none; border: none; font-size: 1.2rem; cursor: pointer; color: #94A3B8;">&times;</button>
+            <button type="button" onclick="ProductionSuite.closeEmailVerificationModal()" style="background: none; border: none; font-size: 1.2rem; cursor: pointer; color: #4A5568;">&times;</button>
           </div>
-          <p style="font-size: 0.86rem; color: #64748B; line-height: 1.5; margin-bottom: 18px;">
+          <p style="font-size: 0.86rem; color: #4A5568; line-height: 1.5; margin-bottom: 18px;">
             A 6-digit confirmation code will be sent to your registered school email address for verification.
           </p>
           <div id="emailVerifyAlert" style="display: none; padding: 10px 12px; border-radius: 8px; font-size: 0.8rem; margin-bottom: 14px;"></div>
@@ -475,8 +475,8 @@
 
           <div id="emailVerifyStep2" style="display: none;">
             <div class="form-group" style="margin-bottom: 16px;">
-              <label class="form-label" style="font-size: 0.84rem; font-weight: 700; color: #334155; margin-bottom: 6px; display: block;">Enter 6-Digit Verification Code</label>
-              <input type="text" class="form-control" id="emailVerifyOtpInput" maxlength="6" placeholder="e.g. 123456" style="width: 100%; height: 44px; padding: 0 14px; font-size: 1.1rem; letter-spacing: 0.2em; text-align: center; font-weight: 700; border-radius: 8px; border: 1.5px solid #CBD5E1;">
+              <label class="form-label" style="font-size: 0.84rem; font-weight: 700; color: #4A5568; margin-bottom: 6px; display: block;">Enter 6-Digit Verification Code</label>
+              <input type="text" class="form-control" id="emailVerifyOtpInput" maxlength="6" placeholder="e.g. 123456" style="width: 100%; height: 44px; padding: 0 14px; font-size: 1.1rem; letter-spacing: 0.2em; text-align: center; font-weight: 700; border-radius: 8px; border: 1.5px solid #EAE2D3;">
             </div>
             <button type="button" class="btn-skeuo-primary" style="width: 100%;" id="btnConfirmVerifyCode" onclick="ProductionSuite.confirmEmailVerificationCode()">
               <i class="fa-solid fa-circle-check"></i> Confirm &amp; Verify Email
@@ -507,9 +507,9 @@
         const res = await window.ApiClient.auth.sendVerificationEmail();
         if (res.success) {
           alertBox.style.display = 'block';
-          alertBox.style.background = '#ECFDF5';
-          alertBox.style.color = '#065F46';
-          alertBox.style.border = '1px solid #A7F3D0';
+          alertBox.style.background = '#FBF3DB';
+          alertBox.style.color = '#8A6116';
+          alertBox.style.border = '1px solid #FBF3DB';
           alertBox.innerHTML = `<i class="fa-solid fa-circle-check"></i> Code sent! Check your inbox. ${res.data?.devOtp ? '<strong>Dev Code: ' + res.data.devOtp + '</strong>' : ''}`;
           if (res.data?.devOtp) {
             document.getElementById('emailVerifyOtpInput').value = res.data.devOtp;
@@ -518,14 +518,14 @@
           document.getElementById('emailVerifyStep2').style.display = 'block';
         } else {
           alertBox.style.display = 'block';
-          alertBox.style.background = '#FEF2F2';
-          alertBox.style.color = '#991B1B';
+          alertBox.style.background = '#FBF3DB';
+          alertBox.style.color = '#8A6116';
           alertBox.innerText = res.message || 'Failed to dispatch code.';
         }
       } catch (err) {
         alertBox.style.display = 'block';
-        alertBox.style.background = '#FEF2F2';
-        alertBox.style.color = '#991B1B';
+        alertBox.style.background = '#FBF3DB';
+        alertBox.style.color = '#8A6116';
         alertBox.innerText = 'Network error while requesting verification code.';
       } finally {
         if (btn) btn.disabled = false;
@@ -539,8 +539,8 @@
 
       if (!otp || otp.length < 6) {
         alertBox.style.display = 'block';
-        alertBox.style.background = '#FEF2F2';
-        alertBox.style.color = '#991B1B';
+        alertBox.style.background = '#FBF3DB';
+        alertBox.style.color = '#8A6116';
         alertBox.innerText = 'Please enter a valid 6-digit verification code.';
         return;
       }
@@ -551,8 +551,8 @@
         const res = await window.ApiClient.auth.verifyEmail(otp);
         if (res.success) {
           alertBox.style.display = 'block';
-          alertBox.style.background = '#ECFDF5';
-          alertBox.style.color = '#065F46';
+          alertBox.style.background = '#FBF3DB';
+          alertBox.style.color = '#8A6116';
           alertBox.innerHTML = '<i class="fa-solid fa-circle-check"></i> Email verified successfully!';
           setTimeout(() => {
             this.closeEmailVerificationModal();
@@ -564,14 +564,14 @@
           }, 1500);
         } else {
           alertBox.style.display = 'block';
-          alertBox.style.background = '#FEF2F2';
-          alertBox.style.color = '#991B1B';
+          alertBox.style.background = '#FBF3DB';
+          alertBox.style.color = '#8A6116';
           alertBox.innerText = res.message || 'Invalid or expired code.';
         }
       } catch (err) {
         alertBox.style.display = 'block';
-        alertBox.style.background = '#FEF2F2';
-        alertBox.style.color = '#991B1B';
+        alertBox.style.background = '#FBF3DB';
+        alertBox.style.color = '#8A6116';
         alertBox.innerText = 'Verification failed. Please retry.';
       } finally {
         if (btn) btn.disabled = false;

@@ -33,11 +33,11 @@
         </div>
       </div>
       <div style="display:flex; gap:0.65rem; align-items:center; flex-wrap:wrap;">
-        <div style="display:inline-flex; align-items:center; gap:0.45rem; background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe; padding:0.35rem 0.85rem; border-radius:20px; font-weight:700; font-size:0.85rem;">
+        <div style="display:inline-flex; align-items:center; gap:0.45rem; background:#EAE2D3; color:#13294B; border:1px solid #FBF3DB; padding:0.35rem 0.85rem; border-radius:20px; font-weight:700; font-size:0.85rem;">
           <i class="fa-regular fa-clock"></i>
           <span id="studentLiveTime">--:--:-- -- IST</span>
         </div>
-        <div style="display:inline-flex; align-items:center; gap:0.45rem; background:#f1f5f9; color:#475569; border:1px solid #e2e8f0; padding:0.35rem 0.85rem; border-radius:20px; font-weight:600; font-size:0.85rem;">
+        <div style="display:inline-flex; align-items:center; gap:0.45rem; background:#F4EFE6; color:#4A5568; border:1px solid #EAE2D3; padding:0.35rem 0.85rem; border-radius:20px; font-weight:600; font-size:0.85rem;">
           <i class="fa-regular fa-calendar"></i>
           <span id="studentLiveDate">--</span>
         </div>
@@ -47,19 +47,19 @@
       </div>
     </header>
 
-    <div style="background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); color:#fff; border-radius:var(--radius-lg); padding: 1.5rem 2rem; margin-bottom: 2rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1.25rem;">
+    <div style="background: linear-gradient(135deg, #13294B 0%, #13294B 100%); color:#FFFFFF; border-radius:var(--radius-lg); padding: 1.5rem 2rem; margin-bottom: 2rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1.25rem;">
       <div style="display:flex; align-items:center; gap:1.25rem;">
-        <div style="width:65px; height:65px; border-radius:50%; background:rgba(255,255,255,0.2); display:flex; align-items:center; justify-content:center; font-size:1.8rem; font-weight:700;">
+        <div style="width:65px; height:65px; border-radius:50%; background:rgba(255, 255, 255, 0.2); display:flex; align-items:center; justify-content:center; font-size:1.8rem; font-weight:700;">
           ST
         </div>
         <div>
           <h3 style="margin:0; font-size:1.35rem;" id="spStudentName">Student Profile</h3>
-          <p style="margin:0.25rem 0 0; color:#dbeafe; font-size:0.9rem;" id="spStudentMeta">Sign in via ERP Login to load verified student dossier.</p>
+          <p style="margin:0.25rem 0 0; color:#FBF3DB; font-size:0.9rem;" id="spStudentMeta">Sign in via ERP Login to load verified student dossier.</p>
         </div>
       </div>
       <div style="display:flex; align-items:center; gap:0.75rem;">
-        <span class="portal-badge" id="studentCurrentPeriodBadge" style="background:rgba(255,255,255,0.25); color:#fff; font-weight:700; font-size:0.875rem;"><i class="fa-solid fa-circle-play"></i> Checking Schedule...</span>
-        <span class="portal-badge badge-success" style="background:#10b981; color:#fff; font-size:0.875rem;"><i class="fa-solid fa-circle-check"></i> Active Student</span>
+        <span class="portal-badge" id="studentCurrentPeriodBadge" style="background:rgba(255, 255, 255, 0.25); color:#FFFFFF; font-weight:700; font-size:0.875rem;"><i class="fa-solid fa-circle-play"></i> Checking Schedule...</span>
+        <span class="portal-badge badge-success" style="background:#B48327; color:#FFFFFF; font-size:0.875rem;"><i class="fa-solid fa-circle-check"></i> Active Student</span>
       </div>
     </div>
 
@@ -89,7 +89,7 @@
     <div class="card p-4" style="background:var(--color-bg-surface); border:1px solid var(--color-border); border-radius:var(--radius-lg);">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; flex-wrap:wrap; gap:0.5rem;">
         <h3 style="margin:0; font-size:1.15rem; font-weight:700;"><i class="fa-solid fa-calendar-day text-primary"></i> Today's Class Timetable (Class VIII-A)</h3>
-        <span class="portal-badge" id="timetableStatusTag" style="background:#f1f5f9; color:#475569; font-weight:600;">Academic Schedule</span>
+        <span class="portal-badge" id="timetableStatusTag" style="background:#F4EFE6; color:#4A5568; font-weight:600;">Academic Schedule</span>
       </div>
       <table class="data-table mt-3" style="width:100%;">
         <thead>
@@ -156,8 +156,8 @@
           badgeHtml = '<span class="portal-badge badge-secondary">Sunday Holiday</span>';
         } else if (currentMinutes >= p.start && currentMinutes < p.end) {
           activeFound = p;
-          badgeHtml = '<span class="portal-badge badge-primary" style="background:#1d4ed8; color:#fff;"><i class="fa-solid fa-circle-play"></i> Active Now</span>';
-          rowStyle = 'background: #eff6ff; font-weight:600;';
+          badgeHtml = '<span class="portal-badge badge-primary" style="background:#13294B; color:#FFFFFF;"><i class="fa-solid fa-circle-play"></i> Active Now</span>';
+          rowStyle = 'background: #EAE2D3; font-weight:600;';
         } else if (currentMinutes >= p.end) {
           badgeHtml = '<span class="portal-badge badge-success"><i class="fa-solid fa-check"></i> Completed</span>';
           rowStyle = 'opacity: 0.85;';
@@ -167,10 +167,10 @@
 
         if (p.isBreak) {
           return `
-            <tr style="${rowStyle} background:${currentMinutes >= p.start && currentMinutes < p.end ? '#fef3c7' : '#f8fafc'};">
+            <tr style="${rowStyle} background:${currentMinutes >= p.start && currentMinutes < p.end ? '#FBF3DB' : '#F4EFE6'};">
               <td><strong>${p.num}</strong></td>
               <td>${p.time}</td>
-              <td colspan="3" style="color:#d97706; font-weight:700;"><i class="fa-solid fa-utensils"></i> ${p.subj}</td>
+              <td colspan="3" style="color:#B48327; font-weight:700;"><i class="fa-solid fa-utensils"></i> ${p.subj}</td>
               <td>${badgeHtml}</td>
             </tr>
           `;
@@ -203,7 +203,7 @@
 
     async function hydrateLiveStudentPortal() {
       if (!window.ApiClient || !window.ApiClient.isAuthenticated()) {
-        document.getElementById('spStudentMeta').innerHTML = 'Not signed in. <a href="/login" style="color:#fff;text-decoration:underline;">Login as Student</a> to view your live academic records.';
+        document.getElementById('spStudentMeta').innerHTML = 'Not signed in. <a href="/login" style="color:#FFFFFF;text-decoration:underline;">Login as Student</a> to view your live academic records.';
         return;
       }
       try {

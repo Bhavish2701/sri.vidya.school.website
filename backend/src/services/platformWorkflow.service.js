@@ -112,9 +112,9 @@ class PlatformWorkflowService {
     institutionRecord.branding = {
       logoUrl: data.logoUrl || '/assets/images/logo.png',
       faviconUrl: '/assets/images/favicon.ico',
-      primaryColor: data.primaryColor || '#1e3a8a',
-      secondaryColor: data.secondaryColor || '#059669',
-      accentColor: '#d97706',
+      primaryColor: data.primaryColor || '#13294B',
+      secondaryColor: data.secondaryColor || '#8A6116',
+      accentColor: '#B48327',
       documentHeader: `SRI VIDYA EDUCATIONAL TRUST • ${data.name || 'NEW CAMPUS'}`
     };
 

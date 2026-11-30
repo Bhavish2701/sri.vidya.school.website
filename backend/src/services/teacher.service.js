@@ -55,8 +55,84 @@ class TeacherService {
     return teacher;
   }
 
+  async getRetiredEmployeeIdsCollection() {
+    return mongoose.connection.db.collection('retired_employee_ids');
+  }
+
+  async getEmployeeSequenceCollection() {
+    return mongoose.connection.db.collection('employee_sequences');
+  }
+
+  async isEmployeeIdRetired(employeeId) {
+    if (!employeeId || !mongoose.connection.db) return false;
+    const col = await this.getRetiredEmployeeIdsCollection();
+    const found = await col.findOne({ employeeId: employeeId.trim().toUpperCase() });
+    return Boolean(found);
+  }
+
+  async retireEmployeeId(employeeId) {
+    if (!employeeId || !mongoose.connection.db) return;
+    const normalized = employeeId.trim().toUpperCase();
+    const col = await this.getRetiredEmployeeIdsCollection();
+    await col.updateOne(
+      { employeeId: normalized },
+      { $setOnInsert: { employeeId: normalized, retiredAt: new Date() } },
+      { upsert: true }
+    );
+    const match = normalized.match(/^SV-TEA-(\d+)$/);
+    if (match) {
+      const seqNum = parseInt(match[1], 10);
+      const seqCol = await this.getEmployeeSequenceCollection();
+      await seqCol.updateOne(
+        { _id: 'TEACHER_EMP_ID' },
+        { $max: { seq: seqNum } },
+        { upsert: true }
+      );
+    }
+  }
+
+  async generateNextTeacherEmployeeId() {
+    const existing = await Teacher.find({}, 'employeeId').lean();
+    let maxSeq = 0;
+    existing.forEach((t) => {
+      const m = (t.employeeId || '').match(/^SV-TEA-(\d+)$/i);
+      if (m) maxSeq = Math.max(maxSeq, parseInt(m[1], 10));
+    });
+    if (mongoose.connection.db) {
+      const retiredCol = await this.getRetiredEmployeeIdsCollection();
+      const retiredDocs = await retiredCol.find({}).toArray();
+      retiredDocs.forEach((r) => {
+        const m = (r.employeeId || '').match(/^SV-TEA-(\d+)$/i);
+        if (m) maxSeq = Math.max(maxSeq, parseInt(m[1], 10));
+      });
+      const seqCol = await this.getEmployeeSequenceCollection();
+      const seqDoc = await seqCol.findOne({ _id: 'TEACHER_EMP_ID' });
+      if (seqDoc && typeof seqDoc.seq === 'number') {
+        maxSeq = Math.max(maxSeq, seqDoc.seq);
+      }
+      const nextSeq = maxSeq + 1;
+      await seqCol.updateOne(
+        { _id: 'TEACHER_EMP_ID' },
+        { $set: { seq: nextSeq } },
+        { upsert: true }
+      );
+      return `SV-TEA-${String(nextSeq).padStart(3, '0')}`;
+    }
+    return `SV-TEA-${String(maxSeq + 1).padStart(3, '0')}`;
+  }
+
   async createTeacher(teacherData, currentUser = null) {
-    const employeeId = (teacherData.employeeId || '').trim().toUpperCase();
+    let employeeId = (teacherData.employeeId || '').trim().toUpperCase();
+    if (!employeeId) {
+      employeeId = await this.generateNextTeacherEmployeeId();
+    }
+
+    if (await this.isEmployeeIdRetired(employeeId)) {
+      throw ApiError.conflict(
+        `Employee ID '${employeeId}' was permanently retired and cannot be reused`,
+        'RETIRED_EMPLOYEE_ID'
+      );
+    }
 
     const existingEmp = await Teacher.findOne({ employeeId });
     if (existingEmp) {
@@ -73,6 +149,16 @@ class TeacherService {
       employeeId,
       email: teacherData.email.trim().toLowerCase(),
     });
+
+    const match = employeeId.match(/^SV-TEA-(\d+)$/);
+    if (match && mongoose.connection.db) {
+      const seqCol = await this.getEmployeeSequenceCollection();
+      await seqCol.updateOne(
+        { _id: 'TEACHER_EMP_ID' },
+        { $max: { seq: parseInt(match[1], 10) } },
+        { upsert: true }
+      );
+    }
 
     return newTeacher;
   }
@@ -129,6 +215,7 @@ class TeacherService {
       throw ApiError.notFound(`Teacher with ID '${id}' not found`);
     }
 
+    await this.retireEmployeeId(teacher.employeeId);
     await Teacher.findByIdAndDelete(id);
 
     return {
@@ -136,6 +223,7 @@ class TeacherService {
       employeeId: teacher.employeeId,
       fullName: teacher.fullName,
       deleted: true,
+      employeeIdRetired: true,
     };
   }
 

@@ -6,6 +6,7 @@ const ApiError = require('../utils/apiError');
 const asyncHandler = require('../utils/asyncHandler');
 const { User } = require('../models/user.model');
 const { Student } = require('../models/student.model');
+const { Teacher } = require('../models/teacher.model');
 const { AuditLog } = require('../models/auditLog.model');
 const LoginOtp = require('../models/loginOtp.model');
 const {
@@ -146,10 +147,13 @@ const login = asyncHandler(async (req, res) => {
     'sv-office-01': 'officestaff',
     'sv-clerk-01': 'officestaff',
     'sunitha.m.personal@gmail.com': 'teacher1',
+    'sv-tea-001': 'teacher1',
     'sv200003': 'teacher1',
     'satya.p.personal@gmail.com': 'teacher1',
+    'sv-tea-002': 'teacher1',
     'sv200004': 'teacher1',
     'rajesh.k.personal@gmail.com': 'teacher1',
+    'sv-tea-003': 'teacher1',
     'sv200005': 'teacher1',
   };
 
@@ -163,6 +167,20 @@ const login = asyncHandler(async (req, res) => {
       user = await User.findOne({
         $or: [{ username: userIdentifier }, { email: userIdentifier }],
       }).select('+password +refreshToken');
+
+      if (!user && rawIdentifier) {
+        const teacherByEmpId = await Teacher.findOne({
+          employeeId: rawIdentifier.toUpperCase(),
+        }).lean();
+        if (teacherByEmpId) {
+          if (teacherByEmpId.user) {
+            user = await User.findById(teacherByEmpId.user).select('+password +refreshToken');
+          }
+          if (!user && teacherByEmpId.email) {
+            user = await User.findOne({ email: teacherByEmpId.email.toLowerCase() }).select('+password +refreshToken');
+          }
+        }
+      }
     } catch (dbErr) {
       console.warn(`[Auth Notice] Database query bypassed (${dbErr.message}), switching to in-memory fallback accounts`);
       user = null;

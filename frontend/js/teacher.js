@@ -142,7 +142,7 @@ var teacherApp = (function () {
         item.classList.add('current');
         item.classList.remove('completed');
         badgeEl.className = 'schedule-live-badge portal-badge badge-primary';
-        badgeEl.style.cssText = 'margin-left:0.5rem; background:#1d4ed8; color:#fff; font-size:0.75rem;';
+        badgeEl.style.cssText = 'margin-left:0.5rem; background:#13294B; color:#FFFFFF; font-size:0.75rem;';
         badgeEl.innerHTML = '<i class="fa-solid fa-circle-play"></i> LIVE NOW';
       } else if (currentMinutes >= classDef.end) {
         item.classList.remove('current');
@@ -347,7 +347,7 @@ var teacherApp = (function () {
       if (tcListEl) {
         if (periods.length === 0) {
           tcListEl.innerHTML = state.classes.length === 0
-            ? '<div style="text-align:center;padding:1.25rem;color:#64748b;">No classes scheduled for today.</div>'
+            ? '<div style="text-align:center;padding:1.25rem;color:#4A5568;">No classes scheduled for today.</div>'
             : state.classes.map(c =>
               '<div class="schedule-item"><div class="schedule-time-block"><div class="schedule-time-badge">' + c.code + '</div>' +
               '<div class="schedule-details"><h4>' + c.subject + ' – ' + c.name + '</h4><p>' + c.room + ' • ' + c.strength + ' Students</p></div></div>' +
@@ -781,7 +781,7 @@ var teacherApp = (function () {
     if (classInput) classInput.value = className;
     if (remarksInput) {
       remarksInput.value = '';
-      remarksInput.style.borderColor = '#cbd5e1';
+      remarksInput.style.borderColor = '#EAE2D3';
       remarksInput.style.boxShadow = 'none';
     }
 
@@ -813,8 +813,8 @@ var teacherApp = (function () {
       showToast('Mandatory Remark Required: Please write a remark explaining why you are withdrawing/deleting this student before proceeding.', 'danger');
       if (remarksInput) {
         remarksInput.focus();
-        remarksInput.style.borderColor = '#dc2626';
-        remarksInput.style.boxShadow = '0 0 0 3px rgba(220, 38, 38, 0.2)';
+        remarksInput.style.borderColor = '#8A6116';
+        remarksInput.style.boxShadow = '0 0 0 3px rgba(180, 131, 39, 0.2)';
       }
       return;
     }
@@ -1104,25 +1104,25 @@ var teacherApp = (function () {
     const activeTeacherId = sessionStorage.getItem('sv_active_teacher_id') || 'SV200005';
 
     view.innerHTML = `
-      <div class="card p-5 text-center mt-3" style="max-width: 680px; margin: 2rem auto; border: 2px dashed #cbd5e1; border-radius: 16px; box-shadow: 0 4px 18px rgba(0,0,0,0.03);">
-        <div style="width: 70px; height: 70px; margin: 0 auto 1.25rem; border-radius: 50%; background: #fee2e2; color: #dc2626; display: flex; align-items: center; justify-content: center; font-size: 2rem;">
+      <div class="card p-5 text-center mt-3" style="max-width: 680px; margin: 2rem auto; border: 2px dashed #EAE2D3; border-radius: 16px; box-shadow: 0 4px 18px rgba(12, 27, 51, 0.03);">
+        <div style="width: 70px; height: 70px; margin: 0 auto 1.25rem; border-radius: 50%; background: #FBF3DB; color: #8A6116; display: flex; align-items: center; justify-content: center; font-size: 2rem;">
           <i class="fa-solid fa-lock"></i>
         </div>
         <span class="portal-badge badge-danger mb-2" style="font-size: 0.8rem; padding: 4px 12px;">Restricted Access</span>
         <h3 style="color: var(--color-text-dark); margin: 0.5rem 0 0.75rem 0; font-size: 1.4rem;">${modTitle} is Locked</h3>
-        <p style="color: #64748b; font-size: 0.92rem; line-height: 1.6; margin-bottom: 1.5rem;">
+        <p style="color: #4A5568; font-size: 0.92rem; line-height: 1.6; margin-bottom: 1.5rem;">
           Access to this module is governed by the <strong>Principal &amp; Vice Principal</strong> via the Executive Governance Center.
           Your faculty account (<strong>${activeTeacherId}</strong>) has not been assigned active permissions for this capability.
         </p>
         <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
-          <button type="button" class="btn btn-primary" onclick="teacherApp.requestModuleAccess('${moduleKey}')" style="background: #059669; border-color: #059669;">
+          <button type="button" class="btn btn-primary" onclick="teacherApp.requestModuleAccess('${moduleKey}')" style="background: #8A6116; border-color: #8A6116;">
             <i class="fa-solid fa-paper-plane"></i> Request Access from Principal
           </button>
           <button type="button" class="btn btn-secondary" onclick="teacherApp.navigateTo('dashboard')">
             <i class="fa-solid fa-arrow-left"></i> Return to Dashboard
           </button>
         </div>
-        <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid #f1f5f9; font-size: 0.78rem; color: #94a3b8;">
+        <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid #F4EFE6; font-size: 0.78rem; color: #4A5568;">
           <i class="fa-solid fa-shield-halved"></i> Institutional Policy Matrix &bull; Sri Vidya E.M High School
         </div>
       </div>
@@ -1179,7 +1179,7 @@ var teacherApp = (function () {
       <div class="task-item ${task.done ? 'opacity-50' : ''}" style="padding: 0.85rem 1rem; border-bottom: 1px solid var(--color-border); display: flex; align-items: center; gap: 0.85rem; background: var(--color-bg-surface); border-radius: 8px; margin-bottom: 8px;">
         <input type="checkbox" class="task-checkbox" ${task.done ? 'checked' : ''} onchange="teacherApp.toggleTask(${task.id})">
         <div class="task-content" style="flex: 1;">
-          <div class="task-title" style="font-weight: 600; font-size: 0.95rem; ${task.done ? 'text-decoration: line-through; color: #94a3b8;' : ''}">${task.title}</div>
+          <div class="task-title" style="font-weight: 600; font-size: 0.95rem; ${task.done ? 'text-decoration: line-through; color: #4A5568;' : ''}">${task.title}</div>
           <div class="task-meta text-xs text-muted" style="margin-top: 0.25rem;">
             <span><i class="fa-regular fa-clock mr-1"></i> ${task.meta || 'Due Soon'}</span>
             <span class="portal-badge badge-${task.badge === 'due-today' ? 'danger' : 'primary'}" style="margin-left: 0.5rem; font-size: 0.72rem;">${task.badgeText || 'TASK'}</span>
@@ -1543,119 +1543,165 @@ var teacherApp = (function () {
       `;
       showToast('Loaded Weekly Lesson Plans', 'info');
     } else if (subKey === 'syllabus') {
-      container.innerHTML = `
-        <div class="card p-4 mb-3">
-          <div class="card-header-bar">
-            <div>
-              <h3><i class="fa-solid fa-bars-progress text-primary"></i> Term 1 Syllabus Tracker</h3>
-              <p class="text-muted text-sm mt-1">Quarterly examination readiness across assigned classes.</p>
-            </div>
-            <span class="portal-badge badge-success">Overall: 84% Completed</span>
-          </div>
-          <div style="display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem;">
-            <div>
-              <div style="display: flex; justify-content: space-between; margin-bottom: 0.35rem;">
-                <strong>Class X-A AP SCERT Telugu (Target: 4 Sections)</strong>
-                <span>75% Complete</span>
-              </div>
-              <div style="width: 100%; height: 10px; background: var(--color-bg-subtle); border-radius: 5px; overflow: hidden;">
-                <div style="width: 75%; height: 100%; background: var(--color-primary);"></div>
-              </div>
-              <small class="text-muted">Sections: Prose, Poetry, Non-Detailed Text (Upavaachakam), Grammar &amp; Language Topics.</small>
-            </div>
-            <div>
-              <div style="display: flex; justify-content: space-between; margin-bottom: 0.35rem;">
-                <strong>Class X-A AP SSC Hindi (Target: 14 Topics)</strong>
-                <span>0% Complete</span>
-              </div>
-              <div style="width: 100%; height: 10px; background: var(--color-bg-subtle); border-radius: 5px; overflow: hidden;">
-                <div style="width: 0%; height: 100%; background: var(--color-accent-red);"></div>
-              </div>
-              <small class="text-muted">Topics: Baraste Badal, Idgah, Hum Bharatwasi, Kan-Kan Ka Adhikari, Lokgeet, International Hindi, Bhakti Pad, Swarajya ki Neev, Dakshini Ganga Godavari, Niti ke Dohe, Jal hi Jeevan Hai, Dharti ke Sawaal, Antariksha ke Jawaab, and Upavachak Parts 1 and 2. Completed topics: none.</small>
-            </div>
-            <div>
-              <div style="display: flex; justify-content: space-between; margin-bottom: 0.35rem;">
-                <strong>Class X-A BSEAP English (Target: 4 Sections)</strong>
-                <span>75% Complete</span>
-              </div>
-              <div style="width: 100%; height: 10px; background: var(--color-bg-subtle); border-radius: 5px; overflow: hidden;">
-                <div style="width: 75%; height: 100%; background: var(--color-primary);"></div>
-              </div>
-              <small class="text-muted">Completed: Reading (30 marks), Writing (30 marks), Grammar &amp; Vocabulary (20 marks). Pending: Literature (20 marks) covering prose, poetry, drama, and the prescribed thematic units. Total: 100 marks.</small>
-            </div>
-            <div>
-              <div style="display: flex; justify-content: space-between; margin-bottom: 0.35rem;">
-                <strong>Class X-A AP SSC Mathematics (Target: 14 Units)</strong>
-                <span>86% Complete</span>
-              </div>
-              <div style="width: 100%; height: 10px; background: var(--color-bg-subtle); border-radius: 5px; overflow: hidden;">
-                <div style="width: 86%; height: 100%; background: var(--color-primary);"></div>
-              </div>
-              <small class="text-muted">Units covered: Real Numbers, Sets, Polynomials, Pair of Linear Equations, Quadratic Equations, Progressions, Coordinate Geometry, Similar Triangles, Tangents and Secants, Mensuration, Trigonometry, Applications of Trigonometry, Probability, Statistics.</small>
-            </div>
-            <div>
-              <div style="display: flex; justify-content: space-between; margin-bottom: 0.35rem;">
-                <strong>Class X-A AP SSC Physics</strong>
-                <span>71% Complete</span>
-              </div>
-              <div style="width: 100%; height: 10px; background: var(--color-bg-subtle); border-radius: 5px; overflow: hidden;">
-                <div style="width: 71%; height: 100%; background: var(--color-accent-purple);"></div>
-              </div>
-              <small class="text-muted">Topics covered: Light – Reflection and Refraction; The Human Eye and Colourful World; Electricity; Magnetic Effects of Electric Current; Heat. Current tracker progress: 10 of 14 topics.</small>
-            </div>
-            <div>
-              <div style="display: flex; justify-content: space-between; margin-bottom: 0.35rem;">
-                <strong>Class X-A AP SSC Chemistry (Target: 5 Units)</strong>
-                <span>80% Complete</span>
-              </div>
-              <div style="width: 100%; height: 10px; background: var(--color-bg-subtle); border-radius: 5px; overflow: hidden;">
-                <div style="width: 80%; height: 100%; background: var(--color-accent-green);"></div>
-              </div>
-              <small class="text-muted">Units covered: Chemical Reactions and Equations; Acids, Bases and Salts; Metals and Non-metals; Carbon and Its Compounds. Unit 5 pending: Structure of Atom &amp; Classification of Elements.</small>
-            </div>
-            <div>
-              <div style="display: flex; justify-content: space-between; margin-bottom: 0.35rem;">
-                <strong>Class X-A AP SSC Biology (Target: 10 Chapters)</strong>
-                <span>80% Complete</span>
-              </div>
-              <div style="width: 100%; height: 10px; background: var(--color-bg-subtle); border-radius: 5px; overflow: hidden;">
-                <div style="width: 80%; height: 100%; background: var(--color-accent-purple);"></div>
-              </div>
-              <small class="text-muted">Completed chapters: Nutrition, Respiration, Transportation, Excretion, Coordination, Reproduction, Coordination in Life Processes, Heredity. Pending: Our Environment and Natural Resources.</small>
-            </div>
-            <div>
-              <div style="display: flex; justify-content: space-between; margin-bottom: 0.35rem;">
-                <strong>Class X-A AP SSC Social Studies (Target: 4 Sections)</strong>
-                <span>75% Complete</span>
-              </div>
-              <div style="width: 100%; height: 10px; background: var(--color-bg-subtle); border-radius: 5px; overflow: hidden;">
-                <div style="width: 75%; height: 100%; background: var(--color-primary);"></div>
-              </div>
-              <small class="text-muted">Completed sections: Geography (5 chapters), Economics (6 chapters), and History (7 chapters). Pending: Civics / Political Science (3 chapters covering the Constitution, elections, and social movements).</small>
-            </div>
-            <div>
-              <div style="display: flex; justify-content: space-between; margin-bottom: 0.35rem;">
-                <strong>Class 9B Mathematics (Quarterly Target: 5 Chapters)</strong>
-                <span>80% Complete</span>
-              </div>
-              <div style="width: 100%; height: 10px; background: var(--color-bg-subtle); border-radius: 5px; overflow: hidden;">
-                <div style="width: 80%; height: 100%; background: var(--color-accent-green);"></div>
-              </div>
-            </div>
-            <div>
-              <div style="display: flex; justify-content: space-between; margin-bottom: 0.35rem;">
-                <strong>Class 7C Mathematics (Quarterly Target: 4 Chapters)</strong>
-                <span>85% Complete</span>
-              </div>
-              <div style="width: 100%; height: 10px; background: var(--color-bg-subtle); border-radius: 5px; overflow: hidden;">
-                <div style="width: 85%; height: 100%; background: var(--color-accent-purple);"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      `;
+      renderTeacherSyllabusTracker(container);
       showToast('Loaded Syllabus Tracker', 'info');
     }
+  }
+
+  const TEACHER_SYLLABUS_STORAGE_KEY = 'sv_teacher_syllabus_progress_v1';
+
+  const DEFAULT_TEACHER_SYLLABUS = [
+    {
+      id: 'TEL-X-A',
+      adminSubjectId: 'SUBJ-TEL-105-X',
+      label: 'Class X-A AP SCERT Telugu (Target: 4 Sections)',
+      completed: 3,
+      total: 4,
+      color: 'var(--color-primary)',
+      details: 'Sections: Prose, Poetry, Non-Detailed Text (Upavaachakam), Grammar & Language Topics.'
+    },
+    {
+      id: 'HIN-X-A',
+      adminSubjectId: 'SUBJ-HIN-107-X',
+      label: 'Class X-A AP SSC Hindi (Target: 14 Topics)',
+      completed: 0,
+      total: 14,
+      color: 'var(--color-accent-red)',
+      details: 'Topics: Baraste Badal, Idgah, Hum Bharatwasi, Kan-Kan Ka Adhikari, Lokgeet, International Hindi, Bhakti Pad, Swarajya ki Neev, Dakshini Ganga Godavari, Niti ke Dohe, Jal hi Jeevan Hai, Dharti ke Sawaal, Antariksha ke Jawaab, and Upavachak Parts 1 and 2.'
+    },
+    {
+      id: 'ENG-X-A',
+      adminSubjectId: 'SUBJ-ENG-104-X',
+      label: 'Class X-A BSEAP English (Target: 4 Sections)',
+      completed: 3,
+      total: 4,
+      color: 'var(--color-primary)',
+      details: 'Completed: Reading (30 marks), Writing (30 marks), Grammar & Vocabulary (20 marks). Pending: Literature (20 marks) covering prose, poetry, drama, and the prescribed thematic units.'
+    },
+    {
+      id: 'MTH-X-A',
+      adminSubjectId: 'SUBJ-MTH-101-X',
+      label: 'Class X-A AP SSC Mathematics (Target: 14 Units)',
+      completed: 12,
+      total: 14,
+      color: 'var(--color-primary)',
+      details: 'Units: Real Numbers, Sets, Polynomials, Pair of Linear Equations, Quadratic Equations, Progressions, Coordinate Geometry, Similar Triangles, Tangents and Secants, Mensuration, Trigonometry, Applications of Trigonometry, Probability, Statistics.'
+    },
+    {
+      id: 'PHY-X-A',
+      adminSubjectId: 'SUBJ-SCI-102-X',
+      label: 'Class X-A AP SSC Physics (Target: 14 Topics)',
+      completed: 10,
+      total: 14,
+      color: 'var(--color-accent-purple)',
+      details: 'Topics covered: Light – Reflection and Refraction; The Human Eye and Colourful World; Electricity; Magnetic Effects of Electric Current; Heat.'
+    },
+    {
+      id: 'CHE-X-A',
+      adminSubjectId: 'SUBJ-SCI-102-X',
+      label: 'Class X-A AP SSC Chemistry (Target: 5 Units)',
+      completed: 4,
+      total: 5,
+      color: 'var(--color-accent-green)',
+      details: 'Units covered: Chemical Reactions and Equations; Acids, Bases and Salts; Metals and Non-metals; Carbon and Its Compounds. Unit 5 pending: Structure of Atom & Classification of Elements.'
+    },
+    {
+      id: 'BIO-X-A',
+      adminSubjectId: 'SUBJ-BIO-103-X',
+      label: 'Class X-A AP SSC Biology (Target: 10 Chapters)',
+      completed: 8,
+      total: 10,
+      color: 'var(--color-accent-purple)',
+      details: 'Completed chapters: Nutrition, Respiration, Transportation, Excretion, Coordination, Reproduction, Coordination in Life Processes, Heredity. Pending: Our Environment and Natural Resources.'
+    },
+    {
+      id: 'SOC-X-A',
+      adminSubjectId: 'SUBJ-SOC-106-X',
+      label: 'Class X-A AP SSC Social Studies (Target: 4 Sections)',
+      completed: 3,
+      total: 4,
+      color: 'var(--color-primary)',
+      details: 'Completed sections: Geography (5 chapters), Economics (6 chapters), and History (7 chapters). Pending: Civics / Political Science.'
+    },
+    {
+      id: 'MTH-IX-B',
+      adminSubjectId: 'SUBJ-MTH-201-IX',
+      label: 'Class 9B Mathematics (Quarterly Target: 5 Chapters)',
+      completed: 4,
+      total: 5,
+      color: 'var(--color-accent-green)',
+      details: ''
+    },
+    {
+      id: 'MTH-VII-C',
+      adminSubjectId: null,
+      label: 'Class 7C Mathematics (Quarterly Target: 4 Chapters)',
+      completed: 3,
+      total: 4,
+      color: 'var(--color-accent-purple)',
+      details: ''
+    }
+  ];
+
+  function getTeacherSyllabusProgress() {
+    try {
+      const raw = localStorage.getItem(TEACHER_SYLLABUS_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
+    } catch (e) {}
+    return DEFAULT_TEACHER_SYLLABUS.map(item => ({ ...item }));
+  }
+
+  function saveTeacherSyllabusProgress(list) {
+    try {
+      localStorage.setItem(TEACHER_SYLLABUS_STORAGE_KEY, JSON.stringify(list));
+    } catch (e) {}
+  }
+
+  function renderTeacherSyllabusTracker(container) {
+    const target = container || document.getElementById('academicsExtraSubView');
+    if (!target) return;
+    const list = getTeacherSyllabusProgress();
+    const overallPct = list.length > 0
+      ? Math.round(list.reduce((acc, item) => acc + Math.round(((item.completed || 0) / (item.total || 1)) * 100), 0) / list.length)
+      : 0;
+
+    target.innerHTML = `
+      <div class="card p-4 mb-3">
+        <div class="card-header-bar">
+          <div>
+            <h3><i class="fa-solid fa-bars-progress text-primary"></i> Term 1 Syllabus Tracker</h3>
+            <p class="text-muted text-sm mt-1">Quarterly examination readiness across assigned classes.</p>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <span class="portal-badge badge-success">Overall: ${overallPct}% Completed</span>
+            <button type="button" class="btn btn-primary btn-sm" onclick="teacherApp.updateSyllabusProgressModal()">
+              <i class="fa-solid fa-pen-to-square mr-1"></i> Update Progress
+            </button>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem;">
+          ${list.map(item => {
+            const pct = Math.round(((item.completed || 0) / (item.total || 1)) * 100);
+            const barColor = pct === 0 ? 'var(--color-accent-red)' : (item.color || 'var(--color-primary)');
+            return `
+              <div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.35rem;">
+                  <strong>${item.label}</strong>
+                  <span>${pct}% Complete (${item.completed}/${item.total})</span>
+                </div>
+                <div style="width: 100%; height: 10px; background: var(--color-bg-subtle); border-radius: 5px; overflow: hidden;">
+                  <div style="width: ${pct}%; height: 100%; background: ${barColor};"></div>
+                </div>
+                ${item.details ? `<small class="text-muted">${item.details}</small>` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
   }
 
   function renderStudentsSubTab(subKey) {
@@ -1684,7 +1730,7 @@ var teacherApp = (function () {
           ${studentsList.map(s => `
             <div class="card p-3" style="border: 1px solid var(--color-border); border-radius: var(--radius-md);">
               <div style="display: flex; align-items: center; gap: 0.75rem;">
-                <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--color-primary); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700;">
+                <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--color-primary); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700;">
                   #${s.roll}
                 </div>
                 <div>
@@ -1871,7 +1917,7 @@ var teacherApp = (function () {
               <div class="bar-chart-row">
                 <div class="bar-header">
                   <span class="bar-label"><i class="fa-regular fa-calendar text-purple"></i> Month Pacing Projection (Full Term)</span>
-                  <span class="bar-value" style="color: #8B5CF6;">96.4% Expected Cumulative</span>
+                  <span class="bar-value" style="color: #13294B;">96.4% Expected Cumulative</span>
                 </div>
                 <div class="bar-track">
                   <div class="bar-fill fill-purple" style="width: 96.4%;"></div>
@@ -2048,13 +2094,13 @@ var teacherApp = (function () {
           </div>
 
           <!-- Reviewer Feedback Notice -->
-          <div class="p-3 mb-3 rounded-2 border" style="background:#f0fdf4; border-color:#bbf7d0 !important;">
+          <div class="p-3 mb-3 rounded-2 border" style="background:#FBF3DB; border-color:#FBF3DB !important;">
             <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
               <div>
-                <strong style="color:#166534;"><i class="fa-solid fa-circle-check mr-1"></i> Exam Cell Moderation Verdict: Approved with Minor Verification</strong>
+                <strong style="color:#8A6116;"><i class="fa-solid fa-circle-check mr-1"></i> Exam Cell Moderation Verdict: Approved with Minor Verification</strong>
                 <p class="text-xs text-muted mb-0 mt-1">Reviewed by <strong>Sri Navva Anand (Vice Principal)</strong> &bull; Class 8A Mathematics Unit Test 2 marks curve conforms to state grading distribution (42/42 students evaluated).</p>
               </div>
-              <span class="badge" style="background:#dcfce7; color:#166534; font-weight:700; padding:6px 12px;">Stage: Executive Sign-off</span>
+              <span class="badge" style="background:#FBF3DB; color:#8A6116; font-weight:700; padding:6px 12px;">Stage: Executive Sign-off</span>
             </div>
           </div>
 
@@ -2074,7 +2120,7 @@ var teacherApp = (function () {
                 <tr>
                   <td><strong>Class 8A &bull; Mathematics</strong><br><small class="text-muted">Unit Test 2 (Max: 50)</small></td>
                   <td>42 / 42 Students</td>
-                  <td><span class="text-xs" style="color:#1e293b;">"Marks entered accurately. Distinction rate is 42.9%. Good job."</span></td>
+                  <td><span class="text-xs" style="color:#1A202C;">"Marks entered accurately. Distinction rate is 42.9%. Good job."</span></td>
                   <td><span class="portal-badge badge-success"><i class="fa-solid fa-check mr-1"></i>0 Flags (Verified)</span></td>
                   <td><span class="portal-badge badge-success">Approved &amp; Moderated</span></td>
                   <td class="text-center"><button class="btn btn-secondary btn-sm" onclick="teacherApp.showToast('Downloaded signed moderation docket', 'success')"><i class="fa-solid fa-file-pdf"></i> Docket</button></td>
@@ -2082,7 +2128,7 @@ var teacherApp = (function () {
                 <tr>
                   <td><strong>Class 9B &bull; Mathematics</strong><br><small class="text-muted">FA-1 Mid-Term (Max: 25)</small></td>
                   <td>40 / 40 Students</td>
-                  <td><span class="text-xs" style="color:#1e293b;">"Roll 914 attendance discrepancy noted during exam day. Cross-check hall sheet."</span></td>
+                  <td><span class="text-xs" style="color:#1A202C;">"Roll 914 attendance discrepancy noted during exam day. Cross-check hall sheet."</span></td>
                   <td><span class="portal-badge badge-warning"><i class="fa-solid fa-triangle-exclamation mr-1"></i>1 Roll Verification</span></td>
                   <td><span class="portal-badge badge-warning">Corrections Requested</span></td>
                   <td class="text-center"><button class="btn btn-primary btn-sm" onclick="teacherApp.showToast('Opened correction ledger for Roll 914', 'info')"><i class="fa-solid fa-pen"></i> Review Roll</button></td>
@@ -2090,7 +2136,7 @@ var teacherApp = (function () {
                 <tr>
                   <td><strong>Class 7C &bull; Mathematics</strong><br><small class="text-muted">Quarterly Assessment (Max: 100)</small></td>
                   <td>38 / 38 Students</td>
-                  <td><span class="text-xs" style="color:#1e293b;">"Submitted on time. Awaiting final Principal seal."</span></td>
+                  <td><span class="text-xs" style="color:#1A202C;">"Submitted on time. Awaiting final Principal seal."</span></td>
                   <td><span class="portal-badge badge-success"><i class="fa-solid fa-check mr-1"></i>0 Flags</span></td>
                   <td><span class="portal-badge badge-primary">Under Moderation</span></td>
                   <td class="text-center"><button class="btn btn-secondary btn-sm" onclick="teacherApp.showToast('Status: In queue with Principal Office', 'info')"><i class="fa-solid fa-eye"></i> View</button></td>
@@ -2137,8 +2183,8 @@ var teacherApp = (function () {
               </div>
               <div class="bar-chart-row">
                 <div class="bar-header">
-                  <span class="bar-label"><i class="fa-solid fa-circle-check" style="color: #8B5CF6;"></i> Grade B (70% – 79%): 35 to 39 Marks</span>
-                  <span class="bar-value" style="color: #8B5CF6;">8 Students (19.0%)</span>
+                  <span class="bar-label"><i class="fa-solid fa-circle-check" style="color: #13294B;"></i> Grade B (70% – 79%): 35 to 39 Marks</span>
+                  <span class="bar-value" style="color: #13294B;">8 Students (19.0%)</span>
                 </div>
                 <div class="bar-track">
                   <div class="bar-fill fill-purple" style="width: 19.0%;"></div>
@@ -2156,7 +2202,7 @@ var teacherApp = (function () {
               <div class="bar-chart-row">
                 <div class="bar-header">
                   <span class="bar-label"><i class="fa-solid fa-triangle-exclamation text-red"></i> Grade C1 (51% – 60%): Remedial</span>
-                  <span class="bar-value" style="color: #EF4444;">2 Students (4.8%)</span>
+                  <span class="bar-value" style="color: #B48327;">2 Students (4.8%)</span>
                 </div>
                 <div class="bar-track">
                   <div class="bar-fill fill-red" style="width: 4.8%;"></div>
@@ -2251,7 +2297,7 @@ var teacherApp = (function () {
                   <td>Today, 02:15 PM</td>
                   <td><span class="portal-badge badge-success"><i class="fa-solid fa-circle-check mr-1"></i>On Time (PDF)</span></td>
                   <td><input type="text" class="form-control form-control-sm" value="Neat working and correct substitution steps." style="font-size:0.8rem;"></td>
-                  <td class="text-center"><input type="text" class="form-control form-control-sm text-center font-weight-bold" value="10 / 10" style="max-width:80px; margin:auto; color:#166534;"></td>
+                  <td class="text-center"><input type="text" class="form-control form-control-sm text-center font-weight-bold" value="10 / 10" style="max-width:80px; margin:auto; color:#8A6116;"></td>
                   <td class="text-center"><button class="btn btn-secondary btn-sm" onclick="teacherApp.showToast('Downloaded Aarav notebook scan', 'info')"><i class="fa-solid fa-file-pdf"></i> View</button></td>
                 </tr>
                 <tr>
@@ -2261,7 +2307,7 @@ var teacherApp = (function () {
                   <td>Today, 03:40 PM</td>
                   <td><span class="portal-badge badge-success"><i class="fa-solid fa-circle-check mr-1"></i>On Time (PDF)</span></td>
                   <td><input type="text" class="form-control form-control-sm" value="Minor error in Question 7 transpose sign." style="font-size:0.8rem;"></td>
-                  <td class="text-center"><input type="text" class="form-control form-control-sm text-center font-weight-bold" value="9 / 10" style="max-width:80px; margin:auto; color:#166534;"></td>
+                  <td class="text-center"><input type="text" class="form-control form-control-sm text-center font-weight-bold" value="9 / 10" style="max-width:80px; margin:auto; color:#8A6116;"></td>
                   <td class="text-center"><button class="btn btn-secondary btn-sm" onclick="teacherApp.showToast('Downloaded Bhavana notebook scan', 'info')"><i class="fa-solid fa-file-pdf"></i> View</button></td>
                 </tr>
                 <tr>
@@ -2271,7 +2317,7 @@ var teacherApp = (function () {
                   <td>Today, 05:45 PM</td>
                   <td><span class="portal-badge badge-warning"><i class="fa-solid fa-clock mr-1"></i>Late (45m)</span></td>
                   <td><input type="text" class="form-control form-control-sm" value="Submitted after 5 PM deadline. Verified." style="font-size:0.8rem;"></td>
-                  <td class="text-center"><input type="text" class="form-control form-control-sm text-center font-weight-bold" value="8 / 10" style="max-width:80px; margin:auto; color:#b45309;"></td>
+                  <td class="text-center"><input type="text" class="form-control form-control-sm text-center font-weight-bold" value="8 / 10" style="max-width:80px; margin:auto; color:#8A6116;"></td>
                   <td class="text-center"><button class="btn btn-secondary btn-sm" onclick="teacherApp.showToast('Downloaded Divya notebook scan', 'info')"><i class="fa-solid fa-file-pdf"></i> View</button></td>
                 </tr>
                 <tr>
@@ -2281,7 +2327,7 @@ var teacherApp = (function () {
                   <td>Yesterday, 07:10 PM</td>
                   <td><span class="portal-badge badge-warning"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Late (1 Day)</span></td>
                   <td><input type="text" class="form-control form-control-sm" value="Incomplete Q9 and Q10. Resubmit correction." style="font-size:0.8rem;"></td>
-                  <td class="text-center"><input type="text" class="form-control form-control-sm text-center font-weight-bold" value="6 / 10" style="max-width:80px; margin:auto; color:#dc2626;"></td>
+                  <td class="text-center"><input type="text" class="form-control form-control-sm text-center font-weight-bold" value="6 / 10" style="max-width:80px; margin:auto; color:#8A6116;"></td>
                   <td class="text-center"><button class="btn btn-secondary btn-sm" onclick="teacherApp.showToast('Downloaded Farhan notebook scan', 'info')"><i class="fa-solid fa-file-pdf"></i> View</button></td>
                 </tr>
                 <tr>
@@ -2319,9 +2365,9 @@ var teacherApp = (function () {
           </div>
 
           <div class="col-md-4">
-            <div class="card p-3 h-100" style="border-left: 4px solid #06B6D4;">
+            <div class="card p-3 h-100" style="border-left: 4px solid #13294B;">
               <div class="d-flex justify-content-between align-items-center">
-                <span class="portal-badge badge-primary" style="background: rgba(6,182,212,0.15); color: #0891B2;">Class 9B • Project</span>
+                <span class="portal-badge badge-primary" style="background: rgba(19, 41, 75, 0.15); color: #13294B;">Class 9B • Project</span>
                 <span class="text-muted text-sm font-weight-bold">Due Tomorrow</span>
               </div>
               <h4 class="mt-2 mb-1" style="font-size: 1rem;">Polynomials Factorization Practice Sheet</h4>
@@ -2334,7 +2380,7 @@ var teacherApp = (function () {
           </div>
 
           <div class="col-md-4">
-            <div class="card p-3 h-100" style="border-left: 4px solid #10B981;">
+            <div class="card p-3 h-100" style="border-left: 4px solid #B48327;">
               <div class="d-flex justify-content-between align-items-center">
                 <span class="portal-badge badge-success">Class 7C • Drill</span>
                 <span class="text-muted text-sm font-weight-bold">Sept 22, 2026</span>
@@ -2506,8 +2552,8 @@ var teacherApp = (function () {
               </div>
             </div>
 
-            <div class="card p-3" style="background:#f8fafc; border:1px dashed #cbd5e1;">
-              <h5 style="font-size:0.9rem; color:#475569;"><i class="fa-solid fa-circle-info text-primary mr-1"></i> Leave Approval Policy</h5>
+            <div class="card p-3" style="background:#F4EFE6; border:1px dashed #EAE2D3;">
+              <h5 style="font-size:0.9rem; color:#4A5568;"><i class="fa-solid fa-circle-info text-primary mr-1"></i> Leave Approval Policy</h5>
               <p class="text-xs text-muted mb-0 mt-2" style="line-height:1.5;">
                 Prior sanction from the Principal is mandatory for casual leave exceeding 2 consecutive days. Medical leaves beyond 3 days require a registered medical practitioner certificate.
               </p>
@@ -2579,7 +2625,7 @@ var teacherApp = (function () {
                 </tr>
                 <tr>
                   <td><strong>LV-2026-028</strong></td>
-                  <td><span class="portal-badge badge-info" style="background:#e0f2fe; color:#0369a1;">On Duty (OD)</span></td>
+                  <td><span class="portal-badge badge-info" style="background:#FBF3DB; color:#13294B;">On Duty (OD)</span></td>
                   <td>Sept 15 – Sept 16, 2026</td>
                   <td>2 Days</td>
                   <td>Smt. P. Sunitha</td>
@@ -2659,7 +2705,7 @@ var teacherApp = (function () {
     const classStudents = state.students.filter(s => s.class === classCode);
 
     overviewEl.innerHTML = `
-      <div class="card p-4 mb-4" style="padding: 1.5rem; border: 1px solid var(--color-border); border-radius: var(--radius-lg); box-shadow: 0 4px 12px rgba(0,0,0,0.03); box-sizing: border-box;">
+      <div class="card p-4 mb-4" style="padding: 1.5rem; border: 1px solid var(--color-border); border-radius: var(--radius-lg); box-shadow: 0 4px 12px rgba(12, 27, 51, 0.03); box-sizing: border-box;">
         <div class="card-header-bar" style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem;">
           <div>
             <div style="display: flex; align-items: center; gap: 10px;">
@@ -2689,26 +2735,26 @@ var teacherApp = (function () {
           <div class="metric-card" style="padding: 1rem; background: var(--color-bg-subtle); border-radius: 8px;">
             <span class="metric-label" style="font-size: 0.78rem; text-transform: uppercase; color: var(--color-text-muted); font-weight: 600;">Total Enrolled</span>
             <div class="metric-value" style="font-size: 1.5rem; font-weight: 800; color: var(--color-text-dark); margin: 4px 0;">${classStudents.length} Students</div>
-            <span class="metric-sub" style="font-size: 0.78rem; color: #64748b;">Active Section Roster</span>
+            <span class="metric-sub" style="font-size: 0.78rem; color: #4A5568;">Active Section Roster</span>
           </div>
           <div class="metric-card" style="padding: 1rem; background: var(--color-bg-subtle); border-radius: 8px;">
             <span class="metric-label" style="font-size: 0.78rem; text-transform: uppercase; color: var(--color-text-muted); font-weight: 600;">Today's Attendance</span>
             <div class="metric-value text-emerald" style="font-size: 1.5rem; font-weight: 800; margin: 4px 0;">
               ${((classStudents.filter(s => s.att === 'P').length / (classStudents.length || 1)) * 100).toFixed(1)}%
             </div>
-            <span class="metric-sub" style="font-size: 0.78rem; color: #059669;">
+            <span class="metric-sub" style="font-size: 0.78rem; color: #8A6116;">
               ${classStudents.filter(s => s.att === 'P').length} Present &bull; ${classStudents.filter(s => s.att === 'A').length} Absent
             </span>
           </div>
           <div class="metric-card" style="padding: 1rem; background: var(--color-bg-subtle); border-radius: 8px;">
             <span class="metric-label" style="font-size: 0.78rem; text-transform: uppercase; color: var(--color-text-muted); font-weight: 600;">Subject Average</span>
             <div class="metric-value text-primary" style="font-size: 1.5rem; font-weight: 800; margin: 4px 0;">${cls.avgScore}</div>
-            <span class="metric-sub" style="font-size: 0.78rem; color: #059669;">Top: ${cls.topper}</span>
+            <span class="metric-sub" style="font-size: 0.78rem; color: #8A6116;">Top: ${cls.topper}</span>
           </div>
           <div class="metric-card" style="padding: 1rem; background: var(--color-bg-subtle); border-radius: 8px;">
             <span class="metric-label" style="font-size: 0.78rem; text-transform: uppercase; color: var(--color-text-muted); font-weight: 600;">Curriculum Progress</span>
             <div class="metric-value text-amber" style="font-size: 1.5rem; font-weight: 800; margin: 4px 0;">86%</div>
-            <span class="metric-sub" style="font-size: 0.78rem; color: #d97706;">Term 1 Syllabus Completed</span>
+            <span class="metric-sub" style="font-size: 0.78rem; color: #B48327;">Term 1 Syllabus Completed</span>
           </div>
         </div>
       </div>
@@ -2921,11 +2967,11 @@ var teacherApp = (function () {
           <div style="display: flex; gap: 20px;">
             <div style="text-align: right;">
               <div style="font-size: 0.72rem; opacity: 0.85; text-transform: uppercase;">Total Students</div>
-              <div style="font-size: 1.35rem; font-weight: 800; color: #ffffff;">${state.students.length} Students</div>
+              <div style="font-size: 1.35rem; font-weight: 800; color: #FFFFFF;">${state.students.length} Students</div>
             </div>
             <div style="text-align: right;">
               <div style="font-size: 0.72rem; opacity: 0.85; text-transform: uppercase;">Average Attendance</div>
-              <div style="font-size: 1.35rem; font-weight: 800; color: #a7f3d0;">95.4%</div>
+              <div style="font-size: 1.35rem; font-weight: 800; color: #FBF3DB;">95.4%</div>
             </div>
           </div>
         </div>
@@ -2964,7 +3010,7 @@ var teacherApp = (function () {
           </div>
           <div style="text-align: right;">
             <div style="font-size: 0.72rem; color: var(--color-text-muted); text-transform: uppercase; font-weight: 600;">Today's Attendance</div>
-            <div style="font-size: 1.25rem; font-weight: 800; color: #10b981;">${attPct}% (${presentCount} Present, ${absentCount} Absent)</div>
+            <div style="font-size: 1.25rem; font-weight: 800; color: #B48327;">${attPct}% (${presentCount} Present, ${absentCount} Absent)</div>
           </div>
         </div>
       </div>
@@ -3074,7 +3120,7 @@ var teacherApp = (function () {
     if (donutEl) {
       const pEnd = parseFloat(presPct);
       const aEnd = pEnd + parseFloat(absPct);
-      donutEl.style.background = `conic-gradient(#10B981 0% ${pEnd}%, #EF4444 ${pEnd}% ${aEnd}%, #F59E0B ${aEnd}% 100%)`;
+      donutEl.style.background = `conic-gradient(#B48327 0% ${pEnd}%, #B48327 ${pEnd}% ${aEnd}%, #B48327 ${aEnd}% 100%)`;
     }
 
     const rateText = document.getElementById('attLiveRateText');
@@ -3229,7 +3275,7 @@ var teacherApp = (function () {
     if (!banner && tbody.closest('.table-container')) {
       banner = document.createElement('div');
       banner.id = 'marksSyncFeedbackBanner';
-      banner.style.cssText = 'display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:12px; padding:10px 14px; background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px; font-size:0.85rem; color:#166534;';
+      banner.style.cssText = 'display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:12px; padding:10px 14px; background:#FBF3DB; border:1px solid #FBF3DB; border-radius:8px; font-size:0.85rem; color:#8A6116;';
       banner.innerHTML = `
         <div style="display:flex; align-items:center; gap:8px;">
           <i class="fa-solid fa-arrows-rotate fa-spin-pulse text-emerald" style="font-size:1rem;"></i>
@@ -3609,7 +3655,7 @@ var teacherApp = (function () {
       <!-- Student Identity Header -->
       <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem; padding-bottom: 1rem; border-bottom: 1px solid var(--color-border);">
         <div style="display: flex; align-items: center; gap: 1rem;">
-          <div style="width: 54px; height: 54px; border-radius: 50%; background: linear-gradient(135deg, var(--color-primary), #1d4ed8); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.35rem; font-weight: 700; box-shadow: 0 4px 10px rgba(37,99,235,0.25);">
+          <div style="width: 54px; height: 54px; border-radius: 50%; background: linear-gradient(135deg, var(--color-primary), #13294B); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 1.35rem; font-weight: 700; box-shadow: 0 4px 10px rgba(19, 41, 75, 0.25);">
             ${s.name.split(' ').pop()[0]}
           </div>
           <div>
@@ -3655,10 +3701,10 @@ var teacherApp = (function () {
       </div>
 
       <!-- Academic Examination Performance Report Card -->
-      <div style="background: #ffffff; border: 1px solid var(--color-border); border-radius: 10px; overflow: hidden; margin-bottom: 1.25rem; box-shadow: 0 2px 6px rgba(0,0,0,0.04);">
-        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 12px 16px; background: #f8fafc; border-bottom: 1px solid var(--color-border);">
+      <div style="background: #FFFFFF; border: 1px solid var(--color-border); border-radius: 10px; overflow: hidden; margin-bottom: 1.25rem; box-shadow: 0 2px 6px rgba(12, 27, 51, 0.04);">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 12px 16px; background: #F4EFE6; border-bottom: 1px solid var(--color-border);">
           <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-            <h4 style="margin: 0; font-size: 0.95rem; font-weight: 700; color: #1e293b;">
+            <h4 style="margin: 0; font-size: 0.95rem; font-weight: 700; color: #1A202C;">
               <i class="fa-solid fa-chart-line text-primary"></i> Academic Examination Report
             </h4>
             <select class="form-control" style="font-size: 0.8rem; padding: 3px 8px; height: auto; width: auto; font-weight: 600; border-radius: 6px;" onchange="teacherApp.switchTeacherDossierExam(${s.roll}, this.value)">
@@ -3678,7 +3724,7 @@ var teacherApp = (function () {
         <div style="overflow-x: auto;">
           <table class="data-table" style="margin: 0; width: 100%;">
             <thead>
-              <tr style="background: #f1f5f9;">
+              <tr style="background: #F4EFE6;">
                 <th style="padding: 8px 12px;">Subject</th>
                 <th class="text-center" style="width: 100px; padding: 8px 12px;">Max Marks</th>
                 <th class="text-center" style="width: 120px; padding: 8px 12px;">Marks Scored</th>
@@ -3692,8 +3738,8 @@ var teacherApp = (function () {
                 return `
                   <tr>
                     <td style="padding: 7px 12px;"><i class="fa-solid ${sub.icon || 'fa-book'} text-muted"></i> ${sub.name}</td>
-                    <td class="text-center" style="font-weight:600; color:#64748b; padding: 7px 12px;">${sub.maxMarks}</td>
-                    <td class="text-center" style="padding: 7px 12px;"><strong style="font-size:0.95rem; color:#0f172a;">${sub.marksScored}</strong></td>
+                    <td class="text-center" style="font-weight:600; color:#4A5568; padding: 7px 12px;">${sub.maxMarks}</td>
+                    <td class="text-center" style="padding: 7px 12px;"><strong style="font-size:0.95rem; color:#13294B;">${sub.marksScored}</strong></td>
                     <td class="text-center" style="padding: 7px 12px;"><span class="portal-badge ${bClass}">${sub.grade}</span></td>
                   </tr>
                 `;
@@ -3702,7 +3748,7 @@ var teacherApp = (function () {
           </table>
         </div>
 
-        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding: 10px 16px; background: #f8fafc; border-top: 1px solid var(--color-border); font-size: 0.85rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding: 10px 16px; background: #F4EFE6; border-top: 1px solid var(--color-border); font-size: 0.85rem;">
           <span>Aggregate: <strong>${examData.totalScored} / ${examData.totalMax}</strong></span>
           <span>Performance Index: <strong>${examData.percentage}% (Grade ${examData.overallGrade})</strong></span>
         </div>
@@ -3835,7 +3881,7 @@ var teacherApp = (function () {
     if (!meter || !label) return;
     if (!val) {
       meter.style.width = '0%';
-      meter.style.backgroundColor = '#e2e8f0';
+      meter.style.backgroundColor = '#EAE2D3';
       label.textContent = '';
       return;
     }
@@ -3848,17 +3894,17 @@ var teacherApp = (function () {
 
     meter.style.width = Math.min(strength, 100) + '%';
     if (strength < 40) {
-      meter.style.backgroundColor = '#ef4444';
+      meter.style.backgroundColor = '#B48327';
       label.textContent = 'Weak Password';
-      label.style.color = '#ef4444';
+      label.style.color = '#B48327';
     } else if (strength < 75) {
-      meter.style.backgroundColor = '#f59e0b';
+      meter.style.backgroundColor = '#B48327';
       label.textContent = 'Good Password';
-      label.style.color = '#f59e0b';
+      label.style.color = '#B48327';
     } else {
-      meter.style.backgroundColor = '#10b981';
+      meter.style.backgroundColor = '#B48327';
       label.textContent = 'Strong Password';
-      label.style.color = '#10b981';
+      label.style.color = '#B48327';
     }
     checkPassMatch();
   }
@@ -3873,9 +3919,9 @@ var teacherApp = (function () {
       return;
     }
     if (n === c) {
-      matchEl.innerHTML = '<span style="color:#10b981; font-size:0.8rem; font-weight:600;"><i class="fa-solid fa-circle-check"></i> Passwords match</span>';
+      matchEl.innerHTML = '<span style="color:#B48327; font-size:0.8rem; font-weight:600;"><i class="fa-solid fa-circle-check"></i> Passwords match</span>';
     } else {
-      matchEl.innerHTML = '<span style="color:#ef4444; font-size:0.8rem; font-weight:600;"><i class="fa-solid fa-circle-xmark"></i> Passwords do not match</span>';
+      matchEl.innerHTML = '<span style="color:#B48327; font-size:0.8rem; font-weight:600;"><i class="fa-solid fa-circle-xmark"></i> Passwords do not match</span>';
     }
   }
 
@@ -3992,10 +4038,10 @@ var teacherApp = (function () {
 
     container.style.display = 'block';
     container.innerHTML = `
-      <div class="card p-4 mb-4" style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(59, 130, 246, 0.08) 100%); border: 1.5px solid #10b981; border-radius: var(--radius-md); box-shadow: 0 4px 15px rgba(16, 185, 129, 0.08);">
+      <div class="card p-4 mb-4" style="background: linear-gradient(135deg, rgba(180, 131, 39, 0.08) 0%, rgba(19, 41, 75, 0.08) 100%); border: 1.5px solid #B48327; border-radius: var(--radius-md); box-shadow: 0 4px 15px rgba(180, 131, 39, 0.08);">
         <div class="card-header-bar mb-3" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
           <div style="display:flex; align-items:center; gap:0.75rem;">
-            <div style="width:44px; height:44px; border-radius:10px; background:#10b981; color:#fff; display:flex; align-items:center; justify-content:center; font-size:1.3rem; box-shadow:0 3px 10px rgba(16,185,129,0.35); flex-shrink:0;">
+            <div style="width:44px; height:44px; border-radius:10px; background:#B48327; color:#FFFFFF; display:flex; align-items:center; justify-content:center; font-size:1.3rem; box-shadow:0 3px 10px rgba(180, 131, 39, 0.35); flex-shrink:0;">
               <i class="fa-solid fa-user-graduate"></i>
             </div>
             <div>
@@ -4021,7 +4067,7 @@ var teacherApp = (function () {
             const teacherName = item.classTeacher || 'Assigned Faculty';
 
             return `
-              <div style="background:#fff; border:1px solid #e2e8f0; border-radius:10px; padding:1.1rem; display:flex; flex-direction:column; justify-content:space-between; box-shadow:0 2px 6px rgba(0,0,0,0.03);">
+              <div style="background:#FFFFFF; border:1px solid #EAE2D3; border-radius:10px; padding:1.1rem; display:flex; flex-direction:column; justify-content:space-between; box-shadow:0 2px 6px rgba(12, 27, 51, 0.03);">
                 <div>
                   <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem; margin-bottom:0.6rem;">
                     <div>
@@ -4029,15 +4075,15 @@ var teacherApp = (function () {
                       <div style="display:flex; align-items:center; gap:0.4rem; margin-top:0.25rem; flex-wrap:wrap;">
                         <span class="portal-badge badge-primary" style="font-size:0.75rem; font-weight:700;">Class ${targetCode}</span>
                         <span class="portal-badge badge-success" style="font-size:0.75rem; font-weight:700;">Adm: ${admNo}</span>
-                        <span class="portal-badge" style="background:#f1f5f9; color:#475569; font-size:0.75rem; font-weight:700;">Roll #${roll}</span>
+                        <span class="portal-badge" style="background:#F4EFE6; color:#4A5568; font-size:0.75rem; font-weight:700;">Roll #${roll}</span>
                       </div>
                     </div>
-                    <div style="width:38px; height:38px; border-radius:50%; background:var(--color-primary); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1.05rem; flex-shrink:0;">
+                    <div style="width:38px; height:38px; border-radius:50%; background:var(--color-primary); color:#FFFFFF; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1.05rem; flex-shrink:0;">
                       ${studentName.split(' ').pop()[0] || 'S'}
                     </div>
                   </div>
 
-                  <div style="font-size:0.83rem; color:var(--color-text-muted); line-height:1.5; margin-bottom:0.75rem; background:var(--color-bg-subtle, #f8fafc); padding:0.6rem 0.75rem; border-radius:6px; border:1px solid #f1f5f9;">
+                  <div style="font-size:0.83rem; color:var(--color-text-muted); line-height:1.5; margin-bottom:0.75rem; background:var(--color-bg-subtle, #F4EFE6); padding:0.6rem 0.75rem; border-radius:6px; border:1px solid #F4EFE6;">
                     <div><strong>Class Teacher:</strong> <span style="color:var(--color-text-dark); font-weight:600;">${teacherName}</span></div>
                     <div><strong>Parent:</strong> ${item.parent || 'Parent / Guardian'} &bull; <a href="tel:${item.phone}" style="color:var(--color-primary); font-weight:600;"><i class="fa-solid fa-phone"></i> ${item.phone || '—'}</a></div>
                   </div>
@@ -4652,7 +4698,7 @@ var teacherApp = (function () {
     if (!grid) return;
     grid.innerHTML = state.classes.map(c => `
       <div class="col-md-6 col-lg-3">
-        <div class="card p-3 h-100" style="border-top: 3px solid #2563EB;">
+        <div class="card p-3 h-100" style="border-top: 3px solid #13294B;">
           <div class="d-flex justify-content-between align-items-center mb-2">
             <span class="badge ${c.isClassTeacher ? 'badge-primary' : 'badge-info'}">${c.isClassTeacher ? 'Class Teacher' : 'Subject Faculty'}</span>
             <small class="text-muted">${c.strength} Students</small>
@@ -4685,7 +4731,7 @@ var teacherApp = (function () {
         <td><strong>${s.roll}</strong></td>
         <td><strong>${s.name}</strong></td>
         <td><span class="badge badge-info">Class ${s.class}</span></td>
-        <td><strong style="color: #059669;">96.5%</strong></td>
+        <td><strong style="color: #8A6116;">96.5%</strong></td>
         <td><span class="badge badge-success">Good Progress</span></td>
         <td>
           <button class="btn btn-secondary btn-xs" onclick="teacherApp.searchStudentProfile('${s.roll}')">
@@ -4722,10 +4768,10 @@ var teacherApp = (function () {
     query = String(query).toLowerCase();
     const s = state.students.find(st => String(st.roll).toLowerCase().includes(query) || st.name.toLowerCase().includes(query)) || state.students[3];
     card.innerHTML = `
-      <div style="background: var(--color-bg-surface, #f8fafc); border: 1px solid var(--color-border, #e2e8f0); border-radius: 10px; padding: 1.25rem;">
+      <div style="background: var(--color-bg-surface, #F4EFE6); border: 1px solid var(--color-border, #EAE2D3); border-radius: 10px; padding: 1.25rem;">
         <div class="d-flex justify-content-between align-items-center mb-3">
           <div class="d-flex align-items-center gap-3">
-            <div style="width: 52px; height: 52px; background: #2563EB; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 700;">
+            <div style="width: 52px; height: 52px; background: #13294B; color: #FFFFFF; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 700;">
               ${s.name.charAt(0)}
             </div>
             <div>
@@ -4736,19 +4782,19 @@ var teacherApp = (function () {
           <span class="badge badge-success" style="font-size: 0.85rem;"><i class="fa-solid fa-star"></i> Rank #1 in Math</span>
         </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; margin-bottom: 1rem; text-align: center;">
-          <div class="p-2" style="background:#fff; border-radius:6px; border:1px solid #e2e8f0;">
+          <div class="p-2" style="background:#FFFFFF; border-radius:6px; border:1px solid #EAE2D3;">
             <small class="text-muted">Attendance</small>
             <div class="fw-bold text-emerald">98.2% (Present)</div>
           </div>
-          <div class="p-2" style="background:#fff; border-radius:6px; border:1px solid #e2e8f0;">
+          <div class="p-2" style="background:#FFFFFF; border-radius:6px; border:1px solid #EAE2D3;">
             <small class="text-muted">Unit Test 2 Marks</small>
             <div class="fw-bold text-primary">${s.marks} / 50 (Grade A1)</div>
           </div>
-          <div class="p-2" style="background:#fff; border-radius:6px; border:1px solid #e2e8f0;">
+          <div class="p-2" style="background:#FFFFFF; border-radius:6px; border:1px solid #EAE2D3;">
             <small class="text-muted">Blood Group</small>
             <div class="fw-bold">B+ Positive</div>
           </div>
-          <div class="p-2" style="background:#fff; border-radius:6px; border:1px solid #e2e8f0;">
+          <div class="p-2" style="background:#FFFFFF; border-radius:6px; border:1px solid #EAE2D3;">
             <small class="text-muted">Emergency Parent Contact</small>
             <div class="fw-bold text-primary">+91 ${s.phone}</div>
           </div>
@@ -4862,9 +4908,9 @@ var teacherApp = (function () {
       container.innerHTML = `
         <div class="row g-3">
           <div class="col-md-6">
-            <div class="p-3 rounded border" style="background:#f8fafc;">
+            <div class="p-3 rounded border" style="background:#F4EFE6;">
               <h6 class="font-bold text-dark mb-2"><i class="fa-solid fa-user me-1 text-primary"></i> Bio & Academic Overview</h6>
-              <div style="font-size:0.83rem; line-height:1.6; color:#334155;">
+              <div style="font-size:0.83rem; line-height:1.6; color:#4A5568;">
                 <div><strong>Full Legal Name:</strong> P. Kiran Kumar</div>
                 <div><strong>Admission No:</strong> SV-0082 &bull; <strong>PEN:</strong> 281115010080082</div>
                 <div><strong>Enrolled Class:</strong> Class 8A (Class Teacher: Ms. Anjali)</div>
@@ -4873,10 +4919,10 @@ var teacherApp = (function () {
             </div>
           </div>
           <div class="col-md-6">
-            <div class="p-3 rounded border" style="background:#f8fafc;">
+            <div class="p-3 rounded border" style="background:#F4EFE6;">
               <h6 class="font-bold text-dark mb-2"><i class="fa-solid fa-chart-pie me-1 text-emerald"></i> Attendance & Standing</h6>
-              <div style="font-size:0.83rem; line-height:1.6; color:#334155;">
-                <div><strong>Attendance Percentage:</strong> <span class="badge" style="background:#ecfdf5; color:#059669; font-weight:700;">94.8% (Present: 182 / 192 Days)</span></div>
+              <div style="font-size:0.83rem; line-height:1.6; color:#4A5568;">
+                <div><strong>Attendance Percentage:</strong> <span class="badge" style="background:#FBF3DB; color:#8A6116; font-weight:700;">94.8% (Present: 182 / 192 Days)</span></div>
                 <div><strong>Academic Standing:</strong> Grade A1 (Distinction in Mathematics)</div>
                 <div><strong>Recent Assignments:</strong> 12 / 12 Submitted on time</div>
                 <div><strong>Official Remarks:</strong> Recommended for State Science Olympiad</div>
@@ -4886,24 +4932,24 @@ var teacherApp = (function () {
         </div>`;
     } else if (tabName === 'attendance') {
       container.innerHTML = `
-        <div class="p-3 rounded border" style="background:#f8fafc;">
+        <div class="p-3 rounded border" style="background:#F4EFE6;">
           <h6 class="font-bold text-dark mb-2"><i class="fa-solid fa-clipboard-user me-1 text-primary"></i> Detailed Attendance Register (P. Kiran Kumar)</h6>
           <p class="text-xs text-muted mb-2">Monthly attendance rolls, leave slips, and biometric timestamps.</p>
           <div class="d-flex gap-2 flex-wrap mb-3">
-            <span class="badge" style="background:#ecfdf5; color:#059669; padding:6px 12px;">June: 96%</span>
-            <span class="badge" style="background:#ecfdf5; color:#059669; padding:6px 12px;">July: 95%</span>
-            <span class="badge" style="background:#ecfdf5; color:#059669; padding:6px 12px;">August: 94%</span>
-            <span class="badge" style="background:#ecfdf5; color:#059669; padding:6px 12px;">September: 96%</span>
-            <span class="badge" style="background:#ecfdf5; color:#059669; padding:6px 12px;">October: 93%</span>
+            <span class="badge" style="background:#FBF3DB; color:#8A6116; padding:6px 12px;">June: 96%</span>
+            <span class="badge" style="background:#FBF3DB; color:#8A6116; padding:6px 12px;">July: 95%</span>
+            <span class="badge" style="background:#FBF3DB; color:#8A6116; padding:6px 12px;">August: 94%</span>
+            <span class="badge" style="background:#FBF3DB; color:#8A6116; padding:6px 12px;">September: 96%</span>
+            <span class="badge" style="background:#FBF3DB; color:#8A6116; padding:6px 12px;">October: 93%</span>
           </div>
           <small class="text-muted"><i class="fa-solid fa-circle-check text-success me-1"></i> Meets AP statutory 75% minimum attendance requirement.</small>
         </div>`;
     } else if (tabName === 'progress') {
       container.innerHTML = `
-        <div class="p-3 rounded border" style="background:#f8fafc;">
+        <div class="p-3 rounded border" style="background:#F4EFE6;">
           <h6 class="font-bold text-dark mb-2"><i class="fa-solid fa-chart-line me-1 text-primary"></i> Academic Progress Trajectory</h6>
           <p class="text-xs text-muted mb-2">Longitudinal assessment tracking across formative tests, term exams, and classroom participation.</p>
-          <div style="font-size:0.83rem; color:#334155; line-height:1.6;">
+          <div style="font-size:0.83rem; color:#4A5568; line-height:1.6;">
             <div><strong>Mathematics:</strong> 96% (Grade A1 &bull; Consistent Top Ranker)</div>
             <div><strong>General Science:</strong> 92% (Grade A1)</div>
             <div><strong>Social Studies:</strong> 88% (Grade A2)</div>
@@ -4912,7 +4958,7 @@ var teacherApp = (function () {
         </div>`;
     } else if (tabName === 'assignments') {
       container.innerHTML = `
-        <div class="p-3 rounded border" style="background:#f8fafc;">
+        <div class="p-3 rounded border" style="background:#F4EFE6;">
           <h6 class="font-bold text-dark mb-2"><i class="fa-solid fa-file-pen me-1 text-primary"></i> Homework & Assignments Compliance</h6>
           <div class="table-responsive">
             <table class="table table-sm mb-0" style="font-size:0.82rem;">
@@ -4926,19 +4972,19 @@ var teacherApp = (function () {
         </div>`;
     } else if (tabName === 'results') {
       container.innerHTML = `
-        <div class="p-3 rounded border" style="background:#f8fafc;">
+        <div class="p-3 rounded border" style="background:#F4EFE6;">
           <h6 class="font-bold text-dark mb-2"><i class="fa-solid fa-award me-1 text-primary"></i> Published Results (Official Board Approved)</h6>
-          <div style="font-size:0.83rem; color:#334155; line-height:1.6;">
+          <div style="font-size:0.83rem; color:#4A5568; line-height:1.6;">
             <div><strong>FA-1 Examination:</strong> 94.5% &bull; Aggregate: 472/500 (Rank 1 in Section 8A)</div>
             <div><strong>Diagnostic Baseline:</strong> First Class Distinction with Special Honors in Mathematics</div>
           </div>
         </div>`;
     } else if (tabName === 'remarks') {
       container.innerHTML = `
-        <div class="p-3 rounded border" style="background:#f8fafc;">
+        <div class="p-3 rounded border" style="background:#F4EFE6;">
           <h6 class="font-bold text-dark mb-2"><i class="fa-solid fa-feather me-1 text-primary"></i> Authorized Remarks & Conduct Log</h6>
           <p class="text-xs text-muted mb-2">Statutory conduct, discipline records, and teacher remarks.</p>
-          <div class="p-2 border rounded bg-white" style="font-size:0.83rem; color:#1e293b;">
+          <div class="p-2 border rounded bg-white" style="font-size:0.83rem; color:#1A202C;">
             "Kiran demonstrates exceptional aptitude in analytical problem solving. Exhibits disciplined classroom behavior and active peer collaboration." &bull; <em>Ms. Anjali (Class Teacher)</em>
           </div>
         </div>`;
@@ -4952,11 +4998,11 @@ var teacherApp = (function () {
       const summary = document.getElementById('attendanceSummaryBlock');
       if (summary) {
         summary.innerHTML = `
-          <span style="font-size:0.8rem; font-weight:700; color:#334155;"><i class="fa-solid fa-chart-simple text-primary me-1"></i> Attendance summary:</span>
-          <span class="badge" style="background:#f1f5f9; color:#0f172a; font-weight:700;">Total: 42</span>
-          <span class="badge" style="background:#ecfdf5; color:#059669; font-weight:700;">Present: 42</span>
-          <span class="badge" style="background:#fef2f2; color:#dc2626; font-weight:700;">Absent: 0</span>
-          <span class="badge" style="background:#fffbeb; color:#d97706; font-weight:700;">Late: 0</span>`;
+          <span style="font-size:0.8rem; font-weight:700; color:#4A5568;"><i class="fa-solid fa-chart-simple text-primary me-1"></i> Attendance summary:</span>
+          <span class="badge" style="background:#F4EFE6; color:#13294B; font-weight:700;">Total: 42</span>
+          <span class="badge" style="background:#FBF3DB; color:#8A6116; font-weight:700;">Present: 42</span>
+          <span class="badge" style="background:#FBF3DB; color:#8A6116; font-weight:700;">Absent: 0</span>
+          <span class="badge" style="background:#FBF3DB; color:#B48327; font-weight:700;">Late: 0</span>`;
       }
       showToast('All 42 students marked Present. Remember to save draft or submit daily register.', 'success');
     }
@@ -4974,9 +5020,9 @@ var teacherApp = (function () {
     const badge = document.getElementById('attendanceSubmissionStatusBadge');
     if (badge) {
       badge.className = 'badge';
-      badge.style.background = '#ecfdf5';
-      badge.style.color = '#059669';
-      badge.style.border = '1px solid #a7f3d0';
+      badge.style.background = '#FBF3DB';
+      badge.style.color = '#8A6116';
+      badge.style.border = '1px solid #FBF3DB';
       badge.innerHTML = '<i class="fa-solid fa-circle-check me-1"></i> Submitted to Office (Finalized)';
     }
     showToast('Daily attendance register formally submitted to Office & Principal.', 'success');
@@ -5007,7 +5053,76 @@ var teacherApp = (function () {
   }
 
   function updateSyllabusProgressModal() {
-    showToast('Opening Term 1 syllabus progress updater...', 'info');
+    let modal = document.getElementById('teacherSyllabusModal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'teacherSyllabusModal';
+      modal.style.cssText = 'position:fixed;inset:0;background:rgba(12,27,51,0.55);z-index:9999;display:none;align-items:center;justify-content:center;padding:16px;';
+      modal.innerHTML = `
+        <div style="background:#fff;border-radius:12px;max-width:520px;width:100%;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,0.2);">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+            <h4 style="margin:0;color:#13294B;"><i class="fa-solid fa-bars-progress mr-2 text-primary"></i>Update Syllabus Progress</h4>
+            <button type="button" id="closeTeacherSyllabusModalBtn" style="border:none;background:none;font-size:1.25rem;cursor:pointer;">&times;</button>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div>
+              <label style="font-weight:600;font-size:0.85rem;display:block;margin-bottom:4px;">Subject / Class</label>
+              <select id="teacherSyllabusSelect" class="form-select"></select>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <div>
+                <label style="font-weight:600;font-size:0.85rem;display:block;margin-bottom:4px;">Completed Units / Topics</label>
+                <input type="number" id="teacherSyllabusCompletedInput" class="form-control" min="0" />
+              </div>
+              <div>
+                <label style="font-weight:600;font-size:0.85rem;display:block;margin-bottom:4px;">Total Units / Topics</label>
+                <input type="number" id="teacherSyllabusTotalInput" class="form-control" min="1" />
+              </div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px;">
+              <button type="button" id="cancelTeacherSyllabusModalBtn" class="btn btn-outline-secondary btn-sm">Cancel</button>
+              <button type="button" id="saveTeacherSyllabusModalBtn" class="btn btn-primary btn-sm">Save Progress</button>
+            </div>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(modal);
+
+      const closeModalFn = () => { modal.style.display = 'none'; };
+      document.getElementById('closeTeacherSyllabusModalBtn').onclick = closeModalFn;
+      document.getElementById('cancelTeacherSyllabusModalBtn').onclick = closeModalFn;
+      document.getElementById('teacherSyllabusSelect').onchange = () => {
+        const list = getTeacherSyllabusProgress();
+        const item = list.find(x => x.id === document.getElementById('teacherSyllabusSelect').value);
+        if (item) {
+          document.getElementById('teacherSyllabusCompletedInput').value = item.completed;
+          document.getElementById('teacherSyllabusTotalInput').value = item.total;
+        }
+      };
+      document.getElementById('saveTeacherSyllabusModalBtn').onclick = () => {
+        const list = getTeacherSyllabusProgress();
+        const selId = document.getElementById('teacherSyllabusSelect').value;
+        const item = list.find(x => x.id === selId);
+        if (!item) return;
+        const total = Math.max(1, parseInt(document.getElementById('teacherSyllabusTotalInput').value || item.total, 10));
+        const completed = Math.min(total, Math.max(0, parseInt(document.getElementById('teacherSyllabusCompletedInput').value || '0', 10)));
+        item.total = total;
+        item.completed = completed;
+        saveTeacherSyllabusProgress(list);
+        closeModalFn();
+        renderTeacherSyllabusTracker();
+        showToast(`Updated ${item.label} to ${Math.round((completed / total) * 100)}% (${completed}/${total})`, 'success');
+      };
+    }
+
+    const list = getTeacherSyllabusProgress();
+    const sel = document.getElementById('teacherSyllabusSelect');
+    sel.innerHTML = list.map(item => `<option value="${item.id}">${item.label}</option>`).join('');
+    if (list[0]) {
+      document.getElementById('teacherSyllabusCompletedInput').value = list[0].completed;
+      document.getElementById('teacherSyllabusTotalInput').value = list[0].total;
+    }
+    modal.style.display = 'flex';
   }
 
   function attachStudyMaterialModal() {

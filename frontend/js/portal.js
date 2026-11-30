@@ -205,8 +205,8 @@ const portalApp = (function () {
             "personalEmail": "ramesh.k.personal@gmail.com"
       },
       {
-            "id": "SV200005",
-            "employeeId": "SV200005",
+            "id": "SV-TEA-003",
+            "employeeId": "SV-TEA-003",
             "name": "Sri K. Rajesh",
             "role": "Faculty - Physical Science",
             "qualification": "M.Sc (Physics), B.Ed",
@@ -386,7 +386,7 @@ const portalApp = (function () {
       { receiptNo: 'RCPT-2026-4890', student: 'M. Sravanthi', class: 'Class IX-A', term: 'Term 2 + Computer Fee', amount: '₹16,000', mode: 'Net Banking', date: 'Today, 10:45 AM', cashier: 'S. Ramu' },
       { receiptNo: 'RCPT-2026-4889', student: 'K. Tanvi Sree', class: 'Class I-A', term: 'Term 2 Tuition', amount: '₹11,000', mode: 'Cash', date: 'Today, 09:50 AM', cashier: 'B. Krishna' },
       { receiptNo: 'RCPT-2026-4888', student: 'CH. Karthik', class: 'Class VIII-A', term: 'Term 1 Balance Due', amount: '₹6,500', mode: 'UPI (GooglePay)', date: 'Yesterday, 04:15 PM', cashier: 'S. Ramu' },
-      { receiptNo: 'RCPT-2026-4887', student: 'V. Divya Bharathi', class: 'Class VIII-A', term: 'Term 2 Tuition', amount: '₹13,500', mode: 'Cheque (#881023)', date: 'Yesterday, 02:30 PM', cashier: 'B. Krishna' },
+      { receiptNo: 'RCPT-2026-4887', student: 'V. Divya Bharathi', class: 'Class VIII-A', term: 'Term 2 Tuition', amount: '₹13,500', mode: 'Cheque (#8A6116)', date: 'Yesterday, 02:30 PM', cashier: 'B. Krishna' },
       { receiptNo: 'RCPT-2026-4886', student: 'B. Mohan Krishna', class: 'Class V-A', term: 'Bus Fee Q2', amount: '₹4,500', mode: 'Cash', date: 'Yesterday, 11:15 AM', cashier: 'S. Ramu' },
       { receiptNo: 'RCPT-2026-4885', student: 'G. Ananya', class: 'Class X-B', term: 'Term 2 Tuition', amount: '₹14,500', mode: 'UPI (Paytm)', date: '20 Sep 2026, 03:40 PM', cashier: 'B. Krishna' },
       { receiptNo: 'RCPT-2026-4884', student: 'T. Varun Tej', class: 'Class VII-A', term: 'Science Lab & Practical', amount: '₹3,200', mode: 'UPI (PhonePe)', date: '20 Sep 2026, 01:15 PM', cashier: 'S. Ramu' },
@@ -499,7 +499,7 @@ const portalApp = (function () {
     facultyLeaves: [
       {
         id: 'LV-2026-001',
-        staffId: 'SV200005',
+        staffId: 'SV-TEA-003',
         name: 'Sri K. Rajesh',
         category: 'Teaching',
         role: 'Faculty - Physical Science',
@@ -2123,486 +2123,6 @@ const FEE_CATEGORY_AUDIT_DATA = [
         earnedBalance: 15,
         takenThisYear: 1
       }
-    },
-    {
-      id: 'SV-STF-0203',
-      employeeId: 'SV-STF-0203',
-      legacyId: 'NT-103',
-      name: 'Sri V. Suresh Babu',
-      role: 'Senior Science Laboratory Assistant',
-      designation: 'Senior Science Laboratory Assistant',
-      dept: 'Science Laboratories',
-      department: 'Science Laboratories',
-      reportingManager: 'Vice Principal Sri Navva Anand',
-      joiningDate: '2019-07-01',
-      employmentType: 'Permanent (Full Time)',
-      qualification: 'B.Sc (Physics & Chemistry)',
-      exp: '10 Years',
-      subject: 'Lab Equipment & Safety',
-      phone: '98492 11045',
-      email: 'lab.suresh@srividya.edu.in',
-      accountStatus: 'Active',
-      status: 'Active',
-      shift: '08:15 AM - 04:00 PM (Science Wing)',
-      assignedResponsibilities: [
-        'Physics & Chemistry Apparatus Maintenance',
-        'Chemical Reagent Stock Register & Safe Storage',
-        'CBSE Board Practical Examination Setup',
-        'Lab Safety Protocols & First-Aid Kit Custody'
-      ],
-      documents: [
-        { type: 'Aadhaar Card (UIDAI Verified)', status: 'Verified', verifiedBy: 'Vice Principal Sri Navva Anand', date: '2023-04-10' },
-        { type: 'PAN Card (Financial & Tax ID)', status: 'Verified', verifiedBy: 'Accounts Section', date: '2023-04-10' },
-        { type: 'B.Sc Degree & Laboratory Safety Certificate', status: 'Verified', verifiedBy: 'Administrative Office', date: '2023-04-11' },
-        { type: 'Police Background Verification Clearance', status: 'Verified', verifiedBy: 'Local Police Liaison', date: '2023-04-12' },
-        { type: 'Permanent Service Appointment Order', status: 'Verified', verifiedBy: 'School Management Board', date: '2023-04-15' }
-      ],
-      attendance: {
-        presentDays: 24,
-        workingDays: 26,
-        rate: '92.3%',
-        punctuality: '95.0%',
-        biometricId: 'BIO-061',
-        lastPunch: 'Today at 08:05 AM (In-Time)'
-      },
-      leave: {
-        casualBalance: 6,
-        medicalBalance: 9,
-        earnedBalance: 12,
-        takenThisYear: 3
-      }
-    },
-    {
-      id: 'SV-STF-0204',
-      employeeId: 'SV-STF-0204',
-      legacyId: 'NT-104',
-      name: 'Sri G. Ranga Rao',
-      role: 'Head Librarian & Media In-Charge',
-      designation: 'Head Librarian & Media In-Charge',
-      dept: 'Library & Learning Resource',
-      department: 'Library & Learning Resource',
-      reportingManager: 'Principal Smt. Gorle Varalakshmi',
-      joiningDate: '2016-08-15',
-      employmentType: 'Permanent (Full Time)',
-      qualification: 'M.Li.Sc, UGC-NET Qualified',
-      exp: '14 Years',
-      subject: 'Library Catalog & Digital Media',
-      phone: '91773 45890',
-      email: 'library.rangarao@srividya.edu.in',
-      accountStatus: 'Active',
-      status: 'Active',
-      shift: '08:30 AM - 04:30 PM (Central Library)',
-      assignedResponsibilities: [
-        'Library Management Software (KOHA) & Barcoding',
-        'Book Circulation & Periodic Stock Auditing',
-        'NCERT Textbook & Reference Book Procurement',
-        'Digital Learning Resources & Audio-Visual Media'
-      ],
-      documents: [
-        { type: 'Aadhaar Card (UIDAI Verified)', status: 'Verified', verifiedBy: 'Principal Smt. Gorle Varalakshmi', date: '2023-04-10' },
-        { type: 'PAN Card (Financial & Tax ID)', status: 'Verified', verifiedBy: 'Accounts Section', date: '2023-04-10' },
-        { type: 'M.Li.Sc Master Degree Credentials', status: 'Verified', verifiedBy: 'Administrative Office', date: '2023-04-11' },
-        { type: 'Police Background Verification Clearance', status: 'Verified', verifiedBy: 'Local Police Liaison', date: '2023-04-12' },
-        { type: 'Permanent Service Appointment Order', status: 'Verified', verifiedBy: 'School Management Board', date: '2023-04-15' }
-      ],
-      attendance: {
-        presentDays: 25,
-        workingDays: 26,
-        rate: '96.2%',
-        punctuality: '97.5%',
-        biometricId: 'BIO-043',
-        lastPunch: 'Today at 08:20 AM (In-Time)'
-      },
-      leave: {
-        casualBalance: 9,
-        medicalBalance: 12,
-        earnedBalance: 16,
-        takenThisYear: 1
-      }
-    },
-    {
-      id: 'SV-STF-0205',
-      employeeId: 'SV-STF-0205',
-      legacyId: 'NT-105',
-      name: 'Smt. CH. Saranya',
-      role: 'Student Welfare & Counseling Coordinator',
-      designation: 'Student Welfare & Counseling Coordinator',
-      dept: 'Student Services',
-      department: 'Student Services',
-      reportingManager: 'Principal Smt. Gorle Varalakshmi',
-      joiningDate: '2021-02-01',
-      employmentType: 'Permanent (Full Time)',
-      qualification: 'MSW, Child Psychology Diploma',
-      exp: '6 Years',
-      subject: 'Welfare, Health & First Aid',
-      phone: '89781 33420',
-      email: 'welfare.saranya@srividya.edu.in',
-      accountStatus: 'Active',
-      status: 'Active',
-      shift: '08:30 AM - 04:00 PM (Counseling Room)',
-      assignedResponsibilities: [
-        'Student Mental Health & Emotional Wellbeing Support',
-        'Campus First-Aid Infirmary Supervision',
-        'Special Educational Needs (SEN) Documentation',
-        'Parent-School Counseling Coordination'
-      ],
-      documents: [
-        { type: 'Aadhaar Card (UIDAI Verified)', status: 'Verified', verifiedBy: 'Principal Smt. Gorle Varalakshmi', date: '2023-04-10' },
-        { type: 'PAN Card (Financial & Tax ID)', status: 'Verified', verifiedBy: 'Accounts Section', date: '2023-04-10' },
-        { type: 'Master in Social Work & Counseling Certification', status: 'Verified', verifiedBy: 'Administrative Office', date: '2023-04-11' },
-        { type: 'Police Background Verification Clearance', status: 'Verified', verifiedBy: 'Local Police Liaison', date: '2023-04-12' },
-        { type: 'Permanent Service Appointment Order', status: 'Verified', verifiedBy: 'School Management Board', date: '2023-04-15' }
-      ],
-      attendance: {
-        presentDays: 25,
-        workingDays: 26,
-        rate: '96.2%',
-        punctuality: '99.0%',
-        biometricId: 'BIO-077',
-        lastPunch: 'Today at 08:24 AM (In-Time)'
-      },
-      leave: {
-        casualBalance: 8,
-        medicalBalance: 11,
-        earnedBalance: 14,
-        takenThisYear: 2
-      }
-    },
-    {
-      id: 'SV-STF-0206',
-      employeeId: 'SV-STF-0206',
-      legacyId: 'NT-106',
-      name: 'Sri K. Nagaraju',
-      role: 'Network Administrator & Systems Tech',
-      designation: 'Network Administrator & Systems Tech',
-      dept: 'Information Technology',
-      department: 'Information Technology',
-      reportingManager: 'Principal Smt. Gorle Varalakshmi',
-      joiningDate: '2021-09-15',
-      employmentType: 'Permanent (Full Time)',
-      qualification: 'B.Tech (IT), CCNA, Hardware Tech',
-      exp: '5 Years',
-      subject: 'Computer Lab & CCTV Support',
-      phone: '70325 88910',
-      email: 'techsupport.nagaraju@srividya.edu.in',
-      accountStatus: 'Active',
-      status: 'Active',
-      shift: '08:00 AM - 04:30 PM (IT Cell)',
-      assignedResponsibilities: [
-        'Computer Labs 1 & 2 Infrastructure & OS Deployment',
-        'Campus-wide Wi-Fi, Router & Firewall Configuration',
-        'Biometric Attendance Machine Network Sync',
-        'CCTV Surveillance Network & Video Storage Management'
-      ],
-      documents: [
-        { type: 'Aadhaar Card (UIDAI Verified)', status: 'Verified', verifiedBy: 'Principal Smt. Gorle Varalakshmi', date: '2023-04-10' },
-        { type: 'PAN Card (Financial & Tax ID)', status: 'Verified', verifiedBy: 'Accounts Section', date: '2023-04-10' },
-        { type: 'B.Tech Degree & CCNA Network Certification', status: 'Verified', verifiedBy: 'Administrative Office', date: '2023-04-11' },
-        { type: 'Police Background Verification Clearance', status: 'Verified', verifiedBy: 'Local Police Liaison', date: '2023-04-12' },
-        { type: 'Permanent Service Appointment Order', status: 'Verified', verifiedBy: 'School Management Board', date: '2023-04-15' }
-      ],
-      attendance: {
-        presentDays: 26,
-        workingDays: 26,
-        rate: '100.0%',
-        punctuality: '98.5%',
-        biometricId: 'BIO-038',
-        lastPunch: 'Today at 07:55 AM (In-Time)'
-      },
-      leave: {
-        casualBalance: 10,
-        medicalBalance: 10,
-        earnedBalance: 12,
-        takenThisYear: 1
-      }
-    },
-    {
-      id: 'SV-STF-0207',
-      employeeId: 'SV-STF-0207',
-      legacyId: 'NT-107',
-      name: 'Sri P. Appa Rao',
-      role: 'Transport & Fleet Logistics Supervisor',
-      designation: 'Transport & Fleet Logistics Supervisor',
-      dept: 'Transport Operations',
-      department: 'Transport Operations',
-      reportingManager: 'Vice Principal Sri Navva Anand',
-      joiningDate: '2015-05-18',
-      employmentType: 'Permanent (Full Time)',
-      qualification: 'Matriculate, Heavy Commercial Vehicle License (HMV)',
-      exp: '15 Years',
-      subject: 'School Bus Fleet & Driver Operations',
-      phone: '99490 66321',
-      email: 'transport.apparao@srividya.edu.in',
-      accountStatus: 'Active',
-      status: 'Active',
-      shift: '06:45 AM - 05:30 PM (Campus Fleet)',
-      assignedResponsibilities: [
-        '14 School Bus Routes & Morning/Evening Rostering',
-        'Vehicle Fitness Certificates & RTO Statutory Compliance',
-        'Bus GPS Tracking System & Speed Governor Checks',
-        'Driver & Cleaner Code of Conduct Oversight'
-      ],
-      documents: [
-        { type: 'Aadhaar Card (UIDAI Verified)', status: 'Verified', verifiedBy: 'Vice Principal Sri Navva Anand', date: '2023-04-10' },
-        { type: 'PAN Card (Financial & Tax ID)', status: 'Verified', verifiedBy: 'Accounts Section', date: '2023-04-10' },
-        { type: 'Commercial Heavy Transport Vehicle License (HMV)', status: 'Verified', verifiedBy: 'Administrative Office', date: '2023-04-11' },
-        { type: 'Police Background Verification Clearance', status: 'Verified', verifiedBy: 'Local Police Liaison', date: '2023-04-12' },
-        { type: 'Permanent Service Appointment Order', status: 'Verified', verifiedBy: 'School Management Board', date: '2023-04-15' }
-      ],
-      attendance: {
-        presentDays: 26,
-        workingDays: 26,
-        rate: '100.0%',
-        punctuality: '99.5%',
-        biometricId: 'BIO-012',
-        lastPunch: 'Today at 06:40 AM (In-Time)'
-      },
-      leave: {
-        casualBalance: 11,
-        medicalBalance: 12,
-        earnedBalance: 18,
-        takenThisYear: 1
-      }
-    },
-    {
-      id: 'SV-STF-0208',
-      employeeId: 'SV-STF-0208',
-      legacyId: 'NT-108',
-      name: 'Sri K. Venkataratnam',
-      role: 'Campus Estate & Safety Supervisor',
-      designation: 'Campus Estate & Safety Supervisor',
-      dept: 'Facilities & Security',
-      department: 'Facilities & Security',
-      reportingManager: 'Administrative Officer Sri M. Srinivas',
-      joiningDate: '2018-11-01',
-      employmentType: 'Permanent (Full Time)',
-      qualification: 'Higher Secondary, Industrial Safety Trained',
-      exp: '11 Years',
-      subject: 'Campus Security, Sanitation & Power',
-      phone: '98665 12098',
-      email: 'facilities.venkataratnam@srividya.edu.in',
-      accountStatus: 'Active',
-      status: 'Active',
-      shift: '07:30 AM - 05:30 PM (Campus Estate)',
-      assignedResponsibilities: [
-        'Campus Gate Security & Visitor Screening Register',
-        'Campus Power Infrastructure & Diesel Generator Maintenance',
-        'Fire Extinguisher Readiness & Evacuation Drills',
-        'Daily Sanitation & Potable Water Quality Audits'
-      ],
-      documents: [
-        { type: 'Aadhaar Card (UIDAI Verified)', status: 'Verified', verifiedBy: 'Administrative Officer Sri M. Srinivas', date: '2023-04-10' },
-        { type: 'PAN Card (Financial & Tax ID)', status: 'Verified', verifiedBy: 'Accounts Section', date: '2023-04-10' },
-        { type: 'Higher Secondary & Fire Safety Certification', status: 'Verified', verifiedBy: 'Administrative Office', date: '2023-04-11' },
-        { type: 'Police Background Verification Clearance', status: 'Verified', verifiedBy: 'Local Police Liaison', date: '2023-04-12' },
-        { type: 'Permanent Service Appointment Order', status: 'Verified', verifiedBy: 'School Management Board', date: '2023-04-15' }
-      ],
-      attendance: {
-        presentDays: 25,
-        workingDays: 26,
-        rate: '96.2%',
-        punctuality: '97.0%',
-        biometricId: 'BIO-021',
-        lastPunch: 'Today at 07:25 AM (In-Time)'
-      },
-      leave: {
-        casualBalance: 7,
-        medicalBalance: 10,
-        earnedBalance: 13,
-        takenThisYear: 2
-      }
-    },
-    {
-      id: 'SV-STF-0209',
-      employeeId: 'SV-STF-0209',
-      legacyId: 'NT-109',
-      name: 'Smt. G. Bhavani',
-      role: 'Senior Records & Admissions Clerk',
-      designation: 'Senior Records & Admissions Clerk',
-      dept: 'Administrative Office',
-      department: 'Administrative Office',
-      reportingManager: 'Administrative Officer Sri M. Srinivas',
-      joiningDate: '2022-03-10',
-      employmentType: 'Permanent (Full Time)',
-      qualification: 'B.Sc (Comp), MS Office Expert',
-      exp: '4 Years',
-      subject: 'Student Records & Enrolment',
-      phone: '98485 54321',
-      email: 'records.bhavani@srividya.edu.in',
-      accountStatus: 'Active',
-      status: 'Active',
-      shift: '08:30 AM - 04:30 PM (Admin Office)',
-      assignedResponsibilities: [
-        'Student Authoritative Enrolment Register Maintenance',
-        'Transfer Certificate (TC) Dossier Verification',
-        'Parent Portal Contact Verification Processing',
-        'Physical Student Record Archival & Retrieval'
-      ],
-      documents: [
-        { type: 'Aadhaar Card (UIDAI Verified)', status: 'Verified', verifiedBy: 'Administrative Officer Sri M. Srinivas', date: '2023-04-10' },
-        { type: 'PAN Card (Financial & Tax ID)', status: 'Verified', verifiedBy: 'Accounts Section', date: '2023-04-10' },
-        { type: 'B.Sc Degree & Computer Applications Diploma', status: 'Verified', verifiedBy: 'Administrative Office', date: '2023-04-11' },
-        { type: 'Police Background Verification Clearance', status: 'Verified', verifiedBy: 'Local Police Liaison', date: '2023-04-12' },
-        { type: 'Permanent Service Appointment Order', status: 'Verified', verifiedBy: 'School Management Board', date: '2023-04-15' }
-      ],
-      attendance: {
-        presentDays: 25,
-        workingDays: 26,
-        rate: '96.2%',
-        punctuality: '98.0%',
-        biometricId: 'BIO-067',
-        lastPunch: 'Today at 08:26 AM (In-Time)'
-      },
-      leave: {
-        casualBalance: 9,
-        medicalBalance: 12,
-        earnedBalance: 14,
-        takenThisYear: 1
-      }
-    },
-    {
-      id: 'SV-STF-0210',
-      employeeId: 'SV-STF-0210',
-      legacyId: 'NT-110',
-      name: 'Sri D. Ramana',
-      role: 'Assistant Accounts Clerk & Billing',
-      designation: 'Assistant Accounts Clerk & Billing',
-      dept: 'Finance & Accounts',
-      department: 'Finance & Accounts',
-      reportingManager: 'Accounts Head Sri B. Kishore',
-      joiningDate: '2023-01-16',
-      employmentType: 'Probationary',
-      qualification: 'B.Com, Tally ERP 9',
-      exp: '2 Years',
-      subject: 'Billing & Fee Receipts',
-      phone: '97012 34567',
-      email: 'accounts.ramana@srividya.edu.in',
-      accountStatus: 'Invited',
-      status: 'Probation',
-      shift: '08:30 AM - 04:30 PM (Fee Counter)',
-      assignedResponsibilities: [
-        'Daily Term Fee Collection & Digital Receipt Issuance',
-        'Transport & Bus Fee Reconciliations',
-        'Fee Defaulter SMS Notifications Dispatch',
-        'Daily Cash Counter Closure Report Generation'
-      ],
-      documents: [
-        { type: 'Aadhaar Card (UIDAI Verified)', status: 'Verified', verifiedBy: 'Accounts Head Sri B. Kishore', date: '2023-01-16' },
-        { type: 'PAN Card (Financial & Tax ID)', status: 'Verified', verifiedBy: 'Accounts Section', date: '2023-01-16' },
-        { type: 'B.Com Commerce Degree & Tally Certificate', status: 'Verified', verifiedBy: 'Administrative Office', date: '2023-01-18' },
-        { type: 'Police Background Verification Clearance', status: 'Verified', verifiedBy: 'Local Police Liaison', date: '2023-01-20' },
-        { type: 'Probationary Service Appointment Order', status: 'Verified', verifiedBy: 'School Management Board', date: '2023-01-25' }
-      ],
-      attendance: {
-        presentDays: 24,
-        workingDays: 26,
-        rate: '92.3%',
-        punctuality: '96.5%',
-        biometricId: 'BIO-089',
-        lastPunch: 'Today at 08:22 AM (In-Time)'
-      },
-      leave: {
-        casualBalance: 6,
-        medicalBalance: 8,
-        earnedBalance: 6,
-        takenThisYear: 2
-      }
-    },
-    {
-      id: 'SV-STF-0211',
-      employeeId: 'SV-STF-0211',
-      legacyId: 'NT-111',
-      name: 'Sri T. Murali',
-      role: 'Senior Bus Driver & Fleet Assistant',
-      designation: 'Senior Bus Driver & Fleet Assistant',
-      dept: 'Transport Operations',
-      department: 'Transport Operations',
-      reportingManager: 'Vice Principal Sri Navva Anand',
-      joiningDate: '2020-10-05',
-      employmentType: 'Contractual',
-      qualification: 'Secondary School, Commercial Heavy Badge',
-      exp: '12 Years',
-      subject: 'Route 4 Bus Operations',
-      phone: '99088 77665',
-      email: 'fleet.murali@srividya.edu.in',
-      accountStatus: 'Not Enrolled',
-      status: 'Active',
-      shift: '06:30 AM - 05:30 PM (Route 4 Duty)',
-      assignedResponsibilities: [
-        'Bus Route 04 (Ring Road to School) Transit Safety',
-        'Pre-Trip Vehicle Mechanical & Brake Inspections',
-        'Fuel Consumption & Mileage Log Entry',
-        'Student Boarding Discipline Oversight'
-      ],
-      documents: [
-        { type: 'Aadhaar Card (UIDAI Verified)', status: 'Verified', verifiedBy: 'Vice Principal Sri Navva Anand', date: '2023-04-10' },
-        { type: 'PAN Card (Financial & Tax ID)', status: 'Verified', verifiedBy: 'Accounts Section', date: '2023-04-10' },
-        { type: 'Commercial Heavy Passenger License with Badge', status: 'Verified', verifiedBy: 'Administrative Office', date: '2023-04-11' },
-        { type: 'Police Background Verification Clearance', status: 'Verified', verifiedBy: 'Local Police Liaison', date: '2023-04-12' },
-        { type: 'Contractual Service Agreement Order', status: 'Verified', verifiedBy: 'School Management Board', date: '2023-04-15' }
-      ],
-      attendance: {
-        presentDays: 26,
-        workingDays: 26,
-        rate: '100.0%',
-        punctuality: '99.0%',
-        biometricId: 'BIO-018',
-        lastPunch: 'Today at 06:25 AM (In-Time)'
-      },
-      leave: {
-        casualBalance: 8,
-        medicalBalance: 10,
-        earnedBalance: 12,
-        takenThisYear: 1
-      }
-    },
-    {
-      id: 'SV-STF-0212',
-      employeeId: 'SV-STF-0212',
-      legacyId: 'NT-112',
-      name: 'Smt. K. Ratnam',
-      role: 'Assistant Librarian & Cataloger',
-      designation: 'Assistant Librarian & Cataloger',
-      dept: 'Library & Learning Resource',
-      department: 'Library & Learning Resource',
-      reportingManager: 'Vice Principal Sri Navva Anand',
-      joiningDate: '2022-11-20',
-      employmentType: 'Probationary',
-      qualification: 'B.Li.Sc, Library Systems Certified',
-      exp: '3 Years',
-      subject: 'Junior Library Section & Periodicals',
-      phone: '94901 23456',
-      email: 'library.ratnam@srividya.edu.in',
-      accountStatus: 'Invited',
-      status: 'Probation',
-      shift: '08:30 AM - 04:30 PM (Junior Library)',
-      assignedResponsibilities: [
-        'Primary Wing Storybook & Magazine Cataloging',
-        'Student Reading Card Maintenance & Return Audits',
-        'Library Fine Record Keeping',
-        'New Arrivals Showcase & Display Maintenance'
-      ],
-      documents: [
-        { type: 'Aadhaar Card (UIDAI Verified)', status: 'Verified', verifiedBy: 'Vice Principal Sri Navva Anand', date: '2022-11-20' },
-        { type: 'PAN Card (Financial & Tax ID)', status: 'Verified', verifiedBy: 'Accounts Section', date: '2022-11-20' },
-        { type: 'B.Li.Sc Library Science Degree Credentials', status: 'Verified', verifiedBy: 'Administrative Office', date: '2022-11-22' },
-        { type: 'Police Background Verification Clearance', status: 'Verified', verifiedBy: 'Local Police Liaison', date: '2022-11-25' },
-        { type: 'Probationary Service Appointment Order', status: 'Verified', verifiedBy: 'School Management Board', date: '2022-11-28' }
-      ],
-      attendance: {
-        presentDays: 24,
-        workingDays: 26,
-        rate: '92.3%',
-        punctuality: '97.0%',
-        biometricId: 'BIO-093',
-        lastPunch: 'Today at 08:24 AM (In-Time)'
-      },
-      leave: {
-        casualBalance: 6,
-        medicalBalance: 8,
-        earnedBalance: 7,
-        takenThisYear: 2
-      }
     }
   ];
 
@@ -2635,7 +2155,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
 
   function syncFacultyFromStorage() {
     try {
-      const demoFacultyIds = ['SV200001', 'SV200002', 'SV-TEA-001', 'SV-TEA-002', 'SV200005'];
+      const demoFacultyIds = ['SV200001', 'SV200002', 'SV-TEA-001', 'SV-TEA-002', 'SV-TEA-003'];
       const stored = localStorage.getItem('sv_authorized_faculty');
       if (stored) {
         let parsed = JSON.parse(stored);
@@ -2792,7 +2312,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
         updateNotifBadges(0);
         const markBtn = document.getElementById('markAllRead');
         if (markBtn) {
-          markBtn.innerHTML = '<i class="fa-solid fa-check" style="color:#10b981;margin-right:4px;"></i><span style="color:#059669;font-weight:700;">All read</span>';
+          markBtn.innerHTML = '<i class="fa-solid fa-check" style="color:#B48327;margin-right:4px;"></i><span style="color:#8A6116;font-weight:700;">All read</span>';
           markBtn.style.cursor = 'default';
           markBtn.style.pointerEvents = 'none';
           markBtn.style.opacity = '0.9';
@@ -2805,7 +2325,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
 
     const drawNotifs = (notifs) => {
       if (!notifs || notifs.length === 0) {
-        listEl.innerHTML = '<div style="padding:1.25rem;text-align:center;color:#64748b;font-size:0.85rem;">No notifications available.</div>';
+        listEl.innerHTML = '<div style="padding:1.25rem;text-align:center;color:#4A5568;font-size:0.85rem;">No notifications available.</div>';
         updateNotifBadges(0);
         return;
       }
@@ -2816,21 +2336,21 @@ const FEE_CATEGORY_AUDIT_DATA = [
       updateNotifBadges(unreadCount);
 
       const iconMap = {
-        admission: { icon: 'fa-user-plus', bg: '#eff6ff', color: '#1d4ed8' },
-        attendance: { icon: 'fa-clipboard-check', bg: '#ecfdf5', color: '#059669' },
-        warning: { icon: 'fa-triangle-exclamation', bg: '#fef2f2', color: '#dc2626' },
-        fee: { icon: 'fa-receipt', bg: '#ecfdf5', color: '#059669' },
-        info: { icon: 'fa-bell', bg: '#f1f5f9', color: '#475569' }
+        admission: { icon: 'fa-user-plus', bg: '#EAE2D3', color: '#13294B' },
+        attendance: { icon: 'fa-clipboard-check', bg: '#FBF3DB', color: '#8A6116' },
+        warning: { icon: 'fa-triangle-exclamation', bg: '#FBF3DB', color: '#8A6116' },
+        fee: { icon: 'fa-receipt', bg: '#FBF3DB', color: '#8A6116' },
+        info: { icon: 'fa-bell', bg: '#F4EFE6', color: '#4A5568' }
       };
       listEl.innerHTML = notifs.map(n => {
         const ic = iconMap[n.type] || iconMap.info;
-        return '<div class="notif-item ' + (n.unread ? 'unread' : '') + '" onclick="portalApp.markNotificationItemAsRead(this)" style="display:flex;gap:0.75rem;padding:0.75rem;border-bottom:1px solid #f1f5f9;cursor:pointer;">' +
+        return '<div class="notif-item ' + (n.unread ? 'unread' : '') + '" onclick="portalApp.markNotificationItemAsRead(this)" style="display:flex;gap:0.75rem;padding:0.75rem;border-bottom:1px solid #F4EFE6;cursor:pointer;">' +
           (n.unread ? '<div class="notif-dot"></div>' : '') +
           '<div style="width:32px;height:32px;border-radius:8px;background:' + ic.bg + ';color:' + ic.color + ';display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fa-solid ' + ic.icon + '"></i></div>' +
           '<div style="flex:1;min-width:0;">' +
-            '<div style="font-weight:700;font-size:0.82rem;color:#0f172a;">' + escapeHtml(n.title) + '</div>' +
-            '<div style="font-size:0.78rem;color:#475569;margin-top:2px;">' + escapeHtml(n.text) + '</div>' +
-            '<div style="font-size:0.7rem;color:#94a3b8;margin-top:4px;">' + escapeHtml(n.time) + '</div>' +
+            '<div style="font-weight:700;font-size:0.82rem;color:#13294B;">' + escapeHtml(n.title) + '</div>' +
+            '<div style="font-size:0.78rem;color:#4A5568;margin-top:2px;">' + escapeHtml(n.text) + '</div>' +
+            '<div style="font-size:0.7rem;color:#4A5568;margin-top:4px;">' + escapeHtml(n.time) + '</div>' +
           '</div>' +
         '</div>';
       }).join('');
@@ -2868,7 +2388,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
 
     const markBtn = document.getElementById('markAllRead');
     if (markBtn) {
-      markBtn.innerHTML = '<i class="fa-solid fa-check" style="color:#10b981;margin-right:4px;"></i><span style="color:#059669;font-weight:700;">All read</span>';
+      markBtn.innerHTML = '<i class="fa-solid fa-check" style="color:#B48327;margin-right:4px;"></i><span style="color:#8A6116;font-weight:700;">All read</span>';
       markBtn.style.cursor = 'default';
       markBtn.style.pointerEvents = 'none';
       markBtn.style.opacity = '0.9';
@@ -2901,7 +2421,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
       } catch (e) {}
       const markBtn = document.getElementById('markAllRead');
       if (markBtn) {
-        markBtn.innerHTML = '<i class="fa-solid fa-check" style="color:#10b981;margin-right:4px;"></i><span style="color:#059669;font-weight:700;">All read</span>';
+        markBtn.innerHTML = '<i class="fa-solid fa-check" style="color:#B48327;margin-right:4px;"></i><span style="color:#8A6116;font-weight:700;">All read</span>';
         markBtn.style.cursor = 'default';
         markBtn.style.pointerEvents = 'none';
         markBtn.style.opacity = '0.9';
@@ -2922,7 +2442,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
       });
       updateNotifBadges(0);
       if (markBtn) {
-        markBtn.innerHTML = '<i class="fa-solid fa-check" style="color:#10b981;margin-right:4px;"></i><span style="color:#059669;font-weight:700;">All read</span>';
+        markBtn.innerHTML = '<i class="fa-solid fa-check" style="color:#B48327;margin-right:4px;"></i><span style="color:#8A6116;font-weight:700;">All read</span>';
         markBtn.style.cursor = 'default';
         markBtn.style.pointerEvents = 'none';
         markBtn.style.opacity = '0.9';
@@ -3165,7 +2685,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
       const reasonStr = activeSub.reason ? ` {${activeSub.reason}}` : '';
 
       contentEl.innerHTML = `
-        <i class="fa-solid fa-arrows-split-up-and-left" style="font-size: 1.1rem; color: #d97706; margin-right: 0.5rem;"></i>
+        <i class="fa-solid fa-arrows-split-up-and-left" style="font-size: 1.1rem; color: #B48327; margin-right: 0.5rem;"></i>
         <div>
           <strong id="dashSubstAlertTitle">Active Teacher Substitution (${escapeDashHtml(periodLabel)}${escapeDashHtml(timeStr)}):</strong>
           <span id="dashSubstAlertDetails">
@@ -3195,8 +2715,8 @@ const FEE_CATEGORY_AUDIT_DATA = [
     if (list.length === 0) {
       tbody.innerHTML = `
         <tr>
-          <td colspan="6" class="text-center py-4 text-muted" style="text-align: center; padding: 2rem 1rem; color: #64748b;">
-            <i class="fa-solid fa-calendar-check" style="font-size: 1.5rem; margin-bottom: 0.5rem; color: #94a3b8; display: block;"></i>
+          <td colspan="6" class="text-center py-4 text-muted" style="text-align: center; padding: 2rem 1rem; color: #4A5568;">
+            <i class="fa-solid fa-calendar-check" style="font-size: 1.5rem; margin-bottom: 0.5rem; color: #4A5568; display: block;"></i>
             No upcoming examinations scheduled for the current academic session.
           </td>
         </tr>
@@ -3221,17 +2741,17 @@ const FEE_CATEGORY_AUDIT_DATA = [
       const hallStatusUpper = (exam.hallTicketStatus || 'PENDING').toUpperCase();
 
       if (statusUpper === 'ONGOING') {
-        statusBadge = `<span class="badge" style="background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; font-size: 0.75rem; padding: 0.25rem 0.6rem; border-radius: 9999px; display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 600;"><i class="fa-solid fa-play"></i> Ongoing Today</span>`;
+        statusBadge = `<span class="badge" style="background: #FBF3DB; color: #8A6116; border: 1px solid #FBF3DB; font-size: 0.75rem; padding: 0.25rem 0.6rem; border-radius: 9999px; display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 600;"><i class="fa-solid fa-play"></i> Ongoing Today</span>`;
       } else if (statusUpper === 'POSTPONED') {
-        statusBadge = `<span class="badge" style="background: #fffbeb; color: #b45309; border: 1px solid #fde68a; font-size: 0.75rem; padding: 0.25rem 0.6rem; border-radius: 9999px; display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 600;"><i class="fa-solid fa-clock-rotate-left"></i> Postponed</span>`;
+        statusBadge = `<span class="badge" style="background: #FBF3DB; color: #8A6116; border: 1px solid #FBF3DB; font-size: 0.75rem; padding: 0.25rem 0.6rem; border-radius: 9999px; display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 600;"><i class="fa-solid fa-clock-rotate-left"></i> Postponed</span>`;
       } else if (statusUpper === 'CANCELLED') {
-        statusBadge = `<span class="badge" style="background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; font-size: 0.75rem; padding: 0.25rem 0.6rem; border-radius: 9999px; display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 600;"><i class="fa-solid fa-ban"></i> Cancelled</span>`;
+        statusBadge = `<span class="badge" style="background: #FBF3DB; color: #8A6116; border: 1px solid #FBF3DB; font-size: 0.75rem; padding: 0.25rem 0.6rem; border-radius: 9999px; display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 600;"><i class="fa-solid fa-ban"></i> Cancelled</span>`;
       } else if (hallStatusUpper === 'READY' || hallStatusUpper === 'GENERATED') {
-        statusBadge = `<span class="badge" style="background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; font-size: 0.75rem; padding: 0.25rem 0.6rem; border-radius: 9999px; display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 600;"><i class="fa-solid fa-check"></i> Hall Tickets Generated</span>`;
+        statusBadge = `<span class="badge" style="background: #FBF3DB; color: #8A6116; border: 1px solid #FBF3DB; font-size: 0.75rem; padding: 0.25rem 0.6rem; border-radius: 9999px; display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 600;"><i class="fa-solid fa-check"></i> Hall Tickets Generated</span>`;
       } else if (hallStatusUpper === 'FINALIZED') {
-        statusBadge = `<span class="badge" style="background: #fffbeb; color: #b45309; border: 1px solid #fde68a; font-size: 0.75rem; padding: 0.25rem 0.6rem; border-radius: 9999px; display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 600;"><i class="fa-solid fa-clock"></i> Nominations Finalized</span>`;
+        statusBadge = `<span class="badge" style="background: #FBF3DB; color: #8A6116; border: 1px solid #FBF3DB; font-size: 0.75rem; padding: 0.25rem 0.6rem; border-radius: 9999px; display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 600;"><i class="fa-solid fa-clock"></i> Nominations Finalized</span>`;
       } else {
-        statusBadge = `<span class="badge" style="background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe; font-size: 0.75rem; padding: 0.25rem 0.6rem; border-radius: 9999px; display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 600;"><i class="fa-solid fa-calendar-check"></i> Upcoming Schedule</span>`;
+        statusBadge = `<span class="badge" style="background: #EAE2D3; color: #13294B; border: 1px solid #FBF3DB; font-size: 0.75rem; padding: 0.25rem 0.6rem; border-radius: 9999px; display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 600;"><i class="fa-solid fa-calendar-check"></i> Upcoming Schedule</span>`;
       }
 
       const actionLabel = escapeDashHtml(exam.actionLabel || 'View Datesheet');
@@ -3244,20 +2764,20 @@ const FEE_CATEGORY_AUDIT_DATA = [
       rowsHtml += `
         <tr>
           <td>
-            <div style="font-weight: 700; color: #1e293b;">${examName}</div>
-            <div style="font-size: 0.75rem; color: #64748b; margin-top: 2px;">${examSub}</div>
+            <div style="font-weight: 700; color: #1A202C;">${examName}</div>
+            <div style="font-size: 0.75rem; color: #4A5568; margin-top: 2px;">${examSub}</div>
           </td>
           <td>
-            <span class="badge badge-outline-primary" style="font-size: 0.75rem; border: 1px solid #bfdbfe; color: #1d4ed8; background: #f0f7ff; padding: 0.2rem 0.5rem; border-radius: 4px;">
+            <span class="badge badge-outline-primary" style="font-size: 0.75rem; border: 1px solid #FBF3DB; color: #13294B; background: #F4EFE6; padding: 0.2rem 0.5rem; border-radius: 4px;">
               ${classesFormatted}
             </span>
           </td>
           <td>
-            <div style="font-weight: 600; color: #334155;">${datesFormatted}</div>
-            <div style="font-size: 0.75rem; color: #64748b;">${timingsFormatted}</div>
+            <div style="font-weight: 600; color: #4A5568;">${datesFormatted}</div>
+            <div style="font-size: 0.75rem; color: #4A5568;">${timingsFormatted}</div>
           </td>
           <td>
-            <div style="font-size: 0.8rem; color: #334155; max-width: 280px; line-height: 1.35;">${subjectsFormatted}</div>
+            <div style="font-size: 0.8rem; color: #4A5568; max-width: 280px; line-height: 1.35;">${subjectsFormatted}</div>
           </td>
           <td>${statusBadge}</td>
           <td>${actionBtnHtml}</td>
@@ -3386,8 +2906,8 @@ const FEE_CATEGORY_AUDIT_DATA = [
     if (defaulters.length === 0) {
       tbody.innerHTML = `
         <tr>
-          <td colspan="7" class="text-center py-4" style="text-align: center; padding: 2rem 1rem; color: #10b981;">
-            <i class="fa-solid fa-circle-check" style="font-size: 1.5rem; margin-bottom: 0.5rem; color: #10b981; display: block;"></i>
+          <td colspan="7" class="text-center py-4" style="text-align: center; padding: 2rem 1rem; color: #B48327;">
+            <i class="fa-solid fa-circle-check" style="font-size: 1.5rem; margin-bottom: 0.5rem; color: #B48327; display: block;"></i>
             All enrolled students have cleared their academic fees. Zero outstanding liabilities on institutional ledger.
           </td>
         </tr>
@@ -3420,7 +2940,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
             <div>${parentName}</div>
             <div class="dash-entity-sub"><i class="fa-solid fa-phone"></i> ${parentPhone}</div>
           </td>
-          <td><strong style="color: #dc2626;">${pendingFormatted}</strong></td>
+          <td><strong style="color: #8A6116;">${pendingFormatted}</strong></td>
           <td><span class="dash-pill ${pillClass}">${overdueDaysLabel}</span></td>
           <td>
             <span id="prevReminder-${admissionNo}">${prevReminder}</span>
@@ -3472,14 +2992,14 @@ const FEE_CATEGORY_AUDIT_DATA = [
         if (prevEl) {
           prevEl.textContent = reminderText;
           prevEl.style.fontWeight = '600';
-          prevEl.style.color = '#059669';
+          prevEl.style.color = '#8A6116';
         }
 
         if (btnEl) {
           btnEl.innerHTML = '<i class="fa-solid fa-check"></i> Sent';
-          btnEl.style.background = '#ecfdf5';
-          btnEl.style.color = '#059669';
-          btnEl.style.borderColor = '#a7f3d0';
+          btnEl.style.background = '#FBF3DB';
+          btnEl.style.color = '#8A6116';
+          btnEl.style.borderColor = '#FBF3DB';
         }
 
         if (typeof showToast === 'function') {
@@ -3620,7 +3140,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
     if (pillEl) {
       if (isSunday) {
         pillEl.className = 'dash-pill gray';
-        pillEl.style.cssText = 'background:#f1f5f9; color:#475569; border:1px solid #cbd5e1;';
+        pillEl.style.cssText = 'background:#F4EFE6; color:#4A5568; border:1px solid #EAE2D3;';
         pillEl.innerHTML = '<i class="fa-solid fa-calendar-xmark"></i> Sunday Holiday • Campus Closed';
       } else if (isMorningPrep) {
         pillEl.className = 'dash-pill blue';
@@ -3628,7 +3148,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
         pillEl.innerHTML = '<i class="fa-solid fa-bell"></i> Morning Assembly &amp; Roll Call (08:30 – 09:00 AM) • Next: Period 1 at 09:00 AM';
       } else if (isLunchBreak) {
         pillEl.className = 'dash-pill amber';
-        pillEl.style.cssText = 'background:#fef3c7; color:#92400e; border:1px solid #fde68a; font-weight:700;';
+        pillEl.style.cssText = 'background:#FBF3DB; color:#8A6116; border:1px solid #FBF3DB; font-weight:700;';
         pillEl.innerHTML = '<i class="fa-solid fa-utensils"></i> Lunch Break Active (12:00 – 12:45 PM) • Next: Period 5 at 12:45 PM';
       } else if (activePeriod) {
         pillEl.className = 'dash-pill blue';
@@ -3637,11 +3157,11 @@ const FEE_CATEGORY_AUDIT_DATA = [
         pillEl.innerHTML = `<i class="fa-solid fa-circle-play"></i> ${escapeDashHtml(activePeriod.num)} Active (${escapeDashHtml(activePeriod.time)}) • ${escapeDashHtml(activePeriod.subj)}${subNote}`;
       } else if (isRemedial) {
         pillEl.className = 'dash-pill emerald';
-        pillEl.style.cssText = 'background:#d1fae5; color:#065f46; border:1px solid #a7f3d0;';
+        pillEl.style.cssText = 'background:#FBF3DB; color:#8A6116; border:1px solid #FBF3DB;';
         pillEl.innerHTML = '<i class="fa-solid fa-book-reader"></i> Remedial &amp; Special Study Coaching (Class IX &amp; X) • Regular Periods Concluded';
       } else {
         pillEl.className = 'dash-pill gray';
-        pillEl.style.cssText = 'background:#f1f5f9; color:#475569; border:1px solid #cbd5e1;';
+        pillEl.style.cssText = 'background:#F4EFE6; color:#4A5568; border:1px solid #EAE2D3;';
         pillEl.innerHTML = '<i class="fa-solid fa-school-circle-check"></i> Campus Dispersed • Next Academic Session Tomorrow 09:00 AM';
       }
     }
@@ -3665,19 +3185,19 @@ const FEE_CATEGORY_AUDIT_DATA = [
         statusLabel = `${escapeDashHtml(p.num)} • LIVE`;
       } else if (currentMinutes >= p.end) {
         cardClass += ' completed';
-        statusLabel = `${escapeDashHtml(p.num)} <span style="font-size:0.68rem; color:#10b981; font-weight:700; margin-left:3px;"><i class="fa-solid fa-check"></i> Done</span>`;
+        statusLabel = `${escapeDashHtml(p.num)} <span style="font-size:0.68rem; color:#B48327; font-weight:700; margin-left:3px;"><i class="fa-solid fa-check"></i> Done</span>`;
       } else {
         const isNext = (isLunchBreak && p.id === 5) || (!isLunchBreak && periodsToUse.find(op => op.id === p.id - 1 && currentMinutes >= op.end && currentMinutes < p.start));
         if (isNext) {
           cardClass += ' next-period';
-          statusLabel = `${escapeDashHtml(p.num)} <span style="font-size:0.65rem; color:#2563eb; font-weight:700;">(Next)</span>`;
+          statusLabel = `${escapeDashHtml(p.num)} <span style="font-size:0.65rem; color:#13294B; font-weight:700;">(Next)</span>`;
         } else {
           statusLabel = escapeDashHtml(p.num);
         }
       }
 
       const teacherDisplay = p.isSubstituted
-        ? `<span style="color:#d97706; font-weight:600;"><i class="fa-solid fa-user-clock" style="font-size:0.75rem;"></i> ${escapeDashHtml(p.teacher)}</span> <span style="font-size:0.68rem; color:#64748b;">(Sub)</span>`
+        ? `<span style="color:#B48327; font-weight:600;"><i class="fa-solid fa-user-clock" style="font-size:0.75rem;"></i> ${escapeDashHtml(p.teacher)}</span> <span style="font-size:0.68rem; color:#4A5568;">(Sub)</span>`
         : escapeDashHtml(p.teacher);
 
       html += `
@@ -3957,7 +3477,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
       const classNames = (data.academic && Array.isArray(data.academic.classDistribution)) ? data.academic.classDistribution.map(c => c.class).filter(Boolean) : [];
       let classLabel = '';
       if (classNames.length > 0 && classNames.length <= 5) {
-        classLabel = classNames.join(', ') + ' (' + classNames.length + ' Classes)';
+        classLabel = classNames.join(', ') + ' (' + classNames.length + (classNames.length === 1 ? ' Class)' : ' Classes)');
       } else if (classNames.length > 5) {
         classLabel = classNames.slice(0, 3).join(', ') + '... (' + classNames.length + ' Classes)';
       } else {
@@ -4172,9 +3692,14 @@ const FEE_CATEGORY_AUDIT_DATA = [
     const headers = token ? { 'Authorization': 'Bearer ' + token } : {};
 
     try {
-      const sResp = await fetch('/api/v1/students?limit=2000', { headers });
-      if (sResp.ok) {
-        const sJson = await sResp.json();
+      let sJson = null;
+      if (window.ApiClient && window.ApiClient.students && typeof window.ApiClient.students.getStudents === 'function') {
+        sJson = await window.ApiClient.students.getStudents({ limit: 2000 });
+      } else {
+        const sResp = await fetch('/api/v1/students?limit=2000', { headers });
+        if (sResp.ok) sJson = await sResp.json();
+      }
+      if (sJson) {
         const records = (sJson && sJson.data && (sJson.data.students || sJson.data.records)) || (Array.isArray(sJson.data) ? sJson.data : []);
         hasLoadedLiveStudents = true;
         if (Array.isArray(records)) {
@@ -4210,8 +3735,15 @@ const FEE_CATEGORY_AUDIT_DATA = [
           if (typeof window !== 'undefined') {
             window.STUDENT_ROSTER = state.students;
           }
-          syncAcademicClassesLiveCounts();
-          renderAcademicClasses();
+          try {
+            if (typeof syncAcademicClassesLiveCounts === 'function') syncAcademicClassesLiveCounts();
+            if (typeof renderAcademicClasses === 'function') renderAcademicClasses();
+          } catch (clsErr) {
+            console.warn('[Academic Classes Sync Note]:', clsErr);
+          }
+          if (typeof filterStudentProfiles === 'function') filterStudentProfiles();
+          if (typeof updateStudentSummaryKPIs === 'function') updateStudentSummaryKPIs(state.students);
+          if (typeof updateStudentTabBadges === 'function') updateStudentTabBadges();
         }
       }
 
@@ -4262,8 +3794,8 @@ const FEE_CATEGORY_AUDIT_DATA = [
           const liveTeachers = tRecords.map(t => {
             const empId = t.employeeId || 'SV-TEA';
             const isHOD = empId === 'SV-TEA-001';
-            const role = t.designation || (isHOD ? 'Senior Faculty & Mathematics HOD' : (empId === 'SV200005' ? 'Faculty - Physical Science' : 'Faculty - General Science'));
-            const sub = t.specialization || (isHOD ? 'High School Mathematics' : (empId === 'SV200005' ? 'Physics & Chemistry' : 'General Science & Biology'));
+            const role = t.designation || (isHOD ? 'Senior Faculty & Mathematics HOD' : (empId === 'SV-TEA-003' ? 'Faculty - Physical Science' : 'Faculty - General Science'));
+            const sub = t.specialization || (isHOD ? 'High School Mathematics' : (empId === 'SV-TEA-003' ? 'Physics & Chemistry' : 'General Science & Biology'));
             const periods = isHOD ? 25 : (empId === 'SV-TEA-002' ? 24 : 24);
             const classes = (t.assignedClasses && t.assignedClasses.length > 0)
               ? t.assignedClasses.map(c => typeof c === 'object' ? (c.className ? c.className + (c.section ? '-' + c.section : '') : (c.subject || 'Class X-A')) : c)
@@ -4398,7 +3930,9 @@ const FEE_CATEGORY_AUDIT_DATA = [
     } catch (loadErr) {
       console.warn('[Management Live Ingestion Note]:', loadErr);
     } finally {
+      hasLoadedLiveStudents = true;
       isManagementDataLoading = false;
+      if (typeof filterStudentProfiles === 'function') filterStudentProfiles();
     }
   }
 
@@ -5220,9 +4754,12 @@ const FEE_CATEGORY_AUDIT_DATA = [
       if ((!state.students || state.students.length === 0) && typeof window !== 'undefined' && Array.isArray(window.STUDENT_ROSTER) && window.STUDENT_ROSTER.length > 0) {
         state.students = window.STUDENT_ROSTER;
       }
+      if ((!state.students || state.students.length === 0) && typeof loadLiveManagementData === 'function' && !isManagementDataLoading) {
+        loadLiveManagementData();
+      }
       if (subKey === 'all') {
         renderStudentsTable(state.students);
-      } else if (subKey === 'profiles') {
+      } else if (!subKey || subKey === 'profiles') {
         filterStudentProfiles();
       } else if (subKey === 'documents') {
         renderStudentDocuments();
@@ -6142,10 +5679,17 @@ const FEE_CATEGORY_AUDIT_DATA = [
     if (!grid) return;
 
     if ((!state.students || state.students.length === 0) && (!list || list.length === 0)) {
-      grid.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; padding: 3rem; background: var(--color-bg-surface); border-radius: 12px; border: 1px solid var(--color-border); color: var(--color-text-muted);">
-        <i class="fa-solid fa-spinner fa-spin" style="font-size: 2rem; margin-bottom: 0.75rem; display:block; color: var(--color-primary);"></i>
-        Loading authoritative student dossiers...
-      </div>`;
+      if (isManagementDataLoading || !hasLoadedLiveStudents) {
+        grid.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; padding: 3rem; background: var(--color-bg-surface); border-radius: 12px; border: 1px solid var(--color-border); color: var(--color-text-muted);">
+          <i class="fa-solid fa-spinner fa-spin" style="font-size: 2rem; margin-bottom: 0.75rem; display:block; color: var(--color-primary);"></i>
+          Loading authoritative student dossiers...
+        </div>`;
+      } else {
+        grid.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; padding: 3rem; background: var(--color-bg-surface); border-radius: 12px; border: 1px solid var(--color-border); color: var(--color-text-muted);">
+          <i class="fa-solid fa-user-graduate" style="font-size: 2rem; margin-bottom: 0.75rem; display:block; color: var(--color-primary);"></i>
+          No enrolled student dossiers found.
+        </div>`;
+      }
       return;
     }
 
@@ -6221,14 +5765,25 @@ const FEE_CATEGORY_AUDIT_DATA = [
     if (!tbody) return;
 
     if ((!state.students || state.students.length === 0) && (!list || list.length === 0)) {
-      tbody.innerHTML = `
-        <tr>
-          <td colspan="9" class="text-center py-4 text-muted">
-            <i class="fa-solid fa-spinner fa-spin fa-2x mb-2 d-block text-primary"></i>
-            Loading authoritative student records...
-          </td>
-        </tr>
-      `;
+      if (isManagementDataLoading || !hasLoadedLiveStudents) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="9" class="text-center py-4 text-muted">
+              <i class="fa-solid fa-spinner fa-spin fa-2x mb-2 d-block text-primary"></i>
+              Loading authoritative student records...
+            </td>
+          </tr>
+        `;
+      } else {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="9" class="text-center py-4 text-muted">
+              <i class="fa-solid fa-user-graduate fa-2x mb-2 d-block text-primary"></i>
+              No enrolled student records found.
+            </td>
+          </tr>
+        `;
+      }
       renderPaginationControls('studentProfilesPagination', 1, 1, () => {});
       return;
     }
@@ -6265,7 +5820,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
       if (s.status === 'Pending') {
         statusBadge = `<span class="roster-status-badge status-partial"><span class="roster-status-dot"></span>Pending</span>`;
       } else if (s.status === 'Transferred') {
-        statusBadge = `<span class="roster-status-badge" style="background:#e0e7ff; color:#4338ca; border:1px solid #c7d2fe;"><span class="roster-status-dot" style="background:#6366f1;"></span>Transferred</span>`;
+        statusBadge = `<span class="roster-status-badge" style="background:#FBF3DB; color:#0C1B33; border:1px solid #FBF3DB;"><span class="roster-status-dot" style="background:#13294B;"></span>Transferred</span>`;
       } else if (s.status === 'Withdrawn') {
         statusBadge = `<span class="roster-status-badge status-pending"><span class="roster-status-dot"></span>Withdrawn</span>`;
       }
@@ -6277,7 +5832,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
           <!-- 1. Adm No & Student ID -->
           <td>
             <div class="roster-adm-code">${s.admNo}</div>
-            <div style="font-family:monospace; font-size:0.7rem; color:#64748b; font-weight:600; margin-top:2px; white-space:nowrap;">
+            <div style="font-family:monospace; font-size:0.7rem; color:#4A5568; font-weight:600; margin-top:2px; white-space:nowrap;">
               ${s.studentId}
             </div>
           </td>
@@ -6285,18 +5840,18 @@ const FEE_CATEGORY_AUDIT_DATA = [
           <!-- 2. Student Profile & Demographics -->
           <td>
             <div style="display:flex; align-items:center; gap:9px;">
-              <div class="cell-avatar" style="width:34px; height:34px; min-width:34px; font-size:0.82rem; border-radius:50%; background:linear-gradient(135deg, #1e40af 0%, #3b82f6 100%); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; box-shadow:0 2px 4px rgba(30,64,175,0.18);">
+              <div class="cell-avatar" style="width:34px; height:34px; min-width:34px; font-size:0.82rem; border-radius:50%; background:linear-gradient(135deg, #0C1B33 0%, #13294B 100%); color:#FFFFFF; display:flex; align-items:center; justify-content:center; font-weight:700; box-shadow:0 2px 4px rgba(19, 41, 75, 0.18);">
                 ${initial}
               </div>
               <div class="roster-name-cell" style="gap:2px;">
-                <div class="roster-student-name" style="font-weight:700; color:#0f172a; font-size:0.88rem; line-height:1.2;">
+                <div class="roster-student-name" style="font-weight:700; color:#13294B; font-size:0.88rem; line-height:1.2;">
                   ${s.name}
                 </div>
                 <div class="roster-student-chips" style="display:flex; gap:4px; align-items:center; margin-top:2px; flex-wrap:wrap;">
-                  <span class="roster-stat-chip" style="background:#f1f5f9; color:#475569; border:1px solid #e2e8f0; font-size:0.68rem; padding:1px 5px;">
+                  <span class="roster-stat-chip" style="background:#F4EFE6; color:#4A5568; border:1px solid #EAE2D3; font-size:0.68rem; padding:1px 5px;">
                     <i class="fa-solid fa-venus-mars text-primary"></i> ${(s.gender || 'male').toUpperCase()}
                   </span>
-                  <span class="roster-stat-chip" style="background:#fef2f2; color:#b91c1c; border:1px solid #fecaca; font-size:0.68rem; padding:1px 5px;">
+                  <span class="roster-stat-chip" style="background:#FBF3DB; color:#8A6116; border:1px solid #FBF3DB; font-size:0.68rem; padding:1px 5px;">
                     <i class="fa-solid fa-droplet text-danger"></i> ${s.bloodGroup || 'O+'}
                   </span>
                   <span class="roster-stat-chip gpa" style="font-size:0.68rem; padding:1px 5px;">
@@ -6322,11 +5877,11 @@ const FEE_CATEGORY_AUDIT_DATA = [
           <!-- 5. Parent / Guardian -->
           <td>
             <div class="roster-guardian-cell" style="gap:2px;">
-              <div class="roster-parent-name" style="font-weight:600; color:#1e293b; font-size:0.83rem;">
+              <div class="roster-parent-name" style="font-weight:600; color:#1A202C; font-size:0.83rem;">
                 <i class="fa-solid fa-user-tie text-secondary mr-1"></i>${s.parent}
               </div>
               <div style="font-size:0.7rem; color:var(--color-text-muted); font-weight:600;">
-                <span class="badge" style="background:#f1f5f9; color:#475569; font-size:0.66rem; padding:2px 6px; border:1px solid #e2e8f0;">
+                <span class="badge" style="background:#F4EFE6; color:#4A5568; font-size:0.66rem; padding:2px 6px; border:1px solid #EAE2D3;">
                   ${s.guardianRel || 'Father'}
                 </span>
               </div>
@@ -6349,7 +5904,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
 
           <!-- 7. Enrolled Date -->
           <td class="text-center">
-            <div style="font-size:0.78rem; font-weight:600; color:#334155; white-space:nowrap;">
+            <div style="font-size:0.78rem; font-weight:600; color:#4A5568; white-space:nowrap;">
               ${s.admissionDate || '12-Jun-2023'}
             </div>
             <div class="text-xs text-muted" style="font-size:0.66rem;">
@@ -6386,7 +5941,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
                       <i class="fa-solid fa-print text-secondary mr-2"></i> Print Official Dossier
                     </a>
                   </li>
-                  <li><hr class="dropdown-divider my-1" style="border-top:1px solid #e2e8f0; margin:4px 0;"></li>
+                  <li><hr class="dropdown-divider my-1" style="border-top:1px solid #EAE2D3; margin:4px 0;"></li>
                   <li>
                     <a class="dropdown-item text-warning" href="javascript:void(0)" onclick="portalApp.openStudentTransferModal('${s.admNo}')">
                       <i class="fa-solid fa-arrow-right-from-bracket text-warning mr-2"></i> Formal Transfer (TC)
@@ -6839,10 +6394,10 @@ const FEE_CATEGORY_AUDIT_DATA = [
             <p class="dossier-header-strip-desc">Consolidated institutional record of academic standing, attendance compliance, and clearance status</p>
           </div>
           <div class="dossier-header-strip-badges">
-            <span class="badge" style="background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; font-size: 0.76rem; font-weight: 600; padding: 5px 10px; border-radius: 6px;">
+            <span class="badge" style="background: #EAE2D3; color: #0C1B33; border: 1px solid #FBF3DB; font-size: 0.76rem; font-weight: 600; padding: 5px 10px; border-radius: 6px;">
               <i class="fa-solid fa-certificate me-1"></i>AP Board Recognized
             </span>
-            <span class="badge" style="background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; font-size: 0.76rem; font-weight: 600; padding: 5px 10px; border-radius: 6px;">
+            <span class="badge" style="background: #FBF3DB; color: #8A6116; border: 1px solid #FBF3DB; font-size: 0.76rem; font-weight: 600; padding: 5px 10px; border-radius: 6px;">
               <i class="fa-solid fa-shield-check me-1"></i>Enrolment Validated
             </span>
           </div>
@@ -6892,7 +6447,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
             <div class="dossier-meta-grid">
               <div class="dossier-meta-item">
                 <span class="dossier-meta-label">Gender</span>
-                <span class="dossier-meta-value"><span class="badge" style="background:#eff6ff; color:#1e40af; font-weight:700; padding:3px 8px; border-radius:4px;">${(s.gender || 'Male').toUpperCase()}</span></span>
+                <span class="dossier-meta-value"><span class="badge" style="background:#EAE2D3; color:#0C1B33; font-weight:700; padding:3px 8px; border-radius:4px;">${(s.gender || 'Male').toUpperCase()}</span></span>
               </div>
               <div class="dossier-meta-item">
                 <span class="dossier-meta-label">Blood Group</span>
@@ -6965,10 +6520,10 @@ const FEE_CATEGORY_AUDIT_DATA = [
             <p class="dossier-header-strip-desc">Authoritative civil identity, verified birth particulars, and demographic master record</p>
           </div>
           <div class="dossier-header-strip-badges">
-            <span class="badge" style="background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; font-size: 0.76rem; font-weight: 600; padding: 5px 10px; border-radius: 6px;">
+            <span class="badge" style="background: #EAE2D3; color: #0C1B33; border: 1px solid #FBF3DB; font-size: 0.76rem; font-weight: 600; padding: 5px 10px; border-radius: 6px;">
               <i class="fa-solid fa-certificate me-1"></i>Birth Certificate Verified
             </span>
-            <span class="badge" style="background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; font-size: 0.76rem; font-weight: 600; padding: 5px 10px; border-radius: 6px;">
+            <span class="badge" style="background: #FBF3DB; color: #8A6116; border: 1px solid #FBF3DB; font-size: 0.76rem; font-weight: 600; padding: 5px 10px; border-radius: 6px;">
               <i class="fa-solid fa-fingerprint me-1"></i>Aadhaar Matched
             </span>
             <button type="button" class="btn btn-sm btn-outline-primary" style="font-size: 0.76rem; font-weight: 600; padding: 4px 10px; border-radius: 6px;" onclick="portalApp.openEditStudentModal(portalApp.getActiveDossierStudent()?.admNo)">
@@ -6988,8 +6543,8 @@ const FEE_CATEGORY_AUDIT_DATA = [
               <div class="dossier-meta-item full-width">
                 <span class="dossier-meta-label">Full Legal Name</span>
                 <span class="dossier-meta-value" style="font-size: 0.95rem;">
-                  <strong style="color: #0f172a;">${s.name}</strong>
-                  <span class="badge" style="background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; font-size: 0.7rem; font-weight: 600; padding: 2px 7px; border-radius: 4px;">
+                  <strong style="color: #13294B;">${s.name}</strong>
+                  <span class="badge" style="background: #EAE2D3; color: #0C1B33; border: 1px solid #FBF3DB; font-size: 0.7rem; font-weight: 600; padding: 2px 7px; border-radius: 4px;">
                     <i class="fa-solid fa-check me-1 text-primary"></i>Official Birth Cert
                   </span>
                 </span>
@@ -6997,12 +6552,12 @@ const FEE_CATEGORY_AUDIT_DATA = [
               <div class="dossier-meta-item">
                 <span class="dossier-meta-label">Permanent Student ID</span>
                 <span class="dossier-meta-value">
-                  <code style="background: #f1f5f9; padding: 3px 8px; border-radius: 5px; font-weight: 700; color: #1e40af; font-size: 0.82rem;">${s.studentId}</code>
+                  <code style="background: #F4EFE6; padding: 3px 8px; border-radius: 5px; font-weight: 700; color: #0C1B33; font-size: 0.82rem;">${s.studentId}</code>
                 </span>
               </div>
               <div class="dossier-meta-item">
                 <span class="dossier-meta-label">Official Admission Number</span>
-                <span class="dossier-meta-value font-monospace" style="font-weight: 700; color: #0f172a;">${s.admNo}</span>
+                <span class="dossier-meta-value font-monospace" style="font-weight: 700; color: #13294B;">${s.admNo}</span>
               </div>
               <div class="dossier-meta-item">
                 <span class="dossier-meta-label">U-DISE+ / AP Child Info ID</span>
@@ -7011,7 +6566,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
               <div class="dossier-meta-item">
                 <span class="dossier-meta-label">Class &amp; Roll Number</span>
                 <span class="dossier-meta-value">
-                  <span class="badge" style="background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; font-weight: 700; padding: 3px 8px; border-radius: 4px;">Class ${s.class}-${s.section || 'A'}</span>
+                  <span class="badge" style="background: #EAE2D3; color: #0C1B33; border: 1px solid #FBF3DB; font-weight: 700; padding: 3px 8px; border-radius: 4px;">Class ${s.class}-${s.section || 'A'}</span>
                   <span class="text-muted" style="font-size: 0.78rem;">Roll #${s.rollNo || '801'}</span>
                 </span>
               </div>
@@ -7035,8 +6590,8 @@ const FEE_CATEGORY_AUDIT_DATA = [
               <div class="dossier-meta-item">
                 <span class="dossier-meta-label">Gender &amp; Nationality</span>
                 <span class="dossier-meta-value">
-                  <span class="badge" style="background: #eff6ff; color: #1e40af; font-weight: 700; padding: 3px 8px; border-radius: 4px;">${(s.gender || 'Male').toUpperCase()}</span>
-                  <span class="badge" style="background: #f8fafc; color: #475569; border: 1px solid #e2e8f0; font-weight: 600; padding: 3px 7px; border-radius: 4px;">${s.nationality || 'Indian'}</span>
+                  <span class="badge" style="background: #EAE2D3; color: #0C1B33; font-weight: 700; padding: 3px 8px; border-radius: 4px;">${(s.gender || 'Male').toUpperCase()}</span>
+                  <span class="badge" style="background: #F4EFE6; color: #4A5568; border: 1px solid #EAE2D3; font-weight: 600; padding: 3px 7px; border-radius: 4px;">${s.nationality || 'Indian'}</span>
                 </span>
               </div>
               <div class="dossier-meta-item">
@@ -7049,7 +6604,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
               </div>
               <div class="dossier-meta-item">
                 <span class="dossier-meta-label">Admission Category</span>
-                <span class="dossier-meta-value"><span class="badge" style="background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; font-weight: 600; padding: 3px 8px; border-radius: 4px;">${s.admissionCategory || 'General Merit'}</span></span>
+                <span class="dossier-meta-value"><span class="badge" style="background: #FBF3DB; color: #8A6116; border: 1px solid #FBF3DB; font-weight: 600; padding: 3px 8px; border-radius: 4px;">${s.admissionCategory || 'General Merit'}</span></span>
               </div>
               <div class="dossier-meta-item">
                 <span class="dossier-meta-label">State Domicile</span>
@@ -7077,18 +6632,18 @@ const FEE_CATEGORY_AUDIT_DATA = [
               <div class="dossier-meta-item">
                 <span class="dossier-meta-label">Physical Fitness</span>
                 <span class="dossier-meta-value">
-                  <span class="badge" style="background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; font-size: 0.76rem; font-weight: 700; padding: 4px 8px; border-radius: 6px;">
+                  <span class="badge" style="background: #FBF3DB; color: #8A6116; border: 1px solid #FBF3DB; font-size: 0.76rem; font-weight: 700; padding: 4px 8px; border-radius: 6px;">
                     <i class="fa-solid fa-circle-check text-success me-1"></i>Medically Fit
                   </span>
                 </span>
               </div>
               <div class="dossier-meta-item">
                 <span class="dossier-meta-label">Sensory Screening</span>
-                <span class="dossier-meta-value" style="font-size: 0.82rem; color: #334155;">6/6 Vision • Normal Hearing</span>
+                <span class="dossier-meta-value" style="font-size: 0.82rem; color: #4A5568;">6/6 Vision • Normal Hearing</span>
               </div>
               <div class="dossier-meta-item">
                 <span class="dossier-meta-label">Known Allergies</span>
-                <span class="dossier-meta-value"><span class="badge" style="background: #f1f5f9; color: #475569; padding: 3px 8px; border-radius: 4px;">Nil Declared Allergies</span></span>
+                <span class="dossier-meta-value"><span class="badge" style="background: #F4EFE6; color: #4A5568; padding: 3px 8px; border-radius: 4px;">Nil Declared Allergies</span></span>
               </div>
             </div>
           </div>
@@ -7102,7 +6657,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
             <div class="dossier-meta-grid">
               <div class="dossier-meta-item full-width">
                 <span class="dossier-meta-label">Permanent Residential Address</span>
-                <span class="dossier-meta-value" style="color: #0f172a;">
+                <span class="dossier-meta-value" style="color: #13294B;">
                   <i class="fa-solid fa-location-dot text-danger me-1"></i>${s.address || 'Lawsons Bay Colony, Visakhapatnam'}
                 </span>
               </div>
@@ -7116,7 +6671,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
               </div>
               <div class="dossier-meta-item full-width">
                 <span class="dossier-meta-label">Support &amp; Accessibility (Restricted)</span>
-                <div class="p-2 border rounded mt-1" style="background: #f8fafc; font-size: 0.78rem; line-height: 1.45; color: #475569;">
+                <div class="p-2 border rounded mt-1" style="background: #F4EFE6; font-size: 0.78rem; line-height: 1.45; color: #4A5568;">
                   <i class="fa-solid fa-universal-access text-primary me-1"></i>
                   <strong>Support Profile:</strong> ${s.supportInfo || 'Standard educational and physical development support profile. No restricted clinical intervention required.'}
                 </div>
@@ -7137,10 +6692,10 @@ const FEE_CATEGORY_AUDIT_DATA = [
             <p class="dossier-header-strip-desc">Verified primary guardians, emergency points of contact, and school interaction authority</p>
           </div>
           <div class="dossier-header-strip-badges">
-            <span class="badge" style="background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; font-size: 0.76rem; font-weight: 600; padding: 5px 10px; border-radius: 6px;">
+            <span class="badge" style="background: #FBF3DB; color: #8A6116; border: 1px solid #FBF3DB; font-size: 0.76rem; font-weight: 600; padding: 5px 10px; border-radius: 6px;">
               <i class="fa-solid fa-circle-check me-1"></i>Aadhaar KYC Verified
             </span>
-            <span class="badge" style="background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; font-size: 0.76rem; font-weight: 600; padding: 5px 10px; border-radius: 6px;">
+            <span class="badge" style="background: #EAE2D3; color: #0C1B33; border: 1px solid #FBF3DB; font-size: 0.76rem; font-weight: 600; padding: 5px 10px; border-radius: 6px;">
               <i class="fa-solid fa-user-check me-1"></i>PTM Designee Active
             </span>
           </div>
@@ -7238,10 +6793,10 @@ const FEE_CATEGORY_AUDIT_DATA = [
             <p class="dossier-header-strip-desc">Initial admission records, entry class credentials, and statutory verification status</p>
           </div>
           <div class="dossier-header-strip-badges">
-            <span class="badge" style="background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; font-size: 0.76rem; font-weight: 600; padding: 5px 10px; border-radius: 6px;">
+            <span class="badge" style="background: #EAE2D3; color: #0C1B33; border: 1px solid #FBF3DB; font-size: 0.76rem; font-weight: 600; padding: 5px 10px; border-radius: 6px;">
               <i class="fa-solid fa-shield-halved me-1"></i>Permanent Serial Record
             </span>
-            <span class="badge" style="background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; font-size: 0.76rem; font-weight: 600; padding: 5px 10px; border-radius: 6px;">
+            <span class="badge" style="background: #FBF3DB; color: #8A6116; border: 1px solid #FBF3DB; font-size: 0.76rem; font-weight: 600; padding: 5px 10px; border-radius: 6px;">
               <i class="fa-solid fa-check-double me-1"></i>U-DISE+ Synchronized
             </span>
           </div>
@@ -7256,11 +6811,11 @@ const FEE_CATEGORY_AUDIT_DATA = [
             <div class="dossier-meta-grid">
               <div class="dossier-meta-item">
                 <span class="dossier-meta-label">Original Application ID</span>
-                <span class="dossier-meta-value"><code style="background:#f1f5f9; padding:2px 6px; border-radius:4px; font-size:0.8rem; color:#1e40af;">APP-2023-0142</code></span>
+                <span class="dossier-meta-value"><code style="background:#F4EFE6; padding:2px 6px; border-radius:4px; font-size:0.8rem; color:#0C1B33;">APP-2023-0142</code></span>
               </div>
               <div class="dossier-meta-item">
                 <span class="dossier-meta-label">Official Admission No</span>
-                <span class="dossier-meta-value font-monospace" style="font-weight:700; color:#0f172a;">${s.admNo}</span>
+                <span class="dossier-meta-value font-monospace" style="font-weight:700; color:#13294B;">${s.admNo}</span>
               </div>
               <div class="dossier-meta-item">
                 <span class="dossier-meta-label">Formal Admission Date</span>
@@ -7268,11 +6823,11 @@ const FEE_CATEGORY_AUDIT_DATA = [
               </div>
               <div class="dossier-meta-item">
                 <span class="dossier-meta-label">Class at Initial Entry</span>
-                <span class="dossier-meta-value"><span class="badge" style="background:#eff6ff; color:#1e40af; border:1px solid #bfdbfe; font-weight:700; padding:3px 8px; border-radius:4px;">Class ${s.class === 'X' ? 'VII' : (s.class === 'IX' ? 'VI' : 'PP')}</span></span>
+                <span class="dossier-meta-value"><span class="badge" style="background:#EAE2D3; color:#0C1B33; border:1px solid #FBF3DB; font-weight:700; padding:3px 8px; border-radius:4px;">Class ${s.class === 'X' ? 'VII' : (s.class === 'IX' ? 'VI' : 'PP')}</span></span>
               </div>
               <div class="dossier-meta-item">
                 <span class="dossier-meta-label">Admission Category</span>
-                <span class="dossier-meta-value"><span class="badge" style="background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0; font-weight:600; padding:3px 8px; border-radius:4px;">${s.admissionCategory || 'General Merit'}</span></span>
+                <span class="dossier-meta-value"><span class="badge" style="background:#FBF3DB; color:#8A6116; border:1px solid #FBF3DB; font-weight:600; padding:3px 8px; border-radius:4px;">${s.admissionCategory || 'General Merit'}</span></span>
               </div>
               <div class="dossier-meta-item">
                 <span class="dossier-meta-label">Fee Structure</span>
@@ -7297,11 +6852,11 @@ const FEE_CATEGORY_AUDIT_DATA = [
               </div>
               <div class="dossier-meta-item">
                 <span class="dossier-meta-label">Prior Transfer Certificate</span>
-                <span class="dossier-meta-value"><code style="background:#f1f5f9; padding:2px 6px; border-radius:4px; font-size:0.78rem;">${s.previousEducation?.tcNo || 'TC-2023-089'}</code></span>
+                <span class="dossier-meta-value"><code style="background:#F4EFE6; padding:2px 6px; border-radius:4px; font-size:0.78rem;">${s.previousEducation?.tcNo || 'TC-2023-089'}</code></span>
               </div>
               <div class="dossier-meta-item full-width">
                 <span class="dossier-meta-label">Board Clearance Status</span>
-                <span class="dossier-meta-value"><span class="badge" style="background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0; font-size:0.78rem; font-weight:700; padding:4px 8px; border-radius:6px;"><i class="fa-solid fa-circle-check text-success me-1"></i>AP State Child Info Registered &bull; Verified</span></span>
+                <span class="dossier-meta-value"><span class="badge" style="background:#FBF3DB; color:#8A6116; border:1px solid #FBF3DB; font-size:0.78rem; font-weight:700; padding:4px 8px; border-radius:6px;"><i class="fa-solid fa-circle-check text-success me-1"></i>AP State Child Info Registered &bull; Verified</span></span>
               </div>
             </div>
           </div>
@@ -7319,17 +6874,17 @@ const FEE_CATEGORY_AUDIT_DATA = [
             <p class="dossier-header-strip-desc">Authoritative audit trail of annual class placements, designated mentor faculty, and Board promotion decisions</p>
           </div>
           <div class="dossier-header-strip-badges">
-            <span class="badge" style="background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; font-size: 0.76rem; font-weight: 600; padding: 5px 10px; border-radius: 6px;">
+            <span class="badge" style="background: #EAE2D3; color: #0C1B33; border: 1px solid #FBF3DB; font-size: 0.76rem; font-weight: 600; padding: 5px 10px; border-radius: 6px;">
               <i class="fa-solid fa-graduation-cap me-1"></i>AP Board Recognized
             </span>
-            <span class="badge" style="background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; font-size: 0.76rem; font-weight: 600; padding: 5px 10px; border-radius: 6px;">
+            <span class="badge" style="background: #FBF3DB; color: #8A6116; border: 1px solid #FBF3DB; font-size: 0.76rem; font-weight: 600; padding: 5px 10px; border-radius: 6px;">
               <i class="fa-solid fa-shield-check me-1"></i>100% Retained History
             </span>
           </div>
         </div>
 
         <!-- Enrolment Table Card -->
-        <div class="table-responsive" style="border: 1px solid #e2e8f0; border-radius: 10px; overflow-x: auto; overflow-y: hidden; background: #ffffff; box-shadow: 0 1px 3px rgba(15,23,42,0.04);">
+        <div class="table-responsive" style="border: 1px solid #EAE2D3; border-radius: 10px; overflow-x: auto; overflow-y: hidden; background: #FFFFFF; box-shadow: 0 1px 3px rgba(12, 27, 51, 0.04);">
           <table class="dossier-data-table table mb-0" style="width: 100%; min-width: 650px; margin-bottom: 0 !important; border: none !important;">
             <thead>
               <tr>
@@ -7357,35 +6912,35 @@ const FEE_CATEGORY_AUDIT_DATA = [
                       </div>
                     </td>
                     <td>
-                      <span class="badge" style="background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; font-size: 0.8rem; font-weight: 700; padding: 5px 10px; border-radius: 6px; display: inline-flex; align-items: center; gap: 5px;">
+                      <span class="badge" style="background: #EAE2D3; color: #0C1B33; border: 1px solid #FBF3DB; font-size: 0.8rem; font-weight: 700; padding: 5px 10px; border-radius: 6px; display: inline-flex; align-items: center; gap: 5px;">
                         <i class="fa-solid fa-chalkboard-user"></i> Class ${h.class}-${h.sec}
                       </span>
                     </td>
                     <td>
-                      <div style="font-weight: 600; color: #0f172a; font-size: 0.84rem;">${h.teacher}</div>
+                      <div style="font-weight: 600; color: #13294B; font-size: 0.84rem;">${h.teacher}</div>
                       <div class="text-muted" style="font-size: 0.72rem;">Designated Class Mentor</div>
                     </td>
                     <td>
-                      <span class="badge" style="background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; font-size: 0.8rem; font-weight: 700; padding: 5px 9px; border-radius: 6px; display: inline-flex; align-items: center; gap: 4px;">
+                      <span class="badge" style="background: #FBF3DB; color: #8A6116; border: 1px solid #FBF3DB; font-size: 0.8rem; font-weight: 700; padding: 5px 9px; border-radius: 6px; display: inline-flex; align-items: center; gap: 4px;">
                         <i class="fa-solid fa-user-check text-success"></i> ${attVal}
                       </span>
                     </td>
                     <td>
                       ${isCurrent
-                        ? `<span class="badge" style="background: #eff6ff; color: #1e40af; border: 1px solid #93c5fd; font-size: 0.78rem; font-weight: 700; padding: 5px 9px; border-radius: 6px; display: inline-flex; align-items: center; gap: 5px;">
-                            <span class="status-dot status-dot-active" style="width:6px; height:6px; border-radius:50%; background:#2563eb; display:inline-block;"></span> ${h.result || 'Current Active'}
+                        ? `<span class="badge" style="background: #EAE2D3; color: #0C1B33; border: 1px solid #FBF3DB; font-size: 0.78rem; font-weight: 700; padding: 5px 9px; border-radius: 6px; display: inline-flex; align-items: center; gap: 5px;">
+                            <span class="status-dot status-dot-active" style="width:6px; height:6px; border-radius:50%; background:#13294B; display:inline-block;"></span> ${h.result || 'Current Active'}
                           </span>`
                         : isPromoted
-                        ? `<span class="badge" style="background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; font-size: 0.78rem; font-weight: 700; padding: 5px 9px; border-radius: 6px; display: inline-flex; align-items: center; gap: 5px;">
+                        ? `<span class="badge" style="background: #FBF3DB; color: #8A6116; border: 1px solid #FBF3DB; font-size: 0.78rem; font-weight: 700; padding: 5px 9px; border-radius: 6px; display: inline-flex; align-items: center; gap: 5px;">
                             <i class="fa-solid fa-circle-check text-success"></i> ${h.result}
                           </span>`
-                        : `<span class="badge" style="background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; font-size: 0.78rem; font-weight: 600; padding: 5px 9px; border-radius: 6px;">
+                        : `<span class="badge" style="background: #F4EFE6; color: #4A5568; border: 1px solid #EAE2D3; font-size: 0.78rem; font-weight: 600; padding: 5px 9px; border-radius: 6px;">
                             ${h.result}
                           </span>`
                       }
                     </td>
                     <td style="text-align: center;">
-                      <span class="badge" style="background: #f0fdf4; color: #15803d; border: 1px solid #86efac; font-size: 0.76rem; font-weight: 700; padding: 4px 8px; border-radius: 6px; display: inline-flex; align-items: center; gap: 4px;">
+                      <span class="badge" style="background: #FBF3DB; color: #8A6116; border: 1px solid #FBF3DB; font-size: 0.76rem; font-weight: 700; padding: 4px 8px; border-radius: 6px; display: inline-flex; align-items: center; gap: 4px;">
                         <i class="fa-solid fa-shield-halved"></i> Cleared
                       </span>
                     </td>
@@ -7408,7 +6963,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
             <p class="dossier-header-strip-desc">Verified physical documents, civil identity proofs, and board eligibility certificates</p>
           </div>
           <div class="dossier-header-strip-badges">
-            <span class="badge" style="background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; font-size: 0.76rem; font-weight: 600; padding: 5px 10px; border-radius: 6px;">
+            <span class="badge" style="background: #FBF3DB; color: #8A6116; border: 1px solid #FBF3DB; font-size: 0.76rem; font-weight: 600; padding: 5px 10px; border-radius: 6px;">
               <i class="fa-solid fa-check-double me-1"></i>All Mandatory Dockets Verified
             </span>
             <button type="button" class="btn btn-sm btn-outline-primary" style="font-size: 0.76rem; font-weight: 600; padding: 4px 10px; border-radius: 6px;" onclick="portalApp.openModal('uploadDocumentModal')">
@@ -7416,7 +6971,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
             </button>
           </div>
         </div>
-        <div class="table-responsive" style="border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; background: #ffffff; box-shadow: 0 1px 3px rgba(15,23,42,0.04);">
+        <div class="table-responsive" style="border: 1px solid #EAE2D3; border-radius: 10px; overflow: hidden; background: #FFFFFF; box-shadow: 0 1px 3px rgba(12, 27, 51, 0.04);">
           <table class="dossier-data-table table mb-0" style="margin-bottom: 0 !important; border: none !important;">
             <thead>
               <tr>
@@ -7430,10 +6985,10 @@ const FEE_CATEGORY_AUDIT_DATA = [
             <tbody>
               ${(s.documents || []).map(d => `
                 <tr>
-                  <td><strong style="color:#0f172a;">${d.type}</strong></td>
-                  <td><code style="background:#f1f5f9; padding:2px 6px; border-radius:4px; font-size:0.78rem;">${d.ref}</code></td>
+                  <td><strong style="color:#13294B;">${d.type}</strong></td>
+                  <td><code style="background:#F4EFE6; padding:2px 6px; border-radius:4px; font-size:0.78rem;">${d.ref}</code></td>
                   <td><span class="font-monospace text-muted" style="font-size:0.8rem;">${d.date}</span></td>
-                  <td><span class="badge" style="background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0; font-size:0.78rem; font-weight:700; padding:4px 8px; border-radius:6px;"><i class="fa-solid fa-circle-check text-success me-1"></i>${d.status}</span></td>
+                  <td><span class="badge" style="background:#FBF3DB; color:#8A6116; border:1px solid #FBF3DB; font-size:0.78rem; font-weight:700; padding:4px 8px; border-radius:6px;"><i class="fa-solid fa-circle-check text-success me-1"></i>${d.status}</span></td>
                   <td style="text-align: right;">
                     <button class="btn btn-sm btn-outline-primary" style="padding: 3px 8px; font-size: 0.74rem;" onclick="portalApp.showToast('Opening verified copy of ${d.type}...', 'info')">
                       <i class="fa-solid fa-eye me-1"></i> View
@@ -7457,42 +7012,42 @@ const FEE_CATEGORY_AUDIT_DATA = [
             <p class="dossier-header-strip-desc">Official biometric and register attendance records with Board minimum 75% threshold indicator</p>
           </div>
           <div class="dossier-header-strip-badges">
-            <span class="badge" style="background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; font-size: 0.76rem; font-weight: 600; padding: 5px 10px; border-radius: 6px;">
+            <span class="badge" style="background: #FBF3DB; color: #8A6116; border: 1px solid #FBF3DB; font-size: 0.76rem; font-weight: 600; padding: 5px 10px; border-radius: 6px;">
               <i class="fa-solid fa-circle-check me-1"></i>Eligible for Board Exams (≥ 75%)
             </span>
           </div>
         </div>
 
         <div class="dossier-metrics-quad mb-3" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; width: 100%; margin-bottom: 1.25rem;">
-          <div class="p-3 bg-white border rounded-3 text-center" style="box-shadow: 0 1px 3px rgba(15,23,42,0.03);">
+          <div class="p-3 bg-white border rounded-3 text-center" style="box-shadow: 0 1px 3px rgba(12, 27, 51, 0.03);">
             <span class="dossier-meta-label d-block mb-1">Total Working Days</span>
-            <strong style="font-size: 1.35rem; color: #1e293b; display: block;">${s.attendanceStats?.workingDays || 182}</strong>
+            <strong style="font-size: 1.35rem; color: #1A202C; display: block;">${s.attendanceStats?.workingDays || 182}</strong>
             <span class="text-xs text-muted">Academic Term 2025-26</span>
           </div>
-          <div class="p-3 bg-white border rounded-3 text-center" style="box-shadow: 0 1px 3px rgba(15,23,42,0.03);">
+          <div class="p-3 bg-white border rounded-3 text-center" style="box-shadow: 0 1px 3px rgba(12, 27, 51, 0.03);">
             <span class="dossier-meta-label d-block mb-1">Days Present</span>
-            <strong style="font-size: 1.35rem; color: #10b981; display: block;">${s.attendanceStats?.presentDays || 172}</strong>
+            <strong style="font-size: 1.35rem; color: #B48327; display: block;">${s.attendanceStats?.presentDays || 172}</strong>
             <span class="text-xs text-success font-weight-bold"><i class="fa-solid fa-arrow-trend-up me-1"></i>Regular Attendance</span>
           </div>
-          <div class="p-3 bg-white border rounded-3 text-center" style="box-shadow: 0 1px 3px rgba(15,23,42,0.03);">
+          <div class="p-3 bg-white border rounded-3 text-center" style="box-shadow: 0 1px 3px rgba(12, 27, 51, 0.03);">
             <span class="dossier-meta-label d-block mb-1">Approved Leaves / Absent</span>
-            <strong style="font-size: 1.35rem; color: #ef4444; display: block;">${s.attendanceStats?.absentDays || 7}</strong>
+            <strong style="font-size: 1.35rem; color: #B48327; display: block;">${s.attendanceStats?.absentDays || 7}</strong>
             <span class="text-xs text-muted">Authorized Parent Slips</span>
           </div>
-          <div class="p-3 bg-white border rounded-3 text-center" style="box-shadow: 0 1px 3px rgba(15,23,42,0.03);">
+          <div class="p-3 bg-white border rounded-3 text-center" style="box-shadow: 0 1px 3px rgba(12, 27, 51, 0.03);">
             <span class="dossier-meta-label d-block mb-1">Cumulative Percentage</span>
-            <strong style="font-size: 1.35rem; color: #2563eb; display: block;">${s.attendanceStats?.pct || s.attendance}</strong>
-            <span class="badge" style="background:#ecfdf5; color:#065f46; font-size:0.72rem; padding:2px 6px;">Exceeds Mandatory 75%</span>
+            <strong style="font-size: 1.35rem; color: #13294B; display: block;">${s.attendanceStats?.pct || s.attendance}</strong>
+            <span class="badge" style="background:#FBF3DB; color:#8A6116; font-size:0.72rem; padding:2px 6px;">Exceeds Mandatory 75%</span>
           </div>
         </div>
 
         <!-- Month-Wise Detailed Attendance Breakdown Table -->
         <div class="dossier-section-card" style="padding: 0; overflow: hidden;">
-          <div style="padding: 1rem 1.35rem; border-bottom: 1px solid #DCE4F0; background: #FFFFFF; display: flex; justify-content: space-between; align-items: center;">
-            <div style="font-size: 0.9rem; font-weight: 700; color: #17233F;">
+          <div style="padding: 1rem 1.35rem; border-bottom: 1px solid #EAE2D3; background: #FFFFFF; display: flex; justify-content: space-between; align-items: center;">
+            <div style="font-size: 0.9rem; font-weight: 700; color: #0C1B33;">
               <i class="fa-solid fa-table-list text-primary me-2"></i>Month-Wise Continuous Register Breakdown (June 2025 – March 2026)
             </div>
-            <span class="badge" style="background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; font-size: 0.74rem; font-weight: 600; padding: 4px 8px; border-radius: 4px;">
+            <span class="badge" style="background: #EAE2D3; color: #0C1B33; border: 1px solid #FBF3DB; font-size: 0.74rem; font-weight: 600; padding: 4px 8px; border-radius: 4px;">
               Statutory 75% Rule Enforced
             </span>
           </div>
@@ -7509,74 +7064,74 @@ const FEE_CATEGORY_AUDIT_DATA = [
               </thead>
               <tbody>
                 <tr>
-                  <td><strong style="color: #17233F;"><i class="fa-regular fa-calendar text-primary me-2"></i>June 2025</strong></td>
+                  <td><strong style="color: #0C1B33;"><i class="fa-regular fa-calendar text-primary me-2"></i>June 2025</strong></td>
                   <td style="text-align: center; font-family: monospace;">18</td>
-                  <td style="text-align: center; font-family: monospace; color: #15803D; font-weight: 700;">17</td>
-                  <td style="text-align: center; font-family: monospace; color: #64748B;">1</td>
-                  <td style="text-align: right; font-weight: 700; color: #17233F;"><span class="badge" style="background: #DCFCE7; color: #15803D; font-size: 0.78rem; padding: 3px 8px; border-radius: 4px;">94.4%</span></td>
+                  <td style="text-align: center; font-family: monospace; color: #8A6116; font-weight: 700;">17</td>
+                  <td style="text-align: center; font-family: monospace; color: #4A5568;">1</td>
+                  <td style="text-align: right; font-weight: 700; color: #0C1B33;"><span class="badge" style="background: #FBF3DB; color: #8A6116; font-size: 0.78rem; padding: 3px 8px; border-radius: 4px;">94.4%</span></td>
                 </tr>
                 <tr>
-                  <td><strong style="color: #17233F;"><i class="fa-regular fa-calendar text-primary me-2"></i>July 2025</strong></td>
+                  <td><strong style="color: #0C1B33;"><i class="fa-regular fa-calendar text-primary me-2"></i>July 2025</strong></td>
                   <td style="text-align: center; font-family: monospace;">24</td>
-                  <td style="text-align: center; font-family: monospace; color: #15803D; font-weight: 700;">23</td>
-                  <td style="text-align: center; font-family: monospace; color: #64748B;">1</td>
-                  <td style="text-align: right; font-weight: 700; color: #17233F;"><span class="badge" style="background: #DCFCE7; color: #15803D; font-size: 0.78rem; padding: 3px 8px; border-radius: 4px;">95.8%</span></td>
+                  <td style="text-align: center; font-family: monospace; color: #8A6116; font-weight: 700;">23</td>
+                  <td style="text-align: center; font-family: monospace; color: #4A5568;">1</td>
+                  <td style="text-align: right; font-weight: 700; color: #0C1B33;"><span class="badge" style="background: #FBF3DB; color: #8A6116; font-size: 0.78rem; padding: 3px 8px; border-radius: 4px;">95.8%</span></td>
                 </tr>
                 <tr>
-                  <td><strong style="color: #17233F;"><i class="fa-regular fa-calendar text-primary me-2"></i>August 2025</strong></td>
+                  <td><strong style="color: #0C1B33;"><i class="fa-regular fa-calendar text-primary me-2"></i>August 2025</strong></td>
                   <td style="text-align: center; font-family: monospace;">22</td>
-                  <td style="text-align: center; font-family: monospace; color: #15803D; font-weight: 700;">21</td>
-                  <td style="text-align: center; font-family: monospace; color: #64748B;">1</td>
-                  <td style="text-align: right; font-weight: 700; color: #17233F;"><span class="badge" style="background: #DCFCE7; color: #15803D; font-size: 0.78rem; padding: 3px 8px; border-radius: 4px;">95.5%</span></td>
+                  <td style="text-align: center; font-family: monospace; color: #8A6116; font-weight: 700;">21</td>
+                  <td style="text-align: center; font-family: monospace; color: #4A5568;">1</td>
+                  <td style="text-align: right; font-weight: 700; color: #0C1B33;"><span class="badge" style="background: #FBF3DB; color: #8A6116; font-size: 0.78rem; padding: 3px 8px; border-radius: 4px;">95.5%</span></td>
                 </tr>
                 <tr>
-                  <td><strong style="color: #17233F;"><i class="fa-regular fa-calendar text-primary me-2"></i>September 2025</strong></td>
+                  <td><strong style="color: #0C1B33;"><i class="fa-regular fa-calendar text-primary me-2"></i>September 2025</strong></td>
                   <td style="text-align: center; font-family: monospace;">21</td>
-                  <td style="text-align: center; font-family: monospace; color: #15803D; font-weight: 700;">20</td>
-                  <td style="text-align: center; font-family: monospace; color: #64748B;">1</td>
-                  <td style="text-align: right; font-weight: 700; color: #17233F;"><span class="badge" style="background: #DCFCE7; color: #15803D; font-size: 0.78rem; padding: 3px 8px; border-radius: 4px;">95.2%</span></td>
+                  <td style="text-align: center; font-family: monospace; color: #8A6116; font-weight: 700;">20</td>
+                  <td style="text-align: center; font-family: monospace; color: #4A5568;">1</td>
+                  <td style="text-align: right; font-weight: 700; color: #0C1B33;"><span class="badge" style="background: #FBF3DB; color: #8A6116; font-size: 0.78rem; padding: 3px 8px; border-radius: 4px;">95.2%</span></td>
                 </tr>
                 <tr>
-                  <td><strong style="color: #17233F;"><i class="fa-regular fa-calendar text-primary me-2"></i>October 2025</strong></td>
+                  <td><strong style="color: #0C1B33;"><i class="fa-regular fa-calendar text-primary me-2"></i>October 2025</strong></td>
                   <td style="text-align: center; font-family: monospace;">19</td>
-                  <td style="text-align: center; font-family: monospace; color: #15803D; font-weight: 700;">18</td>
-                  <td style="text-align: center; font-family: monospace; color: #64748B;">1</td>
-                  <td style="text-align: right; font-weight: 700; color: #17233F;"><span class="badge" style="background: #DCFCE7; color: #15803D; font-size: 0.78rem; padding: 3px 8px; border-radius: 4px;">94.7%</span></td>
+                  <td style="text-align: center; font-family: monospace; color: #8A6116; font-weight: 700;">18</td>
+                  <td style="text-align: center; font-family: monospace; color: #4A5568;">1</td>
+                  <td style="text-align: right; font-weight: 700; color: #0C1B33;"><span class="badge" style="background: #FBF3DB; color: #8A6116; font-size: 0.78rem; padding: 3px 8px; border-radius: 4px;">94.7%</span></td>
                 </tr>
                 <tr>
-                  <td><strong style="color: #17233F;"><i class="fa-regular fa-calendar text-primary me-2"></i>November 2025</strong></td>
+                  <td><strong style="color: #0C1B33;"><i class="fa-regular fa-calendar text-primary me-2"></i>November 2025</strong></td>
                   <td style="text-align: center; font-family: monospace;">22</td>
-                  <td style="text-align: center; font-family: monospace; color: #15803D; font-weight: 700;">21</td>
-                  <td style="text-align: center; font-family: monospace; color: #64748B;">1</td>
-                  <td style="text-align: right; font-weight: 700; color: #17233F;"><span class="badge" style="background: #DCFCE7; color: #15803D; font-size: 0.78rem; padding: 3px 8px; border-radius: 4px;">95.5%</span></td>
+                  <td style="text-align: center; font-family: monospace; color: #8A6116; font-weight: 700;">21</td>
+                  <td style="text-align: center; font-family: monospace; color: #4A5568;">1</td>
+                  <td style="text-align: right; font-weight: 700; color: #0C1B33;"><span class="badge" style="background: #FBF3DB; color: #8A6116; font-size: 0.78rem; padding: 3px 8px; border-radius: 4px;">95.5%</span></td>
                 </tr>
                 <tr>
-                  <td><strong style="color: #17233F;"><i class="fa-regular fa-calendar text-primary me-2"></i>December 2025</strong></td>
+                  <td><strong style="color: #0C1B33;"><i class="fa-regular fa-calendar text-primary me-2"></i>December 2025</strong></td>
                   <td style="text-align: center; font-family: monospace;">20</td>
-                  <td style="text-align: center; font-family: monospace; color: #15803D; font-weight: 700;">19</td>
-                  <td style="text-align: center; font-family: monospace; color: #64748B;">1</td>
-                  <td style="text-align: right; font-weight: 700; color: #17233F;"><span class="badge" style="background: #DCFCE7; color: #15803D; font-size: 0.78rem; padding: 3px 8px; border-radius: 4px;">95.0%</span></td>
+                  <td style="text-align: center; font-family: monospace; color: #8A6116; font-weight: 700;">19</td>
+                  <td style="text-align: center; font-family: monospace; color: #4A5568;">1</td>
+                  <td style="text-align: right; font-weight: 700; color: #0C1B33;"><span class="badge" style="background: #FBF3DB; color: #8A6116; font-size: 0.78rem; padding: 3px 8px; border-radius: 4px;">95.0%</span></td>
                 </tr>
                 <tr>
-                  <td><strong style="color: #17233F;"><i class="fa-regular fa-calendar text-primary me-2"></i>January 2026</strong></td>
+                  <td><strong style="color: #0C1B33;"><i class="fa-regular fa-calendar text-primary me-2"></i>January 2026</strong></td>
                   <td style="text-align: center; font-family: monospace;">20</td>
-                  <td style="text-align: center; font-family: monospace; color: #15803D; font-weight: 700;">19</td>
-                  <td style="text-align: center; font-family: monospace; color: #64748B;">1</td>
-                  <td style="text-align: right; font-weight: 700; color: #17233F;"><span class="badge" style="background: #DCFCE7; color: #15803D; font-size: 0.78rem; padding: 3px 8px; border-radius: 4px;">95.0%</span></td>
+                  <td style="text-align: center; font-family: monospace; color: #8A6116; font-weight: 700;">19</td>
+                  <td style="text-align: center; font-family: monospace; color: #4A5568;">1</td>
+                  <td style="text-align: right; font-weight: 700; color: #0C1B33;"><span class="badge" style="background: #FBF3DB; color: #8A6116; font-size: 0.78rem; padding: 3px 8px; border-radius: 4px;">95.0%</span></td>
                 </tr>
                 <tr>
-                  <td><strong style="color: #17233F;"><i class="fa-regular fa-calendar text-primary me-2"></i>February 2026</strong></td>
+                  <td><strong style="color: #0C1B33;"><i class="fa-regular fa-calendar text-primary me-2"></i>February 2026</strong></td>
                   <td style="text-align: center; font-family: monospace;">22</td>
-                  <td style="text-align: center; font-family: monospace; color: #15803D; font-weight: 700;">21</td>
-                  <td style="text-align: center; font-family: monospace; color: #64748B;">1</td>
-                  <td style="text-align: right; font-weight: 700; color: #17233F;"><span class="badge" style="background: #DCFCE7; color: #15803D; font-size: 0.78rem; padding: 3px 8px; border-radius: 4px;">95.5%</span></td>
+                  <td style="text-align: center; font-family: monospace; color: #8A6116; font-weight: 700;">21</td>
+                  <td style="text-align: center; font-family: monospace; color: #4A5568;">1</td>
+                  <td style="text-align: right; font-weight: 700; color: #0C1B33;"><span class="badge" style="background: #FBF3DB; color: #8A6116; font-size: 0.78rem; padding: 3px 8px; border-radius: 4px;">95.5%</span></td>
                 </tr>
                 <tr>
-                  <td><strong style="color: #17233F;"><i class="fa-regular fa-calendar text-primary me-2"></i>March 2026</strong></td>
+                  <td><strong style="color: #0C1B33;"><i class="fa-regular fa-calendar text-primary me-2"></i>March 2026</strong></td>
                   <td style="text-align: center; font-family: monospace;">16</td>
-                  <td style="text-align: center; font-family: monospace; color: #15803D; font-weight: 700;">15</td>
-                  <td style="text-align: center; font-family: monospace; color: #64748B;">1</td>
-                  <td style="text-align: right; font-weight: 700; color: #17233F;"><span class="badge" style="background: #DCFCE7; color: #15803D; font-size: 0.78rem; padding: 3px 8px; border-radius: 4px;">93.8%</span></td>
+                  <td style="text-align: center; font-family: monospace; color: #8A6116; font-weight: 700;">15</td>
+                  <td style="text-align: center; font-family: monospace; color: #4A5568;">1</td>
+                  <td style="text-align: right; font-weight: 700; color: #0C1B33;"><span class="badge" style="background: #FBF3DB; color: #8A6116; font-size: 0.78rem; padding: 3px 8px; border-radius: 4px;">93.8%</span></td>
                 </tr>
               </tbody>
             </table>
@@ -7595,7 +7150,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
             <p class="dossier-header-strip-desc">Consolidated grade point average, quartile distribution, and scholastic competencies</p>
           </div>
           <div class="dossier-header-strip-badges">
-            <span class="badge" style="background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; font-size: 0.76rem; font-weight: 600; padding: 5px 10px; border-radius: 6px;">
+            <span class="badge" style="background: #EAE2D3; color: #0C1B33; border: 1px solid #FBF3DB; font-size: 0.76rem; font-weight: 600; padding: 5px 10px; border-radius: 6px;">
               <i class="fa-solid fa-award me-1"></i>Top Decile in Class ${s.class}
             </span>
           </div>
@@ -7614,7 +7169,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
               </div>
               <div class="dossier-meta-item">
                 <span class="dossier-meta-label">Class Percentile</span>
-                <span class="dossier-meta-value"><span class="badge" style="background:#ecfdf5; color:#065f46; font-weight:700; padding:4px 8px; border-radius:4px;">Top 10% Decile</span></span>
+                <span class="dossier-meta-value"><span class="badge" style="background:#FBF3DB; color:#8A6116; font-weight:700; padding:4px 8px; border-radius:4px;">Top 10% Decile</span></span>
               </div>
               <div class="dossier-meta-item full-width">
                 <span class="dossier-meta-label">Scholastic Assessment Summary</span>
@@ -7643,7 +7198,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
               </div>
               <div class="dossier-meta-item">
                 <span class="dossier-meta-label">Promotion Eligibility</span>
-                <span class="dossier-meta-value"><span class="badge" style="background:#eff6ff; color:#1e40af; border:1px solid #bfdbfe; font-weight:700; padding:3px 8px; border-radius:4px;">Clear Path to Next Class</span></span>
+                <span class="dossier-meta-value"><span class="badge" style="background:#EAE2D3; color:#0C1B33; border:1px solid #FBF3DB; font-weight:700; padding:3px 8px; border-radius:4px;">Clear Path to Next Class</span></span>
               </div>
             </div>
           </div>
@@ -7661,12 +7216,12 @@ const FEE_CATEGORY_AUDIT_DATA = [
             <p class="dossier-header-strip-desc">Official periodic summative and formative assessment evaluation scorecards</p>
           </div>
           <div class="dossier-header-strip-badges">
-            <span class="badge" style="background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; font-size: 0.76rem; font-weight: 600; padding: 5px 10px; border-radius: 6px;">
+            <span class="badge" style="background: #FBF3DB; color: #8A6116; border: 1px solid #FBF3DB; font-size: 0.76rem; font-weight: 600; padding: 5px 10px; border-radius: 6px;">
               <i class="fa-solid fa-circle-check me-1"></i>Term 1 Final Tabulation Approved
             </span>
           </div>
         </div>
-        <div class="table-responsive" style="border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; background: #ffffff; box-shadow: 0 1px 3px rgba(15,23,42,0.04);">
+        <div class="table-responsive" style="border: 1px solid #EAE2D3; border-radius: 10px; overflow: hidden; background: #FFFFFF; box-shadow: 0 1px 3px rgba(12, 27, 51, 0.04);">
           <table class="dossier-data-table table mb-0" style="margin-bottom: 0 !important; border: none !important;">
             <thead>
               <tr>
@@ -7677,17 +7232,17 @@ const FEE_CATEGORY_AUDIT_DATA = [
               </tr>
             </thead>
             <tbody>
-              <tr><td><strong style="color:#0f172a;">First Language (Telugu / Hindi)</strong></td><td class="text-center font-monospace">100</td><td class="text-center font-monospace fw-bold text-dark">91</td><td class="text-center"><span class="badge" style="background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0; font-size:0.78rem; font-weight:700; padding:4px 8px; border-radius:6px;">A1</span></td></tr>
-              <tr><td><strong style="color:#0f172a;">Second Language (English)</strong></td><td class="text-center font-monospace">100</td><td class="text-center font-monospace fw-bold text-dark">88</td><td class="text-center"><span class="badge" style="background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0; font-size:0.78rem; font-weight:700; padding:4px 8px; border-radius:6px;">A2</span></td></tr>
-              <tr><td><strong style="color:#0f172a;">Mathematics</strong></td><td class="text-center font-monospace">100</td><td class="text-center font-monospace fw-bold text-dark">95</td><td class="text-center"><span class="badge" style="background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0; font-size:0.78rem; font-weight:700; padding:4px 8px; border-radius:6px;">A1</span></td></tr>
-              <tr><td><strong style="color:#0f172a;">Physical Science &amp; Biological Science</strong></td><td class="text-center font-monospace">100</td><td class="text-center font-monospace fw-bold text-dark">89</td><td class="text-center"><span class="badge" style="background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0; font-size:0.78rem; font-weight:700; padding:4px 8px; border-radius:6px;">A2</span></td></tr>
-              <tr><td><strong style="color:#0f172a;">Social Studies</strong></td><td class="text-center font-monospace">100</td><td class="text-center font-monospace fw-bold text-dark">86</td><td class="text-center"><span class="badge" style="background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0; font-size:0.78rem; font-weight:700; padding:4px 8px; border-radius:6px;">A2</span></td></tr>
-              <tr><td><strong style="color:#0f172a;">Information Technology</strong></td><td class="text-center font-monospace">50</td><td class="text-center font-monospace fw-bold text-dark">48</td><td class="text-center"><span class="badge" style="background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0; font-size:0.78rem; font-weight:700; padding:4px 8px; border-radius:6px;">A1</span></td></tr>
-              <tr style="background: #f8fafc; font-weight: 700; border-top: 2px solid #e2e8f0;">
+              <tr><td><strong style="color:#13294B;">First Language (Telugu / Hindi)</strong></td><td class="text-center font-monospace">100</td><td class="text-center font-monospace fw-bold text-dark">91</td><td class="text-center"><span class="badge" style="background:#FBF3DB; color:#8A6116; border:1px solid #FBF3DB; font-size:0.78rem; font-weight:700; padding:4px 8px; border-radius:6px;">A1</span></td></tr>
+              <tr><td><strong style="color:#13294B;">Second Language (English)</strong></td><td class="text-center font-monospace">100</td><td class="text-center font-monospace fw-bold text-dark">88</td><td class="text-center"><span class="badge" style="background:#FBF3DB; color:#8A6116; border:1px solid #FBF3DB; font-size:0.78rem; font-weight:700; padding:4px 8px; border-radius:6px;">A2</span></td></tr>
+              <tr><td><strong style="color:#13294B;">Mathematics</strong></td><td class="text-center font-monospace">100</td><td class="text-center font-monospace fw-bold text-dark">95</td><td class="text-center"><span class="badge" style="background:#FBF3DB; color:#8A6116; border:1px solid #FBF3DB; font-size:0.78rem; font-weight:700; padding:4px 8px; border-radius:6px;">A1</span></td></tr>
+              <tr><td><strong style="color:#13294B;">Physical Science &amp; Biological Science</strong></td><td class="text-center font-monospace">100</td><td class="text-center font-monospace fw-bold text-dark">89</td><td class="text-center"><span class="badge" style="background:#FBF3DB; color:#8A6116; border:1px solid #FBF3DB; font-size:0.78rem; font-weight:700; padding:4px 8px; border-radius:6px;">A2</span></td></tr>
+              <tr><td><strong style="color:#13294B;">Social Studies</strong></td><td class="text-center font-monospace">100</td><td class="text-center font-monospace fw-bold text-dark">86</td><td class="text-center"><span class="badge" style="background:#FBF3DB; color:#8A6116; border:1px solid #FBF3DB; font-size:0.78rem; font-weight:700; padding:4px 8px; border-radius:6px;">A2</span></td></tr>
+              <tr><td><strong style="color:#13294B;">Information Technology</strong></td><td class="text-center font-monospace">50</td><td class="text-center font-monospace fw-bold text-dark">48</td><td class="text-center"><span class="badge" style="background:#FBF3DB; color:#8A6116; border:1px solid #FBF3DB; font-size:0.78rem; font-weight:700; padding:4px 8px; border-radius:6px;">A1</span></td></tr>
+              <tr style="background: #F4EFE6; font-weight: 700; border-top: 2px solid #EAE2D3;">
                 <td><strong>Cumulative Aggregate / Standing</strong></td>
                 <td class="text-center font-monospace">550</td>
                 <td class="text-center font-monospace fw-bold text-primary" style="font-size:0.95rem;">497 (90.4%)</td>
-                <td class="text-center"><span class="badge" style="background:#0f172a; color:#ffffff; font-size:0.78rem; padding:5px 9px; border-radius:6px;"><i class="fa-solid fa-award me-1 text-warning"></i>Outstanding</span></td>
+                <td class="text-center"><span class="badge" style="background:#13294B; color:#FFFFFF; font-size:0.78rem; padding:5px 9px; border-radius:6px;"><i class="fa-solid fa-award me-1 text-warning"></i>Outstanding</span></td>
               </tr>
             </tbody>
           </table>
@@ -7705,7 +7260,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
             <p class="dossier-header-strip-desc">Verified fee structure, accounts counter receipts, and term clearance certification</p>
           </div>
           <div class="dossier-header-strip-badges">
-            <span class="badge" style="background: ${isPaid ? '#ecfdf5' : '#fffbeb'}; color: ${isPaid ? '#065f46' : '#92400e'}; border: 1px solid ${isPaid ? '#a7f3d0' : '#fde68a'}; font-size: 0.76rem; font-weight: 600; padding: 5px 10px; border-radius: 6px;">
+            <span class="badge" style="background: ${isPaid ? '#FBF3DB' : '#FBF3DB'}; color: ${isPaid ? '#8A6116' : '#8A6116'}; border: 1px solid ${isPaid ? '#FBF3DB' : '#FBF3DB'}; font-size: 0.76rem; font-weight: 600; padding: 5px 10px; border-radius: 6px;">
               <i class="fa-solid fa-${isPaid ? 'circle-check' : 'hourglass-half'} me-1"></i>${isPaid ? 'All Term Dues Settled' : 'Payment Review'}
             </span>
           </div>
@@ -7745,7 +7300,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
             <div class="dossier-meta-grid">
               <div class="dossier-meta-item">
                 <span class="dossier-meta-label">Receipt Number</span>
-                <span class="dossier-meta-value"><code style="background:#f1f5f9; padding:2px 6px; border-radius:4px; font-size:0.82rem; color:#1e40af;">REC-2025-0482</code></span>
+                <span class="dossier-meta-value"><code style="background:#F4EFE6; padding:2px 6px; border-radius:4px; font-size:0.82rem; color:#0C1B33;">REC-2025-0482</code></span>
               </div>
               <div class="dossier-meta-item">
                 <span class="dossier-meta-label">Payment Channel</span>
@@ -7771,7 +7326,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
             <p class="dossier-header-strip-desc">Designated bus route, verified pickup/drop timings, and authorized crew credentials</p>
           </div>
           <div class="dossier-header-strip-badges">
-            <span class="badge" style="background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; font-size: 0.76rem; font-weight: 600; padding: 5px 10px; border-radius: 6px;">
+            <span class="badge" style="background: #EAE2D3; color: #0C1B33; border: 1px solid #FBF3DB; font-size: 0.76rem; font-weight: 600; padding: 5px 10px; border-radius: 6px;">
               <i class="fa-solid fa-route me-1"></i>Active Seat Allocation
             </span>
           </div>
@@ -7790,7 +7345,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
               </div>
               <div class="dossier-meta-item">
                 <span class="dossier-meta-label">Designated Bus Stop</span>
-                <span class="dossier-meta-value" style="color:#0f172a;"><i class="fa-solid fa-location-dot text-danger me-1"></i>RTC Complex Junction</span>
+                <span class="dossier-meta-value" style="color:#13294B;"><i class="fa-solid fa-location-dot text-danger me-1"></i>RTC Complex Junction</span>
               </div>
               <div class="dossier-meta-item">
                 <span class="dossier-meta-label">Morning Pickup Time</span>
@@ -7811,7 +7366,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
             <div class="dossier-meta-grid">
               <div class="dossier-meta-item">
                 <span class="dossier-meta-label">Vehicle Registration</span>
-                <span class="dossier-meta-value"><span class="badge" style="background:#f1f5f9; color:#1e293b; font-family:monospace; font-size:0.82rem;">AP 39 TZ 1042</span></span>
+                <span class="dossier-meta-value"><span class="badge" style="background:#F4EFE6; color:#1A202C; font-family:monospace; font-size:0.82rem;">AP 39 TZ 1042</span></span>
               </div>
               <div class="dossier-meta-item">
                 <span class="dossier-meta-label">Assigned Driver</span>
@@ -7856,7 +7411,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
             <div class="dossier-dispatch-list">
               <div class="dossier-dispatch-item">
                 <div class="dossier-dispatch-header">
-                  <span class="badge" style="background:#fef3c7; color:#92400e; border:1px solid #fde68a; font-size:0.74rem; font-weight:700;">
+                  <span class="badge" style="background:#FBF3DB; color:#8A6116; border:1px solid #FBF3DB; font-size:0.74rem; font-weight:700;">
                     <i class="fa-solid fa-star text-warning me-1"></i>Academic Olympiad Distinction
                   </span>
                   <span class="font-monospace text-muted" style="font-size:0.76rem;">AY 2025-26</span>
@@ -7880,7 +7435,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
             <div class="dossier-dispatch-list">
               <div class="dossier-dispatch-item">
                 <div class="dossier-dispatch-header">
-                  <span class="badge" style="background:#eff6ff; color:#1e40af; border:1px solid #bfdbfe; font-size:0.74rem; font-weight:700;">
+                  <span class="badge" style="background:#EAE2D3; color:#0C1B33; border:1px solid #FBF3DB; font-size:0.74rem; font-weight:700;">
                     <i class="fa-solid fa-clipboard-check me-1"></i>Developmental Assessment
                   </span>
                   <span class="font-monospace text-muted" style="font-size:0.76rem;">22-Jul-2025</span>
@@ -7909,7 +7464,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
             <p class="dossier-header-strip-desc">Audited record of SMS broadcasts, automated attendance dispatches, and Parent-Teacher meetings</p>
           </div>
           <div class="dossier-header-strip-badges">
-            <span class="badge" style="background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; font-size: 0.76rem; font-weight: 600; padding: 5px 10px; border-radius: 6px;">
+            <span class="badge" style="background: #FBF3DB; color: #8A6116; border: 1px solid #FBF3DB; font-size: 0.76rem; font-weight: 600; padding: 5px 10px; border-radius: 6px;">
               <i class="fa-solid fa-tower-broadcast text-success me-1"></i>SMS Gateway Active
             </span>
           </div>
@@ -7925,7 +7480,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
             <div class="dossier-dispatch-list">
               <div class="dossier-dispatch-item">
                 <div class="dossier-dispatch-header">
-                  <span class="badge" style="background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; font-size: 0.74rem; font-weight: 700;">
+                  <span class="badge" style="background: #EAE2D3; color: #0C1B33; border: 1px solid #FBF3DB; font-size: 0.74rem; font-weight: 700;">
                     <i class="fa-solid fa-comment-sms me-1"></i>SMS Attendance Alert
                   </span>
                   <span class="font-monospace text-muted" style="font-size: 0.76rem;">
@@ -7933,7 +7488,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
                   </span>
                 </div>
                 <p class="dossier-dispatch-body">
-                  Daily morning attendance status dispatched to registered guardian mobile <strong class="font-monospace" style="color: #0f172a;">${s.phone}</strong>.
+                  Daily morning attendance status dispatched to registered guardian mobile <strong class="font-monospace" style="color: #13294B;">${s.phone}</strong>.
                 </p>
                 <div class="dossier-dispatch-footer">
                   <span class="text-success" style="font-weight: 600;"><i class="fa-solid fa-circle-check me-1"></i>Delivered via AP-EDUSMS Gateway</span>
@@ -7943,7 +7498,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
 
               <div class="dossier-dispatch-item">
                 <div class="dossier-dispatch-header">
-                  <span class="badge" style="background: #f8fafc; color: #475569; border: 1px solid #cbd5e1; font-size: 0.74rem; font-weight: 700;">
+                  <span class="badge" style="background: #F4EFE6; color: #4A5568; border: 1px solid #EAE2D3; font-size: 0.74rem; font-weight: 700;">
                     <i class="fa-regular fa-envelope me-1"></i>Email Advisory
                   </span>
                   <span class="font-monospace text-muted" style="font-size: 0.76rem;">
@@ -7951,7 +7506,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
                   </span>
                 </div>
                 <p class="dossier-dispatch-body">
-                  Term 1 Fee Clearance digital receipt &amp; quarterly academic circular delivered to <strong style="color: #0f172a;">${s.email}</strong>.
+                  Term 1 Fee Clearance digital receipt &amp; quarterly academic circular delivered to <strong style="color: #13294B;">${s.email}</strong>.
                 </p>
                 <div class="dossier-dispatch-footer">
                   <span class="text-primary" style="font-weight: 600;"><i class="fa-solid fa-envelope-circle-check me-1"></i>Opened by Guardian</span>
@@ -7970,7 +7525,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
             <div class="dossier-dispatch-list">
               <div class="dossier-dispatch-item">
                 <div class="dossier-dispatch-header">
-                  <span class="badge" style="background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; font-size: 0.74rem; font-weight: 700;">
+                  <span class="badge" style="background: #FBF3DB; color: #8A6116; border: 1px solid #FBF3DB; font-size: 0.74rem; font-weight: 700;">
                     <i class="fa-solid fa-users-rectangle me-1"></i>Term 1 Formal PTM
                   </span>
                   <span class="font-monospace text-muted" style="font-size: 0.76rem;">
@@ -7978,9 +7533,9 @@ const FEE_CATEGORY_AUDIT_DATA = [
                   </span>
                 </div>
                 <p class="dossier-dispatch-body">
-                  Attended in person by primary guardian <strong style="color: #0f172a;">${s.parent}</strong> with Class Teacher <strong style="color: #0f172a;">Smt. K. Hymavathi</strong>.
+                  Attended in person by primary guardian <strong style="color: #13294B;">${s.parent}</strong> with Class Teacher <strong style="color: #13294B;">Smt. K. Hymavathi</strong>.
                 </p>
-                <div class="p-2 bg-white border rounded" style="font-size: 0.78rem; color: #475569; margin: 4px 0;">
+                <div class="p-2 bg-white border rounded" style="font-size: 0.78rem; color: #4A5568; margin: 4px 0;">
                   <div><strong>Focus:</strong> Academic excellence &amp; Mathematics Olympiad preparation.</div>
                   <div class="mt-1"><strong>Guardian Feedback:</strong> Highly satisfied with teaching methodology and campus safety.</div>
                 </div>
@@ -8005,12 +7560,12 @@ const FEE_CATEGORY_AUDIT_DATA = [
             <p class="dossier-header-strip-desc">Tamper-evident administrative ledger of status changes, transitions, and record adjustments</p>
           </div>
           <div class="dossier-header-strip-badges">
-            <span class="badge" style="background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; font-size: 0.76rem; font-weight: 600; padding: 5px 10px; border-radius: 6px;">
+            <span class="badge" style="background: #EAE2D3; color: #0C1B33; border: 1px solid #FBF3DB; font-size: 0.76rem; font-weight: 600; padding: 5px 10px; border-radius: 6px;">
               <i class="fa-solid fa-lock me-1"></i>Immutable Audit Ledger
             </span>
           </div>
         </div>
-        <div class="table-responsive" style="border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; background: #ffffff; box-shadow: 0 1px 3px rgba(15,23,42,0.04);">
+        <div class="table-responsive" style="border: 1px solid #EAE2D3; border-radius: 10px; overflow: hidden; background: #FFFFFF; box-shadow: 0 1px 3px rgba(12, 27, 51, 0.04);">
           <table class="dossier-data-table table mb-0" style="margin-bottom: 0 !important; border: none !important;">
             <thead>
               <tr>
@@ -8025,9 +7580,9 @@ const FEE_CATEGORY_AUDIT_DATA = [
             <tbody>
               ${(s.auditHistory || []).map(a => `
                 <tr>
-                  <td><code style="background:#f1f5f9; padding:2px 6px; border-radius:4px; font-size:0.75rem;">${a.timestamp}</code></td>
+                  <td><code style="background:#F4EFE6; padding:2px 6px; border-radius:4px; font-size:0.75rem;">${a.timestamp}</code></td>
                   <td><strong>${a.actor}</strong> <span class="text-muted" style="font-size:0.74rem;">(${a.role})</span></td>
-                  <td><span class="badge" style="background:#eff6ff; color:#1e40af; border:1px solid #bfdbfe; font-size:0.75rem;">${a.field}</span></td>
+                  <td><span class="badge" style="background:#EAE2D3; color:#0C1B33; border:1px solid #FBF3DB; font-size:0.75rem;">${a.field}</span></td>
                   <td><span class="text-muted font-monospace" style="font-size:0.78rem;">${a.oldValue}</span></td>
                   <td><strong class="text-dark font-monospace" style="font-size:0.78rem;">${a.newValue}</strong></td>
                   <td><em class="text-muted" style="font-size:0.78rem;">${a.reason}</em></td>
@@ -8082,8 +7637,8 @@ const FEE_CATEGORY_AUDIT_DATA = [
         <td class="fw-bold">Class ${h.class}-${h.sec}</td>
         <td>${h.teacher}</td>
         <td class="text-center font-mono">${h.attendance || s.attendance || '94.8%'}</td>
-        <td class="fw-bold" style="color: #1e40af;">${h.result}</td>
-        <td class="text-center fw-bold" style="color: #15803d;">Cleared</td>
+        <td class="fw-bold" style="color: #0C1B33;">${h.result}</td>
+        <td class="text-center fw-bold" style="color: #8A6116;">Cleared</td>
       </tr>
     `).join('');
 
@@ -8104,8 +7659,8 @@ const FEE_CATEGORY_AUDIT_DATA = [
     }
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      color: #0f172a;
-      background: #ffffff;
+      color: #13294B;
+      background: #FFFFFF;
       margin: 0;
       padding: 0;
       font-size: 8.5pt;
@@ -8115,12 +7670,12 @@ const FEE_CATEGORY_AUDIT_DATA = [
       width: 100%;
       max-width: 210mm;
       margin: 0 auto;
-      background: #ffffff;
+      background: #FFFFFF;
     }
     
     /* Institutional Letterhead */
     .school-letterhead {
-      border-bottom: 2.5px solid #1e3a8a;
+      border-bottom: 2.5px solid #13294B;
       padding-bottom: 8px;
       margin-bottom: 10px;
       display: flex;
@@ -8132,9 +7687,9 @@ const FEE_CATEGORY_AUDIT_DATA = [
       width: 62px;
       height: 62px;
       border-radius: 50%;
-      border: 2px solid #1e3a8a;
-      background: #eff6ff;
-      color: #1e3a8a;
+      border: 2px solid #13294B;
+      background: #EAE2D3;
+      color: #13294B;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -8148,7 +7703,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
     .school-emblem span {
       font-size: 6pt;
       font-weight: 700;
-      color: #3b82f6;
+      color: #13294B;
       letter-spacing: 0.05em;
     }
     .school-titles {
@@ -8159,7 +7714,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
       font-family: 'Georgia', 'Times New Roman', serif;
       font-size: 16pt;
       font-weight: 800;
-      color: #1e3a8a;
+      color: #13294B;
       letter-spacing: 0.02em;
       margin: 0 0 2px 0;
       text-transform: uppercase;
@@ -8167,18 +7722,18 @@ const FEE_CATEGORY_AUDIT_DATA = [
     .school-board {
       font-size: 7.8pt;
       font-weight: 600;
-      color: #334155;
+      color: #4A5568;
       margin: 0 0 2px 0;
     }
     .school-address {
       font-size: 7.2pt;
-      color: #64748b;
+      color: #4A5568;
       margin: 0;
     }
     .school-stamp-box {
       width: 62px;
       height: 62px;
-      border: 1px dashed #94a3b8;
+      border: 1px dashed #4A5568;
       border-radius: 6px;
       display: flex;
       flex-direction: column;
@@ -8186,9 +7741,9 @@ const FEE_CATEGORY_AUDIT_DATA = [
       justify-content: center;
       font-size: 6.5pt;
       font-weight: 700;
-      color: #475569;
+      color: #4A5568;
       text-align: center;
-      background: #f8fafc;
+      background: #F4EFE6;
       flex-shrink: 0;
       padding: 2px;
       line-height: 1.1;
@@ -8196,8 +7751,8 @@ const FEE_CATEGORY_AUDIT_DATA = [
 
     /* Official Docket Bar */
     .docket-bar {
-      background: #1e3a8a;
-      color: #ffffff;
+      background: #13294B;
+      color: #FFFFFF;
       padding: 5px 10px;
       border-radius: 4px;
       display: flex;
@@ -8212,23 +7767,23 @@ const FEE_CATEGORY_AUDIT_DATA = [
       font-weight: 800;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      color: #ffffff;
+      color: #FFFFFF;
     }
 
     /* Student Demographics Bio Card */
     .bio-card {
-      border: 1.5px solid #cbd5e1;
+      border: 1.5px solid #EAE2D3;
       border-radius: 6px;
       display: flex;
       margin-bottom: 10px;
-      background: #ffffff;
+      background: #FFFFFF;
       overflow: hidden;
       page-break-inside: avoid;
     }
     .bio-photo-box {
       width: 110px;
-      background: #f8fafc;
-      border-right: 1.5px solid #cbd5e1;
+      background: #F4EFE6;
+      border-right: 1.5px solid #EAE2D3;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -8241,20 +7796,20 @@ const FEE_CATEGORY_AUDIT_DATA = [
       width: 64px;
       height: 64px;
       border-radius: 6px;
-      background: #1e3a8a;
-      color: #ffffff;
+      background: #13294B;
+      color: #FFFFFF;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 26pt;
       font-weight: 700;
-      border: 2px solid #3b82f6;
+      border: 2px solid #13294B;
       margin-bottom: 5px;
     }
     .bio-photo-tag {
       font-size: 5.5pt;
       font-weight: 700;
-      color: #475569;
+      color: #4A5568;
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
@@ -8265,8 +7820,8 @@ const FEE_CATEGORY_AUDIT_DATA = [
     }
     .bio-grid-table td {
       padding: 4px 7px;
-      border-bottom: 1px solid #e2e8f0;
-      border-right: 1px solid #e2e8f0;
+      border-bottom: 1px solid #EAE2D3;
+      border-right: 1px solid #EAE2D3;
       vertical-align: middle;
     }
     .bio-grid-table td:last-child {
@@ -8276,13 +7831,13 @@ const FEE_CATEGORY_AUDIT_DATA = [
       border-bottom: none;
     }
     .bio-lbl {
-      color: #475569;
+      color: #4A5568;
       font-weight: 600;
       width: 17%;
-      background: #f8fafc;
+      background: #F4EFE6;
     }
     .bio-val {
-      color: #0f172a;
+      color: #13294B;
       font-weight: 700;
       width: 33%;
     }
@@ -8296,9 +7851,9 @@ const FEE_CATEGORY_AUDIT_DATA = [
       font-size: 8.2pt;
       font-weight: 800;
       text-transform: uppercase;
-      color: #1e3a8a;
-      background: #f1f5f9;
-      border-left: 3.5px solid #1e3a8a;
+      color: #13294B;
+      background: #F4EFE6;
+      border-left: 3.5px solid #13294B;
       padding: 3px 6px;
       margin-bottom: 5px;
       letter-spacing: 0.02em;
@@ -8309,9 +7864,9 @@ const FEE_CATEGORY_AUDIT_DATA = [
     .section-tag {
       font-size: 6.8pt;
       font-weight: 700;
-      color: #065f46;
-      background: #ecfdf5;
-      border: 1px solid #a7f3d0;
+      color: #8A6116;
+      background: #FBF3DB;
+      border: 1px solid #FBF3DB;
       padding: 1px 5px;
       border-radius: 3px;
       text-transform: none;
@@ -8322,14 +7877,14 @@ const FEE_CATEGORY_AUDIT_DATA = [
       width: 100%;
       border-collapse: collapse;
       font-size: 7.8pt;
-      border: 1px solid #cbd5e1;
+      border: 1px solid #EAE2D3;
     }
     .data-table th {
-      background: #f8fafc;
-      color: #1e3a8a;
+      background: #F4EFE6;
+      color: #13294B;
       font-weight: 700;
       padding: 4px 6px;
-      border: 1px solid #cbd5e1;
+      border: 1px solid #EAE2D3;
       text-align: left;
       font-size: 7.4pt;
       text-transform: uppercase;
@@ -8337,11 +7892,11 @@ const FEE_CATEGORY_AUDIT_DATA = [
     }
     .data-table td {
       padding: 4px 6px;
-      border: 1px solid #e2e8f0;
-      color: #0f172a;
+      border: 1px solid #EAE2D3;
+      color: #13294B;
     }
     .data-table tr:nth-child(even) td {
-      background: #fafafa;
+      background: #FFFFFF;
     }
     .text-center { text-align: center !important; }
     .text-right { text-align: right !important; }
@@ -8357,39 +7912,39 @@ const FEE_CATEGORY_AUDIT_DATA = [
       page-break-inside: avoid;
     }
     .metric-box {
-      border: 1px solid #cbd5e1;
+      border: 1px solid #EAE2D3;
       border-radius: 4px;
       padding: 5px 8px;
-      background: #f8fafc;
+      background: #F4EFE6;
     }
     .metric-box-title {
       font-size: 6.8pt;
       font-weight: 700;
-      color: #64748b;
+      color: #4A5568;
       text-transform: uppercase;
       letter-spacing: 0.03em;
     }
     .metric-box-val {
       font-size: 11pt;
       font-weight: 800;
-      color: #1e3a8a;
+      color: #13294B;
       margin: 1px 0;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
     .metric-box-sub {
       font-size: 6.6pt;
-      color: #475569;
+      color: #4A5568;
       font-weight: 600;
     }
 
     /* Statutory Attestation & Signatures */
     .attestation-text {
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
+      border: 1px solid #EAE2D3;
+      background: #F4EFE6;
       padding: 6px 8px;
       border-radius: 4px;
       font-size: 7pt;
-      color: #334155;
+      color: #4A5568;
       line-height: 1.35;
       margin-top: 6px;
       margin-bottom: 10px;
@@ -8409,29 +7964,29 @@ const FEE_CATEGORY_AUDIT_DATA = [
       width: 28%;
     }
     .sig-line {
-      border-top: 1.2px solid #0f172a;
+      border-top: 1.2px solid #13294B;
       margin-bottom: 4px;
     }
     .sig-name {
       font-size: 7.8pt;
       font-weight: 700;
-      color: #0f172a;
+      color: #13294B;
     }
     .sig-role {
       font-size: 6.8pt;
-      color: #64748b;
+      color: #4A5568;
     }
     .seal-circle {
       width: 60px;
       height: 60px;
-      border: 1.5px dashed #94a3b8;
+      border: 1.5px dashed #4A5568;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 5.8pt;
       font-weight: 700;
-      color: #64748b;
+      color: #4A5568;
       text-transform: uppercase;
       margin: 0 auto 4px auto;
       text-align: center;
@@ -8440,13 +7995,13 @@ const FEE_CATEGORY_AUDIT_DATA = [
 
     /* Footer */
     .doc-footer {
-      border-top: 1px solid #cbd5e1;
+      border-top: 1px solid #EAE2D3;
       margin-top: 10px;
       padding-top: 4px;
       display: flex;
       justify-content: space-between;
       font-size: 6.5pt;
-      color: #64748b;
+      color: #4A5568;
     }
   </style>
 </head>
@@ -8486,7 +8041,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
             <td class="bio-lbl">Full Legal Name</td>
             <td class="bio-val">${s.name}</td>
             <td class="bio-lbl">Admission Number</td>
-            <td class="bio-val font-mono" style="color: #1e3a8a;">${s.admNo}</td>
+            <td class="bio-val font-mono" style="color: #13294B;">${s.admNo}</td>
           </tr>
           <tr>
             <td class="bio-lbl">Permanent Student ID</td>
@@ -8516,7 +8071,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
             <td class="bio-lbl">Guardian Email Address</td>
             <td class="bio-val">${s.email || s.guardianEmail || 'guardian@gmail.com'}</td>
             <td class="bio-lbl">Institutional Status</td>
-            <td class="bio-val" style="color: #15803d;">${s.status || 'Active (AP Board Enrolled)'}</td>
+            <td class="bio-val" style="color: #8A6116;">${s.status || 'Active (AP Board Enrolled)'}</td>
           </tr>
           <tr>
             <td class="bio-lbl">Residential Address</td>
@@ -8530,22 +8085,22 @@ const FEE_CATEGORY_AUDIT_DATA = [
     <div class="metrics-row">
       <div class="metric-box">
         <div class="metric-box-title">Cumulative Grade (GPA)</div>
-        <div class="metric-box-val">${s.gpa || '9.1'} <span style="font-size:7pt; color:#64748b;">/ 10.0</span></div>
+        <div class="metric-box-val">${s.gpa || '9.1'} <span style="font-size:7pt; color:#4A5568;">/ 10.0</span></div>
         <div class="metric-box-sub">Rank: Top 5% in Standard ${s.class}</div>
       </div>
       <div class="metric-box">
         <div class="metric-box-title">Annual Attendance</div>
-        <div class="metric-box-val" style="color:#059669;">${s.attendance || '94.8%'}</div>
+        <div class="metric-box-val" style="color:#8A6116;">${s.attendance || '94.8%'}</div>
         <div class="metric-box-sub">${attStats.presentDays} of ${attStats.workingDays} Working Days</div>
       </div>
       <div class="metric-box">
         <div class="metric-box-title">Fee Clearance</div>
-        <div class="metric-box-val" style="color:#16a34a;">${s.feeStatus || 'Paid in Full'}</div>
+        <div class="metric-box-val" style="color:#8A6116;">${s.feeStatus || 'Paid in Full'}</div>
         <div class="metric-box-sub">Accounts Clearance Voucher Settled</div>
       </div>
       <div class="metric-box">
         <div class="metric-box-title">Logistics &amp; Transport</div>
-        <div class="metric-box-val" style="color:#d97706; font-size:9.5pt;">${s.transportAllocation || 'Route 3'}</div>
+        <div class="metric-box-val" style="color:#B48327; font-size:9.5pt;">${s.transportAllocation || 'Route 3'}</div>
         <div class="metric-box-sub">Bus Seat Allocated &bull; Verified</div>
       </div>
     </div>
@@ -8593,43 +8148,43 @@ const FEE_CATEGORY_AUDIT_DATA = [
             <td class="fw-bold">First Language (Telugu / Regional)</td>
             <td class="text-center font-mono">100</td>
             <td class="text-center font-mono fw-bold">91</td>
-            <td class="text-center fw-bold" style="color: #065f46;">A1 (Outstanding)</td>
+            <td class="text-center fw-bold" style="color: #8A6116;">A1 (Outstanding)</td>
           </tr>
           <tr>
             <td class="fw-bold">Second Language (English)</td>
             <td class="text-center font-mono">100</td>
             <td class="text-center font-mono fw-bold">88</td>
-            <td class="text-center fw-bold" style="color: #065f46;">A2 (Excellent)</td>
+            <td class="text-center fw-bold" style="color: #8A6116;">A2 (Excellent)</td>
           </tr>
           <tr>
             <td class="fw-bold">Third Language / Mathematics</td>
             <td class="text-center font-mono">100</td>
             <td class="text-center font-mono fw-bold">95</td>
-            <td class="text-center fw-bold" style="color: #065f46;">A1 (Outstanding)</td>
+            <td class="text-center fw-bold" style="color: #8A6116;">A1 (Outstanding)</td>
           </tr>
           <tr>
             <td class="fw-bold">General Science (Physical &amp; Biological Sciences)</td>
             <td class="text-center font-mono">100</td>
             <td class="text-center font-mono fw-bold">89</td>
-            <td class="text-center fw-bold" style="color: #065f46;">A2 (Excellent)</td>
+            <td class="text-center fw-bold" style="color: #8A6116;">A2 (Excellent)</td>
           </tr>
           <tr>
             <td class="fw-bold">Social Studies (History, Civics, Geography &amp; Economics)</td>
             <td class="text-center font-mono">100</td>
             <td class="text-center font-mono fw-bold">86</td>
-            <td class="text-center fw-bold" style="color: #065f46;">A2 (Excellent)</td>
+            <td class="text-center fw-bold" style="color: #8A6116;">A2 (Excellent)</td>
           </tr>
           <tr>
             <td class="fw-bold">Information Technology &amp; Computer Science Lab</td>
             <td class="text-center font-mono">50</td>
             <td class="text-center font-mono fw-bold">48</td>
-            <td class="text-center fw-bold" style="color: #065f46;">A1 (Outstanding)</td>
+            <td class="text-center fw-bold" style="color: #8A6116;">A1 (Outstanding)</td>
           </tr>
-          <tr style="background: #f1f5f9; font-weight: 700;">
+          <tr style="background: #F4EFE6; font-weight: 700;">
             <td class="fw-bold">Grand Aggregate Total / Cumulative Standing</td>
             <td class="text-center font-mono">550</td>
-            <td class="text-center font-mono fw-bold" style="color: #1e3a8a; font-size: 8.5pt;">497 (90.4%)</td>
-            <td class="text-center fw-bold" style="color: #1e3a8a;">First Class Distinction (GPA ${s.gpa || '9.1'})</td>
+            <td class="text-center font-mono fw-bold" style="color: #13294B; font-size: 8.5pt;">497 (90.4%)</td>
+            <td class="text-center fw-bold" style="color: #13294B;">First Class Distinction (GPA ${s.gpa || '9.1'})</td>
           </tr>
         </tbody>
       </table>
@@ -8651,7 +8206,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
             </tr>
             <tr>
               <td class="bio-lbl">Total Days Present</td>
-              <td class="font-mono text-center fw-bold" style="color: #059669;">${attStats.presentDays} Days</td>
+              <td class="font-mono text-center fw-bold" style="color: #8A6116;">${attStats.presentDays} Days</td>
             </tr>
             <tr>
               <td class="bio-lbl">Authorized Leave / Absence</td>
@@ -8659,11 +8214,11 @@ const FEE_CATEGORY_AUDIT_DATA = [
             </tr>
             <tr>
               <td class="bio-lbl">Official Attendance %</td>
-              <td class="font-mono text-center fw-bold" style="color: #1e3a8a;">${s.attendance || '94.8%'}</td>
+              <td class="font-mono text-center fw-bold" style="color: #13294B;">${s.attendance || '94.8%'}</td>
             </tr>
             <tr>
               <td class="bio-lbl">AP Board Compliance (&gt;=75%)</td>
-              <td class="text-center fw-bold" style="color: #15803d;">COMPLIANT (Eligible)</td>
+              <td class="text-center fw-bold" style="color: #8A6116;">COMPLIANT (Eligible)</td>
             </tr>
           </tbody>
         </table>
@@ -8691,11 +8246,11 @@ const FEE_CATEGORY_AUDIT_DATA = [
             </tr>
             <tr>
               <td class="bio-lbl">Total Discharged Receipts</td>
-              <td class="font-mono text-right fw-bold" style="color: #059669;">₹46,500</td>
+              <td class="font-mono text-right fw-bold" style="color: #8A6116;">₹46,500</td>
             </tr>
             <tr>
               <td class="bio-lbl">Outstanding Dues Balance</td>
-              <td class="font-mono text-right fw-bold" style="color: #15803d;">₹0.00 (NIL DUES)</td>
+              <td class="font-mono text-right fw-bold" style="color: #8A6116;">₹0.00 (NIL DUES)</td>
             </tr>
           </tbody>
         </table>
@@ -8720,7 +8275,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
             <td class="bio-lbl">Club / Sports Activity</td>
             <td>Science &amp; Eco Club, Junior Cricket Squad</td>
             <td class="bio-lbl">Institutional Demeanor</td>
-            <td><strong style="color: #15803d;">Exemplary Character &amp; Conduct (Grade A+)</strong></td>
+            <td><strong style="color: #8A6116;">Exemplary Character &amp; Conduct (Grade A+)</strong></td>
           </tr>
           <tr>
             <td class="bio-lbl">Verified Documents</td>
@@ -9928,15 +9483,15 @@ const FEE_CATEGORY_AUDIT_DATA = [
 
     container.innerHTML = currentExitRecord.auditHistory.map(item => {
       return `
-        <div style="display:flex; gap:1rem; padding:0.75rem 0; border-bottom:1px solid #f1f5f9;">
-          <div style="width:10px; height:10px; border-radius:50%; background:#214dd8; margin-top:5px; flex-shrink:0;"></div>
+        <div style="display:flex; gap:1rem; padding:0.75rem 0; border-bottom:1px solid #F4EFE6;">
+          <div style="width:10px; height:10px; border-radius:50%; background:#13294B; margin-top:5px; flex-shrink:0;"></div>
           <div style="flex:1;">
             <div style="display:flex; justify-content:space-between; align-items:center;">
-              <span style="font-weight:700; font-size:0.88rem; color:#0f172a;">${item.action || 'Audit Record'}</span>
-              <span style="font-size:0.78rem; color:#64748b;">${item.timestamp}</span>
+              <span style="font-weight:700; font-size:0.88rem; color:#13294B;">${item.action || 'Audit Record'}</span>
+              <span style="font-size:0.78rem; color:#4A5568;">${item.timestamp}</span>
             </div>
-            <div style="font-size:0.82rem; color:#334155; margin-top:0.2rem;">${item.remarks || ''}</div>
-            <div style="font-size:0.75rem; color:#94a3b8; margin-top:0.15rem;">By: <strong>${item.actor || 'System'}</strong> (${item.role || 'user'})</div>
+            <div style="font-size:0.82rem; color:#4A5568; margin-top:0.2rem;">${item.remarks || ''}</div>
+            <div style="font-size:0.75rem; color:#4A5568; margin-top:0.15rem;">By: <strong>${item.actor || 'System'}</strong> (${item.role || 'user'})</div>
           </div>
         </div>
       `;
@@ -9978,7 +9533,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
     }
 
     const draftWatermark = !isApproved ? `
-      <div style="position:fixed; top:45%; left:50%; transform:translate(-50%, -50%) rotate(-35deg); font-size:3.5rem; font-weight:900; color:rgba(220,38,38,0.18); border:4px dashed rgba(220,38,38,0.3); padding:10px 40px; pointer-events:none; z-index:9999; text-transform:uppercase; letter-spacing:4px; text-align:center;">
+      <div style="position:fixed; top:45%; left:50%; transform:translate(-50%, -50%) rotate(-35deg); font-size:3.5rem; font-weight:900; color:rgba(180, 131, 39, 0.18); border:4px dashed rgba(180, 131, 39, 0.3); padding:10px 40px; pointer-events:none; z-index:9999; text-transform:uppercase; letter-spacing:4px; text-align:center;">
         DRAFT COPY &bull; SCRUTINY ONLY<br><span style="font-size:1.4rem;">NOT AN OFFICIAL ISSUED CERTIFICATE</span>
       </div>
     ` : '';
@@ -10007,13 +9562,13 @@ const FEE_CATEGORY_AUDIT_DATA = [
             }
             body {
               font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-              color: #0f172a;
-              background: #ffffff;
+              color: #13294B;
+              background: #FFFFFF;
               padding: 0;
               margin: 0;
             }
             .exit-tc-sheet-wrapper {
-              background: #ffffff !important;
+              background: #FFFFFF !important;
               padding: 0 !important;
               box-shadow: none !important;
             }
@@ -10025,27 +9580,27 @@ const FEE_CATEGORY_AUDIT_DATA = [
               padding: 0 !important;
             }
             .exit-tc-outer-frame {
-              border: 2.5px solid #1e3a8a !important;
+              border: 2.5px solid #13294B !important;
               padding: 3px;
               border-radius: 3px;
             }
             .exit-tc-inner-frame {
-              border: 1px solid #60a5fa !important;
+              border: 1px solid #B48327 !important;
               padding: 14px 18px 10px 18px !important;
               position: relative;
             }
             .tc-statutory-topline {
               display: flex;
               justify-content: space-between;
-              border-bottom: 1px solid #cbd5e1;
+              border-bottom: 1px solid #EAE2D3;
               padding-bottom: 4px;
               margin-bottom: 6px;
               font-size: 8.5pt;
               font-weight: 700;
-              color: #1e3a8a;
+              color: #13294B;
             }
             .tc-statutory-badge {
-              border: 1px solid #1e3a8a;
+              border: 1px solid #13294B;
               padding: 1px 6px;
               border-radius: 3px;
               font-size: 7.5pt;
@@ -10060,7 +9615,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
               width: 58px;
               height: 58px;
               border-radius: 50%;
-              border: 1.5px solid #1e3a8a;
+              border: 1.5px solid #13294B;
             }
             .tc-brand-center {
               flex: 1;
@@ -10070,21 +9625,21 @@ const FEE_CATEGORY_AUDIT_DATA = [
               font-family: 'Cinzel', serif;
               font-size: 14.5pt;
               font-weight: 900;
-              color: #0b1d3a;
+              color: #0C1B33;
               margin-bottom: 2px;
             }
             .tc-recognition-text {
               font-size: 8.5pt;
               font-weight: 700;
-              color: #1e3a8a;
+              color: #13294B;
             }
             .tc-campus-address {
               font-size: 8pt;
-              color: #334155;
+              color: #4A5568;
             }
             .tc-contact-line {
               font-size: 7.5pt;
-              color: #475569;
+              color: #4A5568;
             }
             .tc-statutory-numbers {
               display: flex;
@@ -10093,7 +9648,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
               margin-top: 2px;
             }
             .tc-stat-pill {
-              border: 1px solid #cbd5e1;
+              border: 1px solid #EAE2D3;
               padding: 1px 6px;
               border-radius: 2px;
               font-size: 7.5pt;
@@ -10101,13 +9656,13 @@ const FEE_CATEGORY_AUDIT_DATA = [
             .tc-official-round-emblem {
               width: 54px;
               height: 54px;
-              border: 1.5px dashed #1e3a8a;
+              border: 1.5px dashed #13294B;
               border-radius: 50%;
               display: flex;
               flex-direction: column;
               align-items: center;
               justify-content: center;
-              color: #1e3a8a;
+              color: #13294B;
               font-size: 10pt;
             }
             .tc-official-round-emblem span {
@@ -10123,10 +9678,10 @@ const FEE_CATEGORY_AUDIT_DATA = [
             .tc-sep-line {
               flex: 1;
               height: 1px;
-              background: #1e3a8a;
+              background: #13294B;
             }
             .tc-sep-diamond {
-              color: #1e3a8a;
+              color: #13294B;
               font-size: 8pt;
             }
             .tc-heading-section {
@@ -10136,7 +9691,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
             .tc-doc-type {
               font-size: 7pt;
               font-weight: 800;
-              color: #1e3a8a;
+              color: #13294B;
               letter-spacing: 1.5px;
             }
             .tc-heading-title {
@@ -10144,23 +9699,23 @@ const FEE_CATEGORY_AUDIT_DATA = [
               font-size: 13.5pt;
               font-weight: 900;
               letter-spacing: 2.5px;
-              color: #0b1d3a;
-              border-bottom: 1.5px solid #1e3a8a;
+              color: #0C1B33;
+              border-bottom: 1.5px solid #13294B;
               display: inline-block;
               padding: 0 14px 1px 14px;
               margin: 1px 0;
             }
             .tc-doc-rules {
               font-size: 7pt;
-              color: #475569;
+              color: #4A5568;
               font-style: italic;
             }
             .tc-metadata-four-pillar {
               display: grid;
               grid-template-columns: repeat(4, 1fr);
               gap: 6px;
-              border: 1px solid #cbd5e1;
-              background: #f8fafc;
+              border: 1px solid #EAE2D3;
+              background: #F4EFE6;
               padding: 4px 8px;
               margin-bottom: 8px;
             }
@@ -10171,12 +9726,12 @@ const FEE_CATEGORY_AUDIT_DATA = [
             .tc-meta-label {
               font-size: 6.5pt;
               text-transform: uppercase;
-              color: #64748b;
+              color: #4A5568;
               font-weight: 700;
             }
             .tc-meta-val {
               font-size: 8.5pt;
-              color: #0b1d3a;
+              color: #0C1B33;
               font-weight: 800;
             }
             .tc-particulars-table {
@@ -10186,12 +9741,12 @@ const FEE_CATEGORY_AUDIT_DATA = [
               line-height: 1.3;
             }
             .tc-particulars-table tr {
-              border-bottom: 1px solid #e2e8f0;
+              border-bottom: 1px solid #EAE2D3;
             }
             .tc-col-idx {
               width: 22px;
               font-weight: 700;
-              color: #1e3a8a;
+              color: #13294B;
               vertical-align: top;
               padding: 2.5px 1px;
               text-align: right;
@@ -10199,14 +9754,14 @@ const FEE_CATEGORY_AUDIT_DATA = [
             .tc-col-field {
               width: 46%;
               font-weight: 600;
-              color: #1e293b;
+              color: #1A202C;
               vertical-align: top;
               padding: 2.5px 4px;
             }
             .tc-col-colon {
               width: 8px;
               font-weight: 700;
-              color: #64748b;
+              color: #4A5568;
               vertical-align: top;
               padding: 2.5px 1px;
               text-align: center;
@@ -10216,26 +9771,26 @@ const FEE_CATEGORY_AUDIT_DATA = [
               vertical-align: top;
               padding: 2.5px 2px;
               font-weight: 600;
-              color: #0f172a;
+              color: #13294B;
             }
             .tc-val-highlight {
               font-weight: 800;
-              color: #0b1d3a;
+              color: #0C1B33;
             }
             .tc-aadhaar-pill {
               display: inline-flex;
               align-items: center;
               gap: 3px;
-              border: 1px solid #cbd5e1;
+              border: 1px solid #EAE2D3;
               padding: 0 4px;
               border-radius: 2px;
               font-size: 7.5pt;
               margin-left: 6px;
             }
             .tc-statutory-declaration-box {
-              border: 1px solid #bfdbfe;
-              border-left: 3px solid #1e3a8a;
-              background: #f8fafc;
+              border: 1px solid #FBF3DB;
+              border-left: 3px solid #13294B;
+              background: #F4EFE6;
               padding: 4px 8px;
               margin: 6px 0 8px 0;
               display: flex;
@@ -10244,18 +9799,18 @@ const FEE_CATEGORY_AUDIT_DATA = [
             }
             .tc-declaration-icon {
               font-size: 10pt;
-              color: #1e3a8a;
+              color: #13294B;
             }
             .tc-declaration-text {
               font-size: 7.2pt;
               font-style: italic;
-              color: #1e293b;
+              color: #1A202C;
               line-height: 1.3;
             }
             .tc-declaration-text strong {
               font-style: normal;
               display: block;
-              color: #0b1d3a;
+              color: #0C1B33;
             }
             .tc-signatories-grid {
               display: flex;
@@ -10263,7 +9818,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
               align-items: flex-end;
               margin-top: 8px;
               padding-top: 4px;
-              border-top: 1px dashed #cbd5e1;
+              border-top: 1px dashed #EAE2D3;
             }
             .tc-sign-column {
               width: 31%;
@@ -10277,44 +9832,44 @@ const FEE_CATEGORY_AUDIT_DATA = [
               font-family: 'EB Garamond', serif;
               font-size: 11pt;
               font-weight: 700;
-              color: #1e3a8a;
+              color: #13294B;
             }
             .tc-signed-cursive {
               font-family: 'Cinzel', cursive;
               font-size: 10pt;
               font-weight: 800;
-              color: #0b1d3a;
+              color: #0C1B33;
               font-style: italic;
             }
             .tc-signature-line {
               width: 100%;
               height: 1px;
-              background: #334155;
+              background: #4A5568;
               margin: 2px 0 3px 0;
             }
             .tc-sign-role {
               font-size: 7.5pt;
               font-weight: 800;
-              color: #0b1d3a;
+              color: #0C1B33;
               display: block;
             }
             .tc-sign-title {
               font-size: 7.2pt;
-              color: #1e293b;
+              color: #1A202C;
             }
             .tc-sign-sub {
               font-size: 6.8pt;
-              color: #64748b;
+              color: #4A5568;
             }
             .tc-sign-date {
               font-size: 6.8pt;
-              color: #475569;
+              color: #4A5568;
               font-weight: 600;
             }
             .tc-circular-seal {
               width: 70px;
               height: 70px;
-              border: 1.5px solid #1e3a8a;
+              border: 1.5px solid #13294B;
               border-radius: 50%;
               margin: 0 auto;
               padding: 2px;
@@ -10322,14 +9877,14 @@ const FEE_CATEGORY_AUDIT_DATA = [
             .tc-seal-inner-circle {
               width: 100%;
               height: 100%;
-              border: 1px dashed #1e3a8a;
+              border: 1px dashed #13294B;
               border-radius: 50%;
               display: flex;
               flex-direction: column;
               align-items: center;
               justify-content: center;
               text-align: center;
-              color: #1e3a8a;
+              color: #13294B;
               font-size: 4pt;
               padding: 1px;
             }
@@ -10340,18 +9895,18 @@ const FEE_CATEGORY_AUDIT_DATA = [
             .tc-seal-caption {
               font-size: 6.5pt;
               font-weight: 700;
-              color: #64748b;
+              color: #4A5568;
               margin-top: 2px;
             }
             .tc-footer-security-bar {
               display: flex;
               justify-content: space-between;
               align-items: center;
-              border-top: 1px solid #cbd5e1;
+              border-top: 1px solid #EAE2D3;
               margin-top: 6px;
               padding-top: 4px;
               font-size: 6.5pt;
-              color: #475569;
+              color: #4A5568;
             }
             .tc-security-left {
               max-width: 62%;
@@ -10366,7 +9921,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
               display: flex;
               align-items: center;
               gap: 4px;
-              border: 1px solid #cbd5e1;
+              border: 1px solid #EAE2D3;
               padding: 2px 4px;
               border-radius: 2px;
             }
@@ -10374,11 +9929,11 @@ const FEE_CATEGORY_AUDIT_DATA = [
               font-family: monospace;
               font-size: 5.8pt;
               font-weight: 700;
-              color: #0b1d3a;
+              color: #0C1B33;
             }
             .tc-original-tag {
-              background: #0b1d3a;
-              color: #fff;
+              background: #0C1B33;
+              color: #FFFFFF;
               padding: 2px 5px;
               border-radius: 2px;
               font-size: 5.8pt;
@@ -10699,18 +10254,18 @@ const FEE_CATEGORY_AUDIT_DATA = [
 
     const countEl = document.getElementById('archivedTableCountText');
     if (countEl) {
-      countEl.innerHTML = `<i class="fa-solid fa-database" style="color: #94a3b8; margin-right: 5px;"></i> Showing <strong>${filtered.length}</strong> of ${totalCount} permanent statutory archive records`;
+      countEl.innerHTML = `<i class="fa-solid fa-database" style="color: #4A5568; margin-right: 5px;"></i> Showing <strong>${filtered.length}</strong> of ${totalCount} permanent statutory archive records`;
     }
 
     if (filtered.length === 0) {
       tbody.innerHTML = `
         <tr>
-          <td colspan="8" style="text-align: center; padding: 45px 20px; color: #64748b;">
-            <div style="width: 52px; height: 52px; border-radius: 50%; background: #f1f5f9; display: inline-flex; align-items: center; justify-content: center; color: #94a3b8; font-size: 1.4rem; margin-bottom: 10px;">
+          <td colspan="8" style="text-align: center; padding: 45px 20px; color: #4A5568;">
+            <div style="width: 52px; height: 52px; border-radius: 50%; background: #F4EFE6; display: inline-flex; align-items: center; justify-content: center; color: #4A5568; font-size: 1.4rem; margin-bottom: 10px;">
               <i class="fa-solid fa-box-open"></i>
             </div>
-            <div style="font-weight: 700; color: #1e293b; font-size: 0.95rem; margin-bottom: 4px;">No matching archive records found</div>
-            <div style="font-size: 0.82rem; color: #64748b; max-width: 360px; margin: 0 auto 14px;">No student records match the active search and filter criteria.</div>
+            <div style="font-weight: 700; color: #1A202C; font-size: 0.95rem; margin-bottom: 4px;">No matching archive records found</div>
+            <div style="font-size: 0.82rem; color: #4A5568; max-width: 360px; margin: 0 auto 14px;">No student records match the active search and filter criteria.</div>
             <button type="button" class="btn btn-outline-primary btn-sm" onclick="document.getElementById('archivedSearchInput').value=''; document.getElementById('archivedStatusFilter').value='all'; document.getElementById('archivedClassFilter').value='all'; portalApp.filterArchivedStudents();" style="padding: 5px 14px; font-weight: 600; font-size: 0.8rem;">
               <i class="fa-solid fa-rotate-left mr-1"></i> Reset All Filters
             </button>
@@ -10728,23 +10283,23 @@ const FEE_CATEGORY_AUDIT_DATA = [
           <td><span class="archive-adm-badge">${s.admNo}</span></td>
           <td>
             <div style="display: flex; align-items: center; gap: 10px;">
-              <div style="width: 32px; height: 32px; border-radius: 50%; background: #e0e7ff; color: #4338ca; font-weight: 700; font-size: 0.8rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <div style="width: 32px; height: 32px; border-radius: 50%; background: #FBF3DB; color: #0C1B33; font-weight: 700; font-size: 0.8rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
                 ${initial}
               </div>
               <div>
-                <div style="font-weight: 700; color: #0f172a; line-height: 1.2;">${s.name}</div>
-                <div style="font-size: 0.74rem; color: #64748b;">${s.parentName ? 'G: ' + s.parentName : (s.gender || 'Student')}</div>
+                <div style="font-weight: 700; color: #13294B; line-height: 1.2;">${s.name}</div>
+                <div style="font-size: 0.74rem; color: #4A5568;">${s.parentName ? 'G: ' + s.parentName : (s.gender || 'Student')}</div>
               </div>
             </div>
           </td>
           <td><span class="archive-class-pill">Class ${s.class}-${s.section || 'A'}</span></td>
           <td>
-            <span style="color: #475569; font-size: 0.82rem; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;">
-              <i class="fa-regular fa-calendar" style="color: #94a3b8;"></i> ${s.withdrawalDate || '15 Oct 2026'}
+            <span style="color: #4A5568; font-size: 0.82rem; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;">
+              <i class="fa-regular fa-calendar" style="color: #4A5568;"></i> ${s.withdrawalDate || '15 Oct 2026'}
             </span>
           </td>
           <td>
-            <span style="color: #334155; font-size: 0.82rem; line-height: 1.35; display: inline-block;">
+            <span style="color: #4A5568; font-size: 0.82rem; line-height: 1.35; display: inline-block;">
               <i class="fa-solid fa-circle-info text-secondary" style="margin-right: 4px; font-size: 0.75rem;"></i>${s.withdrawalReason || 'Course Completion / Transfer'}
             </span>
           </td>
@@ -10832,7 +10387,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
   function printArchivedStudentsRegister() {
     const students = getCombinedArchivedStudents();
     const rowsHtml = students.map((s, idx) => `
-      <tr style="border-bottom: 1px solid #cbd5e1;">
+      <tr style="border-bottom: 1px solid #EAE2D3;">
         <td style="padding: 8px; font-size: 11px; text-align: center;">${idx + 1}</td>
         <td style="padding: 8px; font-size: 11px; font-family: monospace; font-weight: bold;">${s.admNo}</td>
         <td style="padding: 8px; font-size: 11px; font-weight: bold;">${s.name}</td>
@@ -10841,7 +10396,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
         <td style="padding: 8px; font-size: 11px;">${s.withdrawalDate || '-'}</td>
         <td style="padding: 8px; font-size: 11px;">${s.withdrawalReason || '-'}</td>
         <td style="padding: 8px; font-size: 11px; font-family: monospace;">${s.tcNumber || '-'}</td>
-        <td style="padding: 8px; font-size: 11px; color: #15803d; font-weight: bold;">Cleared &amp; Verified</td>
+        <td style="padding: 8px; font-size: 11px; color: #8A6116; font-weight: bold;">Cleared &amp; Verified</td>
       </tr>
     `).join('');
 
@@ -10851,17 +10406,17 @@ const FEE_CATEGORY_AUDIT_DATA = [
       <head>
         <title>Permanent Student Archive Register - Sri Vidya E.M High School</title>
         <style>
-          body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; margin: 25px; color: #0f172a; background: #fff; }
-          .header { text-align: center; border-bottom: 2.5px solid #1e3a8a; padding-bottom: 12px; margin-bottom: 20px; }
-          .title { font-size: 20px; font-weight: 800; color: #1e3a8a; letter-spacing: 0.5px; margin: 0; }
-          .sub { font-size: 12px; color: #475569; margin: 4px 0 0; }
-          .badge { display: inline-block; background: #f1f5f9; border: 1px solid #cbd5e1; padding: 4px 12px; font-size: 11px; font-weight: 700; text-transform: uppercase; margin-top: 8px; border-radius: 4px; }
+          body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; margin: 25px; color: #13294B; background: #FFFFFF; }
+          .header { text-align: center; border-bottom: 2.5px solid #13294B; padding-bottom: 12px; margin-bottom: 20px; }
+          .title { font-size: 20px; font-weight: 800; color: #13294B; letter-spacing: 0.5px; margin: 0; }
+          .sub { font-size: 12px; color: #4A5568; margin: 4px 0 0; }
+          .badge { display: inline-block; background: #F4EFE6; border: 1px solid #EAE2D3; padding: 4px 12px; font-size: 11px; font-weight: 700; text-transform: uppercase; margin-top: 8px; border-radius: 4px; }
           table { width: 100%; border-collapse: collapse; margin-top: 15px; }
-          th { background: #f8fafc; border: 1.5px solid #cbd5e1; padding: 8px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; text-align: left; }
-          td { border: 1px solid #e2e8f0; }
+          th { background: #F4EFE6; border: 1.5px solid #EAE2D3; padding: 8px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; text-align: left; }
+          td { border: 1px solid #EAE2D3; }
           .signatures { display: flex; justify-content: space-between; margin-top: 50px; padding: 0 30px; }
           .sig-box { text-align: center; font-size: 12px; }
-          .sig-line { width: 180px; border-top: 1.5px solid #0f172a; margin-bottom: 6px; }
+          .sig-line { width: 180px; border-top: 1.5px solid #13294B; margin-bottom: 6px; }
           @media print {
             body { margin: 15px; }
           }
@@ -10924,22 +10479,22 @@ const FEE_CATEGORY_AUDIT_DATA = [
       <head>
         <title>Transfer Certificate Clearance Slip - ${s.name} (${s.admNo})</title>
         <style>
-          body { font-family: "Georgia", serif; margin: 30px; color: #1e293b; background: #fff; }
-          .certificate { border: 4px double #1e3a8a; padding: 30px 35px; border-radius: 4px; max-width: 750px; margin: 0 auto; }
-          .crest { text-align: center; border-bottom: 2px solid #1e3a8a; padding-bottom: 15px; margin-bottom: 25px; }
-          .school-name { font-size: 24px; font-weight: bold; color: #1e3a8a; letter-spacing: 1px; margin: 0; }
-          .school-meta { font-size: 13px; font-style: italic; color: #475569; margin-top: 4px; }
-          .cert-title { text-align: center; font-size: 17px; font-weight: bold; text-decoration: underline; margin: 20px 0; color: #0f172a; letter-spacing: 0.5px; }
+          body { font-family: "Georgia", serif; margin: 30px; color: #1A202C; background: #FFFFFF; }
+          .certificate { border: 4px double #13294B; padding: 30px 35px; border-radius: 4px; max-width: 750px; margin: 0 auto; }
+          .crest { text-align: center; border-bottom: 2px solid #13294B; padding-bottom: 15px; margin-bottom: 25px; }
+          .school-name { font-size: 24px; font-weight: bold; color: #13294B; letter-spacing: 1px; margin: 0; }
+          .school-meta { font-size: 13px; font-style: italic; color: #4A5568; margin-top: 4px; }
+          .cert-title { text-align: center; font-size: 17px; font-weight: bold; text-decoration: underline; margin: 20px 0; color: #13294B; letter-spacing: 0.5px; }
           .grid { display: grid; grid-template-columns: 1fr 1fr; row-gap: 14px; column-gap: 20px; font-size: 14px; line-height: 1.5; }
           .row-full { grid-column: span 2; }
-          .label { font-weight: bold; color: #334155; }
-          .val { border-bottom: 1px dotted #94a3b8; padding-bottom: 2px; }
+          .label { font-weight: bold; color: #4A5568; }
+          .val { border-bottom: 1px dotted #4A5568; padding-bottom: 2px; }
           .signatures { display: flex; justify-content: space-between; margin-top: 55px; font-size: 13px; }
           .sig-block { text-align: center; }
-          .sig-line { width: 160px; border-top: 1px solid #0f172a; margin-bottom: 6px; }
+          .sig-line { width: 160px; border-top: 1px solid #13294B; margin-bottom: 6px; }
           @media print {
             body { margin: 15px; }
-            .certificate { border: 4px double #000; }
+            .certificate { border: 4px double #0C1B33; }
           }
         </style>
       </head>
@@ -10959,7 +10514,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
             <div><span class="label">Class at Leaving:</span> <span class="val">Class ${s.class} (Section ${s.section || 'A'})</span></div>
             <div><span class="label">Date of Departure:</span> <span class="val">${s.withdrawalDate || '15 Oct 2026'}</span></div>
             <div class="row-full"><span class="label">Reason for Relieving / Transfer:</span> <span class="val">${s.withdrawalReason || 'Course Completion / Transfer'}</span></div>
-            <div class="row-full"><span class="label">Institutional Dues &amp; Clearance:</span> <span class="val" style="color: #15803d; font-weight: bold;">Verified 100% Cleared (Tuition, Library Books &amp; Science Lab)</span></div>
+            <div class="row-full"><span class="label">Institutional Dues &amp; Clearance:</span> <span class="val" style="color: #8A6116; font-weight: bold;">Verified 100% Cleared (Tuition, Library Books &amp; Science Lab)</span></div>
             <div><span class="label">General Conduct &amp; Character:</span> <span class="val" style="font-weight: bold;">${s.conduct || 'Exemplary'}</span></div>
             <div><span class="label">Academic Progress:</span> <span class="val">Satisfactory (AP SCERT CCE Curriculum)</span></div>
           </div>
@@ -11279,7 +10834,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
       tbody.innerHTML = `
         <tr>
           <td colspan="9" style="text-align:center; padding:3rem; color:var(--color-text-muted);">
-            <i class="fa-solid fa-folder-open" style="font-size:2rem; margin-bottom:0.75rem; display:block; color:#94a3b8;"></i>
+            <i class="fa-solid fa-folder-open" style="font-size:2rem; margin-bottom:0.75rem; display:block; color:#4A5568;"></i>
             No student documents matched your search and filter criteria.
           </td>
         </tr>
@@ -11289,15 +10844,15 @@ const FEE_CATEGORY_AUDIT_DATA = [
     }
 
     tbody.innerHTML = pageItems.map(d => {
-      let statusBadge = `<span class="badge" style="background:#dcfce7; color:#15803d; font-weight:700;"><i class="fa-solid fa-circle-check mr-1"></i>Verified</span>`;
+      let statusBadge = `<span class="badge" style="background:#FBF3DB; color:#8A6116; font-weight:700;"><i class="fa-solid fa-circle-check mr-1"></i>Verified</span>`;
       if (d.status === 'Pending Verification') {
-        statusBadge = `<span class="badge" style="background:#fef3c7; color:#b45309; font-weight:700;"><i class="fa-solid fa-clock-rotate-left mr-1"></i>Pending Verification</span>`;
+        statusBadge = `<span class="badge" style="background:#FBF3DB; color:#8A6116; font-weight:700;"><i class="fa-solid fa-clock-rotate-left mr-1"></i>Pending Verification</span>`;
       } else if (d.status === 'Rejected or Invalid') {
-        statusBadge = `<span class="badge" style="background:#fee2e2; color:#b91c1c; font-weight:700;" title="${d.rejectionReason || 'Deficiency recorded'}"><i class="fa-solid fa-circle-xmark mr-1"></i>Rejected / Invalid</span>`;
+        statusBadge = `<span class="badge" style="background:#FBF3DB; color:#8A6116; font-weight:700;" title="${d.rejectionReason || 'Deficiency recorded'}"><i class="fa-solid fa-circle-xmark mr-1"></i>Rejected / Invalid</span>`;
       } else if (d.status === 'Replacement Requested') {
-        statusBadge = `<span class="badge" style="background:#ede9fe; color:#6d28d9; font-weight:700;"><i class="fa-solid fa-arrows-rotate mr-1"></i>Replacement Requested</span>`;
+        statusBadge = `<span class="badge" style="background:#FBF3DB; color:#13294B; font-weight:700;"><i class="fa-solid fa-arrows-rotate mr-1"></i>Replacement Requested</span>`;
       } else if (d.status === 'Not Applicable') {
-        statusBadge = `<span class="badge" style="background:#f1f5f9; color:#475569; font-weight:700;"><i class="fa-solid fa-shield-slash mr-1"></i>Not Applicable</span>`;
+        statusBadge = `<span class="badge" style="background:#F4EFE6; color:#4A5568; font-weight:700;"><i class="fa-solid fa-shield-slash mr-1"></i>Not Applicable</span>`;
       }
 
       const isPhysical = d.docSource === 'Received Physically';
@@ -11312,13 +10867,13 @@ const FEE_CATEGORY_AUDIT_DATA = [
           <!-- 1. Student -->
           <td>
             <div class="user-cell" style="display:flex; align-items:center; gap:0.6rem;">
-              <div class="cell-avatar" style="width:34px; height:34px; border-radius:50%; background:linear-gradient(135deg, #1e40af 0%, #3b82f6 100%); color:#fff; font-weight:800; font-size:0.85rem; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+              <div class="cell-avatar" style="width:34px; height:34px; border-radius:50%; background:linear-gradient(135deg, #0C1B33 0%, #13294B 100%); color:#FFFFFF; font-weight:800; font-size:0.85rem; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
                 ${initial}
               </div>
               <div>
-                <strong style="color:#0f172a; font-size:0.88rem;">${d.studentName}</strong>
+                <strong style="color:#13294B; font-size:0.88rem;">${d.studentName}</strong>
                 <div style="font-size:0.72rem; color:var(--color-text-muted); display:flex; align-items:center; gap:4px; margin-top:1px;">
-                  <span class="badge" style="background:#e0f2fe; color:#0369a1; font-weight:700; font-size:0.68rem; padding:1px 6px;">Class ${d.class}-${d.section || 'A'}</span>
+                  <span class="badge" style="background:#FBF3DB; color:#13294B; font-weight:700; font-size:0.68rem; padding:1px 6px;">Class ${d.class}-${d.section || 'A'}</span>
                   <span>#${d.rollNo}</span>
                 </div>
               </div>
@@ -11332,7 +10887,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
 
           <!-- 3. Document Type -->
           <td>
-            <span class="badge" style="background:#f1f5f9; color:#334155; font-weight:700; font-size:0.75rem;">
+            <span class="badge" style="background:#F4EFE6; color:#4A5568; font-weight:700; font-size:0.75rem;">
               <i class="fa-solid ${d.docType.includes('Birth') ? 'fa-certificate text-amber' : (d.docType.includes('Transfer') ? 'fa-file-contract text-primary' : (d.docType.includes('Aadhaar') ? 'fa-id-card text-emerald' : 'fa-file-lines text-secondary'))} mr-1"></i>
               ${d.docType}
             </span>
@@ -11341,10 +10896,10 @@ const FEE_CATEGORY_AUDIT_DATA = [
           <!-- 4. Document Name -->
           <td>
             <div>
-              <strong style="font-size:0.84rem; color:#1e293b;">${d.title}</strong>
-              <div style="font-size:0.72rem; color:#64748b; display:flex; gap:6px; margin-top:2px; align-items:center;">
-                ${d.docNumber ? `<span style="font-family:monospace; font-weight:600; color:#0284c7;">${d.docNumber}</span><span>•</span>` : ''}
-                <span class="badge" style="background:#f8fafc; border:1px solid #e2e8f0; color:#475569; font-size:0.68rem;">${d.fileFormat} ${d.fileSize ? '• ' + d.fileSize : ''}</span>
+              <strong style="font-size:0.84rem; color:#1A202C;">${d.title}</strong>
+              <div style="font-size:0.72rem; color:#4A5568; display:flex; gap:6px; margin-top:2px; align-items:center;">
+                ${d.docNumber ? `<span style="font-family:monospace; font-weight:600; color:#13294B;">${d.docNumber}</span><span>•</span>` : ''}
+                <span class="badge" style="background:#F4EFE6; border:1px solid #EAE2D3; color:#4A5568; font-size:0.68rem;">${d.fileFormat} ${d.fileSize ? '• ' + d.fileSize : ''}</span>
               </div>
             </div>
           </td>
@@ -11352,14 +10907,14 @@ const FEE_CATEGORY_AUDIT_DATA = [
           <!-- 5. Uploaded By -->
           <td>
             <div>
-              <div style="font-size:0.8rem; font-weight:600; color:#1e293b;">${d.uploadedBy}</div>
+              <div style="font-size:0.8rem; font-weight:600; color:#1A202C;">${d.uploadedBy}</div>
               <div style="margin-top:3px;">${sourceBadge}</div>
             </div>
           </td>
 
           <!-- 6. Upload Date -->
           <td class="text-center">
-            <span style="font-size:0.78rem; font-weight:600; color:#475569;">${d.uploadDate}</span>
+            <span style="font-size:0.78rem; font-weight:600; color:#4A5568;">${d.uploadDate}</span>
           </td>
 
           <!-- 7. Verification Status -->
@@ -11369,8 +10924,8 @@ const FEE_CATEGORY_AUDIT_DATA = [
 
           <!-- 8. Verified By -->
           <td>
-            <div style="font-size:0.8rem; font-weight:600; color:#1e293b;">${d.verifiedBy}</div>
-            <div style="font-size:0.72rem; color:#64748b;">${d.verificationDate}</div>
+            <div style="font-size:0.8rem; font-weight:600; color:#1A202C;">${d.verifiedBy}</div>
+            <div style="font-size:0.72rem; color:#4A5568;">${d.verificationDate}</div>
           </td>
 
           <!-- 9. Actions -->
@@ -11611,16 +11166,16 @@ const FEE_CATEGORY_AUDIT_DATA = [
     const typeBadge = document.getElementById('prevCertDocType');
     if (typeBadge) {
       if (isVerified) {
-        typeBadge.style.background = '#059669';
+        typeBadge.style.background = '#8A6116';
         typeBadge.textContent = ((doc.docType || 'Document') + ' • STATUTORY INSTITUTIONAL CERTIFICATE • VERIFIED').toUpperCase();
       } else if (isRejected) {
-        typeBadge.style.background = '#dc2626';
+        typeBadge.style.background = '#8A6116';
         typeBadge.textContent = ((doc.docType || 'Document') + ' • STATUTORY INSTITUTIONAL CERTIFICATE • REJECTED').toUpperCase();
       } else if (isRevision) {
-        typeBadge.style.background = '#7c3aed';
+        typeBadge.style.background = '#13294B';
         typeBadge.textContent = ((doc.docType || 'Document') + ' • STATUTORY INSTITUTIONAL CERTIFICATE • REVISION REQUIRED').toUpperCase();
       } else {
-        typeBadge.style.background = '#d97706';
+        typeBadge.style.background = '#B48327';
         typeBadge.textContent = ((doc.docType || 'Document') + ' • STATUTORY INSTITUTIONAL CERTIFICATE • PENDING REVIEW').toUpperCase();
       }
     }
@@ -11629,29 +11184,29 @@ const FEE_CATEGORY_AUDIT_DATA = [
     if (authEl) {
       if (isVerified) {
         authEl.textContent = (doc.verifiedBy || 'Smt. Gorle Varalakshmi (Principal)') + (doc.verificationDate ? ' • ' + doc.verificationDate : '');
-        authEl.style.color = '#15803d';
+        authEl.style.color = '#8A6116';
       } else if (isRejected) {
         authEl.textContent = 'Rejected by ' + (doc.verifiedBy || 'Reviewing Officer') + (doc.verificationDate ? ' • ' + doc.verificationDate : '');
-        authEl.style.color = '#dc2626';
+        authEl.style.color = '#8A6116';
       } else if (isRevision) {
         authEl.textContent = 'Revision Requested by ' + (doc.verifiedBy || 'Reviewing Officer') + (doc.verificationDate ? ' • ' + doc.verificationDate : '');
-        authEl.style.color = '#7c3aed';
+        authEl.style.color = '#13294B';
       } else {
         authEl.textContent = 'Awaiting Statutory Review';
-        authEl.style.color = '#d97706';
+        authEl.style.color = '#B48327';
       }
     }
 
     const sigEl = document.getElementById('prevCertSigStatus');
     if (sigEl) {
       if (isVerified) {
-        sigEl.innerHTML = '<span style="color:#16a34a; font-weight:700;"><i class="fa-solid fa-circle-check me-1"></i> Digital Institutional Signature Verified</span>';
+        sigEl.innerHTML = '<span style="color:#8A6116; font-weight:700;"><i class="fa-solid fa-circle-check me-1"></i> Digital Institutional Signature Verified</span>';
       } else if (isRejected) {
-        sigEl.innerHTML = '<span style="color:#dc2626; font-weight:700;"><i class="fa-solid fa-circle-xmark me-1"></i> Verification Declined / Rejected</span>';
+        sigEl.innerHTML = '<span style="color:#8A6116; font-weight:700;"><i class="fa-solid fa-circle-xmark me-1"></i> Verification Declined / Rejected</span>';
       } else if (isRevision) {
-        sigEl.innerHTML = '<span style="color:#7c3aed; font-weight:600;"><i class="fa-solid fa-arrows-rotate me-1"></i> Correction / Re-upload Required</span>';
+        sigEl.innerHTML = '<span style="color:#13294B; font-weight:600;"><i class="fa-solid fa-arrows-rotate me-1"></i> Correction / Re-upload Required</span>';
       } else {
-        sigEl.innerHTML = '<span style="color:#d97706; font-weight:600;"><i class="fa-solid fa-hourglass-half me-1"></i> Awaiting Statutory Authorization</span>';
+        sigEl.innerHTML = '<span style="color:#B48327; font-weight:600;"><i class="fa-solid fa-hourglass-half me-1"></i> Awaiting Statutory Authorization</span>';
       }
     }
 
@@ -11659,13 +11214,13 @@ const FEE_CATEGORY_AUDIT_DATA = [
     if (notesEl) {
       if (isRejected && doc.rejectionReason) {
         notesEl.textContent = 'REJECTION REASON: ' + doc.rejectionReason;
-        notesEl.style.color = '#dc2626';
+        notesEl.style.color = '#8A6116';
       } else if (isRevision && doc.notes) {
         notesEl.textContent = doc.notes;
-        notesEl.style.color = '#7c3aed';
+        notesEl.style.color = '#13294B';
       } else {
         notesEl.textContent = doc.notes || 'Document archived under statutory institutional governance.';
-        notesEl.style.color = '#334155';
+        notesEl.style.color = '#4A5568';
       }
     }
 
@@ -11801,16 +11356,16 @@ const FEE_CATEGORY_AUDIT_DATA = [
       '  <meta charset="UTF-8">',
       '  <title>' + doc.title + ' - ' + doc.studentName + ' (' + doc.admNo + ')</title>',
       '  <style>',
-      '    body { font-family: Inter, system-ui, sans-serif; background: #f8fafc; color: #0f172a; margin: 0; padding: 2rem; }',
-      '    .cert-container { max-width: 800px; margin: 0 auto; background: #ffffff; border: 2px solid #0f172a; border-radius: 8px; padding: 2.5rem; box-shadow: 0 10px 25px rgba(0,0,0,0.1); position: relative; }',
-      '    .header { text-align: center; border-bottom: 2px solid #0f172a; padding-bottom: 1rem; margin-bottom: 1.5rem; }',
-      '    .school-name { font-size: 1.4rem; font-weight: 800; color: #1e3a8a; margin: 0; }',
-      '    .affil { font-size: 0.8rem; color: #64748b; margin-top: 4px; }',
-      '    .type-badge { display: inline-block; background: #1e40af; color: #fff; font-size: 0.8rem; font-weight: 700; padding: 4px 14px; border-radius: 20px; margin-top: 10px; }',
+      '    body { font-family: Inter, system-ui, sans-serif; background: #F4EFE6; color: #13294B; margin: 0; padding: 2rem; }',
+      '    .cert-container { max-width: 800px; margin: 0 auto; background: #FFFFFF; border: 2px solid #13294B; border-radius: 8px; padding: 2.5rem; box-shadow: 0 10px 25px rgba(12, 27, 51, 0.1); position: relative; }',
+      '    .header { text-align: center; border-bottom: 2px solid #13294B; padding-bottom: 1rem; margin-bottom: 1.5rem; }',
+      '    .school-name { font-size: 1.4rem; font-weight: 800; color: #13294B; margin: 0; }',
+      '    .affil { font-size: 0.8rem; color: #4A5568; margin-top: 4px; }',
+      '    .type-badge { display: inline-block; background: #0C1B33; color: #FFFFFF; font-size: 0.8rem; font-weight: 700; padding: 4px 14px; border-radius: 20px; margin-top: 10px; }',
       '    .data-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9rem; }',
-      '    .data-table td { padding: 10px 12px; border: 1px solid #e2e8f0; }',
-      '    .data-table .label { font-weight: 700; color: #475569; width: 30%; background: #f8fafc; }',
-      '    .footer { border-top: 1px dashed #cbd5e1; padding-top: 1rem; margin-top: 2rem; display: flex; justify-content: space-between; font-size: 0.82rem; color: #475569; }',
+      '    .data-table td { padding: 10px 12px; border: 1px solid #EAE2D3; }',
+      '    .data-table .label { font-weight: 700; color: #4A5568; width: 30%; background: #F4EFE6; }',
+      '    .footer { border-top: 1px dashed #EAE2D3; padding-top: 1rem; margin-top: 2rem; display: flex; justify-content: space-between; font-size: 0.82rem; color: #4A5568; }',
       '    .watermark { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-30deg); font-size: 5rem; font-weight: 900; opacity: 0.08; pointer-events: none; text-transform: uppercase; }',
       '  </style>',
       '</head>',
@@ -12083,29 +11638,29 @@ const FEE_CATEGORY_AUDIT_DATA = [
       ];
 
       container.innerHTML = [
-        '<div style="margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid #e2e8f0;">',
-        '  <div style="font-weight: 800; font-size: 0.92rem; color: #1e3a8a;">',
+        '<div style="margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid #EAE2D3;">',
+        '  <div style="font-weight: 800; font-size: 0.92rem; color: #13294B;">',
         '    <i class="fa-solid fa-folder-open me-1"></i> Statutory Archive ID: <code>AP-STATUTORY-ARCHIVE-' + doc.id + '</code>',
         '  </div>',
-        '  <div style="font-size: 0.78rem; color: #64748b; margin-top: 2px;">',
+        '  <div style="font-size: 0.78rem; color: #4A5568; margin-top: 2px;">',
         '    Preserved in permanent institutional register (Vol IV) • U-DISE+ 28131800109',
         '  </div>',
         '</div>'
       ].concat(versions.map(function(v, i) {
         const isVer = (v.status === 'Verified');
         const isRej = (v.status && v.status.includes('Reject'));
-        const color = isVer ? '#10b981' : (isRej ? '#ef4444' : '#3b82f6');
-        const bg = isVer ? '#dcfce7' : (isRej ? '#fee2e2' : '#fef3c7');
-        const textCol = isVer ? '#15803d' : (isRej ? '#b91c1c' : '#b45309');
+        const color = isVer ? '#B48327' : (isRej ? '#B48327' : '#13294B');
+        const bg = isVer ? '#FBF3DB' : (isRej ? '#FBF3DB' : '#FBF3DB');
+        const textCol = isVer ? '#8A6116' : (isRej ? '#8A6116' : '#8A6116');
 
         return [
           '<div class="version-timeline-item" style="position:relative; padding-left:1.5rem; margin-bottom:1.25rem; border-left:2px solid ' + color + ';">',
           '  <div style="position:absolute; left:-7px; top:0; width:12px; height:12px; border-radius:50%; background:' + color + ';"></div>',
           '  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px;">',
-          '    <strong style="color:#0f172a; font-size:0.88rem;">' + (v.version || ('v' + (i + 1) + '.0')) + ' — ' + (v.actionBy || v.uploadedBy || 'Official Document Cell') + '</strong>',
-          '    <span class="badge" style="background:#f1f5f9; color:#334155; font-size:0.72rem;">' + (v.actionDate || v.uploadedAt || doc.uploadDate) + '</span>',
+          '    <strong style="color:#13294B; font-size:0.88rem;">' + (v.version || ('v' + (i + 1) + '.0')) + ' — ' + (v.actionBy || v.uploadedBy || 'Official Document Cell') + '</strong>',
+          '    <span class="badge" style="background:#F4EFE6; color:#4A5568; font-size:0.72rem;">' + (v.actionDate || v.uploadedAt || doc.uploadDate) + '</span>',
           '  </div>',
-          '  <div style="font-size:0.8rem; color:#475569; margin-top:3px;">',
+          '  <div style="font-size:0.8rem; color:#4A5568; margin-top:3px;">',
           '    <span class="badge" style="font-size:0.7rem; font-weight:700; background:' + bg + '; color:' + textCol + ';">' + v.status + '</span>',
           '    <span style="margin-left:6px;">' + (v.actionReason || v.notes || 'Status updated in official register.') + '</span>',
           '  </div>',
@@ -12283,18 +11838,18 @@ const FEE_CATEGORY_AUDIT_DATA = [
         return `
           <div class="doc-version-step ${isVerified ? 'active' : (isRejected ? 'rejected' : '')}">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-              <span class="badge" style="background:#1e40af; color:#fff; font-weight:700; font-size:0.75rem;">${v.version}</span>
-              <span style="font-size:0.75rem; color:#64748b;">${v.uploadedAt || v.actionDate || 'Recorded'}</span>
+              <span class="badge" style="background:#0C1B33; color:#FFFFFF; font-weight:700; font-size:0.75rem;">${v.version}</span>
+              <span style="font-size:0.75rem; color:#4A5568;">${v.uploadedAt || v.actionDate || 'Recorded'}</span>
             </div>
-            <div style="font-weight:700; color:#0f172a; font-size:0.88rem;">${v.fileName}</div>
-            <div style="font-size:0.78rem; color:#475569; margin-top:2px;">
+            <div style="font-weight:700; color:#13294B; font-size:0.88rem;">${v.fileName}</div>
+            <div style="font-size:0.78rem; color:#4A5568; margin-top:2px;">
               <span>Source: <strong>${v.docSource || 'Office Reception'}</strong></span> • 
               <span>Uploaded By: <strong>${v.uploadedBy}</strong></span>
             </div>
-            <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #e2e8f0; font-size:0.78rem;">
+            <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #EAE2D3; font-size:0.78rem;">
               <span class="badge ${isVerified ? 'badge-success' : (isRejected ? 'badge-danger' : 'badge-warning')}" style="font-size:0.7rem;">${v.status}</span>
-              <span style="color:#334155; margin-left:6px;">Authority: <strong>${v.actionBy || 'Document Cell'}</strong></span>
-              ${v.actionReason ? `<div style="color:#64748b; margin-top:3px; font-style:italic;">Note: ${v.actionReason}</div>` : ''}
+              <span style="color:#4A5568; margin-left:6px;">Authority: <strong>${v.actionBy || 'Document Cell'}</strong></span>
+              ${v.actionReason ? `<div style="color:#4A5568; margin-top:3px; font-style:italic;">Note: ${v.actionReason}</div>` : ''}
             </div>
           </div>
         `;
@@ -12393,20 +11948,20 @@ const FEE_CATEGORY_AUDIT_DATA = [
         <title>Student Documents Register - Sri Vidya High School</title>
         <style>
           body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; font-size: 12px; }
-          .header { text-align: center; border-bottom: 2px solid #1e3a8a; padding-bottom: 12px; margin-bottom: 20px; }
-          .header h1 { margin: 0; color: #1e3a8a; font-size: 20px; }
-          .header p { margin: 4px 0 0; color: #475569; font-size: 12px; }
+          .header { text-align: center; border-bottom: 2px solid #13294B; padding-bottom: 12px; margin-bottom: 20px; }
+          .header h1 { margin: 0; color: #13294B; font-size: 20px; }
+          .header p { margin: 4px 0 0; color: #4A5568; font-size: 12px; }
           table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-          th, td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; }
-          th { background: #f1f5f9; font-weight: 700; color: #0f172a; }
-          .footer { margin-top: 25px; display: flex; justify-content: space-between; font-size: 11px; color: #64748b; }
+          th, td { border: 1px solid #EAE2D3; padding: 6px 8px; text-align: left; }
+          th { background: #F4EFE6; font-weight: 700; color: #13294B; }
+          .footer { margin-top: 25px; display: flex; justify-content: space-between; font-size: 11px; color: #4A5568; }
         </style>
       </head>
       <body>
         <div class="header">
           <h1>SRI VIDYA ENGLISH MEDIUM HIGH SCHOOL</h1>
           <p>Tilak Nagar, G.T. Road, Srikakulam - 532001 • Recognised by Govt. of Andhra Pradesh</p>
-          <h3 style="margin: 8px 0 0; color: #0f172a;">OFFICIAL STUDENT DOCUMENTS &amp; STATUTORY CREDENTIALS REGISTER</h3>
+          <h3 style="margin: 8px 0 0; color: #13294B;">OFFICIAL STUDENT DOCUMENTS &amp; STATUTORY CREDENTIALS REGISTER</h3>
         </div>
         <table>
           <thead>
@@ -12655,7 +12210,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
       tbody.innerHTML = `
         <tr>
           <td colspan="8" style="text-align:center; padding:3rem; color:var(--color-text-muted);">
-            <i class="fa-solid fa-users-slash" style="font-size:2rem; margin-bottom:0.75rem; display:block; color:#94a3b8;"></i>
+            <i class="fa-solid fa-users-slash" style="font-size:2rem; margin-bottom:0.75rem; display:block; color:#4A5568;"></i>
             <strong>No parent or guardian dossiers matched your active filters.</strong>
             <div style="margin-top:0.5rem; font-size:0.8rem;">Try clearing search keywords or resetting filter parameters.</div>
           </td>
@@ -12905,11 +12460,11 @@ const FEE_CATEGORY_AUDIT_DATA = [
       docket.innerHTML = (record.correctionRequests || []).map(r => `
         <div class="parent-correction-docket" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
           <div>
-            <div style="font-weight:700; color:#0f172a; font-size:0.85rem;">${r.field}</div>
-            <div style="font-size:0.78rem; color:#64748b;">
-              Current: <code>${r.oldValue}</code> &rarr; Requested: <strong style="color:#0f172a;">${r.requestedValue}</strong>
+            <div style="font-weight:700; color:#13294B; font-size:0.85rem;">${r.field}</div>
+            <div style="font-size:0.78rem; color:#4A5568;">
+              Current: <code>${r.oldValue}</code> &rarr; Requested: <strong style="color:#13294B;">${r.requestedValue}</strong>
             </div>
-            <div style="font-size:0.72rem; color:#94a3b8; margin-top:0.2rem;">Submitted: ${r.submittedAt} · Reason: ${r.reason}</div>
+            <div style="font-size:0.72rem; color:#4A5568; margin-top:0.2rem;">Submitted: ${r.submittedAt} · Reason: ${r.reason}</div>
           </div>
           <span class="verify-status-badge ${r.status === 'Approved' ? 'verified' : 'review'}">${r.status}</span>
         </div>
@@ -13442,7 +12997,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
       tbody.innerHTML = `
         <tr>
           <td colspan="8" style="text-align:center; padding:3rem; color:var(--color-text-muted);">
-            <i class="fa-solid fa-chart-line" style="font-size:2rem; margin-bottom:0.75rem; display:block; color:#94a3b8;"></i>
+            <i class="fa-solid fa-chart-line" style="font-size:2rem; margin-bottom:0.75rem; display:block; color:#4A5568;"></i>
             No student academic records matched your active search filters.
           </td>
         </tr>`;
@@ -13477,13 +13032,13 @@ const FEE_CATEGORY_AUDIT_DATA = [
       }
 
       return `
-        <tr style="${!isOfficial ? 'background: rgba(254, 243, 199, 0.25);' : ''}">
+        <tr style="${!isOfficial ? 'background: rgba(251, 243, 219, 0.25);' : ''}">
           <!-- 1. Student -->
           <td>
             <div class="perf-student-cell">
               <div class="perf-student-avatar">${p.name.charAt(0)}</div>
               <div>
-                <a href="javascript:void(0)" onclick="portalApp.openStudentPerformanceModal('${p.admNo}')" style="font-weight:700; color:#0f172a; text-decoration:none;">
+                <a href="javascript:void(0)" onclick="portalApp.openStudentPerformanceModal('${p.admNo}')" style="font-weight:700; color:#13294B; text-decoration:none;">
                   ${p.name}
                 </a>
                 <div class="perf-student-meta">
@@ -13670,9 +13225,9 @@ const FEE_CATEGORY_AUDIT_DATA = [
       histContainer.innerHTML = `
         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:0.75rem;">
           ${(rec.assessmentHistory || []).map(h => `
-            <div style="background:#fff; border:1px solid ${h.status === 'Published' ? '#cbd5e1' : '#fcd34d'}; border-radius:6px; padding:0.75rem; text-align:center;">
-              <div style="font-size:0.75rem; font-weight:700; color:#64748b;">${h.exam}</div>
-              <div style="font-size:1.15rem; font-weight:900; color:#1d4ed8; margin:3px 0;">${h.marks}</div>
+            <div style="background:#FFFFFF; border:1px solid ${h.status === 'Published' ? '#EAE2D3' : '#B48327'}; border-radius:6px; padding:0.75rem; text-align:center;">
+              <div style="font-size:0.75rem; font-weight:700; color:#4A5568;">${h.exam}</div>
+              <div style="font-size:1.15rem; font-weight:900; color:#13294B; margin:3px 0;">${h.marks}</div>
               <div style="display:flex; justify-content:center; gap:0.4rem; align-items:center;">
                 <span class="portal-badge badge-blue">${h.pct}</span>
                 <span class="perf-status-badge ${h.status === 'Published' ? 'published' : 'draft'}">${h.status}</span>
@@ -13704,7 +13259,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
             <td><strong>${sk.name}</strong></td>
             <td>${sm.written} / 80</td>
             <td>${sm.internal} / 20</td>
-            <td><strong style="color:#1d4ed8; font-size:0.9rem;">${sm.total} / 100</strong></td>
+            <td><strong style="color:#13294B; font-size:0.9rem;">${sm.total} / 100</strong></td>
             <td><span class="perf-grade-pill ${sm.grade}">${sm.grade}</span></td>
             <td>${sm.gp}.0</td>
             <td>78.5 / 100</td>
@@ -13724,17 +13279,17 @@ const FEE_CATEGORY_AUDIT_DATA = [
     const fbContainer = document.getElementById('perfTeacherFeedbackContainer');
     if (fbContainer) {
       fbContainer.innerHTML = `
-        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:1rem;">
-          <h5 style="margin:0 0 0.4rem 0; font-size:0.85rem; font-weight:800; color:#1e3a8a;"><i class="fa-solid fa-brain mr-1"></i> Cognitive &amp; Scholastic Aptitude</h5>
-          <p style="font-size:0.82rem; color:#334155; margin:0;">${rec.teacherFeedback?.cognitive || 'Demonstrates deep analytical conceptual clarity.'}</p>
+        <div style="background:#F4EFE6; border:1px solid #EAE2D3; border-radius:8px; padding:1rem;">
+          <h5 style="margin:0 0 0.4rem 0; font-size:0.85rem; font-weight:800; color:#13294B;"><i class="fa-solid fa-brain mr-1"></i> Cognitive &amp; Scholastic Aptitude</h5>
+          <p style="font-size:0.82rem; color:#4A5568; margin:0;">${rec.teacherFeedback?.cognitive || 'Demonstrates deep analytical conceptual clarity.'}</p>
         </div>
-        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:1rem;">
-          <h5 style="margin:0 0 0.4rem 0; font-size:0.85rem; font-weight:800; color:#059669;"><i class="fa-solid fa-palette mr-1"></i> Co-Curricular &amp; Creative Domain</h5>
-          <p style="font-size:0.82rem; color:#334155; margin:0;">${rec.teacherFeedback?.coCurricular || 'Active participant in school competitions and science exhibits.'}</p>
+        <div style="background:#F4EFE6; border:1px solid #EAE2D3; border-radius:8px; padding:1rem;">
+          <h5 style="margin:0 0 0.4rem 0; font-size:0.85rem; font-weight:800; color:#8A6116;"><i class="fa-solid fa-palette mr-1"></i> Co-Curricular &amp; Creative Domain</h5>
+          <p style="font-size:0.82rem; color:#4A5568; margin:0;">${rec.teacherFeedback?.coCurricular || 'Active participant in school competitions and science exhibits.'}</p>
         </div>
-        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:1rem;">
-          <h5 style="margin:0 0 0.4rem 0; font-size:0.85rem; font-weight:800; color:#d97706;"><i class="fa-solid fa-hand-holding-heart mr-1"></i> Behavioral &amp; Social Development</h5>
-          <p style="font-size:0.82rem; color:#334155; margin:0;">${rec.teacherFeedback?.behavioral || 'Courteous, helpful, maintains exemplary personal discipline.'}</p>
+        <div style="background:#F4EFE6; border:1px solid #EAE2D3; border-radius:8px; padding:1rem;">
+          <h5 style="margin:0 0 0.4rem 0; font-size:0.85rem; font-weight:800; color:#B48327;"><i class="fa-solid fa-hand-holding-heart mr-1"></i> Behavioral &amp; Social Development</h5>
+          <p style="font-size:0.82rem; color:#4A5568; margin:0;">${rec.teacherFeedback?.behavioral || 'Courteous, helpful, maintains exemplary personal discipline.'}</p>
         </div>
       `;
     }
@@ -13743,12 +13298,12 @@ const FEE_CATEGORY_AUDIT_DATA = [
     if (objContainer) {
       objContainer.innerHTML = (rec.learningObjectives || []).map(lo => `
         <div class="learning-obj-card ${lo.status.toLowerCase().replace(/\s+/g, '-')}">
-          <div style="font-size:1.1rem; color:${lo.status === 'Mastered' ? '#10b981' : '#f59e0b'};">
+          <div style="font-size:1.1rem; color:${lo.status === 'Mastered' ? '#B48327' : '#B48327'};">
             <i class="fa-solid ${lo.status === 'Mastered' ? 'fa-circle-check' : 'fa-clock'}"></i>
           </div>
           <div>
-            <div style="font-size:0.75rem; font-weight:700; color:#64748b;">${lo.code} &bull; ${lo.subject}</div>
-            <div style="font-size:0.8rem; font-weight:700; color:#1e293b; margin:2px 0;">${lo.desc}</div>
+            <div style="font-size:0.75rem; font-weight:700; color:#4A5568;">${lo.code} &bull; ${lo.subject}</div>
+            <div style="font-size:0.8rem; font-weight:700; color:#1A202C; margin:2px 0;">${lo.desc}</div>
             <span class="portal-badge ${lo.status === 'Mastered' ? 'badge-success' : 'badge-warning'}">${lo.status}</span>
           </div>
         </div>
@@ -13758,9 +13313,9 @@ const FEE_CATEGORY_AUDIT_DATA = [
     const impContainer = document.getElementById('perfImprovementContainer');
     if (impContainer) {
       impContainer.innerHTML = (rec.improvementAreas || []).map(ia => `
-        <div style="background:#fff; border:1px solid #cbd5e1; border-left:4px solid #f59e0b; border-radius:6px; padding:0.85rem;">
-          <div style="font-size:0.85rem; font-weight:800; color:#0f172a;"><i class="fa-solid fa-bullseye text-warning mr-1"></i> ${ia.area}</div>
-          <div style="font-size:0.82rem; color:#475569; margin-top:4px;"><strong>Recommended Strategy:</strong> ${ia.recommendation}</div>
+        <div style="background:#FFFFFF; border:1px solid #EAE2D3; border-left:4px solid #B48327; border-radius:6px; padding:0.85rem;">
+          <div style="font-size:0.85rem; font-weight:800; color:#13294B;"><i class="fa-solid fa-bullseye text-warning mr-1"></i> ${ia.area}</div>
+          <div style="font-size:0.82rem; color:#4A5568; margin-top:4px;"><strong>Recommended Strategy:</strong> ${ia.recommendation}</div>
         </div>
       `).join('');
     }
@@ -13774,10 +13329,10 @@ const FEE_CATEGORY_AUDIT_DATA = [
     if (intervContent) {
       intervContent.innerHTML = `
         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:0.75rem; font-size:0.82rem;">
-          <div><span style="color:#713f12;">Assigned Academic Mentor:</span><br><strong>${rec.interventionPlan?.assignedMentor || 'Sri Ch. Ramesh'}</strong></div>
-          <div><span style="color:#713f12;">Remedial Schedule:</span><br><strong>${rec.interventionPlan?.schedule || 'Weekly Concept Clinic'}</strong></div>
-          <div><span style="color:#713f12;">Target Milestone:</span><br><strong>${rec.interventionPlan?.targetMilestone || 'Maintain 85%+ in FA-3'}</strong></div>
-          <div><span style="color:#713f12;">Plan Status:</span><br><strong class="text-success">${rec.interventionPlan?.status || 'Active & Monitored'}</strong></div>
+          <div><span style="color:#8A6116;">Assigned Academic Mentor:</span><br><strong>${rec.interventionPlan?.assignedMentor || 'Sri Ch. Ramesh'}</strong></div>
+          <div><span style="color:#8A6116;">Remedial Schedule:</span><br><strong>${rec.interventionPlan?.schedule || 'Weekly Concept Clinic'}</strong></div>
+          <div><span style="color:#8A6116;">Target Milestone:</span><br><strong>${rec.interventionPlan?.targetMilestone || 'Maintain 85%+ in FA-3'}</strong></div>
+          <div><span style="color:#8A6116;">Plan Status:</span><br><strong class="text-success">${rec.interventionPlan?.status || 'Active & Monitored'}</strong></div>
         </div>
       `;
     }
@@ -13787,11 +13342,11 @@ const FEE_CATEGORY_AUDIT_DATA = [
       ptmContainer.innerHTML = (rec.parentMeetingHistory || []).map(ptm => `
         <div class="ptm-history-row">
           <div>
-            <div style="font-size:0.85rem; font-weight:800; color:#0f172a;"><i class="fa-solid fa-users text-primary mr-1"></i> ${ptm.meeting}</div>
-            <div style="font-size:0.78rem; color:#64748b;">Attendees: ${ptm.attendees}</div>
-            <div style="font-size:0.8rem; color:#334155; margin-top:4px;"><strong>Discussion Points:</strong> ${ptm.notes}</div>
+            <div style="font-size:0.85rem; font-weight:800; color:#13294B;"><i class="fa-solid fa-users text-primary mr-1"></i> ${ptm.meeting}</div>
+            <div style="font-size:0.78rem; color:#4A5568;">Attendees: ${ptm.attendees}</div>
+            <div style="font-size:0.8rem; color:#4A5568; margin-top:4px;"><strong>Discussion Points:</strong> ${ptm.notes}</div>
           </div>
-          <div style="text-align:right; font-size:0.78rem; color:#64748b; font-weight:700;">
+          <div style="text-align:right; font-size:0.78rem; color:#4A5568; font-weight:700;">
             ${ptm.date}
           </div>
         </div>
@@ -13865,24 +13420,24 @@ const FEE_CATEGORY_AUDIT_DATA = [
 
     container.innerHTML = `
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:1rem; margin-bottom:1.25rem;">
-        <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:1rem; text-align:center;">
-          <div style="font-size:0.8rem; font-weight:700; color:#64748b;">Class Average Delta</div>
-          <div style="font-size:1.6rem; font-weight:900; color:#059669; margin:4px 0;">+4.2% &bull; +0.4 GPA</div>
+        <div style="background:#F4EFE6; border:1px solid #EAE2D3; border-radius:8px; padding:1rem; text-align:center;">
+          <div style="font-size:0.8rem; font-weight:700; color:#4A5568;">Class Average Delta</div>
+          <div style="font-size:1.6rem; font-weight:900; color:#8A6116; margin:4px 0;">+4.2% &bull; +0.4 GPA</div>
           <span class="portal-badge badge-success">81.4% (Target) vs 77.2% (Base)</span>
         </div>
-        <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:1rem; text-align:center;">
-          <div style="font-size:0.8rem; font-weight:700; color:#64748b;">Distinction Cohort Shift</div>
-          <div style="font-size:1.6rem; font-weight:900; color:#1d4ed8; margin:4px 0;">+14 Students</div>
+        <div style="background:#F4EFE6; border:1px solid #EAE2D3; border-radius:8px; padding:1rem; text-align:center;">
+          <div style="font-size:0.8rem; font-weight:700; color:#4A5568;">Distinction Cohort Shift</div>
+          <div style="font-size:1.6rem; font-weight:900; color:#13294B; margin:4px 0;">+14 Students</div>
           <span class="portal-badge badge-blue">A1/A2 Distinction Expansion</span>
         </div>
-        <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:1rem; text-align:center;">
-          <div style="font-size:0.8rem; font-weight:700; color:#64748b;">Remedial Support Contraction</div>
-          <div style="font-size:1.6rem; font-weight:900; color:#d97706; margin:4px 0;">-6 Students</div>
+        <div style="background:#F4EFE6; border:1px solid #EAE2D3; border-radius:8px; padding:1rem; text-align:center;">
+          <div style="font-size:0.8rem; font-weight:700; color:#4A5568;">Remedial Support Contraction</div>
+          <div style="font-size:1.6rem; font-weight:900; color:#B48327; margin:4px 0;">-6 Students</div>
           <span class="portal-badge badge-warning">Remedial Interventions Successful</span>
         </div>
       </div>
 
-      <h5 style="margin:0 0 0.5rem 0; font-size:0.85rem; font-weight:800; color:#1e3a8a;"><i class="fa-solid fa-list-ol mr-1"></i> Subject-Wise Comparative Shift (${base} &rarr; ${target})</h5>
+      <h5 style="margin:0 0 0.5rem 0; font-size:0.85rem; font-weight:800; color:#13294B;"><i class="fa-solid fa-list-ol mr-1"></i> Subject-Wise Comparative Shift (${base} &rarr; ${target})</h5>
       <table class="perf-marks-table">
         <thead>
           <tr>
@@ -15367,9 +14922,9 @@ const FEE_CATEGORY_AUDIT_DATA = [
     } catch (e) {}
 
     box.innerHTML = `
-      <div style="background: linear-gradient(135deg, rgba(30, 58, 138, 0.05) 0%, rgba(59, 130, 246, 0.08) 100%); border: 1.5px solid ${allowed ? '#10B981' : '#F59E0B'}; border-radius: 12px; padding: 1.25rem 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.25rem; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
+      <div style="background: linear-gradient(135deg, rgba(19, 41, 75, 0.05) 0%, rgba(19, 41, 75, 0.08) 100%); border: 1.5px solid ${allowed ? '#B48327' : '#B48327'}; border-radius: 12px; padding: 1.25rem 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.25rem; box-shadow: 0 2px 8px rgba(12, 27, 51, 0.04);">
         <div style="display: flex; align-items: center; gap: 1.15rem; flex: 1; min-width: 290px;">
-          <div style="width: 50px; height: 50px; border-radius: 12px; background: ${allowed ? '#10B981' : '#F59E0B'}; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0; box-shadow: 0 4px 12px ${allowed ? 'rgba(16,185,129,0.35)' : 'rgba(245,158,11,0.35)'};">
+          <div style="width: 50px; height: 50px; border-radius: 12px; background: ${allowed ? '#B48327' : '#B48327'}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0; box-shadow: 0 4px 12px ${allowed ? 'rgba(180, 131, 39, 0.35)' : 'rgba(180, 131, 39, 0.35)'};">
             <i class="fa-solid ${allowed ? 'fa-shield-halved' : 'fa-lock'}"></i>
           </div>
           <div>
@@ -16069,7 +15624,7 @@ function initAdmissions() {
       tbody.innerHTML = `
         <tr>
           <td colspan="9" style="text-align:center; padding:3rem; color:var(--color-text-muted);">
-            <i class="fa-solid fa-folder-open" style="font-size:2rem; margin-bottom:0.75rem; display:block; color:#94a3b8;"></i>
+            <i class="fa-solid fa-folder-open" style="font-size:2rem; margin-bottom:0.75rem; display:block; color:#4A5568;"></i>
             No admission records matched your search and filter criteria.
           </td>
         </tr>
@@ -16082,32 +15637,32 @@ function initAdmissions() {
       const isOnline = item.intakeChannel === 'Online Application';
       const initial = (item.name || item.studentName || 'S').trim().charAt(0).toUpperCase();
 
-      let docBadge = `<span class="badge" style="background:#dcfce7; color:#15803d; font-weight:700;"><i class="fa-solid fa-circle-check mr-1"></i>Complete</span>`;
+      let docBadge = `<span class="badge" style="background:#FBF3DB; color:#8A6116; font-weight:700;"><i class="fa-solid fa-circle-check mr-1"></i>Complete</span>`;
       if ((item.docStatus || '').includes('Pending')) {
-        docBadge = `<span class="badge" style="background:#fef3c7; color:#b45309; font-weight:700;"><i class="fa-solid fa-clock-rotate-left mr-1"></i>Pending Review</span>`;
+        docBadge = `<span class="badge" style="background:#FBF3DB; color:#8A6116; font-weight:700;"><i class="fa-solid fa-clock-rotate-left mr-1"></i>Pending Review</span>`;
       } else if ((item.docStatus || '').includes('Deficient')) {
-        docBadge = `<span class="badge" style="background:#fee2e2; color:#b91c1c; font-weight:700;"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Deficient</span>`;
+        docBadge = `<span class="badge" style="background:#FBF3DB; color:#8A6116; font-weight:700;"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Deficient</span>`;
       } else if ((item.docStatus || '').includes('Exempt')) {
-        docBadge = `<span class="badge" style="background:#f1f5f9; color:#475569; font-weight:700;"><i class="fa-solid fa-shield-slash mr-1"></i>Exempt</span>`;
+        docBadge = `<span class="badge" style="background:#F4EFE6; color:#4A5568; font-weight:700;"><i class="fa-solid fa-shield-slash mr-1"></i>Exempt</span>`;
       }
 
-      let appStatusBadge = `<span class="badge" style="background:#e0f2fe; color:#0369a1; font-weight:700;">${item.status}</span>`;
+      let appStatusBadge = `<span class="badge" style="background:#FBF3DB; color:#13294B; font-weight:700;">${item.status}</span>`;
       if (item.status === 'New Enquiry') {
-        appStatusBadge = `<span class="badge" style="background:#f1f5f9; color:#334155; font-weight:700;"><i class="fa-solid fa-comments mr-1"></i>New Enquiry</span>`;
+        appStatusBadge = `<span class="badge" style="background:#F4EFE6; color:#4A5568; font-weight:700;"><i class="fa-solid fa-comments mr-1"></i>New Enquiry</span>`;
       } else if (item.status === 'Documents Pending') {
-        appStatusBadge = `<span class="badge" style="background:#fff7ed; color:#c2410c; font-weight:700;"><i class="fa-solid fa-file-circle-exclamation mr-1"></i>Docs Pending</span>`;
+        appStatusBadge = `<span class="badge" style="background:#FBF3DB; color:#8A6116; font-weight:700;"><i class="fa-solid fa-file-circle-exclamation mr-1"></i>Docs Pending</span>`;
       } else if (item.status === 'Under Review' || item.status === 'Eligibility Review') {
-        appStatusBadge = `<span class="badge" style="background:#fef3c7; color:#b45309; font-weight:700;"><i class="fa-solid fa-user-clock mr-1"></i>${item.status}</span>`;
+        appStatusBadge = `<span class="badge" style="background:#FBF3DB; color:#8A6116; font-weight:700;"><i class="fa-solid fa-user-clock mr-1"></i>${item.status}</span>`;
       } else if (item.status === 'Offer Issued') {
-        appStatusBadge = `<span class="badge" style="background:#f5f3ff; color:#7c3aed; font-weight:700;"><i class="fa-solid fa-envelope-open-text mr-1"></i>Offer Issued</span>`;
+        appStatusBadge = `<span class="badge" style="background:#FBF3DB; color:#13294B; font-weight:700;"><i class="fa-solid fa-envelope-open-text mr-1"></i>Offer Issued</span>`;
       } else if (item.status === 'Offer Accepted') {
-        appStatusBadge = `<span class="badge" style="background:#ecfdf5; color:#059669; font-weight:700;"><i class="fa-solid fa-handshake mr-1"></i>Offer Accepted</span>`;
+        appStatusBadge = `<span class="badge" style="background:#FBF3DB; color:#8A6116; font-weight:700;"><i class="fa-solid fa-handshake mr-1"></i>Offer Accepted</span>`;
       } else if (item.status === 'Enrolment Pending') {
-        appStatusBadge = `<span class="badge" style="background:#e0e7ff; color:#4338ca; font-weight:700;"><i class="fa-solid fa-hourglass-start mr-1"></i>Enrolment Pending</span>`;
+        appStatusBadge = `<span class="badge" style="background:#FBF3DB; color:#0C1B33; font-weight:700;"><i class="fa-solid fa-hourglass-start mr-1"></i>Enrolment Pending</span>`;
       } else if (isApproved) {
-        appStatusBadge = `<span class="badge" style="background:#dcfce7; color:#15803d; font-weight:700;"><i class="fa-solid fa-graduation-cap mr-1"></i>Confirmed (${item.enrolledAdmNo || 'Enrolled'})</span>`;
+        appStatusBadge = `<span class="badge" style="background:#FBF3DB; color:#8A6116; font-weight:700;"><i class="fa-solid fa-graduation-cap mr-1"></i>Confirmed (${item.enrolledAdmNo || 'Enrolled'})</span>`;
       } else if (item.status === 'Rejected' || item.status === 'Withdrawn') {
-        appStatusBadge = `<span class="badge" style="background:#fee2e2; color:#b91c1c; font-weight:700;"><i class="fa-solid fa-ban mr-1"></i>${item.status}</span>`;
+        appStatusBadge = `<span class="badge" style="background:#FBF3DB; color:#8A6116; font-weight:700;"><i class="fa-solid fa-ban mr-1"></i>${item.status}</span>`;
       }
 
       let primaryActionBtn = '';
@@ -16137,7 +15692,7 @@ function initAdmissions() {
               ${item.appId}
             </a>
             <div style="margin-top:4px;">
-              <span class="badge" style="background:${isOnline ? '#eff6ff' : '#fff7ed'}; color:${isOnline ? '#1d4ed8' : '#c2410c'}; border:1px solid ${isOnline ? '#bfdbfe' : '#fed7aa'}; font-size:0.68rem; font-weight:700; padding:2px 7px; border-radius:4px; display:inline-flex; align-items:center; gap:4px;">
+              <span class="badge" style="background:${isOnline ? '#EAE2D3' : '#FBF3DB'}; color:${isOnline ? '#13294B' : '#8A6116'}; border:1px solid ${isOnline ? '#FBF3DB' : '#FBF3DB'}; font-size:0.68rem; font-weight:700; padding:2px 7px; border-radius:4px; display:inline-flex; align-items:center; gap:4px;">
                 ${isOnline ? '<i class="fa-solid fa-globe"></i> Online' : '<i class="fa-solid fa-building-columns"></i> Walk-In'}
               </span>
             </div>
@@ -16146,11 +15701,11 @@ function initAdmissions() {
           <!-- 2. Applicant Name -->
           <td>
             <div class="user-cell" style="display:flex; align-items:center; gap:0.6rem;">
-              <div class="cell-avatar" style="width:34px; height:34px; border-radius:50%; background:linear-gradient(135deg, #1e40af 0%, #3b82f6 100%); color:#fff; font-weight:800; font-size:0.85rem; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+              <div class="cell-avatar" style="width:34px; height:34px; border-radius:50%; background:linear-gradient(135deg, #0C1B33 0%, #13294B 100%); color:#FFFFFF; font-weight:800; font-size:0.85rem; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
                 ${initial}
               </div>
               <div>
-                <strong style="color:#0f172a; font-size:0.88rem;">${item.name || item.studentName}</strong>
+                <strong style="color:#13294B; font-size:0.88rem;">${item.name || item.studentName}</strong>
                 <div style="font-size:0.72rem; color:var(--color-text-muted); display:flex; align-items:center; gap:5px; margin-top:2px; white-space:nowrap;">
                   <span>${item.gender || 'Student'}</span>
                   <span>•</span>
@@ -16162,14 +15717,14 @@ function initAdmissions() {
 
           <!-- 3. Class Applied For -->
           <td>
-            <span class="badge" style="background:#e0f2fe; color:#0369a1; font-weight:700; font-size:0.78rem;">
+            <span class="badge" style="background:#FBF3DB; color:#13294B; font-weight:700; font-size:0.78rem;">
               Class ${item.class || item.grade}
             </span>
           </td>
 
           <!-- 4. Parent / Guardian -->
           <td>
-            <div style="font-size:0.84rem; font-weight:700; color:#1e293b; text-transform:capitalize;">${item.parent || item.parentName || 'Parent'}</div>
+            <div style="font-size:0.84rem; font-weight:700; color:#1A202C; text-transform:capitalize;">${item.parent || item.parentName || 'Parent'}</div>
             <div style="font-size:0.78rem; margin-top:2px;">
               <a href="tel:${item.phone}" class="phone-link"><i class="fa-solid fa-phone text-emerald mr-1"></i>${item.phone}</a>
             </div>
@@ -16177,8 +15732,8 @@ function initAdmissions() {
 
           <!-- 5. Submission Date -->
           <td>
-            <div style="font-size:0.8rem; font-weight:600; color:#334155;">${item.submissionDate || 'Recent'}</div>
-            <div style="font-size:0.72rem; color:#64748b;">${item.submissionTime || ''}</div>
+            <div style="font-size:0.8rem; font-weight:600; color:#4A5568;">${item.submissionDate || 'Recent'}</div>
+            <div style="font-size:0.72rem; color:#4A5568;">${item.submissionTime || ''}</div>
           </td>
 
           <!-- 6. Documents Status -->
@@ -16193,7 +15748,7 @@ function initAdmissions() {
 
           <!-- 8. Assigned Staff -->
           <td>
-            <div style="font-size:0.8rem; font-weight:600; color:#1e293b;">${item.assignedOfficer || 'Admissions Desk'}</div>
+            <div style="font-size:0.8rem; font-weight:600; color:#1A202C;">${item.assignedOfficer || 'Admissions Desk'}</div>
           </td>
 
           <!-- 9. Actions -->
@@ -16252,7 +15807,7 @@ function initAdmissions() {
         </div>
         <div class="adm-page-controls">
           <button type="button" class="adm-page-btn" disabled><i class="fa-solid fa-chevron-left me-1"></i> Prev</button>
-          <button type="button" class="adm-page-btn active" style="background:#1d4ed8; color:#fff; border-color:#1d4ed8;">1</button>
+          <button type="button" class="adm-page-btn active" style="background:#13294B; color:#FFFFFF; border-color:#13294B;">1</button>
           <button type="button" class="adm-page-btn" disabled>Next <i class="fa-solid fa-chevron-right ms-1"></i></button>
         </div>
       `;
@@ -16544,30 +16099,30 @@ function initAdmissions() {
     if (document.getElementById('admDetailSub')) {
       document.getElementById('admDetailSub').innerHTML = `
         <span class="portal-badge badge-primary" style="font-size:0.74rem; padding:3px 9px; font-weight:700;">Class ${app.class || app.grade} Applied</span>
-        <span style="display:inline-flex; align-items:center; gap:4px;"><i class="fa-regular fa-calendar text-muted"></i> Submitted: <strong style="color:#1e293b;">${app.submissionDate || '2 Nov 2026'}</strong></span>
+        <span style="display:inline-flex; align-items:center; gap:4px;"><i class="fa-regular fa-calendar text-muted"></i> Submitted: <strong style="color:#1A202C;">${app.submissionDate || '2 Nov 2026'}</strong></span>
         <span>•</span>
-        <span style="display:inline-flex; align-items:center; gap:4px;"><i class="fa-solid ${app.intakeChannel === 'Online Application' ? 'fa-globe' : 'fa-building-columns'} text-muted"></i> Channel: <strong style="color:#1e293b;">${app.intakeChannel || 'Front-Desk Entry'}</strong></span>
+        <span style="display:inline-flex; align-items:center; gap:4px;"><i class="fa-solid ${app.intakeChannel === 'Online Application' ? 'fa-globe' : 'fa-building-columns'} text-muted"></i> Channel: <strong style="color:#1A202C;">${app.intakeChannel || 'Front-Desk Entry'}</strong></span>
         <span>•</span>
-        <span style="display:inline-flex; align-items:center; gap:4px;"><i class="fa-solid fa-graduation-cap text-muted"></i> Academic Session: <strong style="color:#1e293b;">2026–2027</strong></span>
+        <span style="display:inline-flex; align-items:center; gap:4px;"><i class="fa-solid fa-graduation-cap text-muted"></i> Academic Session: <strong style="color:#1A202C;">2026–2027</strong></span>
       `;
     }
 
     const statusBadgeEl = document.getElementById('admDetailStatusBadge');
     if (statusBadgeEl) {
       const st = app.status || 'Pending Verification';
-      let badgeStyle = 'background:#fef3c7; color:#b45309; border:1px solid #fde68a;';
+      let badgeStyle = 'background:#FBF3DB; color:#8A6116; border:1px solid #FBF3DB;';
       let icon = 'fa-clock';
       if (st.includes('Confirmed') || st.includes('Enrolled') || st.includes('Accepted')) {
-        badgeStyle = 'background:#ecfdf5; color:#047857; border:1px solid #a7f3d0;';
+        badgeStyle = 'background:#FBF3DB; color:#8A6116; border:1px solid #FBF3DB;';
         icon = 'fa-circle-check';
       } else if (st.includes('Review')) {
-        badgeStyle = 'background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe;';
+        badgeStyle = 'background:#EAE2D3; color:#13294B; border:1px solid #FBF3DB;';
         icon = 'fa-magnifying-glass';
       } else if (st.includes('Offer')) {
-        badgeStyle = 'background:#faf5ff; color:#7e22ce; border:1px solid #e9d5ff;';
+        badgeStyle = 'background:#FBF3DB; color:#8A6116; border:1px solid #FBF3DB;';
         icon = 'fa-envelope-open-text';
       } else if (st.includes('Reject') || st.includes('Cancel') || st.includes('Withdrawn')) {
-        badgeStyle = 'background:#fff1f2; color:#be123c; border:1px solid #fecdd3;';
+        badgeStyle = 'background:#FBF3DB; color:#8A6116; border:1px solid #FBF3DB;';
         icon = 'fa-circle-xmark';
       }
       statusBadgeEl.innerHTML = `<span class="badge" style="${badgeStyle} font-weight:700; font-size:0.75rem; padding:3px 9px; display:inline-flex; align-items:center; gap:5px;"><i class="fa-solid ${icon}"></i> ${st}</span>`;
@@ -16658,21 +16213,21 @@ function initAdmissions() {
             <div class="adm-dossier-avatar">${initials}</div>
             <div>
               <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
-                <h4 style="margin:0; font-size:1.15rem; font-weight:800; color:#0f172a;">${app.name}</h4>
+                <h4 style="margin:0; font-size:1.15rem; font-weight:800; color:#13294B;">${app.name}</h4>
                 <span class="portal-badge badge-primary" style="font-size:0.72rem; padding:2px 8px;">Class ${app.class || app.grade}</span>
-                <span class="badge" style="background:#f1f5f9; color:#475569; font-weight:600; font-size:0.72rem;">Academic Year 2026–2027</span>
+                <span class="badge" style="background:#F4EFE6; color:#4A5568; font-weight:600; font-size:0.72rem;">Academic Year 2026–2027</span>
               </div>
-              <div style="display:flex; gap:0.75rem; font-size:0.78rem; color:#64748b; margin-top:6px; flex-wrap:wrap; align-items:center;">
-                <span><i class="fa-solid fa-fingerprint text-primary me-1"></i>App ID: <strong style="color:#1e293b;">${app.appId}</strong></span>
+              <div style="display:flex; gap:0.75rem; font-size:0.78rem; color:#4A5568; margin-top:6px; flex-wrap:wrap; align-items:center;">
+                <span><i class="fa-solid fa-fingerprint text-primary me-1"></i>App ID: <strong style="color:#1A202C;">${app.appId}</strong></span>
                 <span>•</span>
-                <span><i class="fa-solid ${app.intakeChannel === 'Online Application' ? 'fa-globe' : 'fa-building-columns'} text-primary me-1"></i>Intake: <strong style="color:#1e293b;">${app.intakeChannel || 'Front-Desk Walk-In'}</strong></span>
+                <span><i class="fa-solid ${app.intakeChannel === 'Online Application' ? 'fa-globe' : 'fa-building-columns'} text-primary me-1"></i>Intake: <strong style="color:#1A202C;">${app.intakeChannel || 'Front-Desk Walk-In'}</strong></span>
                 <span>•</span>
                 <span><i class="fa-solid fa-school text-primary me-1"></i>Sri Vidya E.M. High School</span>
               </div>
             </div>
           </div>
           <div style="text-align:right;">
-            <div style="display:inline-flex; align-items:center; gap:6px; background:#ecfdf5; border:1px solid #a7f3d0; border-radius:6px; padding:4px 10px; font-size:0.75rem; color:#047857; font-weight:700;">
+            <div style="display:inline-flex; align-items:center; gap:6px; background:#FBF3DB; border:1px solid #FBF3DB; border-radius:6px; padding:4px 10px; font-size:0.75rem; color:#8A6116; font-weight:700;">
               <i class="fa-solid fa-circle-check"></i> Primary Intake Record
             </div>
           </div>
@@ -16700,7 +16255,7 @@ function initAdmissions() {
 
           <div class="adm-dossier-tile">
             <div class="adm-dossier-label"><i class="fa-solid fa-droplet text-danger"></i> Blood Group</div>
-            <div class="adm-dossier-val" style="color:#dc2626;"><i class="fa-solid fa-droplet me-1"></i>${app.bloodGroup || 'O+'}</div>
+            <div class="adm-dossier-val" style="color:#8A6116;"><i class="fa-solid fa-droplet me-1"></i>${app.bloodGroup || 'O+'}</div>
             <div class="adm-dossier-hint">Fit for Physical Education, Drills & Sports Activities</div>
           </div>
 
@@ -16720,19 +16275,19 @@ function initAdmissions() {
         <!-- Residential Address Full-Width Card -->
         <div class="adm-dossier-card">
           <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:0.6rem; flex-wrap:wrap; gap:0.5rem;">
-            <div class="adm-dossier-label" style="font-size:0.72rem; color:#1e40af; margin-bottom:0;">
+            <div class="adm-dossier-label" style="font-size:0.72rem; color:#0C1B33; margin-bottom:0;">
               <i class="fa-solid fa-location-dot"></i> Statutory Residential &amp; Contact Address
             </div>
             <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
-              <span class="badge" style="background:#f1f5f9; color:#334155; font-size:0.72rem; font-weight:700; padding:4px 9px; border-radius:5px; border:1px solid #e2e8f0; display:inline-flex; align-items:center; gap:4px;">
+              <span class="badge" style="background:#F4EFE6; color:#4A5568; font-size:0.72rem; font-weight:700; padding:4px 9px; border-radius:5px; border:1px solid #EAE2D3; display:inline-flex; align-items:center; gap:4px;">
                 <i class="fa-solid fa-van-shuttle text-muted"></i> Transit: Zone A (&lt; 5 km radius)
               </span>
-              <span class="badge" style="background:#ecfdf5; color:#047857; font-size:0.72rem; font-weight:700; padding:4px 9px; border-radius:5px; border:1px solid #a7f3d0; display:inline-flex; align-items:center; gap:4px;">
+              <span class="badge" style="background:#FBF3DB; color:#8A6116; font-size:0.72rem; font-weight:700; padding:4px 9px; border-radius:5px; border:1px solid #FBF3DB; display:inline-flex; align-items:center; gap:4px;">
                 <i class="fa-solid fa-shield-halved"></i> Transport Approved
               </span>
             </div>
           </div>
-          <div style="font-size:0.95rem; font-weight:700; color:#0f172a; line-height:1.5;">
+          <div style="font-size:0.95rem; font-weight:700; color:#13294B; line-height:1.5;">
             ${cleanAddress}
           </div>
         </div>
@@ -16743,7 +16298,7 @@ function initAdmissions() {
         <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
           <!-- Primary Guardian Card -->
           <div class="adm-dossier-card" style="margin-top:0;">
-            <div style="font-size:0.8rem; font-weight:800; color:#1e40af; text-transform:uppercase; margin-bottom:0.75rem; display:flex; align-items:center; gap:6px;">
+            <div style="font-size:0.8rem; font-weight:800; color:#0C1B33; text-transform:uppercase; margin-bottom:0.75rem; display:flex; align-items:center; gap:6px;">
               <i class="fa-solid fa-user-tie"></i> Primary Parent / Guardian
             </div>
             <div style="display:flex; flex-direction:column; gap:0.6rem;">
@@ -16764,20 +16319,20 @@ function initAdmissions() {
               <div>
                 <span class="adm-dossier-label">Contact Phone</span>
                 <div style="display:flex; align-items:center; gap:8px;">
-                  <span class="adm-dossier-val" style="color:#15803d; font-family:monospace;"><i class="fa-solid fa-phone me-1"></i>${app.phone}</span>
+                  <span class="adm-dossier-val" style="color:#8A6116; font-family:monospace;"><i class="fa-solid fa-phone me-1"></i>${app.phone}</span>
                   <a href="tel:${app.phone}" class="btn btn-outline-success btn-xs" style="padding:2px 8px; font-size:0.72rem; text-decoration:none;"><i class="fa-solid fa-phone-volume"></i> Call</a>
                 </div>
               </div>
               <div>
                 <span class="adm-dossier-label">Email Address</span>
-                <div class="adm-dossier-val" style="color:#0369a1; font-size:0.85rem;">${app.email || 'parent.sv@srividya.edu'}</div>
+                <div class="adm-dossier-val" style="color:#13294B; font-size:0.85rem;">${app.email || 'parent.sv@srividya.edu'}</div>
               </div>
             </div>
           </div>
 
           <!-- Secondary Guardian & Emergency Card -->
           <div class="adm-dossier-card" style="margin-top:0;">
-            <div style="font-size:0.8rem; font-weight:800; color:#0f172a; text-transform:uppercase; margin-bottom:0.75rem; display:flex; align-items:center; gap:6px;">
+            <div style="font-size:0.8rem; font-weight:800; color:#13294B; text-transform:uppercase; margin-bottom:0.75rem; display:flex; align-items:center; gap:6px;">
               <i class="fa-solid fa-shield-heart text-danger"></i> Emergency & Secondary Contact
             </div>
             <div style="display:flex; flex-direction:column; gap:0.6rem;">
@@ -16787,13 +16342,13 @@ function initAdmissions() {
               </div>
               <div>
                 <span class="adm-dossier-label">Emergency Mobile</span>
-                <div class="adm-dossier-val" style="font-family:monospace; color:#334155;"><i class="fa-solid fa-phone-flip me-1 text-muted"></i>${app.phone}</div>
+                <div class="adm-dossier-val" style="font-family:monospace; color:#4A5568;"><i class="fa-solid fa-phone-flip me-1 text-muted"></i>${app.phone}</div>
               </div>
               <div>
                 <span class="adm-dossier-label">Authorized Pickup Person</span>
                 <div class="adm-dossier-val">Parent / Legal Guardian with School ID Card</div>
               </div>
-              <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:0.6rem; font-size:0.76rem; color:#64748b; margin-top:4px;">
+              <div style="background:#F4EFE6; border:1px solid #EAE2D3; border-radius:6px; padding:0.6rem; font-size:0.76rem; color:#4A5568; margin-top:4px;">
                 <i class="fa-solid fa-circle-check text-emerald me-1"></i> SMS Alerts & Emergency Broadcasts subscribed to this mobile number.
               </div>
             </div>
@@ -16806,7 +16361,7 @@ function initAdmissions() {
         <div class="adm-dossier-field-grid">
           <div class="adm-dossier-tile">
             <div class="adm-dossier-label"><i class="fa-solid fa-graduation-cap text-primary"></i> Class Applied For</div>
-            <div class="adm-dossier-val" style="color:#1d4ed8; font-size:1.05rem;">Class ${app.class || app.grade}</div>
+            <div class="adm-dossier-val" style="color:#13294B; font-size:1.05rem;">Class ${app.class || app.grade}</div>
             <div class="adm-dossier-hint">English Medium • AP SCERT / CBSE Curriculum</div>
           </div>
 
@@ -16836,7 +16391,7 @@ function initAdmissions() {
 
           <div class="adm-dossier-tile">
             <div class="adm-dossier-label"><i class="fa-solid fa-file-contract text-emerald"></i> TC Docket Reference</div>
-            <div class="adm-dossier-val" style="color:#0369a1;">${app.tcNumber || 'Pending Submission'}</div>
+            <div class="adm-dossier-val" style="color:#13294B;">${app.tcNumber || 'Pending Submission'}</div>
             <div class="adm-dossier-hint">Statutory School Leaving Certificate verification</div>
           </div>
         </div>
@@ -16845,92 +16400,92 @@ function initAdmissions() {
       <!-- 4. Uploaded Documents -->
       <div class="adm-detail-pane" id="pane-adm-documents">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
-          <div style="font-size:0.86rem; font-weight:800; color:#0f172a; display:flex; align-items:center; gap:6px;">
+          <div style="font-size:0.86rem; font-weight:800; color:#13294B; display:flex; align-items:center; gap:6px;">
             <i class="fa-solid fa-folder-closed text-primary"></i> Mandatory Statutory Credentials Dossier
           </div>
           <span class="portal-badge badge-primary" style="font-size:0.75rem;">4 Documents Listed</span>
         </div>
         <div style="display:flex; flex-direction:column; gap:0.65rem;">
-          <div style="display:flex; justify-content:space-between; align-items:center; background:#ffffff; border:1px solid #e2e8f0; padding:0.75rem 1rem; border-radius:8px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; background:#FFFFFF; border:1px solid #EAE2D3; padding:0.75rem 1rem; border-radius:8px;">
             <div style="display:flex; align-items:center; gap:0.75rem;">
-              <div style="width:36px; height:36px; border-radius:6px; background:#eff6ff; color:#1d4ed8; display:flex; align-items:center; justify-content:center; font-size:1.1rem;"><i class="fa-solid fa-certificate"></i></div>
+              <div style="width:36px; height:36px; border-radius:6px; background:#EAE2D3; color:#13294B; display:flex; align-items:center; justify-content:center; font-size:1.1rem;"><i class="fa-solid fa-certificate"></i></div>
               <div>
-                <strong style="font-size:0.86rem; color:#0f172a; display:block;">Municipal Birth Certificate (Age Proof)</strong>
-                <span style="font-size:0.75rem; color:#64748b;">Issued by Greater Municipal Corporation • Verified against AP Education Code</span>
+                <strong style="font-size:0.86rem; color:#13294B; display:block;">Municipal Birth Certificate (Age Proof)</strong>
+                <span style="font-size:0.75rem; color:#4A5568;">Issued by Greater Municipal Corporation • Verified against AP Education Code</span>
               </div>
             </div>
-            <span class="badge" style="background:#dcfce7; color:#15803d; font-weight:700; padding:5px 10px;"><i class="fa-solid fa-check mr-1"></i>Verified ✓</span>
+            <span class="badge" style="background:#FBF3DB; color:#8A6116; font-weight:700; padding:5px 10px;"><i class="fa-solid fa-check mr-1"></i>Verified ✓</span>
           </div>
 
-          <div style="display:flex; justify-content:space-between; align-items:center; background:#ffffff; border:1px solid #e2e8f0; padding:0.75rem 1rem; border-radius:8px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; background:#FFFFFF; border:1px solid #EAE2D3; padding:0.75rem 1rem; border-radius:8px;">
             <div style="display:flex; align-items:center; gap:0.75rem;">
-              <div style="width:36px; height:36px; border-radius:6px; background:#eff6ff; color:#1d4ed8; display:flex; align-items:center; justify-content:center; font-size:1.1rem;"><i class="fa-solid fa-file-contract"></i></div>
+              <div style="width:36px; height:36px; border-radius:6px; background:#EAE2D3; color:#13294B; display:flex; align-items:center; justify-content:center; font-size:1.1rem;"><i class="fa-solid fa-file-contract"></i></div>
               <div>
-                <strong style="font-size:0.86rem; color:#0f172a; display:block;">Transfer Certificate (TC) / Record Sheet</strong>
-                <span style="font-size:0.75rem; color:#64748b;">Ref: ${app.tcNumber || 'TC-2026-Pending'} • Countersigned by Mandal Educational Officer</span>
+                <strong style="font-size:0.86rem; color:#13294B; display:block;">Transfer Certificate (TC) / Record Sheet</strong>
+                <span style="font-size:0.75rem; color:#4A5568;">Ref: ${app.tcNumber || 'TC-2026-Pending'} • Countersigned by Mandal Educational Officer</span>
               </div>
             </div>
-            <span class="badge" style="background:${(app.tcNumber && app.tcNumber.includes('Pending')) ? '#fef3c7' : '#dcfce7'}; color:${(app.tcNumber && app.tcNumber.includes('Pending')) ? '#b45309' : '#15803d'}; font-weight:700; padding:5px 10px;">
+            <span class="badge" style="background:${(app.tcNumber && app.tcNumber.includes('Pending')) ? '#FBF3DB' : '#FBF3DB'}; color:${(app.tcNumber && app.tcNumber.includes('Pending')) ? '#8A6116' : '#8A6116'}; font-weight:700; padding:5px 10px;">
               ${(app.tcNumber && app.tcNumber.includes('Pending')) ? '<i class="fa-solid fa-clock mr-1"></i>Pending Physical Copy' : '<i class="fa-solid fa-check mr-1"></i>Verified ✓'}
             </span>
           </div>
 
-          <div style="display:flex; justify-content:space-between; align-items:center; background:#ffffff; border:1px solid #e2e8f0; padding:0.75rem 1rem; border-radius:8px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; background:#FFFFFF; border:1px solid #EAE2D3; padding:0.75rem 1rem; border-radius:8px;">
             <div style="display:flex; align-items:center; gap:0.75rem;">
-              <div style="width:36px; height:36px; border-radius:6px; background:#eff6ff; color:#1d4ed8; display:flex; align-items:center; justify-content:center; font-size:1.1rem;"><i class="fa-solid fa-id-card"></i></div>
+              <div style="width:36px; height:36px; border-radius:6px; background:#EAE2D3; color:#13294B; display:flex; align-items:center; justify-content:center; font-size:1.1rem;"><i class="fa-solid fa-id-card"></i></div>
               <div>
-                <strong style="font-size:0.86rem; color:#0f172a; display:block;">Student &amp; Parent Aadhaar UID Credentials</strong>
-                <span style="font-size:0.75rem; color:#64748b;">UIDAI biometric identity card copies submitted &amp; mapped in student database</span>
+                <strong style="font-size:0.86rem; color:#13294B; display:block;">Student &amp; Parent Aadhaar UID Credentials</strong>
+                <span style="font-size:0.75rem; color:#4A5568;">UIDAI biometric identity card copies submitted &amp; mapped in student database</span>
               </div>
             </div>
-            <span class="badge" style="background:#dcfce7; color:#15803d; font-weight:700; padding:5px 10px;"><i class="fa-solid fa-check mr-1"></i>Verified ✓</span>
+            <span class="badge" style="background:#FBF3DB; color:#8A6116; font-weight:700; padding:5px 10px;"><i class="fa-solid fa-check mr-1"></i>Verified ✓</span>
           </div>
 
-          <div style="display:flex; justify-content:space-between; align-items:center; background:#ffffff; border:1px solid #e2e8f0; padding:0.75rem 1rem; border-radius:8px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; background:#FFFFFF; border:1px solid #EAE2D3; padding:0.75rem 1rem; border-radius:8px;">
             <div style="display:flex; align-items:center; gap:0.75rem;">
-              <div style="width:36px; height:36px; border-radius:6px; background:#eff6ff; color:#1d4ed8; display:flex; align-items:center; justify-content:center; font-size:1.1rem;"><i class="fa-solid fa-award"></i></div>
+              <div style="width:36px; height:36px; border-radius:6px; background:#EAE2D3; color:#13294B; display:flex; align-items:center; justify-content:center; font-size:1.1rem;"><i class="fa-solid fa-award"></i></div>
               <div>
-                <strong style="font-size:0.86rem; color:#0f172a; display:block;">Previous Academic Progress Card / Marksheet</strong>
-                <span style="font-size:0.75rem; color:#64748b;">Cumulative scholastic assessment record verified for entry grade readiness</span>
+                <strong style="font-size:0.86rem; color:#13294B; display:block;">Previous Academic Progress Card / Marksheet</strong>
+                <span style="font-size:0.75rem; color:#4A5568;">Cumulative scholastic assessment record verified for entry grade readiness</span>
               </div>
             </div>
-            <span class="badge" style="background:#dcfce7; color:#15803d; font-weight:700; padding:5px 10px;"><i class="fa-solid fa-check mr-1"></i>Verified ✓</span>
+            <span class="badge" style="background:#FBF3DB; color:#8A6116; font-weight:700; padding:5px 10px;"><i class="fa-solid fa-check mr-1"></i>Verified ✓</span>
           </div>
         </div>
       </div>
 
       <!-- 5. Eligibility Checklist -->
       <div class="adm-detail-pane" id="pane-adm-eligibility">
-        <div style="font-size:0.86rem; font-weight:800; color:#0f172a; margin-bottom:0.75rem; display:flex; align-items:center; gap:6px;">
+        <div style="font-size:0.86rem; font-weight:800; color:#13294B; margin-bottom:0.75rem; display:flex; align-items:center; gap:6px;">
           <i class="fa-solid fa-scale-balanced text-primary"></i> Statutory Admission Eligibility Matrix (AP Education Code)
         </div>
         <div style="display:flex; flex-direction:column; gap:0.75rem;">
-          <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:8px; padding:0.85rem 1rem; display:flex; align-items:flex-start; gap:0.75rem;">
+          <div style="background:#FFFFFF; border:1px solid #EAE2D3; border-radius:8px; padding:0.85rem 1rem; display:flex; align-items:flex-start; gap:0.75rem;">
             <i class="fa-solid fa-circle-check text-emerald" style="font-size:1.2rem; margin-top:2px;"></i>
             <div>
-              <strong style="font-size:0.88rem; color:#0f172a;">Statutory Age Compliance:</strong>
-              <div style="font-size:0.8rem; color:#475569; margin-top:2px;">Satisfies the minimum age mandate as prescribed under AP School Education Department regulations for Class ${app.class || app.grade}.</div>
+              <strong style="font-size:0.88rem; color:#13294B;">Statutory Age Compliance:</strong>
+              <div style="font-size:0.8rem; color:#4A5568; margin-top:2px;">Satisfies the minimum age mandate as prescribed under AP School Education Department regulations for Class ${app.class || app.grade}.</div>
             </div>
           </div>
-          <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:8px; padding:0.85rem 1rem; display:flex; align-items:flex-start; gap:0.75rem;">
+          <div style="background:#FFFFFF; border:1px solid #EAE2D3; border-radius:8px; padding:0.85rem 1rem; display:flex; align-items:flex-start; gap:0.75rem;">
             <i class="fa-solid fa-circle-check text-emerald" style="font-size:1.2rem; margin-top:2px;"></i>
             <div>
-              <strong style="font-size:0.88rem; color:#0f172a;">Transit &amp; Zoning Perimeter:</strong>
-              <div style="font-size:0.8rem; color:#475569; margin-top:2px;">Residence is located within the authorized 12 km transit catchment perimeter of the school campus.</div>
+              <strong style="font-size:0.88rem; color:#13294B;">Transit &amp; Zoning Perimeter:</strong>
+              <div style="font-size:0.8rem; color:#4A5568; margin-top:2px;">Residence is located within the authorized 12 km transit catchment perimeter of the school campus.</div>
             </div>
           </div>
-          <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:8px; padding:0.85rem 1rem; display:flex; align-items:flex-start; gap:0.75rem;">
+          <div style="background:#FFFFFF; border:1px solid #EAE2D3; border-radius:8px; padding:0.85rem 1rem; display:flex; align-items:flex-start; gap:0.75rem;">
             <i class="fa-solid fa-circle-check text-emerald" style="font-size:1.2rem; margin-top:2px;"></i>
             <div>
-              <strong style="font-size:0.88rem; color:#0f172a;">Linguistic &amp; Curriculum Eligibility:</strong>
-              <div style="font-size:0.8rem; color:#475569; margin-top:2px;">Prepared for English medium curriculum stream with First Language Telugu and Second Language Hindi.</div>
+              <strong style="font-size:0.88rem; color:#13294B;">Linguistic &amp; Curriculum Eligibility:</strong>
+              <div style="font-size:0.8rem; color:#4A5568; margin-top:2px;">Prepared for English medium curriculum stream with First Language Telugu and Second Language Hindi.</div>
             </div>
           </div>
-          <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:8px; padding:0.85rem 1rem; display:flex; align-items:flex-start; gap:0.75rem;">
+          <div style="background:#FFFFFF; border:1px solid #EAE2D3; border-radius:8px; padding:0.85rem 1rem; display:flex; align-items:flex-start; gap:0.75rem;">
             <i class="fa-solid fa-circle-check text-emerald" style="font-size:1.2rem; margin-top:2px;"></i>
             <div>
-              <strong style="font-size:0.88rem; color:#0f172a;">Health &amp; Physical Fitness:</strong>
-              <div style="font-size:0.8rem; color:#475569; margin-top:2px;">Immunization schedule up to date. Medical clearance confirmed for co-curricular activities.</div>
+              <strong style="font-size:0.88rem; color:#13294B;">Health &amp; Physical Fitness:</strong>
+              <div style="font-size:0.8rem; color:#4A5568; margin-top:2px;">Immunization schedule up to date. Medical clearance confirmed for co-curricular activities.</div>
             </div>
           </div>
         </div>
@@ -16938,11 +16493,11 @@ function initAdmissions() {
 
       <!-- 6. Assessment Results -->
       <div class="adm-detail-pane" id="pane-adm-assessment">
-        <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:10px; padding:1.25rem;">
+        <div style="background:#FFFFFF; border:1px solid #EAE2D3; border-radius:10px; padding:1.25rem;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; flex-wrap:wrap; gap:0.5rem;">
             <div>
-              <h4 style="margin:0; font-size:1rem; font-weight:800; color:#0f172a;">Scholastic Aptitude &amp; Interaction Outcome</h4>
-              <span style="font-size:0.78rem; color:#64748b;">Conducted by Senior Admissions Panel &amp; Academic Dean</span>
+              <h4 style="margin:0; font-size:1rem; font-weight:800; color:#13294B;">Scholastic Aptitude &amp; Interaction Outcome</h4>
+              <span style="font-size:0.78rem; color:#4A5568;">Conducted by Senior Admissions Panel &amp; Academic Dean</span>
             </div>
             <span class="assessment-outcome-badge recommended" style="font-size:0.8rem; padding:4px 12px;"><i class="fa-solid fa-check-double mr-1"></i> Recommended for Enrolment</span>
           </div>
@@ -16950,11 +16505,11 @@ function initAdmissions() {
           <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:0.85rem; margin-bottom:1.25rem;">
             <div class="adm-dossier-tile">
               <span class="adm-dossier-label">Evaluation Score</span>
-              <div class="adm-dossier-val" style="color:#1d4ed8; font-size:1.15rem;">${app.score || '88% (First Class)'}</div>
+              <div class="adm-dossier-val" style="color:#13294B; font-size:1.15rem;">${app.score || '88% (First Class)'}</div>
             </div>
             <div class="adm-dossier-tile">
               <span class="adm-dossier-label">Cognitive Readiness</span>
-              <div class="adm-dossier-val" style="color:#15803d;">Grade A1 (Advanced)</div>
+              <div class="adm-dossier-val" style="color:#8A6116;">Grade A1 (Advanced)</div>
             </div>
             <div class="adm-dossier-tile">
               <span class="adm-dossier-label">Assessing Officer</span>
@@ -16962,9 +16517,9 @@ function initAdmissions() {
             </div>
           </div>
 
-          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:1rem;">
-            <strong style="font-size:0.82rem; color:#1e293b; display:block; margin-bottom:4px;">Panel Observations &amp; Developmental Notes:</strong>
-            <p style="margin:0; font-size:0.84rem; color:#475569; line-height:1.5;">
+          <div style="background:#F4EFE6; border:1px solid #EAE2D3; border-radius:8px; padding:1rem;">
+            <strong style="font-size:0.82rem; color:#1A202C; display:block; margin-bottom:4px;">Panel Observations &amp; Developmental Notes:</strong>
+            <p style="margin:0; font-size:0.84rem; color:#4A5568; line-height:1.5;">
               Candidate exhibited strong communicative confidence, clear concept grasping, and enthusiastic inclination toward co-curricular sports and science club exploration. Fully recommended for immediate admission.
             </p>
           </div>
@@ -16976,19 +16531,19 @@ function initAdmissions() {
         <div class="adm-dossier-field-grid">
           <div class="adm-dossier-tile">
             <div class="adm-dossier-label"><i class="fa-solid fa-indian-rupee-sign text-emerald"></i> Annual Tuition Fee</div>
-            <div class="adm-dossier-val" style="font-size:1.15rem; color:#0f172a;">${app.feeAmount || '₹12,500'}</div>
+            <div class="adm-dossier-val" style="font-size:1.15rem; color:#13294B;">${app.feeAmount || '₹12,500'}</div>
             <div class="adm-dossier-hint">Approved by District Fee Regulatory Committee</div>
           </div>
 
           <div class="adm-dossier-tile">
             <div class="adm-dossier-label"><i class="fa-solid fa-tag text-primary"></i> Concession / Category</div>
-            <div class="adm-dossier-val" style="color:#0369a1;">${app.concession || 'General Merit Standard'}</div>
+            <div class="adm-dossier-val" style="color:#13294B;">${app.concession || 'General Merit Standard'}</div>
             <div class="adm-dossier-hint">Standard Institutional Fee Schedule</div>
           </div>
 
           <div class="adm-dossier-tile">
             <div class="adm-dossier-label"><i class="fa-solid fa-receipt text-amber"></i> Payment / Deposit Status</div>
-            <div class="adm-dossier-val" style="color:${(app.feeStatus === 'Paid') ? '#15803d' : '#b45309'};">${app.feeStatus || 'Pending Deposit'}</div>
+            <div class="adm-dossier-val" style="color:${(app.feeStatus === 'Paid') ? '#8A6116' : '#8A6116'};">${app.feeStatus || 'Pending Deposit'}</div>
             <div class="adm-dossier-hint">${(app.feeStatus === 'Paid') ? 'Receipt Generated & Reconciled' : 'Counter Cash / UPI / NetBanking Accepted'}</div>
           </div>
         </div>
@@ -16996,14 +16551,14 @@ function initAdmissions() {
 
       <!-- 8. Review Notes -->
       <div class="adm-detail-pane" id="pane-adm-notes">
-        <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:1.25rem;">
+        <div style="background:#FBF3DB; border:1px solid #FBF3DB; border-radius:8px; padding:1.25rem;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
-            <strong style="color:#92400e; font-size:0.88rem; display:flex; align-items:center; gap:6px;">
+            <strong style="color:#8A6116; font-size:0.88rem; display:flex; align-items:center; gap:6px;">
               <i class="fa-solid fa-lock text-amber"></i> Confidential Admissions Committee Notes
             </strong>
-            <span style="font-size:0.75rem; color:#b45309;">Internal School Administration Audit</span>
+            <span style="font-size:0.75rem; color:#8A6116;">Internal School Administration Audit</span>
           </div>
-          <p style="margin:0; font-size:0.86rem; color:#78350f; line-height:1.5;">
+          <p style="margin:0; font-size:0.86rem; color:#8A6116; line-height:1.5;">
             ${app.internalNotes || 'Preliminary application screened and cleared by Admissions Desk. Statutory criteria satisfied.'}
           </p>
         </div>
@@ -17015,15 +16570,15 @@ function initAdmissions() {
           ${(app.decisionHistory && app.decisionHistory.length > 0 ? app.decisionHistory : [
             { timestamp: `${app.submissionDate || '2 Nov 2026'} 10:30 AM`, actor: 'M. Ramesh (Admissions Desk)', action: 'Application Logged', remarks: `Intake registered via ${app.intakeChannel || 'Portal'}.` }
           ]).map(h => `
-            <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:8px; padding:0.75rem 1rem;">
+            <div style="background:#FFFFFF; border:1px solid #EAE2D3; border-radius:8px; padding:0.75rem 1rem;">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-                <strong style="color:#0f172a; font-size:0.86rem; display:flex; align-items:center; gap:6px;">
+                <strong style="color:#13294B; font-size:0.86rem; display:flex; align-items:center; gap:6px;">
                   <i class="fa-solid fa-clock-rotate-left text-primary"></i> ${h.action}
                 </strong>
-                <span style="color:#64748b; font-size:0.75rem; font-family:monospace;">${h.timestamp}</span>
+                <span style="color:#4A5568; font-size:0.75rem; font-family:monospace;">${h.timestamp}</span>
               </div>
-              <div style="color:#475569; font-size:0.8rem;">
-                Authorized Officer: <strong style="color:#1e293b;">${h.actor}</strong> • <span style="font-style:italic;">"${h.remarks}"</span>
+              <div style="color:#4A5568; font-size:0.8rem;">
+                Authorized Officer: <strong style="color:#1A202C;">${h.actor}</strong> • <span style="font-style:italic;">"${h.remarks}"</span>
               </div>
             </div>
           `).join('')}
@@ -17036,15 +16591,15 @@ function initAdmissions() {
           ${(app.communicationHistory && app.communicationHistory.length > 0 ? app.communicationHistory : [
             { timestamp: `${app.submissionDate || '2 Nov 2026'} 10:31 AM`, channel: 'SMS', recipient: app.phone || '9848011223', message: `Application ${app.appId} for ${app.name} received at Sri Vidya High School.` }
           ]).map(c => `
-            <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:8px; padding:0.75rem 1rem;">
+            <div style="background:#FFFFFF; border:1px solid #EAE2D3; border-radius:8px; padding:0.75rem 1rem;">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-                <strong style="color:#1d4ed8; font-size:0.86rem; display:flex; align-items:center; gap:6px;">
+                <strong style="color:#13294B; font-size:0.86rem; display:flex; align-items:center; gap:6px;">
                   <i class="fa-solid fa-${c.channel === 'SMS' ? 'comment-sms' : 'envelope'}"></i> ${c.channel} Notification Dispatch
                 </strong>
-                <span style="color:#64748b; font-size:0.75rem; font-family:monospace;">${c.timestamp}</span>
+                <span style="color:#4A5568; font-size:0.75rem; font-family:monospace;">${c.timestamp}</span>
               </div>
-              <div style="color:#334155; font-size:0.82rem; margin-top:2px;">
-                Recipient: <strong style="font-family:monospace;">${c.recipient}</strong> — <span style="color:#475569;">"${c.message}"</span>
+              <div style="color:#4A5568; font-size:0.82rem; margin-top:2px;">
+                Recipient: <strong style="font-family:monospace;">${c.recipient}</strong> — <span style="color:#4A5568;">"${c.message}"</span>
               </div>
             </div>
           `).join('')}
@@ -17318,35 +16873,35 @@ function initAdmissions() {
       const m = matches[0];
       container.innerHTML = `
         <div class="duplicate-scanner-card">
-          <div style="display:flex; align-items:center; gap:8px; font-weight:800; color:#b45309; font-size:0.9rem;">
+          <div style="display:flex; align-items:center; gap:8px; font-weight:800; color:#8A6116; font-size:0.9rem;">
             <i class="fa-solid fa-triangle-exclamation"></i> Duplicate Prevention Scanner: Potential Match Detected
           </div>
-          <div style="font-size:0.78rem; color:#78350f; margin-top:3px; line-height:1.4;">
+          <div style="font-size:0.78rem; color:#8A6116; margin-top:3px; line-height:1.4;">
             <strong>Statutory Rule:</strong> Do not automatically merge records based on name alone. Verify if this is a distinct applicant or an existing student re-admission.
           </div>
           <div class="duplicate-match-item">
-            <div><span style="color:#64748b; font-size:0.72rem;">EXISTING STUDENT</span><br><strong>${m.name}</strong></div>
-            <div><span style="color:#64748b; font-size:0.72rem;">ADMISSION NO</span><br><strong style="color:#1d4ed8;">${m.admNo}</strong></div>
-            <div><span style="color:#64748b; font-size:0.72rem;">CURRENT CLASS</span><br><strong>Class ${m.class}-${m.section || 'A'}</strong></div>
-            <div><span style="color:#64748b; font-size:0.72rem;">GUARDIAN PHONE</span><br><strong>${m.phone}</strong></div>
+            <div><span style="color:#4A5568; font-size:0.72rem;">EXISTING STUDENT</span><br><strong>${m.name}</strong></div>
+            <div><span style="color:#4A5568; font-size:0.72rem;">ADMISSION NO</span><br><strong style="color:#13294B;">${m.admNo}</strong></div>
+            <div><span style="color:#4A5568; font-size:0.72rem;">CURRENT CLASS</span><br><strong>Class ${m.class}-${m.section || 'A'}</strong></div>
+            <div><span style="color:#4A5568; font-size:0.72rem;">GUARDIAN PHONE</span><br><strong>${m.phone}</strong></div>
           </div>
-          <div style="margin-top:8px; font-size:0.75rem; color:#b45309;">
+          <div style="margin-top:8px; font-size:0.75rem; color:#8A6116;">
             <i class="fa-solid fa-info-circle mr-1"></i> Proceeding below will create a distinct official student record with a new Admission Number.
           </div>
         </div>
       `;
     } else {
       container.innerHTML = `
-        <div style="background: #f0fdf4; border: 1.5px solid #bbf7d0; border-radius: 10px; padding: 0.95rem 1.15rem; display: flex; align-items: flex-start; gap: 0.85rem; box-shadow: 0 1px 3px rgba(22, 101, 52, 0.05);">
-          <div style="width: 34px; height: 34px; border-radius: 50%; background: #dcfce7; color: #166534; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0;">
+        <div style="background: #FBF3DB; border: 1.5px solid #FBF3DB; border-radius: 10px; padding: 0.95rem 1.15rem; display: flex; align-items: flex-start; gap: 0.85rem; box-shadow: 0 1px 3px rgba(180, 131, 39, 0.05);">
+          <div style="width: 34px; height: 34px; border-radius: 50%; background: #FBF3DB; color: #8A6116; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0;">
             <i class="fa-solid fa-shield-check"></i>
           </div>
           <div style="flex: 1;">
-            <div style="font-weight: 800; color: #14532d; font-size: 0.88rem; display: flex; align-items: center; justify-content: space-between;">
+            <div style="font-weight: 800; color: #8A6116; font-size: 0.88rem; display: flex; align-items: center; justify-content: space-between;">
               <span>Duplicate Scanner: Verified Clean</span>
               <span class="school-chip school-chip-green" style="font-size: 0.7rem; font-weight: 800;"><i class="fa-solid fa-stamp"></i> Statutory Clean</span>
             </div>
-            <div style="font-size: 0.78rem; color: #166534; margin-top: 3px; line-height: 1.45;">
+            <div style="font-size: 0.78rem; color: #8A6116; margin-top: 3px; line-height: 1.45;">
               Zero matching student records found matching this applicant's legal name, DOB, or guardian phone. Eligible for official enrolment order.
             </div>
           </div>
@@ -17663,24 +17218,24 @@ function initAdmissions() {
     if (!records || records.length === 0) {
       tbody.innerHTML = `
         <tr>
-          <td colspan="7" style="text-align: center; padding: 2rem 1rem; color: #64748b;">
-            <div style="width: 44px; height: 44px; border-radius: 50%; background: #eff6ff; color: #3b82f6; display: inline-flex; align-items: center; justify-content: center; font-size: 1.25rem; margin-bottom: 0.5rem; border: 1px solid #bfdbfe;">
+          <td colspan="7" style="text-align: center; padding: 2rem 1rem; color: #4A5568;">
+            <div style="width: 44px; height: 44px; border-radius: 50%; background: #EAE2D3; color: #13294B; display: inline-flex; align-items: center; justify-content: center; font-size: 1.25rem; margin-bottom: 0.5rem; border: 1px solid #FBF3DB;">
               <i class="fa-solid fa-file-csv"></i>
             </div>
-            <div style="font-size: 0.86rem; font-weight: 700; color: #334155; margin-bottom: 3px;">No Prospective Applications Loaded</div>
-            <div style="font-size: 0.77rem; color: #64748b; max-width: 460px; margin: 0 auto;">Select an admissions CSV file or paste tabular student rows above to verify and preview validation status before intake.</div>
+            <div style="font-size: 0.86rem; font-weight: 700; color: #4A5568; margin-bottom: 3px;">No Prospective Applications Loaded</div>
+            <div style="font-size: 0.77rem; color: #4A5568; max-width: 460px; margin: 0 auto;">Select an admissions CSV file or paste tabular student rows above to verify and preview validation status before intake.</div>
           </td>
         </tr>
       `;
       if (badge) {
         badge.className = 'badge';
-        badge.style.background = '#f1f5f9';
-        badge.style.color = '#64748b';
-        badge.style.border = '1px solid #cbd5e1';
+        badge.style.background = '#F4EFE6';
+        badge.style.color = '#4A5568';
+        badge.style.border = '1px solid #EAE2D3';
         badge.textContent = 'No applications parsed yet';
       }
       if (msg) {
-        msg.innerHTML = '<i class="fa-solid fa-clock-rotate-left" style="color: #94a3b8;"></i> Awaiting intake docket...';
+        msg.innerHTML = '<i class="fa-solid fa-clock-rotate-left" style="color: #4A5568;"></i> Awaiting intake docket...';
       }
       if (confirmBtn) confirmBtn.disabled = true;
       if (validCountEl) validCountEl.textContent = '0';
@@ -17691,13 +17246,13 @@ function initAdmissions() {
     if (badge) {
       badge.className = 'badge';
       if (validRows.length === records.length) {
-        badge.style.background = '#ecfdf5';
-        badge.style.color = '#047857';
-        badge.style.border = '1px solid #a7f3d0';
+        badge.style.background = '#FBF3DB';
+        badge.style.color = '#8A6116';
+        badge.style.border = '1px solid #FBF3DB';
       } else {
-        badge.style.background = '#fffbeb';
-        badge.style.color = '#b45309';
-        badge.style.border = '1px solid #fde68a';
+        badge.style.background = '#FBF3DB';
+        badge.style.color = '#8A6116';
+        badge.style.border = '1px solid #FBF3DB';
       }
       badge.innerHTML = `<i class="fa-solid fa-circle-check me-1"></i> ${validRows.length} Valid / ${records.length} Total`;
     }
@@ -17708,25 +17263,25 @@ function initAdmissions() {
     if (confirmBtn) confirmBtn.disabled = validRows.length === 0;
 
     tbody.innerHTML = records.map((r, idx) => `
-      <tr style="border-bottom: 1px solid #f1f5f9; ${!r.isValid ? 'background: #fff1f2;' : ''}">
-        <td style="padding: 0.5rem 0.75rem; text-align: center; color: #64748b; font-size: 0.75rem; font-weight: 600;">${idx + 1}</td>
-        <td style="padding: 0.5rem 0.75rem; font-weight: 700; color: #0f172a;">
-          ${r.name || '<span style="color:#dc2626; font-style:italic;">[Missing Name - Invalid]</span>'}
-          ${r.email ? `<div style="font-size:0.72rem; color:#64748b; font-weight:normal;">${r.email}</div>` : ''}
+      <tr style="border-bottom: 1px solid #F4EFE6; ${!r.isValid ? 'background: #FBF3DB;' : ''}">
+        <td style="padding: 0.5rem 0.75rem; text-align: center; color: #4A5568; font-size: 0.75rem; font-weight: 600;">${idx + 1}</td>
+        <td style="padding: 0.5rem 0.75rem; font-weight: 700; color: #13294B;">
+          ${r.name || '<span style="color:#8A6116; font-style:italic;">[Missing Name - Invalid]</span>'}
+          ${r.email ? `<div style="font-size:0.72rem; color:#4A5568; font-weight:normal;">${r.email}</div>` : ''}
         </td>
         <td style="padding: 0.5rem 0.75rem; text-align: center;">
           <span class="portal-badge badge-primary" style="font-size:0.7rem; padding: 2px 7px;">Class ${r.class}</span>
         </td>
-        <td style="padding: 0.5rem 0.75rem; text-align: center; color: #475569; font-size: 0.76rem;">${r.gender}</td>
+        <td style="padding: 0.5rem 0.75rem; text-align: center; color: #4A5568; font-size: 0.76rem;">${r.gender}</td>
         <td style="padding: 0.5rem 0.75rem;">
-          <div style="font-weight: 600; color: #334155; font-size: 0.78rem;">${r.parent}</div>
-          <div style="font-size: 0.7rem; color: #64748b;">${r.guardianRel || 'Guardian'}</div>
+          <div style="font-weight: 600; color: #4A5568; font-size: 0.78rem;">${r.parent}</div>
+          <div style="font-size: 0.7rem; color: #4A5568;">${r.guardianRel || 'Guardian'}</div>
         </td>
-        <td style="padding: 0.5rem 0.75rem; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.76rem; color: #1e293b;">${r.phone}</td>
+        <td style="padding: 0.5rem 0.75rem; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.76rem; color: #1A202C;">${r.phone}</td>
         <td style="padding: 0.5rem 0.75rem; text-align: center;">
           ${r.isValid
-            ? '<span class="portal-badge badge-success" style="font-size:0.7rem; background:#dcfce7; color:#15803d; border:1px solid #86efac; padding:2px 8px; border-radius:12px;"><i class="fa-solid fa-circle-check me-1"></i> Valid</span>'
-            : '<span class="portal-badge badge-danger" style="font-size:0.7rem; background:#fee2e2; color:#b91c1c; border:1px solid #fca5a5; padding:2px 8px; border-radius:12px;"><i class="fa-solid fa-circle-xmark me-1"></i> ' + (r.error || 'Deficient') + '</span>'}
+            ? '<span class="portal-badge badge-success" style="font-size:0.7rem; background:#FBF3DB; color:#8A6116; border:1px solid #FBF3DB; padding:2px 8px; border-radius:12px;"><i class="fa-solid fa-circle-check me-1"></i> Valid</span>'
+            : '<span class="portal-badge badge-danger" style="font-size:0.7rem; background:#FBF3DB; color:#8A6116; border:1px solid #FBF3DB; padding:2px 8px; border-radius:12px;"><i class="fa-solid fa-circle-xmark me-1"></i> ' + (r.error || 'Deficient') + '</span>'}
         </td>
       </tr>
     `).join('');
@@ -18437,10 +17992,10 @@ function initAdmissions() {
     if (list.length === 0) {
       tbody.innerHTML = `
         <tr>
-          <td colspan="11" style="text-align:center; padding: 3rem 1.5rem; color: #64748b;">
-            <div style="font-size: 2rem; color: #cbd5e1; margin-bottom: 0.5rem;"><i class="fa-solid fa-file-excel"></i></div>
-            <div style="font-size: 0.95rem; font-weight: 700; color: #1e293b; margin-bottom: 0.25rem;">No Transfer Certificate Records Found</div>
-            <div style="font-size: 0.82rem; color: #64748b; margin-bottom: 1rem;">No TC requests match the active filter criteria.</div>
+          <td colspan="11" style="text-align:center; padding: 3rem 1.5rem; color: #4A5568;">
+            <div style="font-size: 2rem; color: #EAE2D3; margin-bottom: 0.5rem;"><i class="fa-solid fa-file-excel"></i></div>
+            <div style="font-size: 0.95rem; font-weight: 700; color: #1A202C; margin-bottom: 0.25rem;">No Transfer Certificate Records Found</div>
+            <div style="font-size: 0.82rem; color: #4A5568; margin-bottom: 1rem;">No TC requests match the active filter criteria.</div>
             <button type="button" class="btn btn-outline-secondary btn-sm" onclick="portalApp.resetTransfersFilters()">
               <i class="fa-solid fa-rotate-left mr-1"></i> Reset Filters
             </button>
@@ -18477,7 +18032,7 @@ function initAdmissions() {
       const isTcIssued = item.tcNo && item.tcNo !== 'Pending Issue';
       const tcNumberBadge = isTcIssued
         ? `<span class="tc-id-pill" onclick="portalApp.openTcDetailModal('${item.requestId}')" style="cursor:pointer;" title="View Official TC"><i class="fa-solid fa-certificate text-primary mr-1"></i>${item.tcNo}</span>`
-        : `<span style="font-size:0.75rem; color:#94a3b8; font-style:italic;"><i class="fa-solid fa-clock-rotate-left mr-1"></i>Pending Issue</span>`;
+        : `<span style="font-size:0.75rem; color:#4A5568; font-style:italic;"><i class="fa-solid fa-clock-rotate-left mr-1"></i>Pending Issue</span>`;
 
       return `
         <tr>
@@ -18491,14 +18046,14 @@ function initAdmissions() {
           <!-- 2. Student -->
           <td>
             <div style="display:flex; align-items:center; gap:0.6rem;">
-              <div style="width:34px; height:34px; border-radius:50%; background:#eff6ff; color:#1d4ed8; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.8rem; border:1px solid #bfdbfe;">
+              <div style="width:34px; height:34px; border-radius:50%; background:#EAE2D3; color:#13294B; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.8rem; border:1px solid #FBF3DB;">
                 ${item.name.charAt(0)}
               </div>
               <div>
-                <a href="javascript:void(0)" onclick="portalApp.openTcDetailModal('${item.requestId}')" style="font-weight:700; color:#1e293b; text-decoration:none;">
+                <a href="javascript:void(0)" onclick="portalApp.openTcDetailModal('${item.requestId}')" style="font-weight:700; color:#1A202C; text-decoration:none;">
                   ${item.name}
                 </a>
-                <div style="font-size:0.72rem; color:#64748b;">Roll No: ${item.rollNo || '-'}</div>
+                <div style="font-size:0.72rem; color:#4A5568;">Roll No: ${item.rollNo || '-'}</div>
               </div>
             </div>
           </td>
@@ -18515,12 +18070,12 @@ function initAdmissions() {
 
           <!-- 5. Request Date -->
           <td>
-            <span style="font-size:0.8rem; color:#475569;">${item.requestDate}</span>
+            <span style="font-size:0.8rem; color:#4A5568;">${item.requestDate}</span>
           </td>
 
           <!-- 6. Reason -->
           <td>
-            <div style="font-size:0.8rem; color:#1e293b; max-width:180px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="${item.reason}">
+            <div style="font-size:0.8rem; color:#1A202C; max-width:180px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="${item.reason}">
               ${item.reason}
             </div>
           </td>
@@ -19028,30 +18583,30 @@ function initAdmissions() {
     if (!container) return;
 
     container.innerHTML = `
-      <div class="modal-tc-sheet" style="background:#fff; padding:1.5rem; border:1px solid #cbd5e1; border-radius:6px; max-width:850px; margin:0 auto; box-shadow:0 4px 12px rgba(0,0,0,0.05); font-family:serif; color:#111;">
+      <div class="modal-tc-sheet" style="background:#FFFFFF; padding:1.5rem; border:1px solid #EAE2D3; border-radius:6px; max-width:850px; margin:0 auto; box-shadow:0 4px 12px rgba(12, 27, 51, 0.05); font-family:serif; color:#1A202C;">
         <!-- Authority Header -->
-        <div style="text-align: center; font-size: 0.74rem; line-height: 1.3; color: #222; border-bottom: 1.5px solid #111; padding-bottom: 4px; margin-bottom: 5px;">
+        <div style="text-align: center; font-size: 0.74rem; line-height: 1.3; color: #1A202C; border-bottom: 1.5px solid #1A202C; padding-bottom: 4px; margin-bottom: 5px;">
           <div style="font-weight: 600;">Supplied by the District Common Examination Board, Visakhapatnam / Srikakulam.</div>
           <div style="font-weight: 700;">Proceedings of the District Educational Officer, R.C.No. 72 B1 / 79 Dt. 30-5-80</div>
           <div style="font-weight: 800; font-size: 0.85rem; letter-spacing: 1px; margin-top: 2px;">APPENDIX 16 (Rules 99, Chapter III)</div>
           <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 3px; font-size: 0.76rem; font-weight: 700;">
-            <span style="color: #1e3a8a;">Recognised by RJD of School Education, VSP</span>
-            <span style="border: 1px solid #111; padding: 1px 8px; border-radius: 3px; font-weight: 800;">OFFICIAL RECORD</span>
+            <span style="color: #13294B;">Recognised by RJD of School Education, VSP</span>
+            <span style="border: 1px solid #1A202C; padding: 1px 8px; border-radius: 3px; font-weight: 800;">OFFICIAL RECORD</span>
             <span>PC NO: <strong>28132510004 1036601</strong></span>
           </div>
         </div>
 
         <!-- Document Title -->
-        <div style="font-size: 1.25rem; font-weight: 900; text-align: center; letter-spacing: 1.5px; margin: 8px 0 4px; color: #0b1d3a; text-transform: uppercase;">
+        <div style="font-size: 1.25rem; font-weight: 900; text-align: center; letter-spacing: 1.5px; margin: 8px 0 4px; color: #0C1B33; text-transform: uppercase;">
           Form of Transfer Certificate
         </div>
-        <div style="text-align:center; font-size:0.85rem; font-weight:700; color:#1e40af; margin-bottom:10px;">
+        <div style="text-align:center; font-size:0.85rem; font-weight:700; color:#0C1B33; margin-bottom:10px;">
           SRI VIDYA ENGLISH MEDIUM HIGH SCHOOL (ESTD. 2017)
         </div>
 
         <!-- Metadata Row -->
-        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; border-bottom: 1px solid #222; padding-bottom: 6px; margin-bottom: 10px; font-size: 0.82rem; font-weight: 700;">
-          <div>TC No: <span style="color:#1d4ed8; font-weight:900;">${rec.tcNo}</span></div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; border-bottom: 1px solid #1A202C; padding-bottom: 6px; margin-bottom: 10px; font-size: 0.82rem; font-weight: 700;">
+          <div>TC No: <span style="color:#13294B; font-weight:900;">${rec.tcNo}</span></div>
           <div style="text-align:center;">Admission No: <strong>${rec.admNo}</strong></div>
           <div style="text-align:right;">Date of Issue: <strong>${rec.issueDate}</strong></div>
         </div>
@@ -19059,39 +18614,39 @@ function initAdmissions() {
         <!-- Core Statutory Fields Table -->
         <table style="width:100%; border-collapse:collapse; font-size:0.82rem; line-height:1.4;">
           <tbody>
-            <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:4px 0; width:45%;">1. Name of the Pupil (in Block Letters):</td><td style="padding:4px 0; font-weight:800; text-transform:uppercase;">${rec.name}</td></tr>
-            <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:4px 0;">2. Name of the Father:</td><td style="padding:4px 0; font-weight:700;">${rec.father}</td></tr>
-            <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:4px 0;">3. Name of the Mother:</td><td style="padding:4px 0; font-weight:700;">${rec.mother}</td></tr>
-            <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:4px 0;">4. Nationality &amp; Religion:</td><td style="padding:4px 0;">INDIAN / HINDU</td></tr>
-            <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:4px 0;">5. Date of Birth (in Christian Era):</td><td style="padding:4px 0; font-weight:700;">${rec.dob} (${rec.dobWords || ''})</td></tr>
-            <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:4px 0;">6. Class in which the pupil was reading at leaving:</td><td style="padding:4px 0; font-weight:800; color:#1e3a8a;">${rec.class}</td></tr>
-            <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:4px 0;">7. Medium of Instruction:</td><td style="padding:4px 0;">ENGLISH (First Lang: TELUGU, Second Lang: HINDI)</td></tr>
-            <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:4px 0;">8. Qualified for Promotion to Higher Class:</td><td style="padding:4px 0; font-weight:700;">${rec.academicHistory?.qualifiedForPromotion || 'Yes'}</td></tr>
-            <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:4px 0;">9. Whether all dues to the school have been paid:</td><td style="padding:4px 0; font-weight:700;">${rec.financialClearance.includes('Cleared') ? 'YES, ALL DUES CLEARED (NO DUES)' : rec.financialClearance}</td></tr>
-            <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:4px 0;">10. Total Number of Working Days Attended:</td><td style="padding:4px 0;">${rec.attendanceRecord || '204 / 220 Days'}</td></tr>
-            <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:4px 0;">11. Date on which pupil actually left the school:</td><td style="padding:4px 0; font-weight:700;">${rec.lastDateAttendance}</td></tr>
-            <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:4px 0;">12. Date of application for Transfer Certificate:</td><td style="padding:4px 0;">${rec.requestDate}</td></tr>
-            <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:4px 0;">13. Date of issue of Transfer Certificate:</td><td style="padding:4px 0; font-weight:800; color:#1d4ed8;">${rec.issueDate}</td></tr>
-            <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:4px 0;">14. Reason for leaving the school:</td><td style="padding:4px 0; font-weight:700;">${rec.reason}</td></tr>
-            <tr><td style="padding:4px 0;">15. General Conduct &amp; Character:</td><td style="padding:4px 0; font-weight:800; color:#15803d;">${rec.academicHistory?.conduct || 'EXEMPLARY'}</td></tr>
+            <tr style="border-bottom:1px solid #EAE2D3;"><td style="padding:4px 0; width:45%;">1. Name of the Pupil (in Block Letters):</td><td style="padding:4px 0; font-weight:800; text-transform:uppercase;">${rec.name}</td></tr>
+            <tr style="border-bottom:1px solid #EAE2D3;"><td style="padding:4px 0;">2. Name of the Father:</td><td style="padding:4px 0; font-weight:700;">${rec.father}</td></tr>
+            <tr style="border-bottom:1px solid #EAE2D3;"><td style="padding:4px 0;">3. Name of the Mother:</td><td style="padding:4px 0; font-weight:700;">${rec.mother}</td></tr>
+            <tr style="border-bottom:1px solid #EAE2D3;"><td style="padding:4px 0;">4. Nationality &amp; Religion:</td><td style="padding:4px 0;">INDIAN / HINDU</td></tr>
+            <tr style="border-bottom:1px solid #EAE2D3;"><td style="padding:4px 0;">5. Date of Birth (in Christian Era):</td><td style="padding:4px 0; font-weight:700;">${rec.dob} (${rec.dobWords || ''})</td></tr>
+            <tr style="border-bottom:1px solid #EAE2D3;"><td style="padding:4px 0;">6. Class in which the pupil was reading at leaving:</td><td style="padding:4px 0; font-weight:800; color:#13294B;">${rec.class}</td></tr>
+            <tr style="border-bottom:1px solid #EAE2D3;"><td style="padding:4px 0;">7. Medium of Instruction:</td><td style="padding:4px 0;">ENGLISH (First Lang: TELUGU, Second Lang: HINDI)</td></tr>
+            <tr style="border-bottom:1px solid #EAE2D3;"><td style="padding:4px 0;">8. Qualified for Promotion to Higher Class:</td><td style="padding:4px 0; font-weight:700;">${rec.academicHistory?.qualifiedForPromotion || 'Yes'}</td></tr>
+            <tr style="border-bottom:1px solid #EAE2D3;"><td style="padding:4px 0;">9. Whether all dues to the school have been paid:</td><td style="padding:4px 0; font-weight:700;">${rec.financialClearance.includes('Cleared') ? 'YES, ALL DUES CLEARED (NO DUES)' : rec.financialClearance}</td></tr>
+            <tr style="border-bottom:1px solid #EAE2D3;"><td style="padding:4px 0;">10. Total Number of Working Days Attended:</td><td style="padding:4px 0;">${rec.attendanceRecord || '204 / 220 Days'}</td></tr>
+            <tr style="border-bottom:1px solid #EAE2D3;"><td style="padding:4px 0;">11. Date on which pupil actually left the school:</td><td style="padding:4px 0; font-weight:700;">${rec.lastDateAttendance}</td></tr>
+            <tr style="border-bottom:1px solid #EAE2D3;"><td style="padding:4px 0;">12. Date of application for Transfer Certificate:</td><td style="padding:4px 0;">${rec.requestDate}</td></tr>
+            <tr style="border-bottom:1px solid #EAE2D3;"><td style="padding:4px 0;">13. Date of issue of Transfer Certificate:</td><td style="padding:4px 0; font-weight:800; color:#13294B;">${rec.issueDate}</td></tr>
+            <tr style="border-bottom:1px solid #EAE2D3;"><td style="padding:4px 0;">14. Reason for leaving the school:</td><td style="padding:4px 0; font-weight:700;">${rec.reason}</td></tr>
+            <tr><td style="padding:4px 0;">15. General Conduct &amp; Character:</td><td style="padding:4px 0; font-weight:800; color:#8A6116;">${rec.academicHistory?.conduct || 'EXEMPLARY'}</td></tr>
           </tbody>
         </table>
 
         <!-- Signature Block -->
-        <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-top:2.5rem; padding-top:1rem; border-top:1px dashed #94a3b8;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-top:2.5rem; padding-top:1rem; border-top:1px dashed #4A5568;">
           <div style="text-align:center;">
-            <div style="font-size:0.75rem; color:#475569;">Prepared &amp; Verified By</div>
+            <div style="font-size:0.75rem; color:#4A5568;">Prepared &amp; Verified By</div>
             <div style="font-weight:700; font-size:0.8rem; margin-top:2px;">Head Clerk / Office Staff</div>
           </div>
           <div style="text-align:center;">
-            <div style="width:70px; height:70px; border-radius:50%; border:2px solid #1e3a8a; display:flex; align-items:center; justify-content:center; color:#1e3a8a; font-size:0.68rem; font-weight:800; margin:0 auto; text-transform:uppercase; text-align:center; padding:4px;">
+            <div style="width:70px; height:70px; border-radius:50%; border:2px solid #13294B; display:flex; align-items:center; justify-content:center; color:#13294B; font-size:0.68rem; font-weight:800; margin:0 auto; text-transform:uppercase; text-align:center; padding:4px;">
               School Seal
             </div>
           </div>
           <div style="text-align:center;">
-            <div style="font-size:0.75rem; color:#475569;">Authorized Signature</div>
-            <div style="font-weight:800; font-size:0.82rem; color:#0f172a; margin-top:2px;">Smt. Gorle Varalakshmi</div>
-            <div style="font-size:0.7rem; color:#64748b;">Executive Principal &amp; Headmistress</div>
+            <div style="font-size:0.75rem; color:#4A5568;">Authorized Signature</div>
+            <div style="font-weight:800; font-size:0.82rem; color:#13294B; margin-top:2px;">Smt. Gorle Varalakshmi</div>
+            <div style="font-size:0.7rem; color:#4A5568;">Executive Principal &amp; Headmistress</div>
           </div>
         </div>
       </div>
@@ -19516,8 +19071,8 @@ function initAdmissions() {
       resTag.innerHTML = isHostel
         ? `<i class="fa-solid fa-bed mr-1"></i> Hostel Resident`
         : `<i class="fa-solid fa-house-user mr-1"></i> Day Scholar`;
-      resTag.style.background = isHostel ? '#f3e8ff' : '#fef3c7';
-      resTag.style.color = isHostel ? '#6b21a8' : '#92400e';
+      resTag.style.background = isHostel ? '#FBF3DB' : '#FBF3DB';
+      resTag.style.color = isHostel ? '#8A6116' : '#8A6116';
     }
 
     const comTag = document.getElementById('clearanceCommuteTag');
@@ -19525,8 +19080,8 @@ function initAdmissions() {
       comTag.innerHTML = isBus
         ? `<i class="fa-solid fa-bus mr-1"></i> Bus Route Commute`
         : `<i class="fa-solid fa-person-walking mr-1"></i> Self Commute`;
-      comTag.style.background = isBus ? '#e0f2fe' : '#f1f5f9';
-      comTag.style.color = isBus ? '#0369a1' : '#475569';
+      comTag.style.background = isBus ? '#FBF3DB' : '#F4EFE6';
+      comTag.style.color = isBus ? '#13294B' : '#4A5568';
     }
 
     updateClearanceRibbonBadges(rec);
@@ -19584,9 +19139,9 @@ function initAdmissions() {
     const progressBadge = document.getElementById('clearanceModalProgressBadge');
     if (progressBadge) {
       progressBadge.textContent = `${clearedCount} of ${totalApplicable} Cleared`;
-      progressBadge.style.background = clearedCount === totalApplicable ? '#ecfdf5' : '#eff6ff';
-      progressBadge.style.color = clearedCount === totalApplicable ? '#065f46' : '#1d4ed8';
-      progressBadge.style.borderColor = clearedCount === totalApplicable ? '#a7f3d0' : '#bfdbfe';
+      progressBadge.style.background = clearedCount === totalApplicable ? '#FBF3DB' : '#EAE2D3';
+      progressBadge.style.color = clearedCount === totalApplicable ? '#8A6116' : '#13294B';
+      progressBadge.style.borderColor = clearedCount === totalApplicable ? '#FBF3DB' : '#FBF3DB';
     }
   }
 
@@ -19711,19 +19266,19 @@ function initAdmissions() {
 
     if (deptKey === 'accounts') {
       html = `
-        <div style="font-size: 0.82rem; font-weight: 800; color: #1e293b; margin-bottom: 0.6rem; display: flex; align-items: center; justify-content: space-between;">
+        <div style="font-size: 0.82rem; font-weight: 800; color: #1A202C; margin-bottom: 0.6rem; display: flex; align-items: center; justify-content: space-between;">
           <span><i class="fa-solid fa-coins text-warning mr-1"></i> Accounts &amp; Fee Ledger Audit Fields</span>
-          <span class="badge" style="background:#eff6ff; color:#1d4ed8; font-size:0.72rem; font-weight:700;">Zero Deletion Ledger</span>
+          <span class="badge" style="background:#EAE2D3; color:#13294B; font-size:0.72rem; font-weight:700;">Zero Deletion Ledger</span>
         </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem;">
           <div class="form-group" style="margin:0;">
-            <label style="font-size:0.77rem; font-weight:700; color:#334155; margin-bottom:2px; display:block;">Outstanding Dues Amount (₹) *</label>
+            <label style="font-size:0.77rem; font-weight:700; color:#4A5568; margin-bottom:2px; display:block;">Outstanding Dues Amount (₹) *</label>
             <input type="number" id="deptAccountsDues" class="form-control" value="${deptData.duesAmount ?? 0}"
-              style="width:100%; padding:0.4rem 0.55rem; border:1px solid #cbd5e1; border-radius:6px; font-size:0.82rem; font-weight:700; color:#b91c1c;">
+              style="width:100%; padding:0.4rem 0.55rem; border:1px solid #EAE2D3; border-radius:6px; font-size:0.82rem; font-weight:700; color:#8A6116;">
           </div>
           <div class="form-group" style="margin:0;">
-            <label style="font-size:0.77rem; font-weight:700; color:#334155; margin-bottom:2px; display:block;">Caution Deposit Refund Status</label>
-            <select id="deptAccountsCaution" class="form-control" style="width:100%; padding:0.4rem 0.55rem; border:1px solid #cbd5e1; border-radius:6px; font-size:0.82rem;">
+            <label style="font-size:0.77rem; font-weight:700; color:#4A5568; margin-bottom:2px; display:block;">Caution Deposit Refund Status</label>
+            <select id="deptAccountsCaution" class="form-control" style="width:100%; padding:0.4rem 0.55rem; border:1px solid #EAE2D3; border-radius:6px; font-size:0.82rem;">
               <option value="Reconciled" ${deptData.cautionDepositRefund === 'Reconciled' ? 'selected' : ''}>Reconciled / Settled</option>
               <option value="Refund Processed" ${deptData.cautionDepositRefund === 'Refund Processed' ? 'selected' : ''}>Refund Processed (Bank Transfer)</option>
               <option value="Adjusted against Dues" ${deptData.cautionDepositRefund === 'Adjusted against Dues' ? 'selected' : ''}>Adjusted against Dues</option>
@@ -19731,238 +19286,238 @@ function initAdmissions() {
             </select>
           </div>
           <div class="form-group" style="margin:0;">
-            <label style="font-size:0.77rem; font-weight:700; color:#334155; margin-bottom:2px; display:block;">No Dues Certificate (NDC) Ref</label>
+            <label style="font-size:0.77rem; font-weight:700; color:#4A5568; margin-bottom:2px; display:block;">No Dues Certificate (NDC) Ref</label>
             <input type="text" id="deptAccountsNdc" class="form-control" value="${deptData.ndcRef || 'NDC-2026-081'}" placeholder="e.g. NDC-2026-081"
-              style="width:100%; padding:0.4rem 0.55rem; border:1px solid #cbd5e1; border-radius:6px; font-size:0.82rem;">
+              style="width:100%; padding:0.4rem 0.55rem; border:1px solid #EAE2D3; border-radius:6px; font-size:0.82rem;">
           </div>
           <div class="form-group" style="margin:0;">
-            <label style="font-size:0.77rem; font-weight:700; color:#334155; margin-bottom:2px; display:block;">Fee Receipt Audit Verification</label>
+            <label style="font-size:0.77rem; font-weight:700; color:#4A5568; margin-bottom:2px; display:block;">Fee Receipt Audit Verification</label>
             <input type="text" id="deptAccountsReceiptRef" class="form-control" value="${deptData.assetReturnDetails || 'Receipt #RCPT-2026/894 verified against ledger'}"
-              style="width:100%; padding:0.4rem 0.55rem; border:1px solid #cbd5e1; border-radius:6px; font-size:0.82rem;">
+              style="width:100%; padding:0.4rem 0.55rem; border:1px solid #EAE2D3; border-radius:6px; font-size:0.82rem;">
           </div>
         </div>
       `;
     } else if (deptKey === 'library') {
       html = `
-        <div style="font-size: 0.82rem; font-weight: 800; color: #1e293b; margin-bottom: 0.6rem;">
+        <div style="font-size: 0.82rem; font-weight: 800; color: #1A202C; margin-bottom: 0.6rem;">
           <i class="fa-solid fa-book-open text-primary mr-1"></i> Library Asset Return &amp; Circulation Audit
         </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.65rem; margin-bottom: 0.6rem;">
           <div class="form-group" style="margin:0;">
-            <label style="font-size:0.75rem; font-weight:700; color:#334155; display:block;">Books Borrowed</label>
+            <label style="font-size:0.75rem; font-weight:700; color:#4A5568; display:block;">Books Borrowed</label>
             <input type="number" id="deptLibraryBorrowed" class="form-control" value="${deptData.booksBorrowed ?? 4}"
-              style="width:100%; padding:0.35rem 0.5rem; border:1px solid #cbd5e1; border-radius:6px; font-size:0.82rem;">
+              style="width:100%; padding:0.35rem 0.5rem; border:1px solid #EAE2D3; border-radius:6px; font-size:0.82rem;">
           </div>
           <div class="form-group" style="margin:0;">
-            <label style="font-size:0.75rem; font-weight:700; color:#334155; display:block;">Books Returned</label>
+            <label style="font-size:0.75rem; font-weight:700; color:#4A5568; display:block;">Books Returned</label>
             <input type="number" id="deptLibraryReturned" class="form-control" value="${deptData.booksReturned ?? 4}"
-              style="width:100%; padding:0.35rem 0.5rem; border:1px solid #cbd5e1; border-radius:6px; font-size:0.82rem; font-weight:700; color:#15803d;">
+              style="width:100%; padding:0.35rem 0.5rem; border:1px solid #EAE2D3; border-radius:6px; font-size:0.82rem; font-weight:700; color:#8A6116;">
           </div>
           <div class="form-group" style="margin:0;">
-            <label style="font-size:0.75rem; font-weight:700; color:#334155; display:block;">Books Missing/Damaged</label>
+            <label style="font-size:0.75rem; font-weight:700; color:#4A5568; display:block;">Books Missing/Damaged</label>
             <input type="number" id="deptLibraryMissing" class="form-control" value="${deptData.booksMissing ?? 0}"
-              style="width:100%; padding:0.35rem 0.5rem; border:1px solid #cbd5e1; border-radius:6px; font-size:0.82rem; color:#b91c1c;">
+              style="width:100%; padding:0.35rem 0.5rem; border:1px solid #EAE2D3; border-radius:6px; font-size:0.82rem; color:#8A6116;">
           </div>
           <div class="form-group" style="margin:0;">
-            <label style="font-size:0.75rem; font-weight:700; color:#334155; display:block;">Library Fine (₹)</label>
+            <label style="font-size:0.75rem; font-weight:700; color:#4A5568; display:block;">Library Fine (₹)</label>
             <input type="number" id="deptLibraryFine" class="form-control" value="${deptData.finesDue ?? 0}"
-              style="width:100%; padding:0.35rem 0.5rem; border:1px solid #cbd5e1; border-radius:6px; font-size:0.82rem;">
+              style="width:100%; padding:0.35rem 0.5rem; border:1px solid #EAE2D3; border-radius:6px; font-size:0.82rem;">
           </div>
         </div>
         <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 0.65rem; align-items: center;">
-          <label style="font-size:0.78rem; font-weight:700; color:#1e293b; display:flex; align-items:center; gap:6px; cursor:pointer;">
-            <input type="checkbox" id="deptLibraryCardSurrendered" ${deptData.cardSurrendered !== false ? 'checked' : ''} style="accent-color:#2563eb; width:16px; height:16px;">
+          <label style="font-size:0.78rem; font-weight:700; color:#1A202C; display:flex; align-items:center; gap:6px; cursor:pointer;">
+            <input type="checkbox" id="deptLibraryCardSurrendered" ${deptData.cardSurrendered !== false ? 'checked' : ''} style="accent-color:#13294B; width:16px; height:16px;">
             <span>Library ID Card Surrendered</span>
           </label>
           <div class="form-group" style="margin:0;">
             <input type="text" id="deptLibraryTitles" class="form-control" value="${deptData.returnedTitles || 'AP SCERT Class X Telugu, English, Physical Science Textbooks (Vol 1 & 2)'}"
-              placeholder="Returned book accession titles..." style="width:100%; padding:0.35rem 0.5rem; border:1px solid #cbd5e1; border-radius:6px; font-size:0.78rem;">
+              placeholder="Returned book accession titles..." style="width:100%; padding:0.35rem 0.5rem; border:1px solid #EAE2D3; border-radius:6px; font-size:0.78rem;">
           </div>
         </div>
       `;
     } else if (deptKey === 'scienceLab') {
       html = `
-        <div style="font-size: 0.82rem; font-weight: 800; color: #1e293b; margin-bottom: 0.6rem;">
+        <div style="font-size: 0.82rem; font-weight: 800; color: #1A202C; margin-bottom: 0.6rem;">
           <i class="fa-solid fa-flask text-success mr-1"></i> Science Laboratories &amp; Apparatus Inspection
         </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.65rem; margin-bottom: 0.6rem;">
-          <label style="font-size:0.78rem; font-weight:700; color:#1e293b; display:flex; align-items:center; gap:6px; cursor:pointer; background:#f8fafc; padding:6px 8px; border:1px solid #e2e8f0; border-radius:6px;">
-            <input type="checkbox" id="deptSciPhysics" ${deptData.physicsCleared !== false ? 'checked' : ''} style="accent-color:#16a34a;">
+          <label style="font-size:0.78rem; font-weight:700; color:#1A202C; display:flex; align-items:center; gap:6px; cursor:pointer; background:#F4EFE6; padding:6px 8px; border:1px solid #EAE2D3; border-radius:6px;">
+            <input type="checkbox" id="deptSciPhysics" ${deptData.physicsCleared !== false ? 'checked' : ''} style="accent-color:#8A6116;">
             <span>Physics Lab Apparatus Cleared</span>
           </label>
-          <label style="font-size:0.78rem; font-weight:700; color:#1e293b; display:flex; align-items:center; gap:6px; cursor:pointer; background:#f8fafc; padding:6px 8px; border:1px solid #e2e8f0; border-radius:6px;">
-            <input type="checkbox" id="deptSciChemistry" ${deptData.chemistryCleared !== false ? 'checked' : ''} style="accent-color:#16a34a;">
+          <label style="font-size:0.78rem; font-weight:700; color:#1A202C; display:flex; align-items:center; gap:6px; cursor:pointer; background:#F4EFE6; padding:6px 8px; border:1px solid #EAE2D3; border-radius:6px;">
+            <input type="checkbox" id="deptSciChemistry" ${deptData.chemistryCleared !== false ? 'checked' : ''} style="accent-color:#8A6116;">
             <span>Chemistry Glassware Inspected</span>
           </label>
-          <label style="font-size:0.78rem; font-weight:700; color:#1e293b; display:flex; align-items:center; gap:6px; cursor:pointer; background:#f8fafc; padding:6px 8px; border:1px solid #e2e8f0; border-radius:6px;">
-            <input type="checkbox" id="deptSciBiology" ${deptData.biologyCleared !== false ? 'checked' : ''} style="accent-color:#16a34a;">
+          <label style="font-size:0.78rem; font-weight:700; color:#1A202C; display:flex; align-items:center; gap:6px; cursor:pointer; background:#F4EFE6; padding:6px 8px; border:1px solid #EAE2D3; border-radius:6px;">
+            <input type="checkbox" id="deptSciBiology" ${deptData.biologyCleared !== false ? 'checked' : ''} style="accent-color:#8A6116;">
             <span>Biology Specimens &amp; Slides Cleared</span>
           </label>
-          <label style="font-size:0.78rem; font-weight:700; color:#1e293b; display:flex; align-items:center; gap:6px; cursor:pointer; background:#f8fafc; padding:6px 8px; border:1px solid #e2e8f0; border-radius:6px;">
-            <input type="checkbox" id="deptSciManuals" ${deptData.manualsSurrendered !== false ? 'checked' : ''} style="accent-color:#16a34a;">
+          <label style="font-size:0.78rem; font-weight:700; color:#1A202C; display:flex; align-items:center; gap:6px; cursor:pointer; background:#F4EFE6; padding:6px 8px; border:1px solid #EAE2D3; border-radius:6px;">
+            <input type="checkbox" id="deptSciManuals" ${deptData.manualsSurrendered !== false ? 'checked' : ''} style="accent-color:#8A6116;">
             <span>Lab Manuals &amp; Record Books Surrendered</span>
           </label>
         </div>
         <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 0.65rem;">
           <div class="form-group" style="margin:0;">
-            <label style="font-size:0.75rem; font-weight:700; color:#334155; display:block;">Breakage Fee Due (₹)</label>
+            <label style="font-size:0.75rem; font-weight:700; color:#4A5568; display:block;">Breakage Fee Due (₹)</label>
             <input type="number" id="deptSciBreakage" class="form-control" value="${deptData.breakageFee ?? 0}"
-              style="width:100%; padding:0.35rem 0.5rem; border:1px solid #cbd5e1; border-radius:6px; font-size:0.82rem;">
+              style="width:100%; padding:0.35rem 0.5rem; border:1px solid #EAE2D3; border-radius:6px; font-size:0.82rem;">
           </div>
           <div class="form-group" style="margin:0;">
-            <label style="font-size:0.75rem; font-weight:700; color:#334155; display:block;">Inspection Observations</label>
+            <label style="font-size:0.75rem; font-weight:700; color:#4A5568; display:block;">Inspection Observations</label>
             <input type="text" id="deptSciDetails" class="form-control" value="${deptData.assetReturnDetails || 'All apparatus and laboratory glassware accounted for with zero damages.'}"
-              style="width:100%; padding:0.35rem 0.5rem; border:1px solid #cbd5e1; border-radius:6px; font-size:0.78rem;">
+              style="width:100%; padding:0.35rem 0.5rem; border:1px solid #EAE2D3; border-radius:6px; font-size:0.78rem;">
           </div>
         </div>
       `;
     } else if (deptKey === 'sports') {
       html = `
-        <div style="font-size: 0.82rem; font-weight: 800; color: #1e293b; margin-bottom: 0.6rem;">
+        <div style="font-size: 0.82rem; font-weight: 800; color: #1A202C; margin-bottom: 0.6rem;">
           <i class="fa-solid fa-volleyball text-warning mr-1"></i> Physical Education &amp; Athletic Assets Handover
         </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.65rem; margin-bottom: 0.6rem;">
-          <label style="font-size:0.78rem; font-weight:700; color:#1e293b; display:flex; align-items:center; gap:6px; cursor:pointer; background:#f8fafc; padding:6px 8px; border:1px solid #e2e8f0; border-radius:6px;">
-            <input type="checkbox" id="deptSportsKit" ${deptData.kitReturned !== false ? 'checked' : ''} style="accent-color:#2563eb;">
+          <label style="font-size:0.78rem; font-weight:700; color:#1A202C; display:flex; align-items:center; gap:6px; cursor:pointer; background:#F4EFE6; padding:6px 8px; border:1px solid #EAE2D3; border-radius:6px;">
+            <input type="checkbox" id="deptSportsKit" ${deptData.kitReturned !== false ? 'checked' : ''} style="accent-color:#13294B;">
             <span>Athletics Jersey / House Uniform Handed Over</span>
           </label>
-          <label style="font-size:0.78rem; font-weight:700; color:#1e293b; display:flex; align-items:center; gap:6px; cursor:pointer; background:#f8fafc; padding:6px 8px; border:1px solid #e2e8f0; border-radius:6px;">
-            <input type="checkbox" id="deptSportsEquip" ${deptData.equipmentReturned !== false ? 'checked' : ''} style="accent-color:#2563eb;">
+          <label style="font-size:0.78rem; font-weight:700; color:#1A202C; display:flex; align-items:center; gap:6px; cursor:pointer; background:#F4EFE6; padding:6px 8px; border:1px solid #EAE2D3; border-radius:6px;">
+            <input type="checkbox" id="deptSportsEquip" ${deptData.equipmentReturned !== false ? 'checked' : ''} style="accent-color:#13294B;">
             <span>Sports Equipment (Bats, Balls, Rackets) Returned</span>
           </label>
-          <label style="font-size:0.78rem; font-weight:700; color:#1e293b; display:flex; align-items:center; gap:6px; cursor:pointer; background:#f8fafc; padding:6px 8px; border:1px solid #e2e8f0; border-radius:6px;">
-            <input type="checkbox" id="deptSportsLocker" ${deptData.lockerCleared !== false ? 'checked' : ''} style="accent-color:#2563eb;">
+          <label style="font-size:0.78rem; font-weight:700; color:#1A202C; display:flex; align-items:center; gap:6px; cursor:pointer; background:#F4EFE6; padding:6px 8px; border:1px solid #EAE2D3; border-radius:6px;">
+            <input type="checkbox" id="deptSportsLocker" ${deptData.lockerCleared !== false ? 'checked' : ''} style="accent-color:#13294B;">
             <span>Sports Locker Cleared &amp; Key Surrendered</span>
           </label>
         </div>
         <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 0.65rem;">
           <div class="form-group" style="margin:0;">
-            <label style="font-size:0.75rem; font-weight:700; color:#334155; display:block;">Sports Fines / Tour Dues (₹)</label>
+            <label style="font-size:0.75rem; font-weight:700; color:#4A5568; display:block;">Sports Fines / Tour Dues (₹)</label>
             <input type="number" id="deptSportsFines" class="form-control" value="${deptData.sportsFines ?? 0}"
-              style="width:100%; padding:0.35rem 0.5rem; border:1px solid #cbd5e1; border-radius:6px; font-size:0.82rem;">
+              style="width:100%; padding:0.35rem 0.5rem; border:1px solid #EAE2D3; border-radius:6px; font-size:0.82rem;">
           </div>
           <div class="form-group" style="margin:0;">
-            <label style="font-size:0.75rem; font-weight:700; color:#334155; display:block;">Asset Handover Notes</label>
+            <label style="font-size:0.75rem; font-weight:700; color:#4A5568; display:block;">Asset Handover Notes</label>
             <input type="text" id="deptSportsDetails" class="form-control" value="${deptData.assetReturnDetails || 'Inter-school athletics kit surrendered in mint condition.'}"
-              style="width:100%; padding:0.35rem 0.5rem; border:1px solid #cbd5e1; border-radius:6px; font-size:0.78rem;">
+              style="width:100%; padding:0.35rem 0.5rem; border:1px solid #EAE2D3; border-radius:6px; font-size:0.78rem;">
           </div>
         </div>
       `;
     } else if (deptKey === 'transport') {
       html = `
-        <div style="font-size: 0.82rem; font-weight: 800; color: #1e293b; margin-bottom: 0.6rem;">
+        <div style="font-size: 0.82rem; font-weight: 800; color: #1A202C; margin-bottom: 0.6rem;">
           <i class="fa-solid fa-bus text-primary mr-1"></i> Transport Fleet &amp; Commute Route Reconciliation
         </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.65rem; margin-bottom: 0.6rem;">
           <div class="form-group" style="margin:0;">
-            <label style="font-size:0.75rem; font-weight:700; color:#334155; display:block;">Route / Commute Mode</label>
+            <label style="font-size:0.75rem; font-weight:700; color:#4A5568; display:block;">Route / Commute Mode</label>
             <input type="text" id="deptTransportRoute" class="form-control" value="${deptData.route || 'Self Commute'}"
-              style="width:100%; padding:0.35rem 0.5rem; border:1px solid #cbd5e1; border-radius:6px; font-size:0.82rem;">
+              style="width:100%; padding:0.35rem 0.5rem; border:1px solid #EAE2D3; border-radius:6px; font-size:0.82rem;">
           </div>
           <div class="form-group" style="margin:0;">
-            <label style="font-size:0.75rem; font-weight:700; color:#334155; display:block;">Vehicle Number</label>
+            <label style="font-size:0.75rem; font-weight:700; color:#4A5568; display:block;">Vehicle Number</label>
             <input type="text" id="deptTransportVehicle" class="form-control" value="${deptData.vehicleNo || 'N/A'}"
-              style="width:100%; padding:0.35rem 0.5rem; border:1px solid #cbd5e1; border-radius:6px; font-size:0.82rem;">
+              style="width:100%; padding:0.35rem 0.5rem; border:1px solid #EAE2D3; border-radius:6px; font-size:0.82rem;">
           </div>
           <div class="form-group" style="margin:0;">
-            <label style="font-size:0.75rem; font-weight:700; color:#334155; display:block;">Transport Dues (₹)</label>
+            <label style="font-size:0.75rem; font-weight:700; color:#4A5568; display:block;">Transport Dues (₹)</label>
             <input type="number" id="deptTransportDues" class="form-control" value="${deptData.transportDues ?? 0}"
-              style="width:100%; padding:0.35rem 0.5rem; border:1px solid #cbd5e1; border-radius:6px; font-size:0.82rem;">
+              style="width:100%; padding:0.35rem 0.5rem; border:1px solid #EAE2D3; border-radius:6px; font-size:0.82rem;">
           </div>
         </div>
         <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
-          <label style="font-size:0.78rem; font-weight:700; color:#1e293b; display:flex; align-items:center; gap:6px; cursor:pointer;">
-            <input type="checkbox" id="deptTransportPass" ${deptData.passSurrendered !== false ? 'checked' : ''} style="accent-color:#2563eb;">
+          <label style="font-size:0.78rem; font-weight:700; color:#1A202C; display:flex; align-items:center; gap:6px; cursor:pointer;">
+            <input type="checkbox" id="deptTransportPass" ${deptData.passSurrendered !== false ? 'checked' : ''} style="accent-color:#13294B;">
             <span>Bus ID Pass Surrendered</span>
           </label>
-          <label style="font-size:0.78rem; font-weight:700; color:#1e293b; display:flex; align-items:center; gap:6px; cursor:pointer;">
-            <input type="checkbox" id="deptTransportSeat" ${deptData.seatDeallocated !== false ? 'checked' : ''} style="accent-color:#2563eb;">
+          <label style="font-size:0.78rem; font-weight:700; color:#1A202C; display:flex; align-items:center; gap:6px; cursor:pointer;">
+            <input type="checkbox" id="deptTransportSeat" ${deptData.seatDeallocated !== false ? 'checked' : ''} style="accent-color:#13294B;">
             <span>Route Seat Deallocated in Fleet Ledger</span>
           </label>
         </div>
       `;
     } else if (deptKey === 'itLab') {
       html = `
-        <div style="font-size: 0.82rem; font-weight: 800; color: #1e293b; margin-bottom: 0.6rem;">
+        <div style="font-size: 0.82rem; font-weight: 800; color: #1A202C; margin-bottom: 0.6rem;">
           <i class="fa-solid fa-desktop text-purple mr-1"></i> Computer Laboratory &amp; Network Account Deactivation
         </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.65rem; margin-bottom: 0.6rem;">
-          <label style="font-size:0.78rem; font-weight:700; color:#1e293b; display:flex; align-items:center; gap:6px; cursor:pointer; background:#f8fafc; padding:6px 8px; border:1px solid #e2e8f0; border-radius:6px;">
-            <input type="checkbox" id="deptItWorkstation" ${deptData.workstationCleared !== false ? 'checked' : ''} style="accent-color:#7c3aed;">
+          <label style="font-size:0.78rem; font-weight:700; color:#1A202C; display:flex; align-items:center; gap:6px; cursor:pointer; background:#F4EFE6; padding:6px 8px; border:1px solid #EAE2D3; border-radius:6px;">
+            <input type="checkbox" id="deptItWorkstation" ${deptData.workstationCleared !== false ? 'checked' : ''} style="accent-color:#13294B;">
             <span>Workstation Inspected &amp; Hardware Intact</span>
           </label>
-          <label style="font-size:0.78rem; font-weight:700; color:#1e293b; display:flex; align-items:center; gap:6px; cursor:pointer; background:#f8fafc; padding:6px 8px; border:1px solid #e2e8f0; border-radius:6px;">
-            <input type="checkbox" id="deptItAccount" ${deptData.accountDeactivated !== false ? 'checked' : ''} style="accent-color:#7c3aed;">
+          <label style="font-size:0.78rem; font-weight:700; color:#1A202C; display:flex; align-items:center; gap:6px; cursor:pointer; background:#F4EFE6; padding:6px 8px; border:1px solid #EAE2D3; border-radius:6px;">
+            <input type="checkbox" id="deptItAccount" ${deptData.accountDeactivated !== false ? 'checked' : ''} style="accent-color:#13294B;">
             <span>School Network &amp; Portal Account Deactivated</span>
           </label>
-          <label style="font-size:0.78rem; font-weight:700; color:#1e293b; display:flex; align-items:center; gap:6px; cursor:pointer; background:#f8fafc; padding:6px 8px; border:1px solid #e2e8f0; border-radius:6px;">
-            <input type="checkbox" id="deptItPeripherals" ${deptData.peripheralsReturned !== false ? 'checked' : ''} style="accent-color:#7c3aed;">
+          <label style="font-size:0.78rem; font-weight:700; color:#1A202C; display:flex; align-items:center; gap:6px; cursor:pointer; background:#F4EFE6; padding:6px 8px; border:1px solid #EAE2D3; border-radius:6px;">
+            <input type="checkbox" id="deptItPeripherals" ${deptData.peripheralsReturned !== false ? 'checked' : ''} style="accent-color:#13294B;">
             <span>Lab Peripherals (Headphones/Keyboards) Surrendered</span>
           </label>
         </div>
         <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 0.65rem;">
           <div class="form-group" style="margin:0;">
-            <label style="font-size:0.75rem; font-weight:700; color:#334155; display:block;">IT Damage Charges (₹)</label>
+            <label style="font-size:0.75rem; font-weight:700; color:#4A5568; display:block;">IT Damage Charges (₹)</label>
             <input type="number" id="deptItDamage" class="form-control" value="${deptData.itDamageCharges ?? 0}"
-              style="width:100%; padding:0.35rem 0.5rem; border:1px solid #cbd5e1; border-radius:6px; font-size:0.82rem;">
+              style="width:100%; padding:0.35rem 0.5rem; border:1px solid #EAE2D3; border-radius:6px; font-size:0.82rem;">
           </div>
           <div class="form-group" style="margin:0;">
-            <label style="font-size:0.75rem; font-weight:700; color:#334155; display:block;">IT Clearance Observations</label>
+            <label style="font-size:0.75rem; font-weight:700; color:#4A5568; display:block;">IT Clearance Observations</label>
             <input type="text" id="deptItDetails" class="form-control" value="${deptData.assetReturnDetails || 'Student computer lab profile archived and cleared with no damages.'}"
-              style="width:100%; padding:0.35rem 0.5rem; border:1px solid #cbd5e1; border-radius:6px; font-size:0.78rem;">
+              style="width:100%; padding:0.35rem 0.5rem; border:1px solid #EAE2D3; border-radius:6px; font-size:0.78rem;">
           </div>
         </div>
       `;
     } else if (deptKey === 'hostel') {
       html = `
-        <div style="font-size: 0.82rem; font-weight: 800; color: #1e293b; margin-bottom: 0.6rem;">
+        <div style="font-size: 0.82rem; font-weight: 800; color: #1A202C; margin-bottom: 0.6rem;">
           <i class="fa-solid fa-bed text-primary mr-1"></i> Residential Boarding &amp; Hostel Room Clearance
         </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.65rem; margin-bottom: 0.6rem;">
           <div class="form-group" style="margin:0;">
-            <label style="font-size:0.75rem; font-weight:700; color:#334155; display:block;">Room &amp; Block Number</label>
+            <label style="font-size:0.75rem; font-weight:700; color:#4A5568; display:block;">Room &amp; Block Number</label>
             <input type="text" id="deptHostelRoom" class="form-control" value="${deptData.roomNo || 'N/A'}"
-              style="width:100%; padding:0.35rem 0.5rem; border:1px solid #cbd5e1; border-radius:6px; font-size:0.82rem;">
+              style="width:100%; padding:0.35rem 0.5rem; border:1px solid #EAE2D3; border-radius:6px; font-size:0.82rem;">
           </div>
           <div class="form-group" style="margin:0;">
-            <label style="font-size:0.75rem; font-weight:700; color:#334155; display:block;">Mess Dues Outstanding (₹)</label>
+            <label style="font-size:0.75rem; font-weight:700; color:#4A5568; display:block;">Mess Dues Outstanding (₹)</label>
             <input type="number" id="deptHostelMessDues" class="form-control" value="${deptData.messDues ?? 0}"
-              style="width:100%; padding:0.35rem 0.5rem; border:1px solid #cbd5e1; border-radius:6px; font-size:0.82rem;">
+              style="width:100%; padding:0.35rem 0.5rem; border:1px solid #EAE2D3; border-radius:6px; font-size:0.82rem;">
           </div>
         </div>
         <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
-          <label style="font-size:0.78rem; font-weight:700; color:#1e293b; display:flex; align-items:center; gap:6px; cursor:pointer;">
-            <input type="checkbox" id="deptHostelKeys" ${deptData.keysSurrendered !== false ? 'checked' : ''} style="accent-color:#2563eb;">
+          <label style="font-size:0.78rem; font-weight:700; color:#1A202C; display:flex; align-items:center; gap:6px; cursor:pointer;">
+            <input type="checkbox" id="deptHostelKeys" ${deptData.keysSurrendered !== false ? 'checked' : ''} style="accent-color:#13294B;">
             <span>Room &amp; Wardrobe Keys Surrendered</span>
           </label>
-          <label style="font-size:0.78rem; font-weight:700; color:#1e293b; display:flex; align-items:center; gap:6px; cursor:pointer;">
-            <input type="checkbox" id="deptHostelLinen" ${deptData.furnitureLinenCleared !== false ? 'checked' : ''} style="accent-color:#2563eb;">
+          <label style="font-size:0.78rem; font-weight:700; color:#1A202C; display:flex; align-items:center; gap:6px; cursor:pointer;">
+            <input type="checkbox" id="deptHostelLinen" ${deptData.furnitureLinenCleared !== false ? 'checked' : ''} style="accent-color:#13294B;">
             <span>Furniture &amp; Linen Inspected</span>
           </label>
         </div>
       `;
     } else if (deptKey === 'academic') {
       html = `
-        <div style="font-size: 0.82rem; font-weight: 800; color: #1e293b; margin-bottom: 0.6rem;">
+        <div style="font-size: 0.82rem; font-weight: 800; color: #1A202C; margin-bottom: 0.6rem;">
           <i class="fa-solid fa-graduation-cap text-primary mr-1"></i> Scholastic CCE Records &amp; Character Verification
         </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.65rem; margin-bottom: 0.6rem;">
           <div class="form-group" style="margin:0;">
-            <label style="font-size:0.75rem; font-weight:700; color:#334155; display:block;">Cumulative Attendance</label>
+            <label style="font-size:0.75rem; font-weight:700; color:#4A5568; display:block;">Cumulative Attendance</label>
             <input type="text" id="deptAcadAttendance" class="form-control" value="${deptData.attendanceDays || '204 / 220 Days'}"
-              style="width:100%; padding:0.35rem 0.5rem; border:1px solid #cbd5e1; border-radius:6px; font-size:0.82rem; font-weight:700;">
+              style="width:100%; padding:0.35rem 0.5rem; border:1px solid #EAE2D3; border-radius:6px; font-size:0.82rem; font-weight:700;">
           </div>
           <div class="form-group" style="margin:0;">
-            <label style="font-size:0.75rem; font-weight:700; color:#334155; display:block;">Promotion Eligibility</label>
-            <select id="deptAcadPromotion" class="form-control" style="width:100%; padding:0.35rem 0.5rem; border:1px solid #cbd5e1; border-radius:6px; font-size:0.82rem;">
+            <label style="font-size:0.75rem; font-weight:700; color:#4A5568; display:block;">Promotion Eligibility</label>
+            <select id="deptAcadPromotion" class="form-control" style="width:100%; padding:0.35rem 0.5rem; border:1px solid #EAE2D3; border-radius:6px; font-size:0.82rem;">
               <option value="Yes, Qualified for Next Class" ${String(deptData.promotionStatus || '').includes('Yes') ? 'selected' : ''}>Yes, Qualified for Next Higher Class</option>
               <option value="Eligible for Board Migration" ${String(deptData.promotionStatus || '').includes('Migration') ? 'selected' : ''}>Eligible for Board Migration (Class X)</option>
               <option value="Detained" ${String(deptData.promotionStatus || '').includes('Detained') ? 'selected' : ''}>Detained / Re-examination</option>
             </select>
           </div>
           <div class="form-group" style="margin:0;">
-            <label style="font-size:0.75rem; font-weight:700; color:#334155; display:block;">General Conduct &amp; Character</label>
-            <select id="deptAcadConduct" class="form-control" style="width:100%; padding:0.35rem 0.5rem; border:1px solid #cbd5e1; border-radius:6px; font-size:0.82rem; font-weight:700; color:#15803d;">
+            <label style="font-size:0.75rem; font-weight:700; color:#4A5568; display:block;">General Conduct &amp; Character</label>
+            <select id="deptAcadConduct" class="form-control" style="width:100%; padding:0.35rem 0.5rem; border:1px solid #EAE2D3; border-radius:6px; font-size:0.82rem; font-weight:700; color:#8A6116;">
               <option value="Exemplary" ${deptData.conductGrade === 'Exemplary' ? 'selected' : ''}>EXEMPLARY • TOP MERIT SCHOLAR</option>
               <option value="Very Good" ${deptData.conductGrade === 'Very Good' ? 'selected' : ''}>VERY GOOD • WELL-MANNERED</option>
               <option value="Good" ${deptData.conductGrade === 'Good' ? 'selected' : ''}>GOOD • OBEDIENT &amp; COURTEOUS</option>
@@ -19971,12 +19526,12 @@ function initAdmissions() {
           </div>
         </div>
         <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
-          <label style="font-size:0.78rem; font-weight:700; color:#1e293b; display:flex; align-items:center; gap:6px; cursor:pointer;">
-            <input type="checkbox" id="deptAcadMarks" ${deptData.marksFinalized !== false ? 'checked' : ''} style="accent-color:#2563eb;">
+          <label style="font-size:0.78rem; font-weight:700; color:#1A202C; display:flex; align-items:center; gap:6px; cursor:pointer;">
+            <input type="checkbox" id="deptAcadMarks" ${deptData.marksFinalized !== false ? 'checked' : ''} style="accent-color:#13294B;">
             <span>Formative &amp; Summative CCE Marks Finalized</span>
           </label>
-          <label style="font-size:0.78rem; font-weight:700; color:#1e293b; display:flex; align-items:center; gap:6px; cursor:pointer;">
-            <input type="checkbox" id="deptAcadProgressCard" ${deptData.progressReportSigned !== false ? 'checked' : ''} style="accent-color:#2563eb;">
+          <label style="font-size:0.78rem; font-weight:700; color:#1A202C; display:flex; align-items:center; gap:6px; cursor:pointer;">
+            <input type="checkbox" id="deptAcadProgressCard" ${deptData.progressReportSigned !== false ? 'checked' : ''} style="accent-color:#13294B;">
             <span>Progress Report &amp; Character Certificate Signed</span>
           </label>
         </div>
@@ -19995,19 +19550,19 @@ function initAdmissions() {
     countEl.textContent = history.length;
 
     if (history.length === 0) {
-      listEl.innerHTML = `<div style="font-style: italic; color: #94a3b8; padding: 4px 0;">No prior sign-offs archived for this department.</div>`;
+      listEl.innerHTML = `<div style="font-style: italic; color: #4A5568; padding: 4px 0;">No prior sign-offs archived for this department.</div>`;
       return;
     }
 
     listEl.innerHTML = history.map(item => `
-      <div style="padding: 6px 0; border-bottom: 1px dashed #e2e8f0;">
+      <div style="padding: 6px 0; border-bottom: 1px dashed #EAE2D3;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px;">
-          <strong style="color: #1e293b;">${item.action || 'SIGN-OFF'}: ${item.status || 'Updated'}</strong>
-          <span style="font-size: 0.7rem; color: #64748b;">${item.timestamp || item.verifiedDate || ''}</span>
+          <strong style="color: #1A202C;">${item.action || 'SIGN-OFF'}: ${item.status || 'Updated'}</strong>
+          <span style="font-size: 0.7rem; color: #4A5568;">${item.timestamp || item.verifiedDate || ''}</span>
         </div>
-        <div style="color: #475569; font-size: 0.73rem;">
+        <div style="color: #4A5568; font-size: 0.73rem;">
           Officer: <strong>${item.officer || 'Officer'}</strong> • Ref: <span class="font-mono">${item.referenceNo || '-'}</span>
-          ${item.revokedReason ? `<div style="color:#b91c1c; margin-top:2px;"><strong>Revocation Reason:</strong> ${item.revokedReason}</div>` : ''}
+          ${item.revokedReason ? `<div style="color:#8A6116; margin-top:2px;"><strong>Revocation Reason:</strong> ${item.revokedReason}</div>` : ''}
           ${item.remarks ? `<div><em>"${item.remarks}"</em></div>` : ''}
         </div>
       </div>
@@ -20387,7 +19942,7 @@ function initAdmissions() {
     if (reasonInput) reasonInput.value = '';
     if (countEl) {
       countEl.textContent = '0 / 10 characters';
-      countEl.style.color = '#dc2626';
+      countEl.style.color = '#8A6116';
     }
     if (confirmBtn) confirmBtn.disabled = true;
 
@@ -20401,7 +19956,7 @@ function initAdmissions() {
 
     if (countEl) {
       countEl.textContent = `${text.length} / 10 characters minimum`;
-      countEl.style.color = text.length >= 10 ? '#16a34a' : '#dc2626';
+      countEl.style.color = text.length >= 10 ? '#8A6116' : '#8A6116';
     }
 
     if (confirmBtn) {
@@ -20522,7 +20077,7 @@ function initAdmissions() {
     if (!badge) return;
 
     if (!text) {
-      badge.innerHTML = `<span style="color:#b91c1c;"><i class="fa-solid fa-circle-exclamation"></i> Required</span>`;
+      badge.innerHTML = `<span style="color:#8A6116;"><i class="fa-solid fa-circle-exclamation"></i> Required</span>`;
       return;
     }
 
@@ -20530,9 +20085,9 @@ function initAdmissions() {
     const duplicate = all.find(t => t.requestId !== currentReqId && t.tcNo && t.tcNo.trim().toUpperCase() === text);
 
     if (duplicate) {
-      badge.innerHTML = `<span style="color:#dc2626;"><i class="fa-solid fa-triangle-exclamation"></i> DUPLICATE NUMBER (Issued to ${duplicate.name})</span>`;
+      badge.innerHTML = `<span style="color:#8A6116;"><i class="fa-solid fa-triangle-exclamation"></i> DUPLICATE NUMBER (Issued to ${duplicate.name})</span>`;
     } else {
-      badge.innerHTML = `<span style="color:#15803d;"><i class="fa-solid fa-circle-check"></i> Unique &amp; Verified</span>`;
+      badge.innerHTML = `<span style="color:#8A6116;"><i class="fa-solid fa-circle-check"></i> Unique &amp; Verified</span>`;
     }
   }
 
@@ -20629,8 +20184,8 @@ function initAdmissions() {
     const statusBadge = document.getElementById('issueTcDocketStatusBadge');
     if (statusBadge) {
       statusBadge.textContent = rec.approvalStatus === 'Issued' ? 'TC Issued' : 'Principal Authorized';
-      statusBadge.style.background = rec.approvalStatus === 'Issued' ? '#ecfdf5' : '#eff6ff';
-      statusBadge.style.color = rec.approvalStatus === 'Issued' ? '#065f46' : '#1d4ed8';
+      statusBadge.style.background = rec.approvalStatus === 'Issued' ? '#FBF3DB' : '#EAE2D3';
+      statusBadge.style.color = rec.approvalStatus === 'Issued' ? '#8A6116' : '#13294B';
     }
 
     const hiddenReqId = document.getElementById('issueTargetRequestId');
@@ -21055,10 +20610,10 @@ function initAdmissions() {
     const achieversTbody = document.getElementById('achieversTableBody');
     if (achieversTbody && state.topAchievers) {
       achieversTbody.innerHTML = state.topAchievers.map(achiever => {
-        let medalIcon = '<i class="fa-solid fa-award" style="color: #64748B;"></i>';
-        if (achiever.medal === 'gold') medalIcon = '<i class="fa-solid fa-medal" style="color: #EAB308; font-size: 1.15rem;"></i> Rank 1 (Gold)';
-        else if (achiever.medal === 'silver') medalIcon = '<i class="fa-solid fa-medal" style="color: #94A3B8; font-size: 1.15rem;"></i> Rank 2 (Silver)';
-        else if (achiever.medal === 'bronze') medalIcon = '<i class="fa-solid fa-medal" style="color: #B45309; font-size: 1.15rem;"></i> Rank 3 (Bronze)';
+        let medalIcon = '<i class="fa-solid fa-award" style="color: #4A5568;"></i>';
+        if (achiever.medal === 'gold') medalIcon = '<i class="fa-solid fa-medal" style="color: #B48327; font-size: 1.15rem;"></i> Rank 1 (Gold)';
+        else if (achiever.medal === 'silver') medalIcon = '<i class="fa-solid fa-medal" style="color: #4A5568; font-size: 1.15rem;"></i> Rank 2 (Silver)';
+        else if (achiever.medal === 'bronze') medalIcon = '<i class="fa-solid fa-medal" style="color: #8A6116; font-size: 1.15rem;"></i> Rank 3 (Bronze)';
         else medalIcon = `<span class="portal-badge badge-primary">Rank ${achiever.rank}</span>`;
 
         return `
@@ -21162,7 +20717,7 @@ function initAdmissions() {
         tbody.innerHTML = `
           <tr>
             <td colspan="8" style="text-align:center; padding:3rem; color:var(--color-text-muted);">
-              <i class="fa-solid fa-chalkboard-user" style="font-size:2rem; margin-bottom:0.75rem; display:block; color:#94a3b8;"></i>
+              <i class="fa-solid fa-chalkboard-user" style="font-size:2rem; margin-bottom:0.75rem; display:block; color:#4A5568;"></i>
               <strong>No faculty members found matching your search parameters.</strong>
               <div style="margin-top:0.5rem; font-size:0.8rem;">Try clearing search keywords or resetting filter parameters.</div>
             </td>
@@ -21328,10 +20883,76 @@ function initAdmissions() {
     showToast('Faculty directory filters reset to full view', 'info');
   }
 
+  function getRetiredEmployeeIds() {
+    try {
+      const raw = localStorage.getItem('sv_retired_employee_ids');
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr.map(x => String(x).toUpperCase()) : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function recordRetiredEmployeeId(empId) {
+    if (!empId) return;
+    const norm = String(empId).trim().toUpperCase();
+    try {
+      const set = new Set(getRetiredEmployeeIds());
+      set.add(norm);
+      localStorage.setItem('sv_retired_employee_ids', JSON.stringify(Array.from(set)));
+    } catch (e) {}
+  }
+
+  function generateNextTeacherEmployeeId() {
+    const retired = new Set(getRetiredEmployeeIds());
+    let maxSeq = 0;
+    try {
+      maxSeq = parseInt(localStorage.getItem('sv_last_teacher_seq') || '0', 10) || 0;
+    } catch (e) {}
+    (state.faculty || []).forEach(f => {
+      const m = String(f.employeeId || f.id || '').match(/^SV-TEA-(\d+)$/i);
+      if (m) maxSeq = Math.max(maxSeq, parseInt(m[1], 10));
+    });
+    retired.forEach(id => {
+      const m = id.match(/^SV-TEA-(\d+)$/i);
+      if (m) maxSeq = Math.max(maxSeq, parseInt(m[1], 10));
+    });
+    let nextSeq = maxSeq + 1;
+    let candidate = 'SV-TEA-' + String(nextSeq).padStart(3, '0');
+    while (retired.has(candidate)) {
+      nextSeq += 1;
+      candidate = 'SV-TEA-' + String(nextSeq).padStart(3, '0');
+    }
+    return candidate;
+  }
+
+  function generateNextNonTeachingEmployeeId() {
+    const retired = new Set(getRetiredEmployeeIds());
+    let maxSeq = 200;
+    try {
+      const stored = parseInt(localStorage.getItem('sv_last_nt_seq') || '0', 10) || 0;
+      if (stored > maxSeq) maxSeq = stored;
+    } catch (e) {}
+    (state.nonTeachingStaff || []).forEach(s => {
+      const m = String(s.employeeId || s.id || '').match(/^SV-STF-(\d+)$/i);
+      if (m) maxSeq = Math.max(maxSeq, parseInt(m[1], 10));
+    });
+    retired.forEach(id => {
+      const m = id.match(/^SV-STF-(\d+)$/i);
+      if (m) maxSeq = Math.max(maxSeq, parseInt(m[1], 10));
+    });
+    let nextSeq = maxSeq + 1;
+    let candidate = 'SV-STF-' + String(nextSeq).padStart(4, '0');
+    while (retired.has(candidate)) {
+      nextSeq += 1;
+      candidate = 'SV-STF-' + String(nextSeq).padStart(4, '0');
+    }
+    return candidate;
+  }
+
   function openAddTeacherModal() {
     ensureTeachersEnriched();
-    const count = (state.faculty || []).length + 1;
-    const nextId = `SV-FAC-0${100 + count}`;
+    const nextId = generateNextTeacherEmployeeId();
     const idInput = document.getElementById('tfEmployeeId');
     if (idInput) idInput.value = nextId;
 
@@ -21455,28 +21076,28 @@ function initAdmissions() {
         <div class="clearance-checklist-card">
           <div>
             <strong>1. Post-Graduate Degree Certificate</strong>
-            <div style="font-size:0.75rem; color:#64748b;">M.Sc / M.A University Convocation Certificate</div>
+            <div style="font-size:0.75rem; color:#4A5568;">M.Sc / M.A University Convocation Certificate</div>
           </div>
           <span class="verify-status-badge verified"><i class="fa-solid fa-check"></i> Verified</span>
         </div>
         <div class="clearance-checklist-card">
           <div>
             <strong>2. B.Ed / Teacher Education Credential</strong>
-            <div style="font-size:0.75rem; color:#64748b;">NCTE Approved Institution Certificate &amp; Methodologies</div>
+            <div style="font-size:0.75rem; color:#4A5568;">NCTE Approved Institution Certificate &amp; Methodologies</div>
           </div>
           <span class="verify-status-badge verified"><i class="fa-solid fa-check"></i> Verified</span>
         </div>
         <div class="clearance-checklist-card">
           <div>
             <strong>3. Statutory Identity (Aadhaar &amp; PAN)</strong>
-            <div style="font-size:0.75rem; color:#64748b;">Identity verification &amp; EPFO linkage recorded</div>
+            <div style="font-size:0.75rem; color:#4A5568;">Identity verification &amp; EPFO linkage recorded</div>
           </div>
           <span class="verify-status-badge verified"><i class="fa-solid fa-check"></i> Verified</span>
         </div>
         <div class="clearance-checklist-card">
           <div>
             <strong>4. Service Book &amp; Police Verification</strong>
-            <div style="font-size:0.75rem; color:#64748b;">Character verification &amp; institutional service book entry</div>
+            <div style="font-size:0.75rem; color:#4A5568;">Character verification &amp; institutional service book entry</div>
           </div>
           <span class="verify-status-badge verified"><i class="fa-solid fa-check"></i> Verified</span>
         </div>
@@ -21486,11 +21107,11 @@ function initAdmissions() {
     const subjList = document.getElementById('tdSubjectAllocationsList');
     if (subjList) {
       subjList.innerHTML = `
-        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:1rem; margin-bottom:0.75rem;">
+        <div style="background:#F4EFE6; border:1px solid #EAE2D3; border-radius:8px; padding:1rem; margin-bottom:0.75rem;">
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <div>
-              <strong style="font-size:0.95rem; color:#0f172a;">${member.subjects || 'Mathematics & Board Preparation'}</strong>
-              <div style="font-size:0.78rem; color:#64748b;">Andhra Pradesh Board Secondary Curriculum Standard</div>
+              <strong style="font-size:0.95rem; color:#13294B;">${member.subjects || 'Mathematics & Board Preparation'}</strong>
+              <div style="font-size:0.78rem; color:#4A5568;">Andhra Pradesh Board Secondary Curriculum Standard</div>
             </div>
             <span class="tc-count-pill">${member.weeklyPeriods || 22} Teaching Periods / Wk</span>
           </div>
@@ -21503,12 +21124,12 @@ function initAdmissions() {
       classList.innerHTML = (member.assignedClasses || ['Class X-A', 'Class X-B', 'Class IX-A']).map((rawC, idx) => {
         const c = formatClassAllocationLabel(rawC);
         return `
-          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:0.85rem;">
+          <div style="background:#F4EFE6; border:1px solid #EAE2D3; border-radius:8px; padding:0.85rem;">
             <div style="display:flex; justify-content:space-between; align-items:center;">
-              <strong style="color:#0f172a;"><i class="fa-solid fa-chalkboard text-primary mr-1"></i> ${c}</strong>
+              <strong style="color:#13294B;"><i class="fa-solid fa-chalkboard text-primary mr-1"></i> ${c}</strong>
               ${idx === 0 ? '<span class="parent-primary-badge" style="font-size:0.68rem;"><i class="fa-solid fa-star"></i> Class Teacher</span>' : ''}
             </div>
-            <div style="font-size:0.75rem; color:#64748b; margin-top:0.35rem;">Assigned Section Instruction &amp; Evaluation</div>
+            <div style="font-size:0.75rem; color:#4A5568; margin-top:0.35rem;">Assigned Section Instruction &amp; Evaluation</div>
           </div>
         `;
       }).join('');
@@ -21533,7 +21154,7 @@ function initAdmissions() {
           const isFree = period === 'Free';
           return `<td class="${isFree ? 'period-free' : 'period-active'}">${period}</td>`;
         }).join('');
-        return `<tr><td style="font-weight:700; background:#f8fafc;">${d}</td>${cells}</tr>`;
+        return `<tr><td style="font-weight:700; background:#F4EFE6;">${d}</td>${cells}</tr>`;
       }).join('');
     }
 
@@ -21654,7 +21275,7 @@ function initAdmissions() {
     }
 
     try {
-      const cached = JSON.parse(localStorage.getItem('sv_academic_classes_registry_v2') || '[]');
+      const cached = JSON.parse(localStorage.getItem('sv_academic_classes_registry_v3') || '[]');
       if (Array.isArray(cached)) {
         cached.forEach(c => registerClass(c.className, c.section, c.wing));
       }
@@ -22243,7 +21864,7 @@ function initAdmissions() {
           <div class="est-cond-card status-suspended">
             <div class="est-cond-header">
               <span class="est-cond-title text-danger"><i class="fa-solid fa-triangle-exclamation"></i> Official Suspension & Disciplinary Inquiry Terms</span>
-              <span class="est-cond-badge" style="background:#fee2e2; color:#b91c1c;">Disciplinary Action</span>
+              <span class="est-cond-badge" style="background:#FBF3DB; color:#8A6116;">Disciplinary Action</span>
             </div>
             <div class="est-form-grid-2">
               <div class="status-form-group">
@@ -22409,7 +22030,7 @@ function initAdmissions() {
           <div class="est-cond-card status-terminated">
             <div class="est-cond-header">
               <span class="est-cond-title text-danger"><i class="fa-solid fa-ban"></i> Official Service Termination Terms</span>
-              <span class="est-cond-badge" style="background:#fee2e2; color:#b91c1c;">Executive Action</span>
+              <span class="est-cond-badge" style="background:#FBF3DB; color:#8A6116;">Executive Action</span>
             </div>
             <div class="est-form-grid-2">
               <div class="status-form-group">
@@ -22885,21 +22506,21 @@ function initAdmissions() {
 
       return `
         <tr>
-          <td><code style="font-weight:700; color:#1e40af; font-size:0.75rem;">${r.id}</code></td>
-          <td style="color:#64748b; font-size:0.78rem;">${r.previousStatus || 'Initial'}</td>
-          <td><strong style="color:#0f172a; font-size:0.8125rem;">${r.newStatus}</strong></td>
-          <td style="white-space:nowrap; font-weight:600; color:#334155;">${r.effectiveDate}</td>
-          <td style="white-space:nowrap; color:#64748b; font-size:0.75rem;">${r.requestDate || '—'}</td>
-          <td style="font-family:ui-monospace, monospace; font-size:0.72rem; color:#475569;">${r.orderReference || '—'}</td>
+          <td><code style="font-weight:700; color:#0C1B33; font-size:0.75rem;">${r.id}</code></td>
+          <td style="color:#4A5568; font-size:0.78rem;">${r.previousStatus || 'Initial'}</td>
+          <td><strong style="color:#13294B; font-size:0.8125rem;">${r.newStatus}</strong></td>
+          <td style="white-space:nowrap; font-weight:600; color:#4A5568;">${r.effectiveDate}</td>
+          <td style="white-space:nowrap; color:#4A5568; font-size:0.75rem;">${r.requestDate || '—'}</td>
+          <td style="font-family:ui-monospace, monospace; font-size:0.72rem; color:#4A5568;">${r.orderReference || '—'}</td>
           <td>
-            <a href="javascript:void(0)" onclick="portalApp.viewTransitionDetails('${r.id}')" style="display:inline-flex; align-items:center; gap:0.35rem; color:#2563eb; font-size:0.75rem; text-decoration:none;" title="${docDisplay}">
+            <a href="javascript:void(0)" onclick="portalApp.viewTransitionDetails('${r.id}')" style="display:inline-flex; align-items:center; gap:0.35rem; color:#13294B; font-size:0.75rem; text-decoration:none;" title="${docDisplay}">
               <i class="fa-solid fa-file-pdf text-danger"></i>
               <span style="max-width:130px; text-overflow:ellipsis; overflow:hidden; white-space:nowrap;">${docDisplay}</span>
             </a>
           </td>
-          <td style="font-size:0.75rem; color:#475569;">${r.requestedBy || 'HR Admin'}</td>
-          <td style="font-size:0.75rem; color:#475569;">${r.approvedBy || 'Pending'}</td>
-          <td style="font-size:0.75rem; color:#64748b; white-space:nowrap;">${r.approvalDate || '—'}</td>
+          <td style="font-size:0.75rem; color:#4A5568;">${r.requestedBy || 'HR Admin'}</td>
+          <td style="font-size:0.75rem; color:#4A5568;">${r.approvedBy || 'Pending'}</td>
+          <td style="font-size:0.75rem; color:#4A5568; white-space:nowrap;">${r.approvalDate || '—'}</td>
           <td>
             <span class="${badgeClass}">
               <i class="fa-solid ${badgeIcon}"></i> ${r.transitionStatus}
@@ -23488,9 +23109,9 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     tbody.innerHTML = examData.subjects.map(s => `
       <tr>
         <td>
-          <div style="font-weight:600; color:#1e293b;"><i class="fa-solid ${s.icon} text-muted"></i> ${s.name}</div>
+          <div style="font-weight:600; color:#1A202C;"><i class="fa-solid ${s.icon} text-muted"></i> ${s.name}</div>
         </td>
-        <td class="text-center" style="font-weight:600; color:#64748b;">${maxMarks}</td>
+        <td class="text-center" style="font-weight:600; color:#4A5568;">${maxMarks}</td>
         <td class="text-center">
           <input type="number" min="0" max="${maxMarks}" class="form-control text-center edit-subject-mark-input"
             data-sub-key="${s.key}" data-sub-name="${s.name}" data-sub-icon="${s.icon}"
@@ -23983,22 +23604,22 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
                 <strong class="text-primary font-mono" style="font-size: 0.88rem;">${inc.id}</strong>
               </td>
               <td>
-                <div style="font-weight: 700; color: #1e293b;"><i class="fa-regular fa-calendar text-muted"></i> ${inc.date}</div>
+                <div style="font-weight: 700; color: #1A202C;"><i class="fa-regular fa-calendar text-muted"></i> ${inc.date}</div>
                 <small class="text-muted"><i class="fa-regular fa-clock"></i> ${inc.time || '11:15 AM'}</small>
               </td>
               <td>
                 <span class="portal-badge ${sevBadge}" style="display: inline-block; margin-bottom: 2px;">${inc.severity} Severity</span>
-                <div style="font-size: 0.82rem; font-weight: 600; color: #334155;">${inc.category}</div>
+                <div style="font-size: 0.82rem; font-weight: 600; color: #4A5568;">${inc.category}</div>
               </td>
               <td>
-                <div style="font-weight: 700; color: #0f172a; font-size: 0.9rem;">${inc.student}</div>
+                <div style="font-weight: 700; color: #13294B; font-size: 0.9rem;">${inc.student}</div>
                 <small class="text-muted"><span class="font-mono">${inc.admNo || 'SV-0042'}</span> &bull; <span class="profile-tag tag-primary">${inc.class}</span></small>
               </td>
               <td>
                 <span class="portal-badge ${badgeClass}" style="font-weight: 700;">${inc.status}</span>
               </td>
               <td>
-                <div style="font-size: 0.82rem; font-weight: 700; color: #0f172a; line-height: 1.35;">${inc.authorizedAction || inc.action}</div>
+                <div style="font-size: 0.82rem; font-weight: 700; color: #13294B; line-height: 1.35;">${inc.authorizedAction || inc.action}</div>
                 <small class="text-muted" style="display: block; margin-top: 2px;"><i class="fa-solid fa-user-shield text-primary"></i> Authorized: ${inc.authorizedBy || 'Vice Principal Sri Navva Anand'}</small>
               </td>
               <td style="text-align: center; white-space: nowrap;">
@@ -24183,19 +23804,19 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         <tr id="vp-leave-row-${item.id}">
           <td>
             <div style="display: flex; align-items: center; gap: 0.65rem;">
-              <div style="width: 36px; height: 36px; border-radius: 50%; background: #e0e7ff; color: #3730a3; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.8rem; flex-shrink: 0;">
+              <div style="width: 36px; height: 36px; border-radius: 50%; background: #FBF3DB; color: #0C1B33; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.8rem; flex-shrink: 0;">
                 ${initials}
               </div>
               <div>
-                <strong style="color: #0f172a; font-size: 0.88rem; display: block;">${item.name}</strong>
-                <div style="font-size: 0.74rem; color: #64748b; margin-top: 1px;">
+                <strong style="color: #13294B; font-size: 0.88rem; display: block;">${item.name}</strong>
+                <div style="font-size: 0.74rem; color: #4A5568; margin-top: 1px;">
                   <span class="font-mono" style="font-weight: 600;">${item.staffId}</span> &bull; ${item.role || 'Faculty'}
                 </div>
               </div>
             </div>
           </td>
           <td>
-            <span style="font-size: 0.84rem; color: #1e293b; font-weight: 600;">${item.dept}</span>
+            <span style="font-size: 0.84rem; color: #1A202C; font-weight: 600;">${item.dept}</span>
           </td>
           <td>
             <span class="portal-badge ${badgeCls}" style="font-weight: 700; font-size: 0.75rem;">
@@ -24203,7 +23824,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
             </span>
           </td>
           <td>
-            <strong style="font-size: 0.84rem; color: #1e293b; display: block;">${item.dates}</strong>
+            <strong style="font-size: 0.84rem; color: #1A202C; display: block;">${item.dates}</strong>
           </td>
           <td>
             <span class="portal-badge badge-neutral" style="font-weight: 700; font-size: 0.75rem;">
@@ -24211,13 +23832,13 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
             </span>
           </td>
           <td>
-            <div style="font-weight: 700; font-size: 0.80rem; color: #0369a1;">
+            <div style="font-weight: 700; font-size: 0.80rem; color: #13294B;">
               <i class="fa-solid fa-scale-balanced mr-1"></i> ${item.balance || 'CL: 8/12 Left'}
             </div>
           </td>
           <td>
-            <div style="font-size: 0.82rem; color: #334155; line-height: 1.35;">${item.reason}</div>
-            <div style="margin-top: 3px; font-size: 0.74rem; color: #059669; font-weight: 700;">
+            <div style="font-size: 0.82rem; color: #4A5568; line-height: 1.35;">${item.reason}</div>
+            <div style="margin-top: 3px; font-size: 0.74rem; color: #8A6116; font-weight: 700;">
               <i class="fa-solid fa-user-shield mr-1"></i> Cover: ${item.substitute || 'Pending'}
             </div>
           </td>
@@ -24289,48 +23910,48 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     const initials = (item.name || 'Staff').replace(/^(Sri|Smt\.|Mrs\.|Mr\.)\s*/, '').split(' ').map(p => p[0]).join('').slice(0, 2);
 
     body.innerHTML = `
-      <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1.25rem; margin-bottom: 1.25rem;">
+      <div style="background: #F4EFE6; border: 1px solid #EAE2D3; border-radius: 8px; padding: 1.25rem; margin-bottom: 1.25rem;">
         <div style="display: flex; align-items: center; gap: 0.85rem; margin-bottom: 1rem;">
-          <div style="width: 48px; height: 48px; border-radius: 50%; background: #e0e7ff; color: #3730a3; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.1rem; flex-shrink: 0;">
+          <div style="width: 48px; height: 48px; border-radius: 50%; background: #FBF3DB; color: #0C1B33; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.1rem; flex-shrink: 0;">
             ${initials}
           </div>
           <div>
-            <h3 style="margin: 0; font-size: 1.15rem; color: #0f172a; font-weight: 800;">${item.name}</h3>
-            <p style="margin: 0.2rem 0 0 0; color: #64748b; font-size: 0.85rem;">
+            <h3 style="margin: 0; font-size: 1.15rem; color: #13294B; font-weight: 800;">${item.name}</h3>
+            <p style="margin: 0.2rem 0 0 0; color: #4A5568; font-size: 0.85rem;">
               ${item.dept} &bull; Employee ID: <span class="font-mono" style="font-weight: 700;">${item.staffId}</span> &bull; ${item.role || 'Faculty'}
             </p>
           </div>
         </div>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; border-top: 1px solid #e2e8f0; padding-top: 1rem;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; border-top: 1px solid #EAE2D3; padding-top: 1rem;">
           <div>
             <small class="text-muted" style="text-transform: uppercase; font-size: 0.7rem; font-weight: 700;">Leave Classification</small>
-            <div style="font-weight: 800; color: #1e293b; font-size: 0.95rem; margin-top: 2px;">${item.type}</div>
+            <div style="font-weight: 800; color: #1A202C; font-size: 0.95rem; margin-top: 2px;">${item.type}</div>
           </div>
           <div>
             <small class="text-muted" style="text-transform: uppercase; font-size: 0.7rem; font-weight: 700;">Sanction Duration</small>
-            <div style="font-weight: 800; color: #0f172a; font-size: 0.95rem; margin-top: 2px;">${item.dates} (${item.daysRequested || item.days})</div>
+            <div style="font-weight: 800; color: #13294B; font-size: 0.95rem; margin-top: 2px;">${item.dates} (${item.daysRequested || item.days})</div>
           </div>
           <div>
             <small class="text-muted" style="text-transform: uppercase; font-size: 0.7rem; font-weight: 700;">Entitlement Balances</small>
-            <div style="font-weight: 700; color: #0369a1; font-size: 0.85rem; margin-top: 2px;">${item.balance || 'CL: 8/12 Left'}</div>
+            <div style="font-weight: 700; color: #13294B; font-size: 0.85rem; margin-top: 2px;">${item.balance || 'CL: 8/12 Left'}</div>
           </div>
           <div>
             <small class="text-muted" style="text-transform: uppercase; font-size: 0.7rem; font-weight: 700;">Evidence Verification</small>
-            <div style="font-weight: 700; color: #059669; font-size: 0.85rem; margin-top: 2px;">${item.supportingDocsStatus || 'Medical Certificate Verified'}</div>
+            <div style="font-weight: 700; color: #8A6116; font-size: 0.85rem; margin-top: 2px;">${item.supportingDocsStatus || 'Medical Certificate Verified'}</div>
           </div>
         </div>
 
-        <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e2e8f0;">
+        <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #EAE2D3;">
           <small class="text-muted" style="text-transform: uppercase; font-size: 0.7rem; font-weight: 700;">Applicant Justification</small>
-          <div style="background: #fff; padding: 0.75rem; border-radius: 6px; border: 1px solid #e2e8f0; margin-top: 0.35rem; font-size: 0.88rem; color: #334155;">
+          <div style="background: #FFFFFF; padding: 0.75rem; border-radius: 6px; border: 1px solid #EAE2D3; margin-top: 0.35rem; font-size: 0.88rem; color: #4A5568;">
             ${item.reason}
           </div>
         </div>
 
-        <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e2e8f0;">
+        <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #EAE2D3;">
           <small class="text-muted" style="text-transform: uppercase; font-size: 0.7rem; font-weight: 700;">Arranged Substitution Coverage</small>
-          <div style="font-size: 0.88rem; font-weight: 700; color: #059669; margin-top: 0.35rem;">
+          <div style="font-size: 0.88rem; font-weight: 700; color: #8A6116; margin-top: 0.35rem;">
             <i class="fa-solid fa-user-shield mr-1"></i> ${item.substitute || 'Pending Assignment'}
           </div>
         </div>
@@ -24476,11 +24097,11 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     ];
 
     body.innerHTML = `
-      <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 1rem; margin-bottom: 1rem;">
-        <h4 style="margin: 0 0 0.5rem 0; font-size: 0.95rem; color: #1e40af; font-weight: 800;">
+      <div style="background: #EAE2D3; border: 1px solid #FBF3DB; border-radius: 8px; padding: 1rem; margin-bottom: 1rem;">
+        <h4 style="margin: 0 0 0.5rem 0; font-size: 0.95rem; color: #0C1B33; font-weight: 800;">
           <i class="fa-solid fa-graduation-cap mr-1"></i> Timetable Clash & Period Coverage Analysis
         </h4>
-        <div style="font-size: 0.84rem; color: #1e3a8a;">
+        <div style="font-size: 0.84rem; color: #13294B;">
           Faculty: <strong>${item.name}</strong> &bull; Dept: <strong>${item.dept}</strong> &bull; Dates: <strong>${item.dates}</strong>
         </div>
         <div style="margin-top: 0.5rem; display: flex; gap: 0.5rem;">
@@ -24503,7 +24124,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
             <tr>
               <td><strong>${p.period}</strong></td>
               <td><span class="portal-badge badge-neutral">${p.class}</span> &bull; ${p.subject}</td>
-              <td><strong style="color: #059669;"><i class="fa-solid fa-user-shield mr-1"></i> ${p.substitute}</strong></td>
+              <td><strong style="color: #8A6116;"><i class="fa-solid fa-user-shield mr-1"></i> ${p.substitute}</strong></td>
               <td><span class="portal-badge badge-success"><i class="fa-solid fa-check mr-1"></i> ${p.status}</span></td>
             </tr>
           `).join('')}
@@ -24668,12 +24289,12 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
             <div class="desk-badge">Desk #${deskNum}</div>
             <div class="desk-seat">
               <span class="seat-badge seat-a">A</span>
-              <strong style="color: #1e40af;">${candA.rollNo}</strong>
+              <strong style="color: #0C1B33;">${candA.rollNo}</strong>
               <div class="cand-name" title="${candA.name}">${candA.name}</div>
             </div>
             <div class="desk-seat">
               <span class="seat-badge seat-b">B</span>
-              <strong style="color: #059669;">${candB.rollNo}</strong>
+              <strong style="color: #8A6116;">${candB.rollNo}</strong>
               <div class="cand-name" title="${candB.name}">${candB.name}</div>
             </div>
           </div>
@@ -24708,22 +24329,22 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         <title>Seating Plan - ${hall.name}</title>
         <style>
           @page { size: landscape; margin: 12mm; }
-          body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; margin: 0; padding: 20px; color: #1e293b; background: #fff; }
-          .header { text-align: center; border-bottom: 2px solid #0f172a; padding-bottom: 12px; margin-bottom: 15px; }
-          .school-title { font-size: 20px; font-weight: bold; text-transform: uppercase; margin: 0; color: #0f172a; }
-          .sub-title { font-size: 13px; color: #475569; margin-top: 4px; }
+          body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; margin: 0; padding: 20px; color: #1A202C; background: #FFFFFF; }
+          .header { text-align: center; border-bottom: 2px solid #13294B; padding-bottom: 12px; margin-bottom: 15px; }
+          .school-title { font-size: 20px; font-weight: bold; text-transform: uppercase; margin: 0; color: #13294B; }
+          .sub-title { font-size: 13px; color: #4A5568; margin-top: 4px; }
           .meta-table { width: 100%; margin-bottom: 15px; border-collapse: collapse; font-size: 12px; }
-          .meta-table td { padding: 6px 10px; border: 1px solid #cbd5e1; }
-          .meta-table strong { color: #0f172a; }
+          .meta-table td { padding: 6px 10px; border: 1px solid #EAE2D3; }
+          .meta-table strong { color: #13294B; }
           .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; margin-top: 15px; }
-          .seating-desk-card { border: 1px solid #cbd5e1; border-radius: 4px; padding: 6px; background: #f8fafc; font-size: 11px; }
-          .desk-badge { font-weight: bold; background: #0f172a; color: #fff; padding: 2px 4px; border-radius: 3px; font-size: 10px; margin-bottom: 4px; display: inline-block; }
-          .desk-seat { margin-top: 4px; padding: 2px 0; border-bottom: 1px dashed #e2e8f0; }
-          .seat-badge { display: inline-block; width: 16px; height: 16px; line-height: 16px; text-align: center; border-radius: 50%; font-weight: bold; font-size: 10px; color: #fff; }
-          .seat-a { background: #1e40af; }
-          .seat-b { background: #059669; }
-          .cand-name { font-size: 10px; color: #334155; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-          .signatures { display: flex; justify-content: space-between; margin-top: 30px; font-size: 12px; font-weight: bold; padding-top: 15px; border-top: 1px solid #cbd5e1; }
+          .seating-desk-card { border: 1px solid #EAE2D3; border-radius: 4px; padding: 6px; background: #F4EFE6; font-size: 11px; }
+          .desk-badge { font-weight: bold; background: #13294B; color: #FFFFFF; padding: 2px 4px; border-radius: 3px; font-size: 10px; margin-bottom: 4px; display: inline-block; }
+          .desk-seat { margin-top: 4px; padding: 2px 0; border-bottom: 1px dashed #EAE2D3; }
+          .seat-badge { display: inline-block; width: 16px; height: 16px; line-height: 16px; text-align: center; border-radius: 50%; font-weight: bold; font-size: 10px; color: #FFFFFF; }
+          .seat-a { background: #0C1B33; }
+          .seat-b { background: #8A6116; }
+          .cand-name { font-size: 10px; color: #4A5568; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+          .signatures { display: flex; justify-content: space-between; margin-top: 30px; font-size: 12px; font-weight: bold; padding-top: 15px; border-top: 1px solid #EAE2D3; }
         </style>
       </head>
       <body>
@@ -24899,14 +24520,14 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       <head>
         <title>Marks Memo - ${c.name}</title>
         <style>
-          body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; padding: 30px; color: #0f172a; }
-          .memo-header { text-align: center; border-bottom: 2px solid #0f172a; padding-bottom: 15px; margin-bottom: 20px; }
+          body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; padding: 30px; color: #13294B; }
+          .memo-header { text-align: center; border-bottom: 2px solid #13294B; padding-bottom: 15px; margin-bottom: 20px; }
           .school-name { font-size: 22px; font-weight: bold; margin: 0; }
-          .memo-title { font-size: 14px; font-weight: 600; color: #475569; margin-top: 5px; }
+          .memo-title { font-size: 14px; font-weight: 600; color: #4A5568; margin-top: 5px; }
           .info-table { width: 100%; margin-bottom: 20px; font-size: 13px; }
           .marks-table { width: 100%; border-collapse: collapse; margin-bottom: 25px; font-size: 13px; }
-          .marks-table th, .marks-table td { border: 1px solid #cbd5e1; padding: 8px 12px; text-align: left; }
-          .marks-table th { background: #f1f5f9; }
+          .marks-table th, .marks-table td { border: 1px solid #EAE2D3; padding: 8px 12px; text-align: left; }
+          .marks-table th { background: #F4EFE6; }
           .signatures { display: flex; justify-content: space-between; margin-top: 40px; font-weight: bold; font-size: 12px; }
         </style>
       </head>
@@ -24930,7 +24551,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
             <tr><td>Mathematics</td><td>100</td><td>${c.m}</td><td>A1</td></tr>
             <tr><td>General Science</td><td>100</td><td>${c.sci}</td><td>A1</td></tr>
             <tr><td>Social Studies</td><td>100</td><td>${c.soc}</td><td>A1</td></tr>
-            <tr style="font-weight: bold; background: #f8fafc;"><td>Total Marks</td><td>600</td><td>${tot}</td><td>GPA: ${c.gpa} (${pct}%)</td></tr>
+            <tr style="font-weight: bold; background: #F4EFE6;"><td>Total Marks</td><td>600</td><td>${tot}</td><td>GPA: ${c.gpa} (${pct}%)</td></tr>
           </tbody>
         </table>
         <div class="signatures">
@@ -25151,8 +24772,8 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         <link rel="stylesheet" href="css/portal.css">
         <style>
           @page { size: portrait; margin: 10mm; }
-          body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; margin: 0; padding: 20px; background: #fff; }
-          .hall-ticket-preview-box { border: 2px solid #0f172a; padding: 20px; }
+          body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; margin: 0; padding: 20px; background: #FFFFFF; }
+          .hall-ticket-preview-box { border: 2px solid #13294B; padding: 20px; }
         </style>
       </head>
       <body>
@@ -25218,21 +24839,21 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       return `
         <tr id="gate-row-${r.id}">
           <td>
-            <strong style="color: #0f172a; font-size: 0.9rem;">${r.student}</strong>
-            <div style="font-size: 0.78rem; color: #64748b; margin-top: 2px;">
+            <strong style="color: #13294B; font-size: 0.9rem;">${r.student}</strong>
+            <div style="font-size: 0.78rem; color: #4A5568; margin-top: 2px;">
               <span class="font-mono">${r.admNo}</span> &bull; <span class="profile-tag tag-primary">${r.class}</span>
             </div>
           </td>
           <td>
-            <div style="font-weight: 700; color: #1e293b;"><i class="fa-regular fa-calendar text-muted"></i> ${r.date || '28 Oct 2026'}</div>
+            <div style="font-weight: 700; color: #1A202C;"><i class="fa-regular fa-calendar text-muted"></i> ${r.date || '28 Oct 2026'}</div>
             <small class="text-muted"><i class="fa-solid fa-person-walking text-primary"></i> ${r.commute || 'Walking'}</small>
           </td>
           <td>
             <strong class="text-red" style="font-size: 0.92rem;"><i class="fa-regular fa-clock"></i> ${r.time}</strong>
-            <div style="font-size: 0.74rem; color: #b91c1c; font-weight: 700; margin-top: 1px;">${r.delay || '+22m delay'}</div>
+            <div style="font-size: 0.74rem; color: #8A6116; font-weight: 700; margin-top: 1px;">${r.delay || '+22m delay'}</div>
           </td>
           <td>
-            <div style="font-size: 0.84rem; font-weight: 600; color: #1e293b;">${r.reason}</div>
+            <div style="font-size: 0.84rem; font-weight: 600; color: #1A202C;">${r.reason}</div>
             <small class="text-muted"><i class="fa-solid fa-door-open text-primary"></i> ${r.gate}</small>
           </td>
           <td>
@@ -25306,7 +24927,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         <title>Gate Late Slip - ${rec.student}</title>
         <style>
           body { font-family: monospace; padding: 20px; font-size: 13px; }
-          .border-box { border: 2px dashed #000; padding: 15px; }
+          .border-box { border: 2px dashed #0C1B33; padding: 15px; }
           .center { text-align: center; }
           .title { font-weight: bold; font-size: 14px; margin-bottom: 8px; }
           .row { margin: 6px 0; }
@@ -25350,8 +24971,8 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         tableBody.innerHTML = records.map(m => `
           <tr>
             <td>
-              <strong style="color: #0f172a; font-size: 0.9rem;">${m.student}</strong>
-              <div style="font-size: 0.78rem; color: #64748b; margin-top: 2px;">
+              <strong style="color: #13294B; font-size: 0.9rem;">${m.student}</strong>
+              <div style="font-size: 0.78rem; color: #4A5568; margin-top: 2px;">
                 <span class="font-mono">${m.admNo || 'SV-0082'}</span> &bull; <span class="profile-tag tag-primary">${m.class}</span>
               </div>
             </td>
@@ -25367,18 +24988,18 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
               </span>
             </td>
             <td>
-              <div style="font-weight: 700; color: #1e293b;"><i class="fa-regular fa-calendar text-muted"></i> ${m.date}</div>
+              <div style="font-weight: 700; color: #1A202C;"><i class="fa-regular fa-calendar text-muted"></i> ${m.date}</div>
             </td>
             <td>
-              <div style="font-size: 0.82rem; font-weight: 800; color: #0f172a;">
+              <div style="font-size: 0.82rem; font-weight: 800; color: #13294B;">
                 <i class="fa-solid fa-file-shield text-primary"></i> ${m.certificateNo || 'Official Record'}
               </div>
               <small class="text-muted" style="display: block; margin-top: 1px; line-height: 1.3;">${m.supportingEvidence || m.evidence || 'Verified by Department & VP Desk'}</small>
             </td>
             <td>
-              <strong style="font-size: 0.82rem; color: #1e293b;">${m.authority}</strong>
+              <strong style="font-size: 0.82rem; color: #1A202C;">${m.authority}</strong>
               <div style="margin-top: 2px;">
-                <span style="background: #ecfdf5; color: #047857; font-weight: 800; font-size: 0.75rem; padding: 2px 7px; border-radius: 4px; border: 1px solid #a7f3d0;">${m.points}</span>
+                <span style="background: #FBF3DB; color: #8A6116; font-weight: 800; font-size: 0.75rem; padding: 2px 7px; border-radius: 4px; border: 1px solid #FBF3DB;">${m.points}</span>
               </div>
             </td>
             <td style="text-align: center; white-space: nowrap;">
@@ -25454,14 +25075,14 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         <title>Certificate of Merit - ${m.student}</title>
         <style>
           @page { size: landscape; margin: 10mm; }
-          body { font-family: 'Georgia', serif; padding: 30px; text-align: center; color: #1e293b; background: #fff; }
-          .cert-border { border: 6px double #059669; padding: 30px; border-radius: 8px; }
-          .school { font-size: 26px; font-weight: bold; color: #0f172a; text-transform: uppercase; letter-spacing: 1px; }
-          .affil { font-size: 13px; color: #64748b; margin-top: 5px; }
-          .cert-title { font-size: 22px; font-style: italic; color: #059669; margin: 25px 0 15px; font-weight: bold; }
+          body { font-family: 'Georgia', serif; padding: 30px; text-align: center; color: #1A202C; background: #FFFFFF; }
+          .cert-border { border: 6px double #8A6116; padding: 30px; border-radius: 8px; }
+          .school { font-size: 26px; font-weight: bold; color: #13294B; text-transform: uppercase; letter-spacing: 1px; }
+          .affil { font-size: 13px; color: #4A5568; margin-top: 5px; }
+          .cert-title { font-size: 22px; font-style: italic; color: #8A6116; margin: 25px 0 15px; font-weight: bold; }
           .cert-body { font-size: 16px; line-height: 1.8; margin: 20px 40px; }
-          .student-name { font-size: 22px; font-weight: bold; color: #0f172a; text-decoration: underline; }
-          .points-tag { font-size: 14px; background: #ecfdf5; border: 1px solid #10b981; color: #047857; padding: 4px 12px; border-radius: 20px; font-weight: bold; display: inline-block; margin-top: 10px; }
+          .student-name { font-size: 22px; font-weight: bold; color: #13294B; text-decoration: underline; }
+          .points-tag { font-size: 14px; background: #FBF3DB; border: 1px solid #B48327; color: #8A6116; padding: 4px 12px; border-radius: 20px; font-weight: bold; display: inline-block; margin-top: 10px; }
           .signatures { display: flex; justify-content: space-between; margin-top: 50px; font-size: 14px; font-weight: bold; padding: 0 40px; }
         </style>
       </head>
@@ -25508,25 +25129,25 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           return `
             <tr>
               <td>
-                <strong style="color: #0f172a; font-size: 0.9rem;">${m.student}</strong>
-                <div style="font-size: 0.78rem; color: #64748b; margin-top: 2px;">
+                <strong style="color: #13294B; font-size: 0.9rem;">${m.student}</strong>
+                <div style="font-size: 0.78rem; color: #4A5568; margin-top: 2px;">
                   <span class="font-mono">${m.admNo || 'SV-0042'}</span> &bull; <span class="profile-tag tag-primary">${m.class}</span>
                 </div>
               </td>
               <td>
-                <strong style="color: #1e293b;">${m.guardian || m.parent}</strong>
-                <div style="font-size: 0.78rem; color: #64748b; margin-top: 2px;">
+                <strong style="color: #1A202C;">${m.guardian || m.parent}</strong>
+                <div style="font-size: 0.78rem; color: #4A5568; margin-top: 2px;">
                   <i class="fa-solid fa-phone text-primary"></i> ${m.phone || '9848123490'}
                 </div>
               </td>
               <td>
-                <div style="font-weight: 700; color: #0f172a; font-size: 0.85rem;">
+                <div style="font-weight: 700; color: #13294B; font-size: 0.85rem;">
                   <i class="fa-regular fa-calendar-check text-primary"></i> ${m.meetingDate || m.date}
                 </div>
                 <small class="text-muted"><i class="fa-solid fa-location-dot"></i> ${m.venue || 'Vice Principal Chamber'}</small>
               </td>
               <td>
-                <div style="font-size: 0.84rem; font-weight: 600; color: #0f172a; line-height: 1.35;">${m.purpose || m.reason}</div>
+                <div style="font-size: 0.84rem; font-weight: 600; color: #13294B; line-height: 1.35;">${m.purpose || m.reason}</div>
                 <small class="text-muted" style="display: block; margin-top: 2px;"><i class="fa-solid fa-user-shield text-primary"></i> Convened by: ${m.officer || 'Sri Navva Anand (Vice Principal)'}</small>
               </td>
               <td>
@@ -25535,7 +25156,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
                 </span>
               </td>
               <td>
-                <div style="font-size: 0.82rem; font-weight: 700; color: #1e293b;">${m.followUp || 'Weekly attendance check; Diary counter-signed'}</div>
+                <div style="font-size: 0.82rem; font-weight: 700; color: #1A202C;">${m.followUp || 'Weekly attendance check; Diary counter-signed'}</div>
                 <small class="text-muted">Target: ${m.followUpDate || 'End of Month'}</small>
               </td>
               <td style="text-align: center; white-space: nowrap;">
@@ -25621,13 +25242,13 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       <head>
         <title>Parent Summons Notice - ${c.student}</title>
         <style>
-          body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; padding: 30px; color: #0f172a; line-height: 1.6; }
-          .header { text-align: center; border-bottom: 2px solid #0f172a; padding-bottom: 15px; margin-bottom: 20px; }
+          body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; padding: 30px; color: #13294B; line-height: 1.6; }
+          .header { text-align: center; border-bottom: 2px solid #13294B; padding-bottom: 15px; margin-bottom: 20px; }
           .school { font-size: 20px; font-weight: bold; }
-          .sub { font-size: 13px; color: #475569; }
-          .notice-badge { text-align: center; font-size: 16px; font-weight: bold; color: #dc2626; margin: 15px 0; letter-spacing: 0.5px; }
+          .sub { font-size: 13px; color: #4A5568; }
+          .notice-badge { text-align: center; font-size: 16px; font-weight: bold; color: #8A6116; margin: 15px 0; letter-spacing: 0.5px; }
           .details-table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 13px; }
-          .details-table td { padding: 8px 12px; border: 1px solid #cbd5e1; }
+          .details-table td { padding: 8px 12px; border: 1px solid #EAE2D3; }
           .signatures { display: flex; justify-content: space-between; margin-top: 40px; font-weight: bold; font-size: 13px; }
         </style>
       </head>
@@ -25678,20 +25299,20 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     const model = document.getElementById('qpModelSelect')?.value || 'model-2';
 
     box.innerHTML = `
-      <div class="question-paper-card" style="background:#ffffff; border: 2px solid #0f172a; border-radius: 8px; padding: 2rem 2.5rem; color: #0f172a; font-family: 'Cambria', 'Georgia', serif; box-shadow: 0 4px 16px rgba(0,0,0,0.06); max-width: 950px; margin: 0 auto;">
+      <div class="question-paper-card" style="background:#FFFFFF; border: 2px solid #13294B; border-radius: 8px; padding: 2rem 2.5rem; color: #13294B; font-family: 'Cambria', 'Georgia', serif; box-shadow: 0 4px 16px rgba(12, 27, 51, 0.06); max-width: 950px; margin: 0 auto;">
         
         <!-- Header -->
-        <div style="text-align:center; border-bottom: 2px double #0f172a; padding-bottom: 1rem; margin-bottom: 1.25rem;">
+        <div style="text-align:center; border-bottom: 2px double #13294B; padding-bottom: 1rem; margin-bottom: 1.25rem;">
           <div style="font-size: 0.95rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase;">
             SRI VIDYA ENGLISH MEDIUM HIGH SCHOOL &bull; VISAKHAPATNAM
           </div>
           <div style="font-size: 1.25rem; font-weight: 800; margin: 4px 0 2px; letter-spacing: 0.5px;">
             SELF ASSESSMENT MODEL QUESTION PAPER – 2
           </div>
-          <div style="font-size: 0.9rem; font-weight: 600; color: #334155;">
+          <div style="font-size: 0.9rem; font-weight: 600; color: #4A5568;">
             CLASS : IX &nbsp;|&nbsp; MATHEMATICS (బహురూప గణితము) &nbsp;|&nbsp; CODE : 920 &nbsp;|&nbsp; SERIES : V - 23
           </div>
-          <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 700; margin-top: 10px; border-top: 1px dashed #cbd5e1; padding-top: 6px;">
+          <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 700; margin-top: 10px; border-top: 1px dashed #EAE2D3; padding-top: 6px;">
             <span>Time Allowed: 3 Hours 15 Minutes (సమయం: 3 గం. 15 ని.)</span>
             <span>Academic Session: ${year}</span>
             <span>Maximum Marks: 100 (గరిష్ట మార్కులు: 100)</span>
@@ -25699,7 +25320,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         </div>
 
         <!-- Instructions -->
-        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 0.85rem 1rem; font-size: 0.82rem; line-height: 1.5; margin-bottom: 1.5rem;">
+        <div style="background: #F4EFE6; border: 1px solid #EAE2D3; border-radius: 6px; padding: 0.85rem 1rem; font-size: 0.82rem; line-height: 1.5; margin-bottom: 1.5rem;">
           <strong style="text-decoration: underline;">GENERAL INSTRUCTIONS (సాధారణ సూచనలు):</strong>
           <ol style="margin: 0.35rem 0 0 1.2rem; padding: 0;">
             <li>First 15 minutes is allotted for reading the question paper thoroughly (మొదటి 15 నిమిషాలు ప్రశ్నపత్రం చదవడానికి కేటాయించబడింది).</li>
@@ -25710,13 +25331,13 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         </div>
 
         <!-- PART - A -->
-        <div style="text-align: center; font-size: 1.05rem; font-weight: 800; background: #0f172a; color: #ffffff; padding: 4px 0; border-radius: 4px; margin-bottom: 1.25rem;">
+        <div style="text-align: center; font-size: 1.05rem; font-weight: 800; background: #13294B; color: #FFFFFF; padding: 4px 0; border-radius: 4px; margin-bottom: 1.25rem;">
           PART – A &nbsp;(Marks: 80)
         </div>
 
         <!-- SECTION - I -->
         <div style="margin-bottom: 1.5rem;">
-          <div style="display: flex; justify-content: space-between; font-weight: 700; border-bottom: 1px solid #0f172a; padding-bottom: 4px; margin-bottom: 0.75rem; font-size: 0.92rem;">
+          <div style="display: flex; justify-content: space-between; font-weight: 700; border-bottom: 1px solid #13294B; padding-bottom: 4px; margin-bottom: 0.75rem; font-size: 0.92rem;">
             <span>SECTION – I (వెరీ షార్ట్ సమాధాన ప్రశ్నలు)</span>
             <span>6 &times; 2 = 12 Marks</span>
           </div>
@@ -25724,38 +25345,38 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
 
           <div style="margin-bottom: 0.85rem; font-size: 0.88rem; line-height: 1.5;">
             <strong>1.</strong> Find the decimal expansion of &radic;5 and write whether it is rational or irrational.<br>
-            <span style="color:#475569; font-size: 0.82rem;">&radic;5 యొక్క దశాంశ విస్తరణను కనుగొని, అది కరణీయ సంఖ్యయో లేక అకరణీయ సంఖ్యయో తెలపండి.</span>
+            <span style="color:#4A5568; font-size: 0.82rem;">&radic;5 యొక్క దశాంశ విస్తరణను కనుగొని, అది కరణీయ సంఖ్యయో లేక అకరణీయ సంఖ్యయో తెలపండి.</span>
           </div>
 
           <div style="margin-bottom: 0.85rem; font-size: 0.88rem; line-height: 1.5;">
             <strong>2.</strong> Factorize: <em>x</em><sup>2</sup> + 9<em>x</em> + 18 using splitting the middle term method.<br>
-            <span style="color:#475569; font-size: 0.82rem;">మధ్య పదాన్ని విభజించే పద్ధతి ద్వారా <em>x</em><sup>2</sup> + 9<em>x</em> + 18 ను కారణాంకాలుగా విభజించండి.</span>
+            <span style="color:#4A5568; font-size: 0.82rem;">మధ్య పదాన్ని విభజించే పద్ధతి ద్వారా <em>x</em><sup>2</sup> + 9<em>x</em> + 18 ను కారణాంకాలుగా విభజించండి.</span>
           </div>
 
           <div style="margin-bottom: 0.85rem; font-size: 0.88rem; line-height: 1.5;">
             <strong>3.</strong> Write the coordinates of the point that lies on both X and Y axes.<br>
-            <span style="color:#475569; font-size: 0.82rem;">X మరియు Y అక్షాలు రెండింటిపై ఉండే బిందువు యొక్క నిరూపకాలను రాయండి.</span>
+            <span style="color:#4A5568; font-size: 0.82rem;">X మరియు Y అక్షాలు రెండింటిపై ఉండే బిందువు యొక్క నిరూపకాలను రాయండి.</span>
           </div>
 
           <div style="margin-bottom: 0.85rem; font-size: 0.88rem; line-height: 1.5;">
             <strong>4.</strong> In &Delta;ABC, if &ang;A = 70&deg; and &ang;B = 60&deg;, find &ang;C.<br>
-            <span style="color:#475569; font-size: 0.82rem;">&Delta;ABC లో, &ang;A = 70&deg; మరియు &ang;B = 60&deg; అయితే, &ang;C విలువను కనుగొనండి.</span>
+            <span style="color:#4A5568; font-size: 0.82rem;">&Delta;ABC లో, &ang;A = 70&deg; మరియు &ang;B = 60&deg; అయితే, &ang;C విలువను కనుగొనండి.</span>
           </div>
 
           <div style="margin-bottom: 0.85rem; font-size: 0.88rem; line-height: 1.5;">
             <strong>5.</strong> Write Euclid's 5th Postulate in your own words.<br>
-            <span style="color:#475569; font-size: 0.82rem;">యూక్లిడ్ 5వ స్వీకృతాన్ని మీ స్వంత మాటలలో రాయండి.</span>
+            <span style="color:#4A5568; font-size: 0.82rem;">యూక్లిడ్ 5వ స్వీకృతాన్ని మీ స్వంత మాటలలో రాయండి.</span>
           </div>
 
           <div style="margin-bottom: 0.85rem; font-size: 0.88rem; line-height: 1.5;">
             <strong>6.</strong> Find the mean of first five prime numbers.<br>
-            <span style="color:#475569; font-size: 0.82rem;">మొదటి ఐదు ప్రధాన సంఖ్యల సగటును కనుగొనండి.</span>
+            <span style="color:#4A5568; font-size: 0.82rem;">మొదటి ఐదు ప్రధాన సంఖ్యల సగటును కనుగొనండి.</span>
           </div>
         </div>
 
         <!-- SECTION - II -->
         <div style="margin-bottom: 1.5rem;">
-          <div style="display: flex; justify-content: space-between; font-weight: 700; border-bottom: 1px solid #0f172a; padding-bottom: 4px; margin-bottom: 0.75rem; font-size: 0.92rem;">
+          <div style="display: flex; justify-content: space-between; font-weight: 700; border-bottom: 1px solid #13294B; padding-bottom: 4px; margin-bottom: 0.75rem; font-size: 0.92rem;">
             <span>SECTION – II (షార్ట్ సమాధాన ప్రశ్నలు)</span>
             <span>4 &times; 4 = 16 Marks</span>
           </div>
@@ -25763,59 +25384,59 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
 
           <div style="margin-bottom: 0.85rem; font-size: 0.88rem; line-height: 1.5;">
             <strong>7.</strong> Represent &radic;3 on the Number Line using geometric construction and justify.<br>
-            <span style="color:#475569; font-size: 0.82rem;">సంఖ్యా రేఖపై &radic;3 ను జ్యామితీయ నిర్మాణం ద్వారా సూచించండి మరియు సమర్థించండి.</span>
+            <span style="color:#4A5568; font-size: 0.82rem;">సంఖ్యా రేఖపై &radic;3 ను జ్యామితీయ నిర్మాణం ద్వారా సూచించండి మరియు సమర్థించండి.</span>
           </div>
 
           <div style="margin-bottom: 0.85rem; font-size: 0.88rem; line-height: 1.5;">
             <strong>8.</strong> Verify whether (<em>x</em> + 1) is a factor of polynomial <em>P(x)</em> = 2<em>x</em><sup>3</sup> + <em>x</em><sup>2</sup> - 2<em>x</em> - 1.<br>
-            <span style="color:#475569; font-size: 0.82rem;"><em>P(x)</em> = 2<em>x</em><sup>3</sup> + <em>x</em><sup>2</sup> - 2<em>x</em> - 1 బహుపదికి (<em>x</em> + 1) కారణాంకమౌతుందో లేదో సరిచూడండి.</span>
+            <span style="color:#4A5568; font-size: 0.82rem;"><em>P(x)</em> = 2<em>x</em><sup>3</sup> + <em>x</em><sup>2</sup> - 2<em>x</em> - 1 బహుపదికి (<em>x</em> + 1) కారణాంకమౌతుందో లేదో సరిచూడండి.</span>
           </div>
 
           <div style="margin-bottom: 0.85rem; font-size: 0.88rem; line-height: 1.5;">
             <strong>9.</strong> In the given figure below, line <em>AB</em> &parallel; <em>CD</em> and transversal line <em>EF</em> intersects them at <em>G</em> and <em>H</em>. If &ang;AGH = (3<em>x</em> + 15)&deg; and &ang;GHD = (2<em>x</em> + 35)&deg;, find value of <em>x</em> and all interior alternate angles.<br>
-            <span style="color:#475569; font-size: 0.82rem;">క్రింది పటంలో, <em>AB</em> &parallel; <em>CD</em> మరియు తిర్యగ్రేఖ <em>EF</em> వాటిని <em>G</em> మరియు <em>H</em> ల వద్ద ఖండిస్తుంది. <em>x</em> విలువ మరియు ఏకాంతర కోణాలను కనుగొనండి.</span>
+            <span style="color:#4A5568; font-size: 0.82rem;">క్రింది పటంలో, <em>AB</em> &parallel; <em>CD</em> మరియు తిర్యగ్రేఖ <em>EF</em> వాటిని <em>G</em> మరియు <em>H</em> ల వద్ద ఖండిస్తుంది. <em>x</em> విలువ మరియు ఏకాంతర కోణాలను కనుగొనండి.</span>
             
             <!-- Ray Diagram SVG -->
             <div style="text-align: center; margin: 10px 0;">
-              <svg width="340" height="130" viewBox="0 0 340 130" style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:4px;">
+              <svg width="340" height="130" viewBox="0 0 340 130" style="background:#F4EFE6; border:1px solid #EAE2D3; border-radius:4px;">
                 <!-- Line AB -->
-                <line x1="20" y1="35" x2="320" y2="35" stroke="#0f172a" stroke-width="2.5" />
-                <polygon points="15,35 25,30 25,40" fill="#0f172a" />
-                <polygon points="325,35 315,30 315,40" fill="#0f172a" />
+                <line x1="20" y1="35" x2="320" y2="35" stroke="#13294B" stroke-width="2.5" />
+                <polygon points="15,35 25,30 25,40" fill="#13294B" />
+                <polygon points="325,35 315,30 315,40" fill="#13294B" />
                 <text x="30" y="25" font-size="12" font-weight="bold">A</text>
                 <text x="305" y="25" font-size="12" font-weight="bold">B</text>
                 <!-- Line CD -->
-                <line x1="20" y1="95" x2="320" y2="95" stroke="#0f172a" stroke-width="2.5" />
-                <polygon points="15,95 25,90 25,100" fill="#0f172a" />
-                <polygon points="325,95 315,90 315,100" fill="#0f172a" />
+                <line x1="20" y1="95" x2="320" y2="95" stroke="#13294B" stroke-width="2.5" />
+                <polygon points="15,95 25,90 25,100" fill="#13294B" />
+                <polygon points="325,95 315,90 315,100" fill="#13294B" />
                 <text x="30" y="115" font-size="12" font-weight="bold">C</text>
                 <text x="305" y="115" font-size="12" font-weight="bold">D</text>
                 <!-- Transversal EF -->
-                <line x1="70" y1="10" x2="270" y2="120" stroke="#2563eb" stroke-width="2" />
-                <text x="60" y="15" font-size="12" font-weight="bold" fill="#2563eb">E</text>
-                <text x="275" y="125" font-size="12" font-weight="bold" fill="#2563eb">F</text>
+                <line x1="70" y1="10" x2="270" y2="120" stroke="#13294B" stroke-width="2" />
+                <text x="60" y="15" font-size="12" font-weight="bold" fill="#13294B">E</text>
+                <text x="275" y="125" font-size="12" font-weight="bold" fill="#13294B">F</text>
                 <!-- Intersection points -->
-                <circle cx="115" cy="35" r="3.5" fill="#dc2626" />
+                <circle cx="115" cy="35" r="3.5" fill="#8A6116" />
                 <text x="122" y="30" font-size="11" font-weight="bold">G</text>
-                <circle cx="225" cy="95" r="3.5" fill="#dc2626" />
+                <circle cx="225" cy="95" r="3.5" fill="#8A6116" />
                 <text x="232" y="90" font-size="11" font-weight="bold">H</text>
                 <!-- Angle arcs -->
-                <path d="M 125,35 A 15 15 0 0 1 120,43" stroke="#dc2626" fill="none" stroke-width="1.5" />
-                <text x="75" y="52" font-size="10" fill="#dc2626">(3x+15)&deg;</text>
-                <path d="M 215,95 A 15 15 0 0 1 220,87" stroke="#dc2626" fill="none" stroke-width="1.5" />
-                <text x="230" y="80" font-size="10" fill="#dc2626">(2x+35)&deg;</text>
+                <path d="M 125,35 A 15 15 0 0 1 120,43" stroke="#8A6116" fill="none" stroke-width="1.5" />
+                <text x="75" y="52" font-size="10" fill="#8A6116">(3x+15)&deg;</text>
+                <path d="M 215,95 A 15 15 0 0 1 220,87" stroke="#8A6116" fill="none" stroke-width="1.5" />
+                <text x="230" y="80" font-size="10" fill="#8A6116">(2x+35)&deg;</text>
               </svg>
             </div>
           </div>
 
           <div style="margin-bottom: 0.85rem; font-size: 0.88rem; line-height: 1.5;">
             <strong>10.</strong> The following are marks scored by 10 students in Class IX Mathematics test: 45, 62, 78, 89, 56, 92, 78, 85, 78, 90. Find the Mean, Median, and Mode of this data.<br>
-            <span style="color:#475569; font-size: 0.82rem;">10 మంది విద్యార్థుల గణిత పరీక్ష మార్కులు ఇవ్వబడ్డాయి. ఈ దత్తాంశమునకు అంకమధ్యమము, మధ్యగతము మరియు బాహుళకములను కనుగొనండి.</span>
+            <span style="color:#4A5568; font-size: 0.82rem;">10 మంది విద్యార్థుల గణిత పరీక్ష మార్కులు ఇవ్వబడ్డాయి. ఈ దత్తాంశమునకు అంకమధ్యమము, మధ్యగతము మరియు బాహుళకములను కనుగొనండి.</span>
           </div>
         </div>
 
         <!-- SECTION - III & IV Summary -->
-        <div style="background: #f1f5f9; padding: 0.85rem 1rem; border-radius: 6px; font-size: 0.84rem; text-align: center; color: #334155;">
+        <div style="background: #F4EFE6; padding: 0.85rem 1rem; border-radius: 6px; font-size: 0.84rem; text-align: center; color: #4A5568;">
           <strong>Section-III (3 &times; 8 = 24M) &amp; Section-IV (Choice Questions: 2 &times; 14 = 28M) + Part-B Objective OMR (20 &times; 1 = 20M)</strong><br>
           <span style="font-size: 0.78rem;">Full paper containing all 33 questions with complete Telugu/English bilingual translations is ready for printing.</span>
         </div>
@@ -26021,26 +25642,26 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     const bioDisplay = member.bio || 'Dedicated educator committed to conceptual clarity, interactive student engagement, and holistic academic excellence.';
     const classesDisplay = member.allocatedClasses || `${member.subject || 'Academics'} (Assigned Classes)`;
     const updatedBadge = isUpdated 
-      ? `<span style="display:inline-flex; align-items:center; gap:5px; background:#ecfdf5; color:#047857; border:1px solid #a7f3d0; padding:3px 8px; border-radius:4px; font-size:0.75rem; font-weight:700;"><i class="fa-solid fa-circle-check"></i> Profile Synced from Teacher Portal</span>`
-      : `<span style="display:inline-flex; align-items:center; gap:5px; background:#f1f5f9; color:#475569; padding:3px 8px; border-radius:4px; font-size:0.75rem; font-weight:600;"><i class="fa-solid fa-clock"></i> School Record</span>`;
+      ? `<span style="display:inline-flex; align-items:center; gap:5px; background:#FBF3DB; color:#8A6116; border:1px solid #FBF3DB; padding:3px 8px; border-radius:4px; font-size:0.75rem; font-weight:700;"><i class="fa-solid fa-circle-check"></i> Profile Synced from Teacher Portal</span>`
+      : `<span style="display:inline-flex; align-items:center; gap:5px; background:#F4EFE6; color:#4A5568; padding:3px 8px; border-radius:4px; font-size:0.75rem; font-weight:600;"><i class="fa-solid fa-clock"></i> School Record</span>`;
 
     container.innerHTML = `
-      <div class="faculty-dossier-wrapper" style="font-size:0.88rem; color:#0f172a; line-height:1.5;">
+      <div class="faculty-dossier-wrapper" style="font-size:0.88rem; color:#13294B; line-height:1.5;">
         <!-- Top Profile Banner -->
-        <div style="display:flex; align-items:center; gap:16px; background:linear-gradient(135deg, #f8fafc, #edf2f7); border:1px solid #e2e8f0; border-radius:10px; padding:16px; margin-bottom:16px;">
-          <div style="width:64px; height:64px; border-radius:50%; background:linear-gradient(135deg, #1e3a8a, #2563eb); color:#fff; display:flex; align-items:center; justify-content:center; font-size:1.4rem; font-weight:800; box-shadow:0 4px 10px rgba(37,99,235,0.25); flex-shrink:0;">
+        <div style="display:flex; align-items:center; gap:16px; background:linear-gradient(135deg, #F4EFE6, #F4EFE6); border:1px solid #EAE2D3; border-radius:10px; padding:16px; margin-bottom:16px;">
+          <div style="width:64px; height:64px; border-radius:50%; background:linear-gradient(135deg, #13294B, #13294B); color:#FFFFFF; display:flex; align-items:center; justify-content:center; font-size:1.4rem; font-weight:800; box-shadow:0 4px 10px rgba(19, 41, 75, 0.25); flex-shrink:0;">
             ${initials}
           </div>
           <div style="flex:1;">
             <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
-              <h2 style="margin:0; font-size:1.25rem; font-weight:800; color:#0f172a;">${member.name}</h2>
-              <span class="teacher-id-badge" style="font-family:monospace; font-size:0.9rem; font-weight:800; background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe; padding:2px 10px; border-radius:4px;">${member.id}</span>
+              <h2 style="margin:0; font-size:1.25rem; font-weight:800; color:#13294B;">${member.name}</h2>
+              <span class="teacher-id-badge" style="font-family:monospace; font-size:0.9rem; font-weight:800; background:#EAE2D3; color:#13294B; border:1px solid #FBF3DB; padding:2px 10px; border-radius:4px;">${member.id}</span>
             </div>
-            <div style="color:#475569; font-weight:600; margin-top:2px;">${member.role}</div>
+            <div style="color:#4A5568; font-weight:600; margin-top:2px;">${member.role}</div>
             <div style="display:flex; align-items:center; gap:8px; margin-top:6px; flex-wrap:wrap;">
               <span class="portal-badge badge-success">${member.status || 'Active'}</span>
               ${updatedBadge}
-              ${member.lastProfileUpdate ? `<span style="font-size:0.75rem; color:#64748b;"><i class="fa-solid fa-clock-rotate-left"></i> Last Profile Edit: <strong>${member.lastProfileUpdate}</strong></span>` : ''}
+              ${member.lastProfileUpdate ? `<span style="font-size:0.75rem; color:#4A5568;"><i class="fa-solid fa-clock-rotate-left"></i> Last Profile Edit: <strong>${member.lastProfileUpdate}</strong></span>` : ''}
             </div>
           </div>
         </div>
@@ -26049,32 +25670,32 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:14px; margin-bottom:14px;">
           
           <!-- Column 1: Contact & Personal -->
-          <div style="background:#fff; border:1px solid #e2e8f0; border-radius:8px; padding:12px 14px;">
-            <div style="font-weight:700; color:#1e293b; border-bottom:1px solid #f1f5f9; padding-bottom:6px; margin-bottom:10px; display:flex; align-items:center; gap:6px;">
+          <div style="background:#FFFFFF; border:1px solid #EAE2D3; border-radius:8px; padding:12px 14px;">
+            <div style="font-weight:700; color:#1A202C; border-bottom:1px solid #F4EFE6; padding-bottom:6px; margin-bottom:10px; display:flex; align-items:center; gap:6px;">
               <i class="fa-solid fa-phone text-primary"></i> Personal &amp; Contact Details
             </div>
             <div style="display:grid; gap:8px; font-size:0.84rem;">
-              <div><strong style="color:#64748b; display:inline-block; width:110px;">Primary Phone:</strong> <a href="tel:${member.phone}" style="color:#2563eb; font-weight:700;">${member.phone || '—'}</a></div>
-              <div><strong style="color:#64748b; display:inline-block; width:110px;">Personal Email:</strong> <span>${personalEmailDisplay}</span></div>
-              <div><strong style="color:#64748b; display:inline-block; width:110px;">Official Email:</strong> <span>${officialEmailDisplay}</span></div>
-              <div><strong style="color:#64748b; display:inline-block; width:110px;">Emergency No:</strong> <span>${emergencyDisplay}</span></div>
-              <div><strong style="color:#64748b; display:inline-block; width:110px;">Blood Group:</strong> <span class="portal-badge badge-primary" style="padding:1px 6px;">${member.blood || 'A+'}</span></div>
-              <div><strong style="color:#64748b; display:inline-block; width:110px; vertical-align:top;">Address:</strong> <span style="display:inline-block; max-width:calc(100% - 115px);">${addressDisplay}</span></div>
+              <div><strong style="color:#4A5568; display:inline-block; width:110px;">Primary Phone:</strong> <a href="tel:${member.phone}" style="color:#13294B; font-weight:700;">${member.phone || '—'}</a></div>
+              <div><strong style="color:#4A5568; display:inline-block; width:110px;">Personal Email:</strong> <span>${personalEmailDisplay}</span></div>
+              <div><strong style="color:#4A5568; display:inline-block; width:110px;">Official Email:</strong> <span>${officialEmailDisplay}</span></div>
+              <div><strong style="color:#4A5568; display:inline-block; width:110px;">Emergency No:</strong> <span>${emergencyDisplay}</span></div>
+              <div><strong style="color:#4A5568; display:inline-block; width:110px;">Blood Group:</strong> <span class="portal-badge badge-primary" style="padding:1px 6px;">${member.blood || 'A+'}</span></div>
+              <div><strong style="color:#4A5568; display:inline-block; width:110px; vertical-align:top;">Address:</strong> <span style="display:inline-block; max-width:calc(100% - 115px);">${addressDisplay}</span></div>
             </div>
           </div>
 
           <!-- Column 2: Academic & Professional -->
-          <div style="background:#fff; border:1px solid #e2e8f0; border-radius:8px; padding:12px 14px;">
-            <div style="font-weight:700; color:#1e293b; border-bottom:1px solid #f1f5f9; padding-bottom:6px; margin-bottom:10px; display:flex; align-items:center; gap:6px;">
+          <div style="background:#FFFFFF; border:1px solid #EAE2D3; border-radius:8px; padding:12px 14px;">
+            <div style="font-weight:700; color:#1A202C; border-bottom:1px solid #F4EFE6; padding-bottom:6px; margin-bottom:10px; display:flex; align-items:center; gap:6px;">
               <i class="fa-solid fa-graduation-cap text-primary"></i> Academic &amp; Teaching Profile
             </div>
             <div style="display:grid; gap:8px; font-size:0.84rem;">
-              <div><strong style="color:#64748b; display:inline-block; width:110px;">Qualification:</strong> <span style="font-weight:700; color:#0f172a;">${member.qualification || '—'}</span></div>
-              <div><strong style="color:#64748b; display:inline-block; width:110px;">Experience:</strong> <span>${member.exp || '—'}</span></div>
-              <div><strong style="color:#64748b; display:inline-block; width:110px;">Department:</strong> <span>${member.department || member.subject || 'Academics'}</span></div>
-              <div><strong style="color:#64748b; display:inline-block; width:110px;">Assigned Classes:</strong> <span style="font-weight:600;">${classesDisplay}</span></div>
-              <div><strong style="color:#64748b; display:inline-block; width:110px;">Joining Date:</strong> <span>${member.joinDate || '12-June-2019'}</span></div>
-              <div><strong style="color:#64748b; display:inline-block; width:110px; vertical-align:top;">Philosophy:</strong> <span style="font-size:0.8rem; color:#475569; display:inline-block; max-width:calc(100% - 115px);">${bioDisplay}</span></div>
+              <div><strong style="color:#4A5568; display:inline-block; width:110px;">Qualification:</strong> <span style="font-weight:700; color:#13294B;">${member.qualification || '—'}</span></div>
+              <div><strong style="color:#4A5568; display:inline-block; width:110px;">Experience:</strong> <span>${member.exp || '—'}</span></div>
+              <div><strong style="color:#4A5568; display:inline-block; width:110px;">Department:</strong> <span>${member.department || member.subject || 'Academics'}</span></div>
+              <div><strong style="color:#4A5568; display:inline-block; width:110px;">Assigned Classes:</strong> <span style="font-weight:600;">${classesDisplay}</span></div>
+              <div><strong style="color:#4A5568; display:inline-block; width:110px;">Joining Date:</strong> <span>${member.joinDate || '12-June-2019'}</span></div>
+              <div><strong style="color:#4A5568; display:inline-block; width:110px; vertical-align:top;">Philosophy:</strong> <span style="font-size:0.8rem; color:#4A5568; display:inline-block; max-width:calc(100% - 115px);">${bioDisplay}</span></div>
             </div>
           </div>
 
@@ -26084,32 +25705,32 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:14px;">
           
           <!-- Column 3: Aadhaar & Govt ID -->
-          <div style="background:#fff; border:1px solid #e2e8f0; border-radius:8px; padding:12px 14px;">
-            <div style="font-weight:700; color:#1e293b; border-bottom:1px solid #f1f5f9; padding-bottom:6px; margin-bottom:10px; display:flex; align-items:center; justify-content:space-between;">
-              <span style="display:flex; align-items:center; gap:6px;"><i class="fa-solid fa-address-card" style="color:#059669;"></i> Aadhaar &amp; Govt Identity</span>
-              <span style="font-size:0.75rem; color:#059669; background:#ecfdf5; padding:1px 6px; border-radius:3px; font-weight:700;">Verified</span>
+          <div style="background:#FFFFFF; border:1px solid #EAE2D3; border-radius:8px; padding:12px 14px;">
+            <div style="font-weight:700; color:#1A202C; border-bottom:1px solid #F4EFE6; padding-bottom:6px; margin-bottom:10px; display:flex; align-items:center; justify-content:space-between;">
+              <span style="display:flex; align-items:center; gap:6px;"><i class="fa-solid fa-address-card" style="color:#8A6116;"></i> Aadhaar &amp; Govt Identity</span>
+              <span style="font-size:0.75rem; color:#8A6116; background:#FBF3DB; padding:1px 6px; border-radius:3px; font-weight:700;">Verified</span>
             </div>
             <div style="display:grid; gap:8px; font-size:0.84rem;">
-              <div><strong style="color:#64748b; display:inline-block; width:120px;">Aadhaar UID:</strong> <code style="font-weight:700; font-size:0.9rem; color:#0f172a; background:#f8fafc; padding:2px 6px; border-radius:4px; border:1px solid #cbd5e1;">${aadhaarDisplay}</code></div>
-              <div><strong style="color:#64748b; display:inline-block; width:120px;">PAN Card:</strong> <code style="font-weight:700; font-size:0.88rem; color:#0f172a; background:#f8fafc; padding:2px 6px; border-radius:4px; border:1px solid #cbd5e1; text-transform:uppercase;">${panDisplay}</code></div>
-              <div><strong style="color:#64748b; display:inline-block; width:120px;">U-DISE+ Code:</strong> <span style="font-weight:600; color:#334155;">${udiseDisplay}</span></div>
-              <div><strong style="color:#64748b; display:inline-block; width:120px;">Aadhaar Mobile:</strong> <span>${member.aadhaarMobile || member.phone || '—'}</span></div>
+              <div><strong style="color:#4A5568; display:inline-block; width:120px;">Aadhaar UID:</strong> <code style="font-weight:700; font-size:0.9rem; color:#13294B; background:#F4EFE6; padding:2px 6px; border-radius:4px; border:1px solid #EAE2D3;">${aadhaarDisplay}</code></div>
+              <div><strong style="color:#4A5568; display:inline-block; width:120px;">PAN Card:</strong> <code style="font-weight:700; font-size:0.88rem; color:#13294B; background:#F4EFE6; padding:2px 6px; border-radius:4px; border:1px solid #EAE2D3; text-transform:uppercase;">${panDisplay}</code></div>
+              <div><strong style="color:#4A5568; display:inline-block; width:120px;">U-DISE+ Code:</strong> <span style="font-weight:600; color:#4A5568;">${udiseDisplay}</span></div>
+              <div><strong style="color:#4A5568; display:inline-block; width:120px;">Aadhaar Mobile:</strong> <span>${member.aadhaarMobile || member.phone || '—'}</span></div>
             </div>
           </div>
 
           <!-- Column 4: Bank & Salary Details -->
-          <div style="background:#fff; border:1px solid #e2e8f0; border-radius:8px; padding:12px 14px;">
-            <div style="font-weight:700; color:#1e293b; border-bottom:1px solid #f1f5f9; padding-bottom:6px; margin-bottom:10px; display:flex; align-items:center; justify-content:space-between;">
-              <span style="display:flex; align-items:center; gap:6px;"><i class="fa-solid fa-building-columns" style="color:#2563eb;"></i> Bank Account &amp; Payroll</span>
-              <span style="font-size:0.75rem; color:#1d4ed8; background:#eff6ff; padding:1px 6px; border-radius:3px; font-weight:700;">Salary Active</span>
+          <div style="background:#FFFFFF; border:1px solid #EAE2D3; border-radius:8px; padding:12px 14px;">
+            <div style="font-weight:700; color:#1A202C; border-bottom:1px solid #F4EFE6; padding-bottom:6px; margin-bottom:10px; display:flex; align-items:center; justify-content:space-between;">
+              <span style="display:flex; align-items:center; gap:6px;"><i class="fa-solid fa-building-columns" style="color:#13294B;"></i> Bank Account &amp; Payroll</span>
+              <span style="font-size:0.75rem; color:#13294B; background:#EAE2D3; padding:1px 6px; border-radius:3px; font-weight:700;">Salary Active</span>
             </div>
             <div style="display:grid; gap:8px; font-size:0.84rem;">
-              <div><strong style="color:#64748b; display:inline-block; width:120px;">Bank Name:</strong> <span style="font-weight:700; color:#0f172a;">${bankNameDisplay}</span></div>
-              <div><strong style="color:#64748b; display:inline-block; width:120px;">Account Holder:</strong> <span>${acctHolderDisplay}</span></div>
-              <div><strong style="color:#64748b; display:inline-block; width:120px;">Account Number:</strong> <code style="font-weight:700; font-size:0.88rem; color:#0f172a; background:#f8fafc; padding:2px 6px; border-radius:4px; border:1px solid #cbd5e1;">${acctNoDisplay}</code></div>
-              <div><strong style="color:#64748b; display:inline-block; width:120px;">IFSC Code:</strong> <code style="font-weight:700; font-size:0.88rem; color:#0f172a; background:#f8fafc; padding:2px 6px; border-radius:4px; border:1px solid #cbd5e1; text-transform:uppercase;">${ifscDisplay}</code></div>
-              <div><strong style="color:#64748b; display:inline-block; width:120px;">Branch:</strong> <span>${branchDisplay}</span></div>
-              <div><strong style="color:#64748b; display:inline-block; width:120px;">Account Type:</strong> <span>${acctTypeDisplay}</span></div>
+              <div><strong style="color:#4A5568; display:inline-block; width:120px;">Bank Name:</strong> <span style="font-weight:700; color:#13294B;">${bankNameDisplay}</span></div>
+              <div><strong style="color:#4A5568; display:inline-block; width:120px;">Account Holder:</strong> <span>${acctHolderDisplay}</span></div>
+              <div><strong style="color:#4A5568; display:inline-block; width:120px;">Account Number:</strong> <code style="font-weight:700; font-size:0.88rem; color:#13294B; background:#F4EFE6; padding:2px 6px; border-radius:4px; border:1px solid #EAE2D3;">${acctNoDisplay}</code></div>
+              <div><strong style="color:#4A5568; display:inline-block; width:120px;">IFSC Code:</strong> <code style="font-weight:700; font-size:0.88rem; color:#13294B; background:#F4EFE6; padding:2px 6px; border-radius:4px; border:1px solid #EAE2D3; text-transform:uppercase;">${ifscDisplay}</code></div>
+              <div><strong style="color:#4A5568; display:inline-block; width:120px;">Branch:</strong> <span>${branchDisplay}</span></div>
+              <div><strong style="color:#4A5568; display:inline-block; width:120px;">Account Type:</strong> <span>${acctTypeDisplay}</span></div>
             </div>
           </div>
 
@@ -26135,15 +25756,15 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       <head>
         <title>Faculty Official Record Dossier - ${member.name} (${member.id})</title>
         <style>
-          body { font-family: 'Segoe UI', Tahoma, sans-serif; padding: 25px; color: #0f172a; }
-          .header { text-align: center; border-bottom: 2px solid #0f172a; padding-bottom: 12px; margin-bottom: 20px; }
+          body { font-family: 'Segoe UI', Tahoma, sans-serif; padding: 25px; color: #13294B; }
+          .header { text-align: center; border-bottom: 2px solid #13294B; padding-bottom: 12px; margin-bottom: 20px; }
           .school { font-size: 20px; font-weight: bold; }
-          .sub { font-size: 13px; color: #475569; }
-          .badge { text-align: center; margin: 15px 0; font-size: 15px; font-weight: bold; color: #1e3a8a; }
+          .sub { font-size: 13px; color: #4A5568; }
+          .badge { text-align: center; margin: 15px 0; font-size: 15px; font-weight: bold; color: #13294B; }
           table { width: 100%; border-collapse: collapse; margin-top: 15px; }
-          td { padding: 8px 12px; border: 1px solid #cbd5e1; font-size: 13px; }
-          td strong { color: #0f172a; }
-          .section-head { background: #f1f5f9; font-weight: bold; color: #1e293b; text-transform: uppercase; font-size: 12px; }
+          td { padding: 8px 12px; border: 1px solid #EAE2D3; font-size: 13px; }
+          td strong { color: #13294B; }
+          .section-head { background: #F4EFE6; font-weight: bold; color: #1A202C; text-transform: uppercase; font-size: 12px; }
           .sign { display: flex; justify-content: space-between; margin-top: 45px; font-weight: bold; }
         </style>
       </head>
@@ -26233,7 +25854,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     if (tcRefInput) tcRefInput.value = `TC-2026-${student.admNo.replace('SV-', '')}`;
     if (remarksInput) {
       remarksInput.value = '';
-      remarksInput.style.borderColor = '#cbd5e1';
+      remarksInput.style.borderColor = '#EAE2D3';
       remarksInput.style.boxShadow = 'none';
     }
 
@@ -26255,8 +25876,8 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       showToast('Mandatory Remark Required: Please write a remark explaining why you are deleting this student record before proceeding.', 'danger');
       if (remarksInput) {
         remarksInput.focus();
-        remarksInput.style.borderColor = '#dc2626';
-        remarksInput.style.boxShadow = '0 0 0 3px rgba(220, 38, 38, 0.2)';
+        remarksInput.style.borderColor = '#8A6116';
+        remarksInput.style.boxShadow = '0 0 0 3px rgba(180, 131, 39, 0.2)';
       }
       return;
     }
@@ -26430,9 +26051,9 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
               <td><strong>${item.name}</strong><br><small class="text-muted">Parent: ${item.parent || '—'}</small></td>
               <td>Class ${item.class}-${item.section || 'A'}</td>
               <td>
-                <span style="font-weight:600; color:#1e293b;">${item.reason}</span>
+                <span style="font-weight:600; color:#1A202C;">${item.reason}</span>
                 ${item.tcRef ? `<br><small class="text-primary font-semibold"><i class="fa-solid fa-receipt"></i> ${item.tcRef}</small>` : ''}
-                ${item.remarks ? `<div style="margin-top:5px; font-size:0.8rem; color:#475569; background:#fff1f2; padding:5px 9px; border-radius:5px; border-left:3px solid #dc2626; line-height:1.4;"><strong style="color:#991b1b;"><i class="fa-solid fa-quote-left"></i> Deletion Remark:</strong> "${item.remarks}"</div>` : ''}
+                ${item.remarks ? `<div style="margin-top:5px; font-size:0.8rem; color:#4A5568; background:#FBF3DB; padding:5px 9px; border-radius:5px; border-left:3px solid #8A6116; line-height:1.4;"><strong style="color:#8A6116;"><i class="fa-solid fa-quote-left"></i> Deletion Remark:</strong> "${item.remarks}"</div>` : ''}
               </td>
               <td><strong class="text-primary">${item.deletedBy}</strong></td>
               <td>${item.dateFormatted || 'Recorded'}</td>
@@ -26546,28 +26167,28 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       
       let punchPreview = '';
       if (currentStatus === 'Present') {
-        punchPreview = '<span style="font-size:0.75rem; color:#059669; font-weight:600;"><i class="fa-solid fa-right-to-bracket"></i> 08:20 AM &bull; <i class="fa-solid fa-right-from-bracket"></i> 04:30 PM (8h 10m)</span>';
+        punchPreview = '<span style="font-size:0.75rem; color:#8A6116; font-weight:600;"><i class="fa-solid fa-right-to-bracket"></i> 08:20 AM &bull; <i class="fa-solid fa-right-from-bracket"></i> 04:30 PM (8h 10m)</span>';
       } else if (currentStatus === 'Late') {
-        punchPreview = '<span style="font-size:0.75rem; color:#d97706; font-weight:600;"><i class="fa-solid fa-clock"></i> 08:48 AM &bull; <i class="fa-solid fa-right-from-bracket"></i> 04:30 PM (Late)</span>';
+        punchPreview = '<span style="font-size:0.75rem; color:#B48327; font-weight:600;"><i class="fa-solid fa-clock"></i> 08:48 AM &bull; <i class="fa-solid fa-right-from-bracket"></i> 04:30 PM (Late)</span>';
       } else if (currentStatus === 'Leave') {
-        punchPreview = '<span style="font-size:0.75rem; color:#2563eb; font-weight:600;"><i class="fa-solid fa-bed"></i> Approved Leave / OD (No Punch)</span>';
+        punchPreview = '<span style="font-size:0.75rem; color:#13294B; font-weight:600;"><i class="fa-solid fa-bed"></i> Approved Leave / OD (No Punch)</span>';
       } else {
-        punchPreview = '<span style="font-size:0.75rem; color:#dc2626; font-weight:600;"><i class="fa-solid fa-ban"></i> Uninformed Absent (No Punch)</span>';
+        punchPreview = '<span style="font-size:0.75rem; color:#8A6116; font-weight:600;"><i class="fa-solid fa-ban"></i> Uninformed Absent (No Punch)</span>';
       }
 
       return `
-        <div class="staff-att-row" data-id="${s.id}" style="display:flex; align-items:center; justify-content:space-between; padding:0.65rem 0.85rem; border-bottom:1px solid var(--color-border-light, #f1f5f9); gap:10px;">
+        <div class="staff-att-row" data-id="${s.id}" style="display:flex; align-items:center; justify-content:space-between; padding:0.65rem 0.85rem; border-bottom:1px solid var(--color-border-light, #F4EFE6); gap:10px;">
           <div style="display:flex; align-items:center; gap:10px; min-width:0; flex:1;">
-            <div style="width:34px; height:34px; border-radius:50%; background:${s.isTeaching ? '#eff6ff' : '#f0fdf4'}; color:${s.isTeaching ? '#1d4ed8' : '#15803d'}; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.78rem; flex-shrink:0;">
+            <div style="width:34px; height:34px; border-radius:50%; background:${s.isTeaching ? '#EAE2D3' : '#FBF3DB'}; color:${s.isTeaching ? '#13294B' : '#8A6116'}; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.78rem; flex-shrink:0;">
               ${initials}
             </div>
             <div style="min-width:0; flex:1;">
               <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
                 <span class="staff-id-pill" style="font-size:0.7rem; padding:1px 5px;">${s.id}</span>
                 <span class="${s.isTeaching ? 'category-badge-teaching' : 'category-badge-nonteaching'}" style="font-size:0.65rem; padding:1px 6px;">${s.isTeaching ? 'Teaching' : 'Staff'}</span>
-                <strong style="font-size:0.88rem; color:var(--color-text-dark, #0f172a); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${s.name}</strong>
+                <strong style="font-size:0.88rem; color:var(--color-text-dark, #13294B); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${s.name}</strong>
               </div>
-              <div style="font-size:0.74rem; color:var(--color-text-muted, #64748b); margin-top:2px;">
+              <div style="font-size:0.74rem; color:var(--color-text-muted, #4A5568); margin-top:2px;">
                 <span>${s.role || s.designation || 'Staff'} &bull; ${deptText}</span>
               </div>
               <div id="modalPunchPreview_${s.id}" style="margin-top:2px;">
@@ -26626,13 +26247,13 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     const previewEl = document.getElementById('modalPunchPreview_' + staffId);
     if (previewEl) {
       if (status === 'Present') {
-        previewEl.innerHTML = '<span style="font-size:0.75rem; color:#059669; font-weight:600;"><i class="fa-solid fa-right-to-bracket"></i> 08:20 AM &bull; <i class="fa-solid fa-right-from-bracket"></i> 04:30 PM (8h 10m)</span>';
+        previewEl.innerHTML = '<span style="font-size:0.75rem; color:#8A6116; font-weight:600;"><i class="fa-solid fa-right-to-bracket"></i> 08:20 AM &bull; <i class="fa-solid fa-right-from-bracket"></i> 04:30 PM (8h 10m)</span>';
       } else if (status === 'Late') {
-        previewEl.innerHTML = '<span style="font-size:0.75rem; color:#d97706; font-weight:600;"><i class="fa-solid fa-clock"></i> 08:48 AM &bull; <i class="fa-solid fa-right-from-bracket"></i> 04:30 PM (Late)</span>';
+        previewEl.innerHTML = '<span style="font-size:0.75rem; color:#B48327; font-weight:600;"><i class="fa-solid fa-clock"></i> 08:48 AM &bull; <i class="fa-solid fa-right-from-bracket"></i> 04:30 PM (Late)</span>';
       } else if (status === 'Leave') {
-        previewEl.innerHTML = '<span style="font-size:0.75rem; color:#2563eb; font-weight:600;"><i class="fa-solid fa-bed"></i> Approved Leave / OD (No Punch)</span>';
+        previewEl.innerHTML = '<span style="font-size:0.75rem; color:#13294B; font-weight:600;"><i class="fa-solid fa-bed"></i> Approved Leave / OD (No Punch)</span>';
       } else {
-        previewEl.innerHTML = '<span style="font-size:0.75rem; color:#dc2626; font-weight:600;"><i class="fa-solid fa-ban"></i> Uninformed Absent (No Punch)</span>';
+        previewEl.innerHTML = '<span style="font-size:0.75rem; color:#8A6116; font-weight:600;"><i class="fa-solid fa-ban"></i> Uninformed Absent (No Punch)</span>';
       }
     }
 
@@ -26883,13 +26504,13 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       <head>
         <title>Fee Receipt - ${tx.receiptNo}</title>
         <style>
-          body { font-family: 'Segoe UI', Arial, sans-serif; padding: 25px; color: #0f172a; }
-          .header { text-align: center; border-bottom: 2px solid #0f172a; padding-bottom: 10px; margin-bottom: 15px; }
+          body { font-family: 'Segoe UI', Arial, sans-serif; padding: 25px; color: #13294B; }
+          .header { text-align: center; border-bottom: 2px solid #13294B; padding-bottom: 10px; margin-bottom: 15px; }
           .title { font-size: 18px; font-weight: bold; }
-          .sub { font-size: 12px; color: #475569; }
-          .box { border: 1px solid #cbd5e1; border-radius: 6px; padding: 15px; margin: 15px 0; }
+          .sub { font-size: 12px; color: #4A5568; }
+          .box { border: 1px solid #EAE2D3; border-radius: 6px; padding: 15px; margin: 15px 0; }
           .row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 13.5px; }
-          .total { font-size: 16px; font-weight: bold; border-top: 2px dashed #0f172a; padding-top: 10px; color: #15803d; }
+          .total { font-size: 16px; font-weight: bold; border-top: 2px dashed #13294B; padding-top: 10px; color: #8A6116; }
           .signatures { display: flex; justify-content: space-between; margin-top: 40px; font-weight: bold; font-size: 13px; }
         </style>
       </head>
@@ -26897,16 +26518,16 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         <div class="header">
           <div class="title">SRI VIDYA ENGLISH MEDIUM HIGH SCHOOL</div>
           <div class="sub">Affiliated to Board of Secondary Education, A.P. &bull; Pendurthi, Visakhapatnam</div>
-          <div style="font-weight: bold; margin-top: 5px; color: #1e3a8a;">OFFICIAL FEE RECEIPT</div>
+          <div style="font-weight: bold; margin-top: 5px; color: #13294B;">OFFICIAL FEE RECEIPT</div>
         </div>
         <div class="box">
           <div class="row"><span><strong>Receipt Number:</strong> ${tx.receiptNo}</span><span><strong>Date:</strong> ${tx.date}</span></div>
           <div class="row"><span><strong>Student Name:</strong> ${tx.student}</span><span><strong>Class:</strong> ${tx.class}</span></div>
           <div class="row"><span><strong>Fee Particulars:</strong> ${tx.term}</span><span><strong>Payment Mode:</strong> ${tx.mode}</span></div>
-          <div class="row"><span><strong>Authorized Cashier:</strong> ${tx.cashier}</span><span><strong>Status:</strong> <span style="color:#15803d; font-weight:bold;">CLEARED &bull; PAID</span></span></div>
+          <div class="row"><span><strong>Authorized Cashier:</strong> ${tx.cashier}</span><span><strong>Status:</strong> <span style="color:#8A6116; font-weight:bold;">CLEARED &bull; PAID</span></span></div>
           <div class="row total"><span>TOTAL AMOUNT COLLECTED:</span><span>${tx.amount}</span></div>
         </div>
-        <p style="font-size: 11px; color: #64748b; text-align: center;">Computer generated institutional receipt. No physical signature required.</p>
+        <p style="font-size: 11px; color: #4A5568; text-align: center;">Computer generated institutional receipt. No physical signature required.</p>
         <div class="signatures">
           <div>Parent / Depositor Signature</div>
           <div>Authorized Accounts Officer<br><small>Sri Vidya High School</small></div>
@@ -27073,39 +26694,39 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
               <!-- Barcode -->
               <div class="id-barcode-container">
                 <svg class="id-barcode-svg" viewBox="0 0 170 22">
-                  <rect x="0" y="0" width="3" height="22" fill="#0f172a"/>
-                  <rect x="5" y="0" width="2" height="22" fill="#0f172a"/>
-                  <rect x="9" y="0" width="4" height="22" fill="#0f172a"/>
-                  <rect x="15" y="0" width="1" height="22" fill="#0f172a"/>
-                  <rect x="18" y="0" width="5" height="22" fill="#0f172a"/>
-                  <rect x="25" y="0" width="2" height="22" fill="#0f172a"/>
-                  <rect x="29" y="0" width="3" height="22" fill="#0f172a"/>
-                  <rect x="34" y="0" width="6" height="22" fill="#0f172a"/>
-                  <rect x="42" y="0" width="2" height="22" fill="#0f172a"/>
-                  <rect x="46" y="0" width="4" height="22" fill="#0f172a"/>
-                  <rect x="52" y="0" width="1" height="22" fill="#0f172a"/>
-                  <rect x="55" y="0" width="5" height="22" fill="#0f172a"/>
-                  <rect x="62" y="0" width="3" height="22" fill="#0f172a"/>
-                  <rect x="67" y="0" width="2" height="22" fill="#0f172a"/>
-                  <rect x="71" y="0" width="4" height="22" fill="#0f172a"/>
-                  <rect x="77" y="0" width="2" height="22" fill="#0f172a"/>
-                  <rect x="81" y="0" width="5" height="22" fill="#0f172a"/>
-                  <rect x="88" y="0" width="2" height="22" fill="#0f172a"/>
-                  <rect x="92" y="0" width="3" height="22" fill="#0f172a"/>
-                  <rect x="97" y="0" width="5" height="22" fill="#0f172a"/>
-                  <rect x="104" y="0" width="2" height="22" fill="#0f172a"/>
-                  <rect x="108" y="0" width="4" height="22" fill="#0f172a"/>
-                  <rect x="114" y="0" width="1" height="22" fill="#0f172a"/>
-                  <rect x="117" y="0" width="6" height="22" fill="#0f172a"/>
-                  <rect x="125" y="0" width="2" height="22" fill="#0f172a"/>
-                  <rect x="129" y="0" width="4" height="22" fill="#0f172a"/>
-                  <rect x="135" y="0" width="3" height="22" fill="#0f172a"/>
-                  <rect x="140" y="0" width="2" height="22" fill="#0f172a"/>
-                  <rect x="144" y="0" width="5" height="22" fill="#0f172a"/>
-                  <rect x="151" y="0" width="2" height="22" fill="#0f172a"/>
-                  <rect x="155" y="0" width="4" height="22" fill="#0f172a"/>
-                  <rect x="161" y="0" width="3" height="22" fill="#0f172a"/>
-                  <rect x="166" y="0" width="4" height="22" fill="#0f172a"/>
+                  <rect x="0" y="0" width="3" height="22" fill="#13294B"/>
+                  <rect x="5" y="0" width="2" height="22" fill="#13294B"/>
+                  <rect x="9" y="0" width="4" height="22" fill="#13294B"/>
+                  <rect x="15" y="0" width="1" height="22" fill="#13294B"/>
+                  <rect x="18" y="0" width="5" height="22" fill="#13294B"/>
+                  <rect x="25" y="0" width="2" height="22" fill="#13294B"/>
+                  <rect x="29" y="0" width="3" height="22" fill="#13294B"/>
+                  <rect x="34" y="0" width="6" height="22" fill="#13294B"/>
+                  <rect x="42" y="0" width="2" height="22" fill="#13294B"/>
+                  <rect x="46" y="0" width="4" height="22" fill="#13294B"/>
+                  <rect x="52" y="0" width="1" height="22" fill="#13294B"/>
+                  <rect x="55" y="0" width="5" height="22" fill="#13294B"/>
+                  <rect x="62" y="0" width="3" height="22" fill="#13294B"/>
+                  <rect x="67" y="0" width="2" height="22" fill="#13294B"/>
+                  <rect x="71" y="0" width="4" height="22" fill="#13294B"/>
+                  <rect x="77" y="0" width="2" height="22" fill="#13294B"/>
+                  <rect x="81" y="0" width="5" height="22" fill="#13294B"/>
+                  <rect x="88" y="0" width="2" height="22" fill="#13294B"/>
+                  <rect x="92" y="0" width="3" height="22" fill="#13294B"/>
+                  <rect x="97" y="0" width="5" height="22" fill="#13294B"/>
+                  <rect x="104" y="0" width="2" height="22" fill="#13294B"/>
+                  <rect x="108" y="0" width="4" height="22" fill="#13294B"/>
+                  <rect x="114" y="0" width="1" height="22" fill="#13294B"/>
+                  <rect x="117" y="0" width="6" height="22" fill="#13294B"/>
+                  <rect x="125" y="0" width="2" height="22" fill="#13294B"/>
+                  <rect x="129" y="0" width="4" height="22" fill="#13294B"/>
+                  <rect x="135" y="0" width="3" height="22" fill="#13294B"/>
+                  <rect x="140" y="0" width="2" height="22" fill="#13294B"/>
+                  <rect x="144" y="0" width="5" height="22" fill="#13294B"/>
+                  <rect x="151" y="0" width="2" height="22" fill="#13294B"/>
+                  <rect x="155" y="0" width="4" height="22" fill="#13294B"/>
+                  <rect x="161" y="0" width="3" height="22" fill="#13294B"/>
+                  <rect x="166" y="0" width="4" height="22" fill="#13294B"/>
                 </svg>
                 <span class="id-barcode-text">* ${student.admNo} *</span>
               </div>
@@ -27157,26 +26778,26 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
             align-items: center;
             min-height: 100vh;
             margin: 0;
-            background: #f1f5f9;
+            background: #F4EFE6;
             -webkit-print-color-adjust: exact;
             print-color-adjust: exact;
           }
           @page { size: auto; margin: 15mm; }
           .school-id-card {
             width: 350px;
-            background: #ffffff;
+            background: #FFFFFF;
             border-radius: 14px;
-            border: 2px solid #cbd5e1;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+            border: 2px solid #EAE2D3;
+            box-shadow: 0 10px 25px rgba(12, 27, 51, 0.12);
             overflow: hidden;
           }
           .id-card-top-accent {
             height: 6px;
-            background: linear-gradient(90deg, #f59e0b, #fbbf24, #d97706);
+            background: linear-gradient(90deg, #B48327, #B48327, #B48327);
           }
           .id-card-header {
-            background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
-            color: #ffffff;
+            background: linear-gradient(135deg, #13294B 0%, #13294B 100%);
+            color: #FFFFFF;
             padding: 12px 14px 10px;
             text-align: center;
           }
@@ -27188,17 +26809,17 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           }
           .id-school-board {
             font-size: 9.5px;
-            color: #93c5fd;
+            color: #FBF3DB;
             margin-bottom: 2px;
           }
           .id-school-address {
             font-size: 9px;
-            color: #e2e8f0;
+            color: #EAE2D3;
           }
           .id-badge-banner {
             margin-top: 6px;
-            background: #f59e0b;
-            color: #0f172a;
+            background: #B48327;
+            color: #13294B;
             font-weight: 800;
             font-size: 10px;
             padding: 3px 6px;
@@ -27208,16 +26829,16 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           }
           .id-card-body {
             padding: 14px 16px 10px;
-            background: #ffffff;
+            background: #FFFFFF;
             text-align: center;
           }
           .id-photo-frame {
             width: 80px;
             height: 92px;
             border-radius: 8px;
-            border: 2.5px solid #1e40af;
+            border: 2.5px solid #0C1B33;
             margin: 0 auto 6px;
-            background: linear-gradient(135deg, #1e40af, #3b82f6);
+            background: linear-gradient(135deg, #0C1B33, #13294B);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -27227,9 +26848,9 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           }
           .id-blood-tag {
             display: inline-block;
-            background: #fef2f2;
-            border: 1px solid #fecaca;
-            color: #b91c1c;
+            background: #FBF3DB;
+            border: 1px solid #FBF3DB;
+            color: #8A6116;
             font-size: 10px;
             font-weight: 700;
             padding: 2px 8px;
@@ -27239,15 +26860,15 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           .id-student-name {
             font-size: 16px;
             font-weight: 800;
-            color: #0f172a;
+            color: #13294B;
             margin: 0 0 4px 0;
             text-transform: uppercase;
           }
           .id-class-pill {
             display: inline-block;
-            background: #eff6ff;
-            border: 1px solid #bfdbfe;
-            color: #1d4ed8;
+            background: #EAE2D3;
+            border: 1px solid #FBF3DB;
+            color: #13294B;
             font-size: 11px;
             font-weight: 700;
             padding: 2px 10px;
@@ -27259,35 +26880,35 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
             border-collapse: collapse;
             font-size: 11px;
             text-align: left;
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
+            background: #F4EFE6;
+            border: 1px solid #EAE2D3;
             border-radius: 6px;
             margin-bottom: 8px;
           }
           .id-details-table td {
             padding: 4px 8px;
-            border-bottom: 1px solid #f1f5f9;
+            border-bottom: 1px solid #F4EFE6;
           }
           .id-lbl {
-            color: #64748b;
+            color: #4A5568;
             font-weight: 600;
             width: 44%;
           }
           .id-val {
-            color: #0f172a;
+            color: #13294B;
             font-weight: 700;
           }
           .font-adm {
             font-family: monospace;
-            background: #dbeafe;
-            color: #1e40af;
+            background: #FBF3DB;
+            color: #0C1B33;
             padding: 1px 4px;
             border-radius: 3px;
             font-weight: 800;
           }
           .id-card-footer {
-            background: #f8fafc;
-            border-top: 1.5px solid #e2e8f0;
+            background: #F4EFE6;
+            border-top: 1.5px solid #EAE2D3;
             padding: 8px 14px;
             display: flex;
             justify-content: space-between;
@@ -27296,14 +26917,14 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           .sign-text {
             font-family: 'Brush Script MT', cursive, serif;
             font-size: 18px;
-            color: #1e3a8a;
+            color: #13294B;
             font-weight: 700;
             line-height: 1;
           }
           .sign-title {
             font-size: 9px;
             font-weight: 800;
-            color: #475569;
+            color: #4A5568;
             text-transform: uppercase;
           }
         </style>
@@ -27342,7 +26963,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
             </table>
           </div>
           <div class="id-card-footer">
-            <div style="font-size:9px; color:#64748b; line-height:1.3;">
+            <div style="font-size:9px; color:#4A5568; line-height:1.3;">
               Phone: +91 93985 78584<br>
               srividyaschools2017@gmail.com
             </div>
@@ -27431,14 +27052,14 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
 
   function getStaffAvatarGradient(idx) {
     const gradients = [
-      'linear-gradient(135deg, #0284c7, #0369a1)',
-      'linear-gradient(135deg, #059669, #047857)',
-      'linear-gradient(135deg, #7c3aed, #6d28d9)',
-      'linear-gradient(135deg, #d97706, #b45309)',
-      'linear-gradient(135deg, #2563eb, #1d4ed8)',
-      'linear-gradient(135deg, #0d9488, #0f766e)',
-      'linear-gradient(135deg, #4f46e5, #4338ca)',
-      'linear-gradient(135deg, #e11d48, #be123c)'
+      'linear-gradient(135deg, #13294B, #13294B)',
+      'linear-gradient(135deg, #8A6116, #8A6116)',
+      'linear-gradient(135deg, #13294B, #13294B)',
+      'linear-gradient(135deg, #B48327, #8A6116)',
+      'linear-gradient(135deg, #13294B, #13294B)',
+      'linear-gradient(135deg, #B48327, #8A6116)',
+      'linear-gradient(135deg, #13294B, #0C1B33)',
+      'linear-gradient(135deg, #8A6116, #8A6116)'
     ];
     return gradients[idx % gradients.length];
   }
@@ -27488,6 +27109,12 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     setEl('ntStaffOnLeaveCount', onLeave);
     setEl('ntStaffComplianceRate', complianceRate + '%');
 
+    setEl('nonTeachingStatTotal', totalCadre);
+    setEl('nonTeachingStatActive', activeToday);
+    setEl('nonTeachingStatDepts', wingsCount);
+    setEl('nonTeachingStatLeave', onLeave);
+    setEl('nonTeachingStatPerm', complianceRate + '%');
+
     const pill = document.getElementById('nonTeachingFilteredCountPill');
     if (pill) {
       pill.textContent = 'Showing ' + list.length + ' of ' + totalCadre + ' Non-Teaching Staff';
@@ -27536,17 +27163,17 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       const email = staff.email || 'staff@srividya.edu.in';
       const responsibilities = staff.assignedResponsibilities || ['Administrative Support', 'Institutional Operations'];
 
-      let deptColor = '#475569';
-      let deptBg = '#f1f5f9';
+      let deptColor = '#4A5568';
+      let deptBg = '#F4EFE6';
       let deptIcon = 'fa-building';
-      if (dept.includes('Administrative')) { deptColor = '#0369a1'; deptBg = '#e0f2fe'; deptIcon = 'fa-briefcase'; }
-      else if (dept.includes('Finance') || dept.includes('Accounts')) { deptColor = '#15803d'; deptBg = '#dcfce7'; deptIcon = 'fa-file-invoice-dollar'; }
-      else if (dept.includes('Transport')) { deptColor = '#b45309'; deptBg = '#fef3c7'; deptIcon = 'fa-bus'; }
-      else if (dept.includes('Library')) { deptColor = '#7e22ce'; deptBg = '#f3e8ff'; deptIcon = 'fa-book-open'; }
-      else if (dept.includes('Laboratories')) { deptColor = '#0e7490'; deptBg = '#cffafe'; deptIcon = 'fa-flask'; }
-      else if (dept.includes('Information') || dept.includes('IT')) { deptColor = '#4338ca'; deptBg = '#e0e7ff'; deptIcon = 'fa-network-wired'; }
-      else if (dept.includes('Facilities') || dept.includes('Security')) { deptColor = '#b91c1c'; deptBg = '#fee2e2'; deptIcon = 'fa-shield-halved'; }
-      else if (dept.includes('Student')) { deptColor = '#047857'; deptBg = '#d1fae5'; deptIcon = 'fa-hand-holding-heart'; }
+      if (dept.includes('Administrative')) { deptColor = '#13294B'; deptBg = '#FBF3DB'; deptIcon = 'fa-briefcase'; }
+      else if (dept.includes('Finance') || dept.includes('Accounts')) { deptColor = '#8A6116'; deptBg = '#FBF3DB'; deptIcon = 'fa-file-invoice-dollar'; }
+      else if (dept.includes('Transport')) { deptColor = '#8A6116'; deptBg = '#FBF3DB'; deptIcon = 'fa-bus'; }
+      else if (dept.includes('Library')) { deptColor = '#8A6116'; deptBg = '#FBF3DB'; deptIcon = 'fa-book-open'; }
+      else if (dept.includes('Laboratories')) { deptColor = '#13294B'; deptBg = '#FBF3DB'; deptIcon = 'fa-flask'; }
+      else if (dept.includes('Information') || dept.includes('IT')) { deptColor = '#0C1B33'; deptBg = '#FBF3DB'; deptIcon = 'fa-network-wired'; }
+      else if (dept.includes('Facilities') || dept.includes('Security')) { deptColor = '#8A6116'; deptBg = '#FBF3DB'; deptIcon = 'fa-shield-halved'; }
+      else if (dept.includes('Student')) { deptColor = '#8A6116'; deptBg = '#FBF3DB'; deptIcon = 'fa-hand-holding-heart'; }
 
       let accountBadge = '<span class="badge badge-success" style="font-size:0.75rem;"><i class="fa-solid fa-circle-check mr-1"></i> Active</span>';
       if (accountStatus === 'Invited') {
@@ -27574,7 +27201,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         respHtml += '<span class="staff-resp-tag">' + r + '</span>';
       });
       if (responsibilities.length > 2) {
-        respHtml += '<span class="staff-resp-tag" style="background:#e2e8f0; color:#475569;" title="' + responsibilities.slice(2).join(', ') + '">+' + (responsibilities.length - 2) + ' more</span>';
+        respHtml += '<span class="staff-resp-tag" style="background:#EAE2D3; color:#4A5568;" title="' + responsibilities.slice(2).join(', ') + '">+' + (responsibilities.length - 2) + ' more</span>';
       }
 
       rowsHtml += '<tr data-staff-id="' + empId + '">' +
@@ -27585,14 +27212,14 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         '</td>' +
         '<td>' +
           '<div style="display:flex; align-items:center; gap:10px;">' +
-            '<div style="width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg, #1e3a8a, #3b82f6); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.85rem; flex-shrink:0;">' +
+            '<div style="width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg, #13294B, #13294B); color:#FFFFFF; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.85rem; flex-shrink:0;">' +
               name.split(' ').map(n => n[0]).filter(c => /[A-Za-z]/.test(c)).slice(0, 2).join('') +
             '</div>' +
             '<div>' +
-              '<div style="font-weight:700; color:#1e293b; font-size:0.92rem;">' +
+              '<div style="font-weight:700; color:#1A202C; font-size:0.92rem;">' +
                 '<a href="javascript:void(0)" onclick="portalApp.openStaffDetailModal(\'' + empId + '\')" style="color:inherit; text-decoration:none;" class="hover-primary">' + name + '</a>' +
               '</div>' +
-              '<div style="font-size:0.78rem; color:#64748b; display:flex; align-items:center; gap:8px; margin-top:2px;">' +
+              '<div style="font-size:0.78rem; color:#4A5568; display:flex; align-items:center; gap:8px; margin-top:2px;">' +
                 '<span><i class="fa-solid fa-phone mr-1" style="font-size:0.7rem;"></i>' + phone + '</span>' +
               '</div>' +
             '</div>' +
@@ -27604,14 +27231,14 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           '</span>' +
         '</td>' +
         '<td>' +
-          '<div style="font-weight:600; font-size:0.88rem; color:#1e293b;">' + designation + '</div>' +
-          '<div style="font-size:0.76rem; color:#64748b; margin-top:3px; display:inline-flex; align-items:center; gap:4px; background:#f8fafc; padding:2px 6px; border-radius:4px; border:1px solid #e2e8f0;">' +
-            '<i class="fa-solid fa-clock" style="font-size:0.7rem; color:#94a3b8;"></i> ' + shift +
+          '<div style="font-weight:600; font-size:0.88rem; color:#1A202C;">' + designation + '</div>' +
+          '<div style="font-size:0.76rem; color:#4A5568; margin-top:3px; display:inline-flex; align-items:center; gap:4px; background:#F4EFE6; padding:2px 6px; border-radius:4px; border:1px solid #EAE2D3;">' +
+            '<i class="fa-solid fa-clock" style="font-size:0.7rem; color:#4A5568;"></i> ' + shift +
           '</div>' +
         '</td>' +
         '<td>' +
           '<div class="staff-manager-pill">' +
-            '<i class="fa-solid fa-sitemap mr-1" style="color:#2563eb;"></i>' +
+            '<i class="fa-solid fa-sitemap mr-1" style="color:#13294B;"></i>' +
             '<span style="font-weight:600;">' + reportingManager + '</span>' +
           '</div>' +
         '</td>' +
@@ -27619,8 +27246,8 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           '<div style="min-width:240px; max-width:320px; display:flex; flex-direction:column; gap:4px;">' + respHtml + '</div>' +
         '</td>' +
         '<td>' +
-          '<div style="font-weight:600; font-size:0.84rem; color:#334155;">' + joinDate + '</div>' +
-          '<div style="font-size:0.76rem; color:#64748b; margin-top:2px;">' + empType + '</div>' +
+          '<div style="font-weight:600; font-size:0.84rem; color:#4A5568;">' + joinDate + '</div>' +
+          '<div style="font-size:0.76rem; color:#4A5568; margin-top:2px;">' + empType + '</div>' +
         '</td>' +
         '<td>' +
           '<div style="display:flex; flex-direction:column; gap:4px; align-items:flex-start;">' +
@@ -27661,35 +27288,35 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         const responsibilities = staff.assignedResponsibilities || [];
 
         cardsHtml += '<div class="col-xl-4 col-md-6 mb-4">' +
-          '<div class="card h-100 shadow-sm border-0" style="border-radius:10px; border-top:3px solid #2563eb !important; background:#fff;">' +
+          '<div class="card h-100 shadow-sm border-0" style="border-radius:10px; border-top:3px solid #13294B !important; background:#FFFFFF;">' +
             '<div class="card-body p-3">' +
               '<div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px;">' +
                 '<div style="display:flex; align-items:center; gap:10px;">' +
-                  '<div style="width:40px; height:40px; border-radius:50%; background:linear-gradient(135deg, #1e3a8a, #3b82f6); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.95rem;">' +
+                  '<div style="width:40px; height:40px; border-radius:50%; background:linear-gradient(135deg, #13294B, #13294B); color:#FFFFFF; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.95rem;">' +
                     name.split(' ').map(n => n[0]).filter(c => /[A-Za-z]/.test(c)).slice(0, 2).join('') +
                   '</div>' +
                   '<div>' +
-                    '<h6 class="mb-0" style="font-weight:700; font-size:0.95rem; color:#1e293b;">' + name + '</h6>' +
-                    '<span class="badge badge-light font-mono" style="font-size:0.75rem; background:#f1f5f9;">' + empId + '</span>' +
+                    '<h6 class="mb-0" style="font-weight:700; font-size:0.95rem; color:#1A202C;">' + name + '</h6>' +
+                    '<span class="badge badge-light font-mono" style="font-size:0.75rem; background:#F4EFE6;">' + empId + '</span>' +
                   '</div>' +
                 '</div>' +
                 '<span class="badge badge-success" style="font-size:0.75rem;">' + (staff.status || 'Active') + '</span>' +
               '</div>' +
               '<div class="mb-2">' +
-                '<div style="font-weight:600; font-size:0.86rem; color:#334155;">' + designation + '</div>' +
-                '<div style="font-size:0.78rem; color:#64748b;"><i class="fa-solid fa-building mr-1"></i> ' + dept + '</div>' +
+                '<div style="font-weight:600; font-size:0.86rem; color:#4A5568;">' + designation + '</div>' +
+                '<div style="font-size:0.78rem; color:#4A5568;"><i class="fa-solid fa-building mr-1"></i> ' + dept + '</div>' +
               '</div>' +
-              '<div style="font-size:0.78rem; background:#f8fafc; padding:6px 10px; border-radius:6px; border:1px solid #e2e8f0; margin-bottom:10px;">' +
-                '<div style="color:#64748b; font-size:0.72rem; text-transform:uppercase; font-weight:600;">Reports To:</div>' +
-                '<div style="font-weight:600; color:#1e293b;"><i class="fa-solid fa-sitemap mr-1 text-primary"></i> ' + reportingManager + '</div>' +
+              '<div style="font-size:0.78rem; background:#F4EFE6; padding:6px 10px; border-radius:6px; border:1px solid #EAE2D3; margin-bottom:10px;">' +
+                '<div style="color:#4A5568; font-size:0.72rem; text-transform:uppercase; font-weight:600;">Reports To:</div>' +
+                '<div style="font-weight:600; color:#1A202C;"><i class="fa-solid fa-sitemap mr-1 text-primary"></i> ' + reportingManager + '</div>' +
               '</div>' +
-              '<div style="font-size:0.76rem; color:#64748b; margin-bottom:12px;">' +
+              '<div style="font-size:0.76rem; color:#4A5568; margin-bottom:12px;">' +
                 '<i class="fa-solid fa-clock mr-1 text-muted"></i> Shift: ' + shift +
               '</div>' +
               '<div style="display:flex; flex-wrap:wrap; gap:4px; margin-bottom:12px;">' +
                 responsibilities.slice(0, 3).map(r => '<span class="staff-resp-tag">' + r + '</span>').join('') +
               '</div>' +
-              '<div style="display:flex; gap:8px; border-top:1px solid #f1f5f9; padding-top:10px; margin-top:auto;">' +
+              '<div style="display:flex; gap:8px; border-top:1px solid #F4EFE6; padding-top:10px; margin-top:auto;">' +
                 '<button class="btn btn-sm btn-primary btn-block" onclick="portalApp.openStaffDetailModal(\'' + empId + '\')"><i class="fa-solid fa-id-card mr-1"></i> View Dossier</button>' +
                 '<button class="btn btn-sm btn-outline-secondary" onclick="portalApp.openAssignStaffDepartmentModal(\'' + empId + '\')" title="Assign Department"><i class="fa-solid fa-sitemap"></i></button>' +
               '</div>' +
@@ -27930,11 +27557,11 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       const responsibilities = staff.assignedResponsibilities || ['Administrative and operational duties as assigned.'];
       let html = '<div class="list-group">';
       responsibilities.forEach((resp, index) => {
-        html += '<div class="list-group-item d-flex align-items-center" style="padding:12px 16px; border-left:4px solid #2563eb; margin-bottom:8px; border-radius:6px; background:#f8fafc;">' +
-          '<div style="width:28px; height:28px; border-radius:50%; background:#e0f2fe; color:#0369a1; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.8rem; margin-right:12px; flex-shrink:0;">' + (index + 1) + '</div>' +
+        html += '<div class="list-group-item d-flex align-items-center" style="padding:12px 16px; border-left:4px solid #13294B; margin-bottom:8px; border-radius:6px; background:#F4EFE6;">' +
+          '<div style="width:28px; height:28px; border-radius:50%; background:#FBF3DB; color:#13294B; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.8rem; margin-right:12px; flex-shrink:0;">' + (index + 1) + '</div>' +
           '<div style="flex-grow:1;">' +
-            '<div style="font-weight:600; font-size:0.9rem; color:#1e293b;">' + resp + '</div>' +
-            '<div style="font-size:0.78rem; color:#64748b;">Statutory institutional duty assigned under ' + (staff.dept || 'Administrative') + ' wing.</div>' +
+            '<div style="font-weight:600; font-size:0.9rem; color:#1A202C;">' + resp + '</div>' +
+            '<div style="font-size:0.78rem; color:#4A5568;">Statutory institutional duty assigned under ' + (staff.dept || 'Administrative') + ' wing.</div>' +
           '</div>' +
           '<span class="badge badge-success" style="font-size:0.75rem;"><i class="fa-solid fa-check mr-1"></i> Authoritative</span>' +
         '</div>';
@@ -27955,10 +27582,10 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       let dHtml = '';
       docs.forEach(doc => {
         dHtml += '<tr>' +
-          '<td style="font-weight:600; font-size:0.85rem; color:#1e293b;"><i class="fa-solid fa-file-shield mr-2 text-primary"></i>' + doc.type + '</td>' +
+          '<td style="font-weight:600; font-size:0.85rem; color:#1A202C;"><i class="fa-solid fa-file-shield mr-2 text-primary"></i>' + doc.type + '</td>' +
           '<td><span class="badge badge-success" style="font-size:0.78rem;"><i class="fa-solid fa-circle-check mr-1"></i>' + doc.status + '</span></td>' +
-          '<td style="font-size:0.82rem; color:#475569;">' + doc.verifiedBy + '</td>' +
-          '<td style="font-size:0.82rem; color:#64748b;">' + doc.date + '</td>' +
+          '<td style="font-size:0.82rem; color:#4A5568;">' + doc.verifiedBy + '</td>' +
+          '<td style="font-size:0.82rem; color:#4A5568;">' + doc.date + '</td>' +
           '<td><button class="btn btn-xs btn-outline-primary" onclick="portalApp.showToast(\'Document Preview\', \'Viewing certified copy of ' + doc.type + '\', \'info\')"><i class="fa-solid fa-eye"></i></button></td>' +
         '</tr>';
       });
@@ -28339,13 +27966,13 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           if (req.hasSubstitute && subName) {
             subHtml = '<div>' +
               '<span class="leave-sub-tag"><i class="fa-solid fa-user-clock"></i> ' + subName + '</span>' +
-              '<div style="font-size:0.74rem; color:#64748b; margin-top:3px;">' + (classes || 'Duty Handover') + '</div>' +
+              '<div style="font-size:0.74rem; color:#4A5568; margin-top:3px;">' + (classes || 'Duty Handover') + '</div>' +
             '</div>';
           }
 
           let docHtml = '';
           if (doc) {
-            docHtml = '<div style="margin-top:3px;"><span class="badge badge-light" style="font-size:0.73rem; background:#f1f5f9; color:#0369a1; border:1px solid #bae6fd;"><i class="fa-solid fa-paperclip mr-1"></i>' + doc + '</span></div>';
+            docHtml = '<div style="margin-top:3px;"><span class="badge badge-light" style="font-size:0.73rem; background:#F4EFE6; color:#13294B; border:1px solid #FBF3DB;"><i class="fa-solid fa-paperclip mr-1"></i>' + doc + '</span></div>';
           }
 
           rowsHtml += '<tr data-leave-id="' + req.id + '">' +
@@ -28364,18 +27991,18 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
             '<td><span class="faculty-dept-badge"><i class="fa-solid fa-building-columns mr-1"></i> ' + dept + '</span></td>' +
             '<td><span class="subject-pill font-weight-bold" style="white-space:nowrap;">' + type + '</span></td>' +
             '<td>' +
-              '<div style="font-weight:600; font-size:0.84rem; color:#1e293b; white-space:nowrap;"><i class="fa-regular fa-calendar mr-1 text-muted"></i> ' + dates + '</div>' +
-              '<div style="font-size:0.76rem; color:#2563eb; font-weight:700; margin-top:2px;">' + duration + '</div>' +
+              '<div style="font-weight:600; font-size:0.84rem; color:#1A202C; white-space:nowrap;"><i class="fa-regular fa-calendar mr-1 text-muted"></i> ' + dates + '</div>' +
+              '<div style="font-size:0.76rem; color:#13294B; font-weight:700; margin-top:2px;">' + duration + '</div>' +
             '</td>' +
             '<td>' +
-              '<div style="max-width:240px; font-size:0.82rem; color:#334155; line-height:1.45;">' + reason + '</div>' +
+              '<div style="max-width:240px; font-size:0.82rem; color:#4A5568; line-height:1.45;">' + reason + '</div>' +
               docHtml +
             '</td>' +
             '<td>' + subHtml + '</td>' +
-            '<td><div style="font-size:0.83rem; font-weight:600; color:#1e293b;"><i class="fa-solid fa-user-check mr-1 text-muted"></i> ' + approver + '</div></td>' +
+            '<td><div style="font-size:0.83rem; font-weight:600; color:#1A202C;"><i class="fa-solid fa-user-check mr-1 text-muted"></i> ' + approver + '</div></td>' +
             '<td>' +
               '<div style="white-space:nowrap;">' + statusBadge + '</div>' +
-              (remarks && remarks !== '-' ? '<div style="font-size:0.74rem; color:#64748b; margin-top:4px; max-width:180px; line-height:1.35;">' + remarks + '</div>' : '') +
+              (remarks && remarks !== '-' ? '<div style="font-size:0.74rem; color:#4A5568; margin-top:4px; max-width:180px; line-height:1.35;">' + remarks + '</div>' : '') +
             '</td>' +
             '<td class="text-center">' +
               '<div class="leave-actions-cell">' +
@@ -28435,7 +28062,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       if (pendingCards.length === 0) {
         cardsContainer.innerHTML = '<div class="col-12 text-center py-5 text-muted">' +
           '<i class="fa-solid fa-check-double fa-3x mb-3 text-success" style="opacity:0.4;"></i>' +
-          '<div style="font-weight:700; font-size:1.1rem; color:#1e293b;">Zero Pending Leave Requests</div>' +
+          '<div style="font-weight:700; font-size:1.1rem; color:#1A202C;">Zero Pending Leave Requests</div>' +
           '<div style="font-size:0.85rem;">All faculty and staff leave requests have been reviewed and decided.</div>' +
           '</div>';
       } else {
@@ -28450,40 +28077,40 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
                     '<div class="faculty-name-cell" style="gap:12px;">' +
                       '<div class="faculty-avatar-circle" style="width:42px; height:42px; font-size:0.88rem;">' + initials + '</div>' +
                       '<div>' +
-                        '<div style="font-weight:700; color:#0f172a; font-size:0.98rem;">' + req.employeeName + '</div>' +
-                        '<div style="font-size:0.78rem; color:#64748b; margin-top:2px;">' +
+                        '<div style="font-weight:700; color:#13294B; font-size:0.98rem;">' + req.employeeName + '</div>' +
+                        '<div style="font-size:0.78rem; color:#4A5568; margin-top:2px;">' +
                           '<span class="leave-id-badge" style="font-size:0.72rem; padding:2px 7px;">' + req.employeeId + '</span> &bull; ' + req.department +
                         '</div>' +
                       '</div>' +
                     '</div>' +
-                    '<span class="subject-pill font-weight-bold" style="font-size:0.8rem; background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe;">' + req.leaveType + '</span>' +
+                    '<span class="subject-pill font-weight-bold" style="font-size:0.8rem; background:#EAE2D3; color:#13294B; border:1px solid #FBF3DB;">' + req.leaveType + '</span>' +
                   '</div>' +
-                  '<div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:10px 14px; margin-bottom:12px; display:flex; align-items:center; justify-content:space-between;">' +
-                    '<div style="font-weight:600; font-size:0.85rem; color:#1e293b; display:flex; align-items:center; gap:8px;">' +
+                  '<div style="background:#F4EFE6; border:1px solid #EAE2D3; border-radius:8px; padding:10px 14px; margin-bottom:12px; display:flex; align-items:center; justify-content:space-between;">' +
+                    '<div style="font-weight:600; font-size:0.85rem; color:#1A202C; display:flex; align-items:center; gap:8px;">' +
                       '<i class="fa-solid fa-calendar-days text-primary"></i>' +
                       '<span>' + req.startDate + ' &rarr; ' + req.endDate + '</span>' +
                     '</div>' +
-                    '<span class="badge badge-primary font-weight-bold" style="background:#2563eb; color:#fff; font-size:0.78rem; padding:4px 9px; border-radius:6px;">' + req.duration + '</span>' +
+                    '<span class="badge badge-primary font-weight-bold" style="background:#13294B; color:#FFFFFF; font-size:0.78rem; padding:4px 9px; border-radius:6px;">' + req.duration + '</span>' +
                   '</div>' +
                   '<div style="margin-bottom:12px;">' +
-                    '<div style="font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:#64748b; margin-bottom:4px;"><i class="fa-solid fa-quote-left mr-1 text-muted"></i> Reason for Leave</div>' +
-                    '<div style="font-size:0.84rem; color:#334155; line-height:1.45; background:#ffffff; border:1px solid #f1f5f9; border-radius:6px; padding:8px 12px;">' + req.reason + '</div>' +
+                    '<div style="font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:#4A5568; margin-bottom:4px;"><i class="fa-solid fa-quote-left mr-1 text-muted"></i> Reason for Leave</div>' +
+                    '<div style="font-size:0.84rem; color:#4A5568; line-height:1.45; background:#FFFFFF; border:1px solid #F4EFE6; border-radius:6px; padding:8px 12px;">' + req.reason + '</div>' +
                   '</div>' +
                   (req.hasSubstitute ?
-                    '<div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px; padding:10px 12px; margin-bottom:14px;">' +
-                      '<div style="font-size:0.74rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:#166534; display:flex; align-items:center; gap:6px;">' +
+                    '<div style="background:#FBF3DB; border:1px solid #FBF3DB; border-radius:8px; padding:10px 12px; margin-bottom:14px;">' +
+                      '<div style="font-size:0.74rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:#8A6116; display:flex; align-items:center; gap:6px;">' +
                         '<i class="fa-solid fa-user-clock text-success"></i> Substitute Arrangement' +
                       '</div>' +
                       '<div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">' +
-                        '<div style="font-weight:700; font-size:0.86rem; color:#14532d;">' + req.substituteName + '</div>' +
-                        '<div style="font-size:0.76rem; color:#166534;">' + (req.classesCovered || 'All duties covered') + '</div>' +
+                        '<div style="font-weight:700; font-size:0.86rem; color:#8A6116;">' + req.substituteName + '</div>' +
+                        '<div style="font-size:0.76rem; color:#8A6116;">' + (req.classesCovered || 'All duties covered') + '</div>' +
                       '</div>' +
                     '</div>' : '') +
                 '</div>' +
-                '<div class="d-flex align-items-center justify-content-end pt-3" style="border-top:1px solid #e2e8f0; gap:8px;">' +
+                '<div class="d-flex align-items-center justify-content-end pt-3" style="border-top:1px solid #EAE2D3; gap:8px;">' +
                   '<button type="button" class="btn btn-outline-danger btn-sm" style="height:34px; padding:0 14px; border-radius:6px; font-weight:600; font-size:0.8rem; display:inline-flex; align-items:center; gap:5px;" onclick="portalApp.openLeaveDecisionModal(\'' + req.id + '\', \'Rejected\')"><i class="fa-solid fa-xmark"></i> Reject</button>' +
-                  '<button type="button" class="btn btn-outline-warning btn-sm" style="height:34px; padding:0 14px; border-radius:6px; font-weight:600; font-size:0.8rem; color:#b45309; border-color:#fcd34d; display:inline-flex; align-items:center; gap:5px;" onclick="portalApp.openLeaveDecisionModal(\'' + req.id + '\', \'Returned for Correction\')"><i class="fa-solid fa-rotate-left"></i> Return</button>' +
-                  '<button type="button" class="btn btn-success btn-sm" style="height:34px; padding:0 16px; border-radius:6px; font-weight:600; font-size:0.8rem; display:inline-flex; align-items:center; gap:5px; background:#16a34a; border-color:#16a34a;" onclick="portalApp.openLeaveDecisionModal(\'' + req.id + '\', \'Approved\')"><i class="fa-solid fa-check"></i> Approve</button>' +
+                  '<button type="button" class="btn btn-outline-warning btn-sm" style="height:34px; padding:0 14px; border-radius:6px; font-weight:600; font-size:0.8rem; color:#8A6116; border-color:#B48327; display:inline-flex; align-items:center; gap:5px;" onclick="portalApp.openLeaveDecisionModal(\'' + req.id + '\', \'Returned for Correction\')"><i class="fa-solid fa-rotate-left"></i> Return</button>' +
+                  '<button type="button" class="btn btn-success btn-sm" style="height:34px; padding:0 16px; border-radius:6px; font-weight:600; font-size:0.8rem; display:inline-flex; align-items:center; gap:5px; background:#8A6116; border-color:#8A6116;" onclick="portalApp.openLeaveDecisionModal(\'' + req.id + '\', \'Approved\')"><i class="fa-solid fa-check"></i> Approve</button>' +
                 '</div>' +
               '</div>' +
             '</div>' +
@@ -28517,7 +28144,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           '<td style="text-align:center;"><span class="leave-bal-pill"><i class="fa-solid fa-calendar-check mr-1 text-primary"></i> ' + bal.casualBalance + ' / 12 Days</span></td>' +
           '<td style="text-align:center;"><span class="leave-bal-pill"><i class="fa-solid fa-heart-pulse mr-1 text-primary"></i> ' + bal.medicalBalance + ' / 12 Days</span></td>' +
           '<td style="text-align:center;"><span class="leave-bal-pill"><i class="fa-solid fa-briefcase mr-1 text-primary"></i> ' + bal.earnedBalance + ' / 15 Days</span></td>' +
-          '<td style="text-align:center;"><span class="badge badge-light font-weight-bold" style="font-size:0.8rem; color:#2563eb; background:#eff6ff; border:1px solid #bfdbfe; padding:4px 10px; border-radius:6px; white-space:nowrap;"><i class="fa-solid fa-clock-rotate-left mr-1"></i> ' + bal.availedThisYear + ' Days</span></td>' +
+          '<td style="text-align:center;"><span class="badge badge-light font-weight-bold" style="font-size:0.8rem; color:#13294B; background:#EAE2D3; border:1px solid #FBF3DB; padding:4px 10px; border-radius:6px; white-space:nowrap;"><i class="fa-solid fa-clock-rotate-left mr-1"></i> ' + bal.availedThisYear + ' Days</span></td>' +
           '<td style="text-align:center;"><button class="btn btn-sm btn-outline-primary" style="height:32px; border-radius:6px; font-size:0.8rem; font-weight:600; padding:0 12px; display:inline-flex; align-items:center; gap:5px;" onclick="portalApp.openStaffLeaveLedger(\'' + s.id + '\')"><i class="fa-solid fa-eye"></i> View</button></td>' +
         '</tr>';
       });
@@ -29047,7 +28674,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         '<td style="text-align:center;"><span class="leave-bal-pill">' + bal.casualBalance + ' / 12</span></td>' +
         '<td style="text-align:center;"><span class="leave-bal-pill">' + bal.medicalBalance + ' / 12</span></td>' +
         '<td style="text-align:center;"><span class="leave-bal-pill">' + bal.earnedBalance + ' / 15</span></td>' +
-        '<td style="text-align:center;"><span class="badge badge-light font-weight-bold" style="font-size:0.8rem; color:#2563eb; background:#eff6ff; border:1px solid #bfdbfe; padding:4px 8px; border-radius:6px;"><i class="fa-solid fa-clock-rotate-left mr-1"></i> ' + bal.availedThisYear + ' Days</span></td>' +
+        '<td style="text-align:center;"><span class="badge badge-light font-weight-bold" style="font-size:0.8rem; color:#13294B; background:#EAE2D3; border:1px solid #FBF3DB; padding:4px 8px; border-radius:6px;"><i class="fa-solid fa-clock-rotate-left mr-1"></i> ' + bal.availedThisYear + ' Days</span></td>' +
         '<td style="text-align:center;"><span class="badge badge-success font-weight-bold" style="font-size:0.75rem; padding:4px 8px; border-radius:6px;"><i class="fa-solid fa-circle-check mr-1"></i> Good Standing</span></td>' +
       '</tr>';
     });
@@ -29502,31 +29129,31 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     tbody.innerHTML = items.map(item => {
       let statusBadge = '';
       if (item.status === 'Published') {
-        statusBadge = '<span class="badge" style="background:#ecfdf5; color:#059669; border:1px solid #a7f3d0;"><i class="fa-solid fa-circle-check mr-1"></i> Published</span>';
+        statusBadge = '<span class="badge" style="background:#FBF3DB; color:#8A6116; border:1px solid #FBF3DB;"><i class="fa-solid fa-circle-check mr-1"></i> Published</span>';
       } else if (item.status === 'Approved') {
-        statusBadge = '<span class="badge" style="background:#eff6ff; color:#2563eb; border:1px solid #bfdbfe;"><i class="fa-solid fa-stamp mr-1"></i> Approved</span>';
+        statusBadge = '<span class="badge" style="background:#EAE2D3; color:#13294B; border:1px solid #FBF3DB;"><i class="fa-solid fa-stamp mr-1"></i> Approved</span>';
       } else if (item.status === 'Cancelled') {
-        statusBadge = '<span class="badge" style="background:#fef2f2; color:#dc2626; border:1px solid #fecaca;"><i class="fa-solid fa-ban mr-1"></i> Cancelled</span>';
+        statusBadge = '<span class="badge" style="background:#FBF3DB; color:#8A6116; border:1px solid #FBF3DB;"><i class="fa-solid fa-ban mr-1"></i> Cancelled</span>';
       } else {
-        statusBadge = '<span class="badge" style="background:#fffbeb; color:#d97706; border:1px solid #fde68a;"><i class="fa-solid fa-clock mr-1"></i> Draft</span>';
+        statusBadge = '<span class="badge" style="background:#FBF3DB; color:#B48327; border:1px solid #FBF3DB;"><i class="fa-solid fa-clock mr-1"></i> Draft</span>';
       }
 
       let catBadge = '';
-      if (item.category === 'Holiday') catBadge = '<span class="badge" style="background:#fef3c7; color:#92400e;">Holiday</span>';
-      else if (item.category === 'Academic') catBadge = '<span class="badge" style="background:#eff6ff; color:#1e40af;">Academic</span>';
-      else if (item.category === 'Examination') catBadge = '<span class="badge" style="background:#f3e8ff; color:#6b21a8;">Examination</span>';
-      else catBadge = '<span class="badge" style="background:#f0fdf4; color:#166534;">Major Event</span>';
+      if (item.category === 'Holiday') catBadge = '<span class="badge" style="background:#FBF3DB; color:#8A6116;">Holiday</span>';
+      else if (item.category === 'Academic') catBadge = '<span class="badge" style="background:#EAE2D3; color:#0C1B33;">Academic</span>';
+      else if (item.category === 'Examination') catBadge = '<span class="badge" style="background:#FBF3DB; color:#8A6116;">Examination</span>';
+      else catBadge = '<span class="badge" style="background:#FBF3DB; color:#8A6116;">Major Event</span>';
 
       return `
         <tr>
-          <td><strong style="color:#0f172a; font-size:0.86rem;"><i class="fa-regular fa-calendar mr-1 text-primary"></i> ${item.dates}</strong></td>
+          <td><strong style="color:#13294B; font-size:0.86rem;"><i class="fa-regular fa-calendar mr-1 text-primary"></i> ${item.dates}</strong></td>
           <td>
-            <div style="font-weight:700; color:#1e293b; font-size:0.9rem;">${item.title}</div>
-            <div style="font-size:0.75rem; color:#64748b;"><i class="fa-solid fa-user-shield mr-1"></i> Authorized: ${item.approval}</div>
+            <div style="font-weight:700; color:#1A202C; font-size:0.9rem;">${item.title}</div>
+            <div style="font-size:0.75rem; color:#4A5568;"><i class="fa-solid fa-user-shield mr-1"></i> Authorized: ${item.approval}</div>
           </td>
           <td>${catBadge}</td>
-          <td><span style="font-size:0.83rem; color:#334155; font-weight:600;"><i class="fa-solid fa-users mr-1 text-muted"></i> ${item.cohort}</span></td>
-          <td><span style="font-size:0.83rem; color:#475569;"><i class="fa-solid fa-location-dot mr-1 text-danger"></i> ${item.venue}</span></td>
+          <td><span style="font-size:0.83rem; color:#4A5568; font-weight:600;"><i class="fa-solid fa-users mr-1 text-muted"></i> ${item.cohort}</span></td>
+          <td><span style="font-size:0.83rem; color:#4A5568;"><i class="fa-solid fa-location-dot mr-1 text-danger"></i> ${item.venue}</span></td>
           <td>${statusBadge}</td>
           <td style="text-align: right; white-space: nowrap;">
             ${item.status === 'Draft' ? `
@@ -29741,38 +29368,38 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     tbody.innerHTML = items.map(ev => {
       let statusBadge = '';
       if (ev.status === 'Completed') {
-        statusBadge = '<span class="badge" style="background:#ecfdf5; color:#059669; border:1px solid #a7f3d0;"><i class="fa-solid fa-circle-check mr-1"></i> Completed</span>';
+        statusBadge = '<span class="badge" style="background:#FBF3DB; color:#8A6116; border:1px solid #FBF3DB;"><i class="fa-solid fa-circle-check mr-1"></i> Completed</span>';
       } else if (ev.status === 'Approved') {
-        statusBadge = '<span class="badge" style="background:#eff6ff; color:#2563eb; border:1px solid #bfdbfe;"><i class="fa-solid fa-stamp mr-1"></i> Approved</span>';
+        statusBadge = '<span class="badge" style="background:#EAE2D3; color:#13294B; border:1px solid #FBF3DB;"><i class="fa-solid fa-stamp mr-1"></i> Approved</span>';
       } else if (ev.status === 'Venue Reserved') {
-        statusBadge = '<span class="badge" style="background:#f3e8ff; color:#7e22ce; border:1px solid #d8b4fe;"><i class="fa-solid fa-building mr-1"></i> Venue Reserved</span>';
+        statusBadge = '<span class="badge" style="background:#FBF3DB; color:#8A6116; border:1px solid #FBF3DB;"><i class="fa-solid fa-building mr-1"></i> Venue Reserved</span>';
       } else if (ev.status === 'Published') {
-        statusBadge = '<span class="badge" style="background:#f0fdf4; color:#166534; border:1px solid #bbf7d0;"><i class="fa-solid fa-globe mr-1"></i> Published</span>';
+        statusBadge = '<span class="badge" style="background:#FBF3DB; color:#8A6116; border:1px solid #FBF3DB;"><i class="fa-solid fa-globe mr-1"></i> Published</span>';
       } else {
-        statusBadge = '<span class="badge" style="background:#fffbeb; color:#d97706; border:1px solid #fde68a;"><i class="fa-solid fa-clock mr-1"></i> ' + ev.status + '</span>';
+        statusBadge = '<span class="badge" style="background:#FBF3DB; color:#B48327; border:1px solid #FBF3DB;"><i class="fa-solid fa-clock mr-1"></i> ' + ev.status + '</span>';
       }
 
       return `
         <tr>
           <td>
-            <div style="font-weight:700; color:#0f172a; font-size:0.92rem;">${ev.name}</div>
-            <div style="font-size:0.77rem; color:#64748b; line-height:1.4; margin-top:2px;">${ev.description}</div>
+            <div style="font-weight:700; color:#13294B; font-size:0.92rem;">${ev.name}</div>
+            <div style="font-size:0.77rem; color:#4A5568; line-height:1.4; margin-top:2px;">${ev.description}</div>
           </td>
           <td>
-            <div style="font-weight:600; color:#1e293b; font-size:0.84rem;"><i class="fa-solid fa-sitemap text-primary mr-1"></i> ${ev.organizer}</div>
-            <div style="font-size:0.76rem; color:#475569;"><i class="fa-solid fa-user-tie text-muted mr-1"></i> ${ev.coordinator || 'Coordinator Pending'}</div>
+            <div style="font-weight:600; color:#1A202C; font-size:0.84rem;"><i class="fa-solid fa-sitemap text-primary mr-1"></i> ${ev.organizer}</div>
+            <div style="font-size:0.76rem; color:#4A5568;"><i class="fa-solid fa-user-tie text-muted mr-1"></i> ${ev.coordinator || 'Coordinator Pending'}</div>
           </td>
           <td>
-            <div style="font-size:0.82rem; font-weight:600; color:#334155;"><i class="fa-regular fa-clock text-primary mr-1"></i> ${ev.dateTime}</div>
-            <div style="font-size:0.76rem; color:#64748b;"><i class="fa-solid fa-location-dot text-danger mr-1"></i> ${ev.venue}</div>
+            <div style="font-size:0.82rem; font-weight:600; color:#4A5568;"><i class="fa-regular fa-clock text-primary mr-1"></i> ${ev.dateTime}</div>
+            <div style="font-size:0.76rem; color:#4A5568;"><i class="fa-solid fa-location-dot text-danger mr-1"></i> ${ev.venue}</div>
           </td>
           <td>
-            <div style="font-size:0.82rem; font-weight:700; color:#0f172a;"><i class="fa-solid fa-users text-primary mr-1"></i> ${ev.expectedParticipants}</div>
-            <div style="font-size:0.78rem; font-weight:700; color:#059669;"><i class="fa-solid fa-indian-rupee-sign mr-1"></i> ${ev.budget}</div>
+            <div style="font-size:0.82rem; font-weight:700; color:#13294B;"><i class="fa-solid fa-users text-primary mr-1"></i> ${ev.expectedParticipants}</div>
+            <div style="font-size:0.78rem; font-weight:700; color:#8A6116;"><i class="fa-solid fa-indian-rupee-sign mr-1"></i> ${ev.budget}</div>
           </td>
           <td>
-            <div style="font-size:0.75rem; color:#334155;"><strong>Perm:</strong> ${ev.requiredPermissions}</div>
-            <div style="font-size:0.73rem; color:#64748b; margin-top:2px;"><i class="fa-solid fa-shield-halved text-success mr-1"></i> ${ev.safetyArrangements}</div>
+            <div style="font-size:0.75rem; color:#4A5568;"><strong>Perm:</strong> ${ev.requiredPermissions}</div>
+            <div style="font-size:0.73rem; color:#4A5568; margin-top:2px;"><i class="fa-solid fa-shield-halved text-success mr-1"></i> ${ev.safetyArrangements}</div>
           </td>
           <td>${statusBadge}</td>
           <td style="text-align: right; white-space: nowrap;">
@@ -30026,12 +29653,12 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       return `
         <tr>
           <td>
-            <div style="font-weight:700; color:#0f172a; font-size:0.9rem;"><i class="fa-solid fa-trophy text-warning mr-1"></i> ${c.competition}</div>
+            <div style="font-weight:700; color:#13294B; font-size:0.9rem;"><i class="fa-solid fa-trophy text-warning mr-1"></i> ${c.competition}</div>
           </td>
-          <td><span class="badge" style="background:#eff6ff; color:#1e40af; font-size:0.8rem;">${c.eligibleClasses}</span></td>
+          <td><span class="badge" style="background:#EAE2D3; color:#0C1B33; font-size:0.8rem;">${c.eligibleClasses}</span></td>
           <td>
-            <div style="font-size:0.82rem; font-weight:700; color:#dc2626;"><i class="fa-regular fa-calendar-xmark mr-1"></i> ${c.deadline}</div>
-            <div style="font-size:0.75rem; color:#64748b;"><i class="fa-solid fa-user-tie mr-1"></i> ${c.coordinator}</div>
+            <div style="font-size:0.82rem; font-weight:700; color:#8A6116;"><i class="fa-regular fa-calendar-xmark mr-1"></i> ${c.deadline}</div>
+            <div style="font-size:0.75rem; color:#4A5568;"><i class="fa-solid fa-user-tie mr-1"></i> ${c.coordinator}</div>
           </td>
           <td>
             <button class="btn btn-outline-primary btn-sm" onclick="portalApp.openRegisterCompParticipantsModal('${c.id}')" style="padding: 2px 8px; font-size:0.78rem;">
@@ -30039,7 +29666,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
             </button>
           </td>
           <td>
-            <div style="font-size:0.82rem; color:#334155; line-height:1.4;">${c.results}</div>
+            <div style="font-size:0.82rem; color:#4A5568; line-height:1.4;">${c.results}</div>
           </td>
           <td>${certBadge}</td>
           <td style="text-align: right; white-space: nowrap;">
@@ -30245,10 +29872,10 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       return `
         <tr>
           <td>
-            <div style="font-weight:700; color:#0f172a; font-size:0.9rem;"><i class="fa-solid fa-people-group text-primary mr-1"></i> ${cl.club}</div>
+            <div style="font-weight:700; color:#13294B; font-size:0.9rem;"><i class="fa-solid fa-people-group text-primary mr-1"></i> ${cl.club}</div>
           </td>
           <td>
-            <div style="font-weight:600; color:#1e293b; font-size:0.83rem;"><i class="fa-solid fa-user-tie text-muted mr-1"></i> ${cl.coordinator}</div>
+            <div style="font-weight:600; color:#1A202C; font-size:0.83rem;"><i class="fa-solid fa-user-tie text-muted mr-1"></i> ${cl.coordinator}</div>
           </td>
           <td>
             <button class="btn btn-outline-primary btn-sm" onclick="portalApp.openEnrolClubStudentsModal('${cl.id}')" style="padding: 2px 7px; font-size:0.78rem;">
@@ -30256,17 +29883,17 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
             </button>
           </td>
           <td>
-            <div style="font-size:0.82rem; font-weight:600; color:#334155;"><i class="fa-regular fa-clock text-primary mr-1"></i> ${cl.schedule}</div>
-            <div style="font-size:0.75rem; color:#64748b;"><i class="fa-solid fa-location-dot text-danger mr-1"></i> ${cl.venue}</div>
+            <div style="font-size:0.82rem; font-weight:600; color:#4A5568;"><i class="fa-regular fa-clock text-primary mr-1"></i> ${cl.schedule}</div>
+            <div style="font-size:0.75rem; color:#4A5568;"><i class="fa-solid fa-location-dot text-danger mr-1"></i> ${cl.venue}</div>
           </td>
           <td>
-            <span class="badge" style="background:#ecfdf5; color:#059669; border:1px solid #a7f3d0;"><i class="fa-solid fa-chart-line mr-1"></i> ${cl.attendance}</span>
+            <span class="badge" style="background:#FBF3DB; color:#8A6116; border:1px solid #FBF3DB;"><i class="fa-solid fa-chart-line mr-1"></i> ${cl.attendance}</span>
           </td>
           <td>
-            <div style="font-size:0.78rem; color:#475569; line-height:1.4;">${cl.activities}</div>
+            <div style="font-size:0.78rem; color:#4A5568; line-height:1.4;">${cl.activities}</div>
           </td>
           <td>
-            <div style="font-size:0.78rem; font-weight:700; color:#b45309; line-height:1.4;"><i class="fa-solid fa-award mr-1"></i> ${cl.achievements}</div>
+            <div style="font-size:0.78rem; font-weight:700; color:#8A6116; line-height:1.4;"><i class="fa-solid fa-award mr-1"></i> ${cl.achievements}</div>
           </td>
           <td style="text-align: right; white-space: nowrap;">
             <button class="btn btn-outline-primary btn-sm" onclick="portalApp.openEnrolClubStudentsModal('${cl.id}')" title="Enrol Student" style="padding: 3px 7px;">
@@ -31285,13 +30912,13 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         <tr>
           <td><span class="portal-badge badge-primary font-monospace" style="font-weight:700;">${r.routeNo}</span></td>
           <td>
-            <div style="font-weight: 700; color: #1e3a8a;">${r.routeName}</div>
+            <div style="font-weight: 700; color: #13294B;">${r.routeName}</div>
             <div class="text-muted" style="font-size: 0.75rem;"><i class="fa-solid fa-road mr-1"></i>${r.tripDuration || '45 Mins (14.2 km)'}</div>
           </td>
           <td style="max-width: 260px;">${stopsHtml}</td>
           <td>
             <div style="font-size: 0.78rem; font-weight: 600;"><i class="fa-solid fa-sun text-warning mr-1"></i>${r.timingMorning || '07:30 AM - 08:15 AM'}</div>
-            <div style="font-size: 0.75rem; color: #64748b;"><i class="fa-solid fa-moon text-indigo mr-1"></i>${r.timingEvening || '04:30 PM - 05:15 PM'}</div>
+            <div style="font-size: 0.75rem; color: #4A5568;"><i class="fa-solid fa-moon text-indigo mr-1"></i>${r.timingEvening || '04:30 PM - 05:15 PM'}</div>
           </td>
           <td>
             <div style="font-weight: 600;">${r.busNo}</div>
@@ -31299,7 +30926,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           </td>
           <td>
             <div style="font-size: 0.8rem; font-weight: 600;"><i class="fa-solid fa-id-badge text-primary mr-1"></i>${r.driverName}</div>
-            <div style="font-size: 0.75rem; color: #475569;"><i class="fa-solid fa-user-shield text-success mr-1"></i>${r.attendantName || 'Smt. K. Hymavathi'}</div>
+            <div style="font-size: 0.75rem; color: #4A5568;"><i class="fa-solid fa-user-shield text-success mr-1"></i>${r.attendantName || 'Smt. K. Hymavathi'}</div>
           </td>
           <td>
             <div style="display:flex; align-items:center; gap: 4px; font-size: 0.82rem;">
@@ -31308,8 +30935,8 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
               <span class="text-muted">${r.capacity || 32}</span>
               <span class="text-muted" style="font-size:0.75rem;">(${pct}%)</span>
             </div>
-            <div style="background:#e2e8f0; border-radius:4px; height:4px; width:70px; margin-top:3px; overflow:hidden;">
-              <div style="background:#2563eb; height:100%; width:${pct}%;"></div>
+            <div style="background:#EAE2D3; border-radius:4px; height:4px; width:70px; margin-top:3px; overflow:hidden;">
+              <div style="background:#13294B; height:100%; width:${pct}%;"></div>
             </div>
           </td>
           <td>${statusBadge}</td>
@@ -31545,7 +31172,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
             <div class="text-muted" style="font-size: 0.75rem;">${v.makeModel || ''}</div>
           </td>
           <td>
-            <div style="font-weight:700; color:#1e3a8a;">${v.capacity}</div>
+            <div style="font-weight:700; color:#13294B;">${v.capacity}</div>
             <div class="text-muted" style="font-size: 0.72rem;">${v.allocatedCount || 0} Allocated</div>
           </td>
           <td>
@@ -31755,7 +31382,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       return `
         <tr>
           <td>
-            <div style="font-weight:700; color:#1e3a8a;">${d.name}</div>
+            <div style="font-weight:700; color:#13294B;">${d.name}</div>
             <div class="text-muted" style="font-size: 0.72rem;">${d.id} • ${d.roleTitle}</div>
             <div class="text-muted" style="font-size: 0.72rem;"><i class="fa-solid fa-phone mr-1"></i>${d.phone}</div>
           </td>
@@ -31923,7 +31550,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       return `
         <tr>
           <td>
-            <div style="font-weight:700; color:#1e3a8a;">${a.name}</div>
+            <div style="font-weight:700; color:#13294B;">${a.name}</div>
             <div class="text-muted" style="font-size: 0.72rem; font-family: monospace;">${a.admNo} • Pass: ${a.passNumber}</div>
           </td>
           <td>
@@ -32122,11 +31749,11 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       return `
         <tr>
           <td>
-            <div style="font-weight:700; color:#1e3a8a;">${m.assetName}</div>
+            <div style="font-weight:700; color:#13294B;">${m.assetName}</div>
             <div class="text-muted" style="font-size: 0.72rem; font-family: monospace;">${m.ticketId} • ${m.category}</div>
           </td>
           <td style="max-width: 220px;">
-            <div style="font-size: 0.78rem; line-height: 1.35; color: #1e293b;">${m.reportedIssue}</div>
+            <div style="font-size: 0.78rem; line-height: 1.35; color: #1A202C;">${m.reportedIssue}</div>
             <div class="text-muted" style="font-size: 0.72rem; margin-top: 2px;">Reported: ${m.dateReported} by ${m.reportedBy}</div>
           </td>
           <td>${sevBadge}</td>
@@ -32139,7 +31766,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
             <div class="text-muted" style="font-size: 0.72rem; line-height:1.3;">${m.checklist || 'Brakes [OK] • Tyres [OK] • Speed Gov [OK] • GPS [OK]'}</div>
           </td>
           <td>
-            <div style="font-size: 0.75rem; font-weight:600; color: #2563eb;">${m.evidence || m.resolution || 'Work Cleared'}</div>
+            <div style="font-size: 0.75rem; font-weight:600; color: #13294B;">${m.evidence || m.resolution || 'Work Cleared'}</div>
             <div class="text-muted" style="font-size: 0.72rem;">Cost: ${m.actualCost || m.estimatedCost}</div>
           </td>
           <td style="text-align: right; white-space: nowrap;">
@@ -32330,7 +31957,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         <td><div style="font-size: 0.8rem;">${s.inspector}</div><div class="text-muted" style="font-size: 0.72rem;">Ref: ${s.complianceRef}</div></td>
         <td><span class="portal-badge badge-neutral" style="font-size: 0.75rem;">${s.validTill}</span></td>
         <td><span class="portal-badge ${s.status === 'Passed' ? 'badge-success' : 'badge-warning'}">${s.status}</span></td>
-        <td style="font-size: 0.75rem; color: #475569;">${s.passedPoints}</td>
+        <td style="font-size: 0.75rem; color: #4A5568;">${s.passedPoints}</td>
         <td style="text-align: right;">
           <button class="btn btn-outline" style="padding: 3px 8px; font-size: 0.75rem;" onclick="portalApp.openTransportDossierModal('${s.inspectionId}', 'safety')">
             <i class="fa-solid fa-file-shield text-primary mr-1"></i> Certificate
@@ -32379,13 +32006,13 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     if (type === 'route') {
       const r = TRANSPORT_ROUTES_DATA.find(x => x.routeNo === id) || TRANSPORT_ROUTES_DATA[0];
       html = `
-        <div style="border-bottom: 2px solid #2563eb; padding-bottom: 0.75rem; margin-bottom: 1rem;">
-          <div style="font-size: 0.75rem; text-transform: uppercase; color: #2563eb; font-weight: 800; letter-spacing: 0.05em;">
+        <div style="border-bottom: 2px solid #13294B; padding-bottom: 0.75rem; margin-bottom: 1rem;">
+          <div style="font-size: 0.75rem; text-transform: uppercase; color: #13294B; font-weight: 800; letter-spacing: 0.05em;">
             Official Transit Itinerary &amp; Geo-Fenced Stops
           </div>
-          <h3 style="margin: 0.25rem 0 0; color: #1e3a8a;">${r.routeNo}: ${r.routeName}</h3>
+          <h3 style="margin: 0.25rem 0 0; color: #13294B;">${r.routeNo}: ${r.routeName}</h3>
         </div>
-        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem; margin-bottom: 1rem;">
+        <div style="background: #F4EFE6; border: 1px solid #EAE2D3; border-radius: 8px; padding: 1rem; margin-bottom: 1rem;">
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; font-size: 0.85rem;">
             <div><strong>Vehicle Assigned:</strong> ${r.busNo} (${r.vehicleReg})</div>
             <div><strong>Vehicle Model:</strong> ${r.vehicleType}</div>
@@ -32398,7 +32025,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           </div>
         </div>
         <div style="font-size: 0.88rem;">
-          <h4 style="font-size: 0.95rem; margin-bottom: 0.5rem; color: #1e293b;"><i class="fa-solid fa-map-pin text-primary mr-1"></i> Sequential Boarding &amp; Deboarding Itinerary</h4>
+          <h4 style="font-size: 0.95rem; margin-bottom: 0.5rem; color: #1A202C;"><i class="fa-solid fa-map-pin text-primary mr-1"></i> Sequential Boarding &amp; Deboarding Itinerary</h4>
           <table class="custom-table" style="font-size: 0.82rem;">
             <thead>
               <tr><th>#</th><th>Designated Safe Stop</th><th>Morning Pickup</th><th>Students</th></tr>
@@ -32415,20 +32042,20 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
             </tbody>
           </table>
         </div>
-        <div style="margin-top: 1rem; font-size: 0.78rem; color: #64748b; border-top: 1px dashed #cbd5e1; padding-top: 0.5rem;">
+        <div style="margin-top: 1rem; font-size: 0.78rem; color: #4A5568; border-top: 1px dashed #EAE2D3; padding-top: 0.5rem;">
           <i class="fa-solid fa-shield-check text-success mr-1"></i> Route vetted and approved under AP Motor Vehicles Department &amp; RTA Guntur Regulations.
         </div>
       `;
     } else if (type === 'vehicle') {
       const v = TRANSPORT_VEHICLES_DATA.find(x => x.regNo === id) || TRANSPORT_VEHICLES_DATA[0];
       html = `
-        <div style="border-bottom: 2px solid #2563eb; padding-bottom: 0.75rem; margin-bottom: 1rem;">
-          <div style="font-size: 0.75rem; text-transform: uppercase; color: #2563eb; font-weight: 800; letter-spacing: 0.05em;">
+        <div style="border-bottom: 2px solid #13294B; padding-bottom: 0.75rem; margin-bottom: 1rem;">
+          <div style="font-size: 0.75rem; text-transform: uppercase; color: #13294B; font-weight: 800; letter-spacing: 0.05em;">
             AP RTA Fleet Compliance &amp; Insurance Dossier
           </div>
-          <h3 style="margin: 0.25rem 0 0; color: #1e3a8a;">${v.regNo} (${v.fleetCode})</h3>
+          <h3 style="margin: 0.25rem 0 0; color: #13294B;">${v.regNo} (${v.fleetCode})</h3>
         </div>
-        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem; margin-bottom: 1rem;">
+        <div style="background: #F4EFE6; border: 1px solid #EAE2D3; border-radius: 8px; padding: 1rem; margin-bottom: 1rem;">
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; font-size: 0.85rem;">
             <div><strong>Make &amp; Model:</strong> ${v.makeModel}</div>
             <div><strong>Manufacture Year:</strong> ${v.year}</div>
@@ -32448,13 +32075,13 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     } else if (type === 'driver') {
       const d = TRANSPORT_DRIVERS_DATA.find(x => x.id === id) || TRANSPORT_DRIVERS_DATA[0];
       html = `
-        <div style="border-bottom: 2px solid #2563eb; padding-bottom: 0.75rem; margin-bottom: 1rem;">
-          <div style="font-size: 0.75rem; text-transform: uppercase; color: #2563eb; font-weight: 800; letter-spacing: 0.05em;">
+        <div style="border-bottom: 2px solid #13294B; padding-bottom: 0.75rem; margin-bottom: 1rem;">
+          <div style="font-size: 0.75rem; text-transform: uppercase; color: #13294B; font-weight: 800; letter-spacing: 0.05em;">
             Statutory Driver / Attendant Dossier &amp; Police Verification
           </div>
-          <h3 style="margin: 0.25rem 0 0; color: #1e3a8a;">${d.name} (${d.id})</h3>
+          <h3 style="margin: 0.25rem 0 0; color: #13294B;">${d.name} (${d.id})</h3>
         </div>
-        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem; margin-bottom: 1rem;">
+        <div style="background: #F4EFE6; border: 1px solid #EAE2D3; border-radius: 8px; padding: 1rem; margin-bottom: 1rem;">
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; font-size: 0.85rem;">
             <div><strong>Designation:</strong> ${d.roleTitle}</div>
             <div><strong>Contact Number:</strong> ${d.phone}</div>
@@ -32472,13 +32099,13 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     } else if (type === 'allocation') {
       const a = TRANSPORT_ALLOCATIONS_DATA.find(x => x.admNo === id) || TRANSPORT_ALLOCATIONS_DATA[0];
       html = `
-        <div style="border-bottom: 2px solid #2563eb; padding-bottom: 0.75rem; margin-bottom: 1rem;">
-          <div style="font-size: 0.75rem; text-transform: uppercase; color: #2563eb; font-weight: 800; letter-spacing: 0.05em;">
+        <div style="border-bottom: 2px solid #13294B; padding-bottom: 0.75rem; margin-bottom: 1rem;">
+          <div style="font-size: 0.75rem; text-transform: uppercase; color: #13294B; font-weight: 800; letter-spacing: 0.05em;">
             Official Student Bus Pass &amp; Transit Record
           </div>
-          <h3 style="margin: 0.25rem 0 0; color: #1e3a8a;">${a.name} (${a.admNo})</h3>
+          <h3 style="margin: 0.25rem 0 0; color: #13294B;">${a.name} (${a.admNo})</h3>
         </div>
-        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem; margin-bottom: 1rem;">
+        <div style="background: #F4EFE6; border: 1px solid #EAE2D3; border-radius: 8px; padding: 1rem; margin-bottom: 1rem;">
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; font-size: 0.85rem;">
             <div><strong>Class &amp; Section:</strong> ${a.className}</div>
             <div><strong>Pass Card Number:</strong> ${a.passNumber} (${a.rfidStatus})</div>
@@ -32497,13 +32124,13 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     } else if (type === 'maintenance') {
       const m = TRANSPORT_MAINTENANCE_DATA.find(x => x.ticketId === id) || TRANSPORT_MAINTENANCE_DATA[0];
       html = `
-        <div style="border-bottom: 2px solid #2563eb; padding-bottom: 0.75rem; margin-bottom: 1rem;">
-          <div style="font-size: 0.75rem; text-transform: uppercase; color: #2563eb; font-weight: 800; letter-spacing: 0.05em;">
+        <div style="border-bottom: 2px solid #13294B; padding-bottom: 0.75rem; margin-bottom: 1rem;">
+          <div style="font-size: 0.75rem; text-transform: uppercase; color: #13294B; font-weight: 800; letter-spacing: 0.05em;">
             Official Campus Maintenance Job Card
           </div>
-          <h3 style="margin: 0.25rem 0 0; color: #1e3a8a;">${m.ticketId}: ${m.assetName}</h3>
+          <h3 style="margin: 0.25rem 0 0; color: #13294B;">${m.ticketId}: ${m.assetName}</h3>
         </div>
-        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem; margin-bottom: 1rem;">
+        <div style="background: #F4EFE6; border: 1px solid #EAE2D3; border-radius: 8px; padding: 1rem; margin-bottom: 1rem;">
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; font-size: 0.85rem;">
             <div><strong>Asset Category:</strong> ${m.category}</div>
             <div><strong>Reported Date:</strong> ${m.dateReported} by ${m.reportedBy}</div>
@@ -32515,9 +32142,9 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
             <div><strong>Completion Date:</strong> ${m.completedDate}</div>
           </div>
         </div>
-        <div style="font-size: 0.85rem; color: #334155;">
+        <div style="font-size: 0.85rem; color: #4A5568;">
           <strong>Reported Fault &amp; Resolution Scope:</strong>
-          <p style="margin-top: 4px; background: #ffffff; padding: 0.75rem; border: 1px solid #e2e8f0; border-radius: 6px;">
+          <p style="margin-top: 4px; background: #FFFFFF; padding: 0.75rem; border: 1px solid #EAE2D3; border-radius: 6px;">
             <strong>Issue:</strong> ${m.reportedIssue}<br><br>
             <strong>Resolution:</strong> ${m.resolution}
           </p>
@@ -32526,13 +32153,13 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     } else if (type === 'safety') {
       const s = TRANSPORT_SAFETY_DATA.find(x => x.inspectionId === id) || TRANSPORT_SAFETY_DATA[0];
       html = `
-        <div style="border-bottom: 2px solid #2563eb; padding-bottom: 0.75rem; margin-bottom: 1rem;">
-          <div style="font-size: 0.75rem; text-transform: uppercase; color: #2563eb; font-weight: 800; letter-spacing: 0.05em;">
+        <div style="border-bottom: 2px solid #13294B; padding-bottom: 0.75rem; margin-bottom: 1rem;">
+          <div style="font-size: 0.75rem; text-transform: uppercase; color: #13294B; font-weight: 800; letter-spacing: 0.05em;">
             Government &amp; Institutional Safety Clearance Certificate
           </div>
-          <h3 style="margin: 0.25rem 0 0; color: #1e3a8a;">${s.inspectionTitle}</h3>
+          <h3 style="margin: 0.25rem 0 0; color: #13294B;">${s.inspectionTitle}</h3>
         </div>
-        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem; margin-bottom: 1rem;">
+        <div style="background: #F4EFE6; border: 1px solid #EAE2D3; border-radius: 8px; padding: 1rem; margin-bottom: 1rem;">
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; font-size: 0.85rem;">
             <div><strong>Audit Reference:</strong> ${s.inspectionId}</div>
             <div><strong>Audit Date:</strong> ${s.date}</div>
@@ -32544,9 +32171,9 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
             <div><strong>Checklist Score:</strong> ${s.passedPoints}</div>
           </div>
         </div>
-        <div style="font-size: 0.85rem; color: #334155;">
+        <div style="font-size: 0.85rem; color: #4A5568;">
           <strong>Audit Findings &amp; Corrective Clearances:</strong>
-          <p style="margin-top: 4px; background: #ffffff; padding: 0.75rem; border: 1px solid #e2e8f0; border-radius: 6px;">
+          <p style="margin-top: 4px; background: #FFFFFF; padding: 0.75rem; border: 1px solid #EAE2D3; border-radius: 6px;">
             <strong>Findings:</strong> ${s.findings}<br><br>
             <strong>Corrective Actions:</strong> ${s.correctiveActions}
           </p>
@@ -33235,18 +32862,18 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         <tr>
           <td><span class="portal-badge badge-primary font-monospace" style="font-weight:700;">${a.assetId}</span></td>
           <td>
-            <div style="font-weight: 700; color: #1e3a8a;">${a.name}</div>
+            <div style="font-weight: 700; color: #13294B;">${a.name}</div>
             <div class="text-muted" style="font-size: 0.72rem;"><i class="fa-solid fa-user-shield mr-1"></i>${a.custodian || 'Store In-charge'}</div>
           </td>
           <td><span class="portal-badge badge-neutral" style="font-size: 0.75rem;">${a.category}</span></td>
           <td><span class="font-monospace small">${a.serialNo || 'N/A'}</span></td>
           <td><span class="small">${a.purchaseDate}</span></td>
-          <td><span class="fw-bold" style="color:#0f172a;">${a.purchaseValue || a.value}</span></td>
+          <td><span class="fw-bold" style="color:#13294B;">${a.purchaseValue || a.value}</span></td>
           <td>
             <div style="font-size: 0.8rem; font-weight: 600;">${a.location}</div>
           </td>
           <td>
-            <div style="font-size: 0.78rem; color: #475569;">${a.assignedDepartment || 'General Admin'}</div>
+            <div style="font-size: 0.78rem; color: #4A5568;">${a.assignedDepartment || 'General Admin'}</div>
           </td>
           <td>${condBadge}</td>
           <td>
@@ -33474,7 +33101,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       return `
         <tr>
           <td>
-            <div style="font-weight: 700; color: #1e3a8a;">${s.item}</div>
+            <div style="font-weight: 700; color: #13294B;">${s.item}</div>
             <div class="text-muted" style="font-size: 0.72rem;">${s.category} • Rate: ${s.unitPrice || '₹250'}</div>
           </td>
           <td><span class="portal-badge badge-primary font-monospace">${s.itemCode || s.stockId}</span></td>
@@ -33733,15 +33360,15 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         <tr>
           <td><span class="portal-badge badge-primary font-monospace" style="font-weight:700;">${p.reqId}</span></td>
           <td>
-            <div style="font-weight: 700; color: #1e3a8a;">${p.requester}</div>
+            <div style="font-weight: 700; color: #13294B;">${p.requester}</div>
             <div class="text-muted" style="font-size: 0.72rem;">${p.date || 'Today'}</div>
           </td>
           <td><span class="portal-badge badge-neutral" style="font-size: 0.75rem;">${p.department}</span></td>
           <td style="max-width: 220px;">
-            <div style="font-size: 0.8rem; font-weight: 600; line-height: 1.35; color: #1e293b;">${p.items}</div>
+            <div style="font-size: 0.8rem; font-weight: 600; line-height: 1.35; color: #1A202C;">${p.items}</div>
           </td>
           <td><span class="small">${p.quantity || 'Standard lot'}</span></td>
-          <td><span class="fw-bold" style="color:#0f172a;">${p.estimatedCost}</span></td>
+          <td><span class="fw-bold" style="color:#13294B;">${p.estimatedCost}</span></td>
           <td style="max-width: 200px;">
             <div class="text-muted" style="font-size: 0.72rem; line-height: 1.3;">${p.justification || 'Academic syllabus requisition'}</div>
           </td>
@@ -33968,7 +33595,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       return `
         <tr>
           <td>
-            <div style="font-weight: 700; color: #1e3a8a;">${v.name}</div>
+            <div style="font-weight: 700; color: #13294B;">${v.name}</div>
             <div class="text-muted font-monospace" style="font-size: 0.72rem;">${v.vendorId}</div>
           </td>
           <td>
@@ -33977,7 +33604,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
             <div class="text-muted" style="font-size: 0.72rem;"><i class="fa-solid fa-envelope mr-1"></i>${v.email || ''}</div>
           </td>
           <td style="max-width: 220px;">
-            <div style="font-size: 0.78rem; line-height: 1.35; color: #1e293b;">${v.products}</div>
+            <div style="font-size: 0.78rem; line-height: 1.35; color: #1A202C;">${v.products}</div>
           </td>
           <td>
             ${contractBadge}
@@ -34174,13 +33801,13 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         : (i.returnStatus.includes('Damage'))
         ? '<span class="portal-badge badge-danger"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Damaged</span>'
         : (i.returnStatus.includes('Repair'))
-        ? '<span class="portal-badge badge-warning" style="background:#fef3c7; color:#b45309;"><i class="fa-solid fa-wrench mr-1"></i>Under Repair</span>'
+        ? '<span class="portal-badge badge-warning" style="background:#FBF3DB; color:#8A6116;"><i class="fa-solid fa-wrench mr-1"></i>Under Repair</span>'
         : '<span class="portal-badge badge-primary"><i class="fa-solid fa-clock mr-1"></i>In Use</span>';
 
       return `
         <tr>
           <td>
-            <div style="font-weight: 700; color: #1e3a8a;">${i.item}</div>
+            <div style="font-weight: 700; color: #13294B;">${i.item}</div>
             <div class="text-muted font-monospace" style="font-size: 0.72rem;">${i.logId || i.issueId}</div>
           </td>
           <td>
@@ -34386,13 +34013,13 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     if (type === 'asset') {
       const a = INVENTORY_ASSETS_DATA.find(x => x.assetId === id) || INVENTORY_ASSETS_DATA[0];
       html = `
-        <div style="border-bottom: 2px solid #2563eb; padding-bottom: 0.75rem; margin-bottom: 1rem;">
-          <div style="font-size: 0.75rem; text-transform: uppercase; color: #2563eb; font-weight: 800; letter-spacing: 0.05em;">
+        <div style="border-bottom: 2px solid #13294B; padding-bottom: 0.75rem; margin-bottom: 1rem;">
+          <div style="font-size: 0.75rem; text-transform: uppercase; color: #13294B; font-weight: 800; letter-spacing: 0.05em;">
             Official Asset Register &amp; Statutory Lifecycle Dossier
           </div>
-          <h3 style="margin: 0.25rem 0 0; color: #1e3a8a;">${a.assetId}: ${a.name}</h3>
+          <h3 style="margin: 0.25rem 0 0; color: #13294B;">${a.assetId}: ${a.name}</h3>
         </div>
-        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem; margin-bottom: 1rem;">
+        <div style="background: #F4EFE6; border: 1px solid #EAE2D3; border-radius: 8px; padding: 1rem; margin-bottom: 1rem;">
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; font-size: 0.85rem;">
             <div><strong>Asset Category:</strong> ${a.category}</div>
             <div><strong>Serial Number:</strong> <span class="font-monospace">${a.serialNo || 'N/A'}</span></div>
@@ -34406,20 +34033,20 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
             <div><strong>Assigned Custodian:</strong> ${a.custodian || 'Store In-charge'}</div>
           </div>
         </div>
-        <div style="font-size: 0.82rem; color: #64748b; border-top: 1px dashed #cbd5e1; padding-top: 0.5rem;">
+        <div style="font-size: 0.82rem; color: #4A5568; border-top: 1px dashed #EAE2D3; padding-top: 0.5rem;">
           <i class="fa-solid fa-shield-check text-success mr-1"></i> Audited under AP Educational Institutions Equipment &amp; Depreciable Asset Governance Standards.
         </div>
       `;
     } else if (type === 'vendor') {
       const v = INVENTORY_VENDORS_DATA.find(x => x.vendorId === id) || INVENTORY_VENDORS_DATA[0];
       html = `
-        <div style="border-bottom: 2px solid #2563eb; padding-bottom: 0.75rem; margin-bottom: 1rem;">
-          <div style="font-size: 0.75rem; text-transform: uppercase; color: #2563eb; font-weight: 800; letter-spacing: 0.05em;">
+        <div style="border-bottom: 2px solid #13294B; padding-bottom: 0.75rem; margin-bottom: 1rem;">
+          <div style="font-size: 0.75rem; text-transform: uppercase; color: #13294B; font-weight: 800; letter-spacing: 0.05em;">
             Approved Institutional Vendor Compliance Dossier
           </div>
-          <h3 style="margin: 0.25rem 0 0; color: #1e3a8a;">${v.vendorId}: ${v.name}</h3>
+          <h3 style="margin: 0.25rem 0 0; color: #13294B;">${v.vendorId}: ${v.name}</h3>
         </div>
-        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem; margin-bottom: 1rem;">
+        <div style="background: #F4EFE6; border: 1px solid #EAE2D3; border-radius: 8px; padding: 1rem; margin-bottom: 1rem;">
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; font-size: 0.85rem;">
             <div><strong>Contact Person:</strong> ${v.contactPerson || ''}</div>
             <div><strong>Phone:</strong> ${v.phone || ''}</div>
@@ -34642,18 +34269,18 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
               {
                 label: 'Actual Collected (₹ Lakhs)',
                 data: [4.8, 5.2, 4.9, 5.8, 3.8, 0, 0, 0, 0, 0],
-                borderColor: '#0284c7',
-                backgroundColor: 'rgba(2, 132, 199, 0.1)',
+                borderColor: '#13294B',
+                backgroundColor: 'rgba(19, 41, 75, 0.1)',
                 borderWidth: 2.5,
                 fill: true,
                 tension: 0.35,
-                pointBackgroundColor: '#0284c7',
+                pointBackgroundColor: '#13294B',
                 pointRadius: 4
               },
               {
                 label: 'Monthly Target (₹ Lakhs)',
                 data: [5.0, 5.0, 5.0, 5.0, 5.0, 4.0, 4.0, 4.0, 4.0, 4.0],
-                borderColor: '#94a3b8',
+                borderColor: '#4A5568',
                 borderDash: [5, 5],
                 borderWidth: 2,
                 fill: false,
@@ -34687,14 +34314,14 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       fallback.style.display = 'block';
       fallback.innerHTML = `
         <div style="padding:1rem; text-align:center; width:100%;">
-          <div style="display:flex; justify-content:space-around; align-items:flex-end; height:160px; padding:0 1rem; border-bottom:2px solid #cbd5e1;">
-            <div style="width:28px; background:#0284c7; height:75%; border-radius:4px 4px 0 0;" title="Jun: ₹4.8L"></div>
-            <div style="width:28px; background:#0284c7; height:85%; border-radius:4px 4px 0 0;" title="Jul: ₹5.2L"></div>
-            <div style="width:28px; background:#0284c7; height:80%; border-radius:4px 4px 0 0;" title="Aug: ₹4.9L"></div>
-            <div style="width:28px; background:#0284c7; height:95%; border-radius:4px 4px 0 0;" title="Sep: ₹5.8L"></div>
-            <div style="width:28px; background:#0284c7; height:60%; border-radius:4px 4px 0 0;" title="Oct: ₹3.8L"></div>
+          <div style="display:flex; justify-content:space-around; align-items:flex-end; height:160px; padding:0 1rem; border-bottom:2px solid #EAE2D3;">
+            <div style="width:28px; background:#13294B; height:75%; border-radius:4px 4px 0 0;" title="Jun: ₹4.8L"></div>
+            <div style="width:28px; background:#13294B; height:85%; border-radius:4px 4px 0 0;" title="Jul: ₹5.2L"></div>
+            <div style="width:28px; background:#13294B; height:80%; border-radius:4px 4px 0 0;" title="Aug: ₹4.9L"></div>
+            <div style="width:28px; background:#13294B; height:95%; border-radius:4px 4px 0 0;" title="Sep: ₹5.8L"></div>
+            <div style="width:28px; background:#13294B; height:60%; border-radius:4px 4px 0 0;" title="Oct: ₹3.8L"></div>
           </div>
-          <div style="display:flex; justify-content:space-around; font-size:0.75rem; color:#64748b; margin-top:0.4rem;">
+          <div style="display:flex; justify-content:space-around; font-size:0.75rem; color:#4A5568; margin-top:0.4rem;">
             <span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span>
           </div>
         </div>
@@ -34716,9 +34343,9 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
             labels: ['Tuition Fee (72%)', 'Transport Fleet (13%)', 'Lab & Coding (9%)', 'Exam & Assessments (6%)'],
             datasets: [{
               data: [22.4, 4.2, 2.8, 1.6],
-              backgroundColor: ['#0284c7', '#10b981', '#8b5cf6', '#f59e0b'],
+              backgroundColor: ['#13294B', '#B48327', '#13294B', '#B48327'],
               borderWidth: 2,
-              borderColor: '#ffffff'
+              borderColor: '#FFFFFF'
             }]
           },
           options: {
@@ -34745,11 +34372,11 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       fallback.innerHTML = `
         <div style="display:flex; flex-direction:column; gap:0.5rem; padding:1rem; width:100%;">
           <div style="display:flex; justify-content:space-between; font-size:0.85rem;"><strong>Tuition Fee</strong><span>₹22.4L (72%)</span></div>
-          <div style="width:100%; height:8px; background:#e2e8f0; border-radius:4px;"><div style="width:72%; height:100%; background:#0284c7; border-radius:4px;"></div></div>
+          <div style="width:100%; height:8px; background:#EAE2D3; border-radius:4px;"><div style="width:72%; height:100%; background:#13294B; border-radius:4px;"></div></div>
           <div style="display:flex; justify-content:space-between; font-size:0.85rem;"><strong>Transport Fleet</strong><span>₹4.2L (13%)</span></div>
-          <div style="width:100%; height:8px; background:#e2e8f0; border-radius:4px;"><div style="width:13%; height:100%; background:#10b981; border-radius:4px;"></div></div>
+          <div style="width:100%; height:8px; background:#EAE2D3; border-radius:4px;"><div style="width:13%; height:100%; background:#B48327; border-radius:4px;"></div></div>
           <div style="display:flex; justify-content:space-between; font-size:0.85rem;"><strong>Lab & Technology</strong><span>₹2.8L (9%)</span></div>
-          <div style="width:100%; height:8px; background:#e2e8f0; border-radius:4px;"><div style="width:9%; height:100%; background:#8b5cf6; border-radius:4px;"></div></div>
+          <div style="width:100%; height:8px; background:#EAE2D3; border-radius:4px;"><div style="width:9%; height:100%; background:#13294B; border-radius:4px;"></div></div>
         </div>
       `;
     }
@@ -34771,13 +34398,13 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
               {
                 label: 'Projected Target (₹L)',
                 data: [12.0, 11.5, 9.1],
-                backgroundColor: '#cbd5e1',
+                backgroundColor: '#EAE2D3',
                 borderRadius: 4
               },
               {
                 label: 'Realized Inflow (₹L)',
                 data: [11.8, 10.2, 6.4],
-                backgroundColor: '#0284c7',
+                backgroundColor: '#13294B',
                 borderRadius: 4
               }
             ]
@@ -34814,9 +34441,9 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
             labels: ['UPI / QR Code (48%)', 'Direct Bank / NEFT (24%)', 'Cash Counter (18%)', 'Cheque (10%)'],
             datasets: [{
               data: [48, 24, 18, 10],
-              backgroundColor: ['#10b981', '#0284c7', '#f59e0b', '#8b5cf6'],
+              backgroundColor: ['#B48327', '#13294B', '#B48327', '#13294B'],
               borderWidth: 2,
-              borderColor: '#ffffff'
+              borderColor: '#FFFFFF'
             }]
           },
           options: {
@@ -34839,13 +34466,13 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     if (!container) return;
 
     const classData = [
-      { class: 'Class X (A & B)', count: '89 Students', demand: '₹3,56,000', collected: '₹3,42,000', dues: '₹14,000', pct: 96.1, color: '#10b981', status: 'Optimal' },
-      { class: 'Class IX (A & B)', count: '83 Students', demand: '₹3,32,000', collected: '₹3,14,000', dues: '₹18,000', pct: 94.6, color: '#10b981', status: 'Optimal' },
-      { class: 'Class VIII (A & B)', count: '94 Students', demand: '₹3,76,000', collected: '₹3,48,000', dues: '₹28,000', pct: 92.5, color: '#0284c7', status: 'On Track' },
-      { class: 'Class VII (A & B)', count: '90 Students', demand: '₹3,60,000', collected: '₹3,26,000', dues: '₹34,000', pct: 90.5, color: '#0284c7', status: 'On Track' },
-      { class: 'Class VI (A & B)', count: '98 Students', demand: '₹3,92,000', collected: '₹3,46,000', dues: '₹46,000', pct: 88.3, color: '#f59e0b', status: 'Follow-up' },
-      { class: 'Class V (A & B)', count: '90 Students', demand: '₹3,60,000', collected: '₹3,18,000', dues: '₹42,000', pct: 88.3, color: '#f59e0b', status: 'Follow-up' },
-      { class: 'Classes I – IV (8 Secs)', count: '311 Students', demand: '₹10,84,000', collected: '₹8,46,000', dues: '₹2,38,000', pct: 78.0, color: '#ef4444', status: 'Action Required' }
+      { class: 'Class X (A & B)', count: '89 Students', demand: '₹3,56,000', collected: '₹3,42,000', dues: '₹14,000', pct: 96.1, color: '#B48327', status: 'Optimal' },
+      { class: 'Class IX (A & B)', count: '83 Students', demand: '₹3,32,000', collected: '₹3,14,000', dues: '₹18,000', pct: 94.6, color: '#B48327', status: 'Optimal' },
+      { class: 'Class VIII (A & B)', count: '94 Students', demand: '₹3,76,000', collected: '₹3,48,000', dues: '₹28,000', pct: 92.5, color: '#13294B', status: 'On Track' },
+      { class: 'Class VII (A & B)', count: '90 Students', demand: '₹3,60,000', collected: '₹3,26,000', dues: '₹34,000', pct: 90.5, color: '#13294B', status: 'On Track' },
+      { class: 'Class VI (A & B)', count: '98 Students', demand: '₹3,92,000', collected: '₹3,46,000', dues: '₹46,000', pct: 88.3, color: '#B48327', status: 'Follow-up' },
+      { class: 'Class V (A & B)', count: '90 Students', demand: '₹3,60,000', collected: '₹3,18,000', dues: '₹42,000', pct: 88.3, color: '#B48327', status: 'Follow-up' },
+      { class: 'Classes I – IV (8 Secs)', count: '311 Students', demand: '₹10,84,000', collected: '₹8,46,000', dues: '₹2,38,000', pct: 78.0, color: '#B48327', status: 'Action Required' }
     ];
 
     container.innerHTML = `
@@ -34863,7 +34490,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
             <div class="progress-bar-bg" style="height:6px; margin:0.3rem 0;">
               <div class="progress-bar-fill" style="width:${c.pct}%; background:${c.color};"></div>
             </div>
-            <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:#64748b;">
+            <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:#4A5568;">
               <span>Collected: <strong class="text-emerald">${c.collected}</strong></span>
               <span>Dues: <strong class="text-amber">${c.dues}</strong></span>
             </div>
@@ -35049,23 +34676,74 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     if (e && e.preventDefault) e.preventDefault();
     const name = document.getElementById('tfFullName')?.value || 'New Faculty';
     const cat = document.getElementById('tfCategory')?.value || 'Teaching';
-    const role = document.getElementById('tfRole')?.value || 'Faculty Member';
-    const subj = document.getElementById('tfSubject')?.value || 'General';
-    const qual = document.getElementById('tfQualification')?.value || 'B.Ed, Master Degree';
+    const dept = document.getElementById('tfDepartment')?.value || 'Administrative Office';
+    const role = document.getElementById('tfRole')?.value || (cat === 'Non-Teaching' ? 'Non-Teaching Staff' : 'Faculty Member');
+    const subj = document.getElementById('tfSubject')?.value || document.getElementById('tfSubjects')?.value || 'General';
+    const qual = document.getElementById('tfQualification')?.value || document.getElementById('tfQualifications')?.value || 'B.Ed, Master Degree';
     const exp = document.getElementById('tfExperience')?.value || '5 Years';
     const phone = document.getElementById('tfPhone')?.value || '9848011223';
+    const joinDate = document.getElementById('tfJoiningDate')?.value || new Date().toISOString().split('T')[0];
+    const empType = document.getElementById('tfEmploymentType')?.value || 'Permanent (Full Time)';
     const personalEmail = document.getElementById('tfEmail')?.value || (name.toLowerCase().replace(/[^a-z]/g, '') + '@gmail.com');
 
-    let maxNum = 200000;
-    state.faculty.forEach(f => {
-      const match = f.id ? f.id.match(/SV(\d+)/) : null;
-      if (match) {
-        const num = parseInt(match[1], 10);
-        if (num > maxNum) maxNum = num;
-      }
-    });
-    const newId = 'SV' + (maxNum + 1);
+    const requestedId = (document.getElementById('tfEmployeeId')?.value || '').trim().toUpperCase();
+    const newId = (cat === 'Non-Teaching')
+      ? generateNextNonTeachingEmployeeId()
+      : (requestedId && /^SV-TEA-\d+$/i.test(requestedId) && !getRetiredEmployeeIds().includes(requestedId) ? requestedId : generateNextTeacherEmployeeId());
     const defaultPassword = 'SriVidya@2026';
+
+    if (cat !== 'Non-Teaching') {
+      const m = newId.match(/^SV-TEA-(\d+)$/i);
+      if (m) {
+        try { localStorage.setItem('sv_last_teacher_seq', String(parseInt(m[1], 10))); } catch (e) {}
+      }
+    }
+
+    if (cat === 'Non-Teaching') {
+      ensureNonTeachingStaffState();
+      const ntId = newId;
+      const mNt = ntId.match(/^SV-STF-(\d+)$/i);
+      if (mNt) {
+        try { localStorage.setItem('sv_last_nt_seq', String(parseInt(mNt[1], 10))); } catch (e) {}
+      }
+      const newNtStaff = {
+        id: ntId,
+        employeeId: ntId,
+        name: name,
+        role: role,
+        designation: role,
+        dept: dept,
+        department: dept,
+        reportingManager: 'Principal Smt. Gorle Varalakshmi',
+        joiningDate: joinDate,
+        employmentType: empType,
+        qualification: qual,
+        exp: exp,
+        subject: subj,
+        phone: phone,
+        email: personalEmail,
+        accountStatus: 'Active',
+        status: 'Active',
+        isTeaching: false,
+        shift: '08:30 AM - 04:30 PM (Main Campus)',
+        assignedResponsibilities: [subj !== 'General' ? subj : 'Departmental Operations & Support', 'Institutional Record Keeping'],
+        documents: [
+          { type: 'Aadhaar Card (Identity & Residential)', status: 'Verified', verifiedBy: 'Principal Smt. Gorle Varalakshmi', date: joinDate },
+          { type: 'PAN Card (Financial & Tax ID)', status: 'Verified', verifiedBy: 'Accounts Section', date: joinDate },
+          { type: 'Educational Credentials', status: 'Verified', verifiedBy: 'Administrative Office', date: joinDate },
+          { type: 'Police Verification Clearance', status: 'Verified', verifiedBy: 'Local Police Liaison', date: joinDate }
+        ],
+        attendance: { presentDays: 25, workingDays: 26, rate: '96.2%', punctuality: '98.0%', biometricId: 'BIO-' + Math.floor(100 + Math.random() * 900), lastPunch: 'Today at 08:15 AM' },
+        leave: { casualBalance: 8, medicalBalance: 10, earnedBalance: 14, takenThisYear: 0 }
+      };
+      state.nonTeachingStaff.unshift(newNtStaff);
+      if (Array.isArray(NON_TEACHING_STAFF_DATA)) {
+        NON_TEACHING_STAFF_DATA.unshift(newNtStaff);
+      }
+      if (typeof renderNonTeachingStaff === 'function') {
+        renderNonTeachingStaff();
+      }
+    }
 
     const newTeacher = {
       id: newId,
@@ -35085,11 +34763,13 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       registeredAt: new Date().toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' })
     };
 
-    state.faculty.push(newTeacher);
+    if (cat !== 'Non-Teaching') {
+      state.faculty.push(newTeacher);
 
-    try {
-      localStorage.setItem('sv_authorized_faculty', JSON.stringify(state.faculty));
-    } catch (e) {}
+      try {
+        localStorage.setItem('sv_authorized_faculty', JSON.stringify(state.faculty));
+      } catch (e) {}
+    }
 
     if (typeof EMAIL_LOGS_DATA !== 'undefined') {
       EMAIL_LOGS_DATA.unshift({
@@ -35118,34 +34798,34 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     if (modalContent) {
       modalContent.innerHTML = `
         <div class="credential-receipt-card" style="padding:1rem; text-align:center;">
-          <div style="width:56px; height:56px; border-radius:50%; background:rgba(16,185,129,0.15); color:#10b981; font-size:1.6rem; display:flex; align-items:center; justify-content:center; margin:0 auto 12px;">
+          <div style="width:56px; height:56px; border-radius:50%; background:rgba(180, 131, 39, 0.15); color:#B48327; font-size:1.6rem; display:flex; align-items:center; justify-content:center; margin:0 auto 12px;">
             <i class="fa-solid fa-circle-check"></i>
           </div>
-          <h3 style="font-size:1.15rem; font-weight:800; color:#0f172a; margin-bottom:4px;">${name} Officially Enrolled!</h3>
-          <p style="font-size:0.85rem; color:#64748b; margin-bottom:16px;">
+          <h3 style="font-size:1.15rem; font-weight:800; color:#13294B; margin-bottom:4px;">${name} Officially Enrolled!</h3>
+          <p style="font-size:0.85rem; color:#4A5568; margin-bottom:16px;">
             Official login credentials have been generated and dispatched to the faculty member's personal email.
           </p>
 
-          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:16px; text-align:left; margin-bottom:16px;">
+          <div style="background:#F4EFE6; border:1px solid #EAE2D3; border-radius:10px; padding:16px; text-align:left; margin-bottom:16px;">
             <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
-              <span style="font-size:0.8rem; color:#64748b;">Assigned School ID (Username):</span>
+              <span style="font-size:0.8rem; color:#4A5568;">Assigned School ID (Username):</span>
               <span class="teacher-id-badge" style="font-size:0.85rem;">${newId}</span>
             </div>
             <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
-              <span style="font-size:0.8rem; color:#64748b;">Temporary Password:</span>
-              <code style="font-weight:700; color:#2563eb; font-size:0.88rem;">${defaultPassword}</code>
+              <span style="font-size:0.8rem; color:#4A5568;">Temporary Password:</span>
+              <code style="font-weight:700; color:#13294B; font-size:0.88rem;">${defaultPassword}</code>
             </div>
             <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
-              <span style="font-size:0.8rem; color:#64748b;">Verified Personal Email:</span>
-              <strong style="font-size:0.82rem; color:#0f172a;">${personalEmail}</strong>
+              <span style="font-size:0.8rem; color:#4A5568;">Verified Personal Email:</span>
+              <strong style="font-size:0.82rem; color:#13294B;">${personalEmail}</strong>
             </div>
             <div style="display:flex; justify-content:space-between;">
-              <span style="font-size:0.8rem; color:#64748b;">Authorization Authority:</span>
-              <span style="font-size:0.8rem; font-weight:600; color:#10b981;"><i class="fa-solid fa-signature"></i> Approved by ${newTeacher.registeredBy}</span>
+              <span style="font-size:0.8rem; color:#4A5568;">Authorization Authority:</span>
+              <span style="font-size:0.8rem; font-weight:600; color:#B48327;"><i class="fa-solid fa-signature"></i> Approved by ${newTeacher.registeredBy}</span>
             </div>
           </div>
 
-          <div style="background:rgba(37,99,235,0.08); border-radius:8px; padding:10px 12px; font-size:0.8rem; color:#1e40af; text-align:left;">
+          <div style="background:rgba(19, 41, 75, 0.08); border-radius:8px; padding:10px 12px; font-size:0.8rem; color:#0C1B33; text-align:left;">
             <i class="fa-solid fa-circle-info mr-1"></i>
             When <strong>${name}</strong> visits the <strong>Teacher Portal</strong>, they can click <em>"Newly Joined Teacher? Get Login Credentials"</em> or enter their School ID <strong>${newId}</strong> directly.
           </div>
@@ -35538,8 +35218,8 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       return `
         <tr id="student-leave-row-${item.slipId}">
           <td>
-            <strong style="color: #0f172a; font-size: 0.88rem; display: block;">${item.name}</strong>
-            <div style="font-size: 0.74rem; color: #64748b; margin-top: 2px;">
+            <strong style="color: #13294B; font-size: 0.88rem; display: block;">${item.name}</strong>
+            <div style="font-size: 0.74rem; color: #4A5568; margin-top: 2px;">
               Adm: <span class="font-mono" style="font-weight: 700;">${item.admNo}</span> &bull; Roll: <span style="font-weight: 700;">${item.roll}</span>
             </div>
           </td>
@@ -35549,7 +35229,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
             </span>
           </td>
           <td>
-            <strong style="color: #1e293b; font-size: 0.84rem; display: block;">${item.parent || item.guardian}</strong>
+            <strong style="color: #1A202C; font-size: 0.84rem; display: block;">${item.parent || item.guardian}</strong>
             <div style="margin-top: 3px;">
               <a href="tel:${item.phone}" class="text-primary font-weight-bold" style="text-decoration:none; font-size: 0.77rem; display: inline-flex; align-items: center; gap: 4px;">
                 <i class="fa-solid fa-phone"></i> ${item.phone}
@@ -35557,8 +35237,8 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
             </div>
           </td>
           <td>
-            <strong style="font-size: 0.84rem; color: #0f172a; display: block;">${item.dates}</strong>
-            <div style="font-size: 0.73rem; color: #64748b; margin-top: 2px;">
+            <strong style="font-size: 0.84rem; color: #13294B; display: block;">${item.dates}</strong>
+            <div style="font-size: 0.73rem; color: #4A5568; margin-top: 2px;">
               <i class="fa-solid fa-calendar-day mr-1"></i> ${item.daysRequested || 'Authorized Slip'}
             </div>
           </td>
@@ -35566,12 +35246,12 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
             <span class="portal-badge ${badgeCls}" style="font-size: 0.72rem; margin-bottom: 3px; display: inline-block; font-weight: 700;">
               ${item.ground || 'General'}
             </span>
-            <div style="font-size: 0.82rem; color: #334155; line-height: 1.35;">
+            <div style="font-size: 0.82rem; color: #4A5568; line-height: 1.35;">
               ${item.reason}
             </div>
           </td>
           <td>
-            <div style="font-size: 0.82rem; color: #1e293b; font-weight: 600;">${item.requestDate || '2026-09-24'}</div>
+            <div style="font-size: 0.82rem; color: #1A202C; font-weight: 600;">${item.requestDate || '2026-09-24'}</div>
             <span class="portal-badge badge-neutral" style="font-size: 0.68rem; margin-top: 3px; display: inline-block;">
               <i class="fa-solid fa-database mr-1"></i> ${sourceTag}
             </span>
@@ -35961,8 +35641,8 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
                 ${h.category}
               </span>
               <div>
-                <strong style="color: #0f172a; font-size: 0.85rem; display: block;">${h.applicant}</strong>
-                <div style="font-size: 0.72rem; color: #64748b;">${h.deptOrClass} &bull; <span class="font-mono">${h.id}</span></div>
+                <strong style="color: #13294B; font-size: 0.85rem; display: block;">${h.applicant}</strong>
+                <div style="font-size: 0.72rem; color: #4A5568;">${h.deptOrClass} &bull; <span class="font-mono">${h.id}</span></div>
               </div>
             </div>
           </td>
@@ -35972,7 +35652,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
             </span>
           </td>
           <td>
-            <strong style="font-size: 0.82rem; color: #1e293b; display: block;">${h.dates}</strong>
+            <strong style="font-size: 0.82rem; color: #1A202C; display: block;">${h.dates}</strong>
             <small class="text-muted"><i class="fa-solid fa-clock mr-1"></i>${h.duration || '1 Day'}</small>
           </td>
           <td>
@@ -35981,12 +35661,12 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
             </span>
           </td>
           <td>
-            <div style="font-size: 0.80rem; font-weight: 600; color: #1e40af;">
+            <div style="font-size: 0.80rem; font-weight: 600; color: #0C1B33;">
               <i class="fa-solid fa-signature mr-1"></i> ${h.approver}
             </div>
           </td>
           <td>
-            <span style="font-size: 0.80rem; color: #334155; font-weight: 500;">${h.recordedDate || h.date}</span>
+            <span style="font-size: 0.80rem; color: #4A5568; font-weight: 500;">${h.recordedDate || h.date}</span>
           </td>
           <td>
             ${hasCorrections ? `
@@ -35994,12 +35674,12 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
                 <span class="portal-badge badge-warning" style="font-weight: 700; font-size: 0.68rem; margin-bottom: 2px; display: inline-block;">
                   <i class="fa-solid fa-pen-to-square mr-1"></i> ${correctionCount} Revision(s)
                 </span>
-                <div style="color: #475569; line-height: 1.25; font-size: 0.72rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px;" title="${latestCorrection.auditNote}">
+                <div style="color: #4A5568; line-height: 1.25; font-size: 0.72rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px;" title="${latestCorrection.auditNote}">
                   &ldquo;${latestCorrection.auditNote}&rdquo;
                 </div>
               </div>
             ` : `
-              <span class="portal-badge badge-neutral" style="font-size: 0.72rem; color: #64748b;">
+              <span class="portal-badge badge-neutral" style="font-size: 0.72rem; color: #4A5568;">
                 <i class="fa-solid fa-shield-check mr-1 text-emerald"></i> Original (0 Corrections)
               </span>
             `}
@@ -36037,14 +35717,14 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     const corrections = h.correctionHistory || [];
 
     body.innerHTML = `
-      <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1.25rem; margin-bottom: 1.25rem;">
+      <div style="background: #F4EFE6; border: 1px solid #EAE2D3; border-radius: 8px; padding: 1.25rem; margin-bottom: 1.25rem;">
         <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
           <div>
             <span class="portal-badge ${h.category === 'Faculty' ? 'badge-primary' : 'badge-neutral'}" style="font-size: 0.75rem; margin-bottom: 0.35rem; display: inline-block;">
               ${h.category} Record &bull; ${h.id}
             </span>
-            <h3 style="margin: 0; font-size: 1.2rem; color: #0f172a; font-weight: 800;">${h.applicant}</h3>
-            <p style="margin: 0.2rem 0 0 0; color: #64748b; font-size: 0.85rem;">
+            <h3 style="margin: 0; font-size: 1.2rem; color: #13294B; font-weight: 800;">${h.applicant}</h3>
+            <p style="margin: 0.2rem 0 0 0; color: #4A5568; font-size: 0.85rem;">
               ${h.deptOrClass} &bull; Recorded on <strong>${h.recordedDate || h.date}</strong>
             </p>
           </div>
@@ -36055,50 +35735,50 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           </div>
         </div>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; border-top: 1px solid #e2e8f0; padding-top: 1rem;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; border-top: 1px solid #EAE2D3; padding-top: 1rem;">
           <div>
             <small class="text-muted" style="text-transform: uppercase; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.5px;">Leave Classification</small>
-            <div style="font-weight: 700; color: #0f172a; font-size: 0.92rem;">${h.type}</div>
+            <div style="font-weight: 700; color: #13294B; font-size: 0.92rem;">${h.type}</div>
           </div>
           <div>
             <small class="text-muted" style="text-transform: uppercase; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.5px;">Sanctioned Dates</small>
-            <div style="font-weight: 700; color: #0f172a; font-size: 0.92rem;">${h.dates} (${h.duration || '1 Day'})</div>
+            <div style="font-weight: 700; color: #13294B; font-size: 0.92rem;">${h.dates} (${h.duration || '1 Day'})</div>
           </div>
           <div>
             <small class="text-muted" style="text-transform: uppercase; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.5px;">Authorizing Officer</small>
-            <div style="font-weight: 700; color: #1e40af; font-size: 0.92rem;">${h.approver}</div>
+            <div style="font-weight: 700; color: #0C1B33; font-size: 0.92rem;">${h.approver}</div>
           </div>
         </div>
 
-        <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e2e8f0;">
+        <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #EAE2D3;">
           <small class="text-muted" style="text-transform: uppercase; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.5px;">Reason & Justification</small>
-          <div style="background: #fff; padding: 0.75rem; border-radius: 6px; border: 1px solid #e2e8f0; margin-top: 0.35rem; font-size: 0.88rem; color: #334155;">
+          <div style="background: #FFFFFF; padding: 0.75rem; border-radius: 6px; border: 1px solid #EAE2D3; margin-top: 0.35rem; font-size: 0.88rem; color: #4A5568;">
             ${h.reason}
           </div>
         </div>
       </div>
 
       <div>
-        <h4 style="font-size: 0.95rem; font-weight: 800; color: #0f172a; margin-bottom: 0.75rem; display: flex; align-items: center; justify-content: space-between;">
+        <h4 style="font-size: 0.95rem; font-weight: 800; color: #13294B; margin-bottom: 0.75rem; display: flex; align-items: center; justify-content: space-between;">
           <span><i class="fa-solid fa-clock-rotate-left mr-1 text-primary"></i> Designated Correction Audit Trail</span>
           <span class="portal-badge badge-neutral" style="font-size: 0.72rem;">${corrections.length} Correction(s)</span>
         </h4>
         ${corrections.length === 0 ? `
-          <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 6px; padding: 0.85rem; color: #166534; font-size: 0.82rem;">
+          <div style="background: #FBF3DB; border: 1px solid #FBF3DB; border-radius: 6px; padding: 0.85rem; color: #8A6116; font-size: 0.82rem;">
             <i class="fa-solid fa-shield-check mr-1"></i> Original determination remains intact. No post-facto corrections or modifications have been filed for this entry.
           </div>
         ` : `
           <div style="display: flex; flex-direction: column; gap: 0.75rem;">
             ${corrections.map((c, idx) => `
-              <div style="background: #fff; border: 1px solid #e2e8f0; border-left: 4px solid #f59e0b; border-radius: 6px; padding: 0.85rem; font-size: 0.82rem;">
+              <div style="background: #FFFFFF; border: 1px solid #EAE2D3; border-left: 4px solid #B48327; border-radius: 6px; padding: 0.85rem; font-size: 0.82rem;">
                 <div style="display: flex; justify-content: space-between; margin-bottom: 0.4rem;">
-                  <strong style="color: #b45309;"><i class="fa-solid fa-pen-nib mr-1"></i> Correction #${idx + 1} (${c.correctionId || 'AUD-MOD'})</strong>
+                  <strong style="color: #8A6116;"><i class="fa-solid fa-pen-nib mr-1"></i> Correction #${idx + 1} (${c.correctionId || 'AUD-MOD'})</strong>
                   <span class="text-muted">${c.date} &bull; ${c.modifiedBy}</span>
                 </div>
-                <div style="margin-bottom: 0.4rem; color: #334155;">
+                <div style="margin-bottom: 0.4rem; color: #4A5568;">
                   <strong>Audit Note:</strong> ${c.auditNote}
                 </div>
-                <div style="background: #f8fafc; padding: 0.45rem 0.65rem; border-radius: 4px; font-size: 0.75rem; color: #64748b; font-family: monospace;">
+                <div style="background: #F4EFE6; padding: 0.45rem 0.65rem; border-radius: 4px; font-size: 0.75rem; color: #4A5568; font-family: monospace;">
                   Previous: [Type: ${c.oldValues?.type}, Dates: ${c.oldValues?.dates}, Decision: ${c.oldValues?.decision}] &rarr;
                   Updated: [Type: ${c.newValues?.type}, Dates: ${c.newValues?.dates}, Decision: ${c.newValues?.decision}]
                 </div>
@@ -36221,29 +35901,29 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     tbody.innerHTML = weekData.map(day => {
       let absencesHtml = '';
       if (!day.absences || day.absences.length === 0) {
-        absencesHtml = '<div style="color: #059669; font-weight: 600; font-size: 0.82rem;"><i class="fa-solid fa-circle-check mr-1"></i> Zero Absences (Full Strength)</div>';
+        absencesHtml = '<div style="color: #8A6116; font-weight: 600; font-size: 0.82rem;"><i class="fa-solid fa-circle-check mr-1"></i> Zero Absences (Full Strength)</div>';
       } else {
         absencesHtml = day.absences.map(a => `
           <div style="margin-bottom: 5px;">
-            <strong style="color: #0f172a; font-size: 0.84rem;">${a.name}</strong>
+            <strong style="color: #13294B; font-size: 0.84rem;">${a.name}</strong>
             <span class="portal-badge ${a.badge}" style="font-size: 0.68rem; margin-left: 4px; padding: 2px 6px;">
               ${a.type}
             </span>
-            <div style="font-size: 0.72rem; color: #64748b;">${a.dept}</div>
+            <div style="font-size: 0.72rem; color: #4A5568;">${a.dept}</div>
           </div>
         `).join('');
       }
 
       let subsHtml = '';
       if (!day.substitutes || day.substitutes.length === 0) {
-        subsHtml = '<div style="color: #64748b; font-size: 0.82rem;">Regular Timetable Active</div>';
+        subsHtml = '<div style="color: #4A5568; font-size: 0.82rem;">Regular Timetable Active</div>';
       } else {
         subsHtml = day.substitutes.map(s => `
-          <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 5px 8px; margin-bottom: 4px;">
-            <div style="font-weight: 700; font-size: 0.8rem; color: #0f172a;">
+          <div style="background: #F4EFE6; border: 1px solid #EAE2D3; border-radius: 6px; padding: 5px 8px; margin-bottom: 4px;">
+            <div style="font-weight: 700; font-size: 0.8rem; color: #13294B;">
               ${s.period} &bull; <span class="text-primary">${s.class}</span> (${s.subject})
             </div>
-            <div style="font-size: 0.74rem; color: #059669; margin-top: 2px;">
+            <div style="font-size: 0.74rem; color: #8A6116; margin-top: 2px;">
               <i class="fa-solid fa-user-shield mr-1"></i> Cover: <strong>${s.replacement}</strong>
               <span class="portal-badge ${s.status === 'Confirmed' ? 'badge-success' : 'badge-warning'}" style="font-size: 0.66rem; margin-left: 4px; padding: 1px 5px;">
                 ${s.status}
@@ -36254,16 +35934,16 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       }
 
       let overlapBadgeCls = 'badge-success';
-      let overlapBorderColor = '#10b981';
-      let overlapBg = '#f0fdf4';
+      let overlapBorderColor = '#B48327';
+      let overlapBg = '#FBF3DB';
       if (day.overlap.severity === 'danger') {
         overlapBadgeCls = 'badge-danger';
-        overlapBorderColor = '#ef4444';
-        overlapBg = '#fef2f2';
+        overlapBorderColor = '#B48327';
+        overlapBg = '#FBF3DB';
       } else if (day.overlap.severity === 'warning') {
         overlapBadgeCls = 'badge-warning';
-        overlapBorderColor = '#f59e0b';
-        overlapBg = '#fffbeb';
+        overlapBorderColor = '#B48327';
+        overlapBg = '#FBF3DB';
       }
 
       const overlapHtml = `
@@ -36271,7 +35951,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           <span class="portal-badge ${overlapBadgeCls}" style="font-weight: 800; font-size: 0.72rem; margin-bottom: 3px; display: inline-block;">
             <i class="fa-solid ${day.overlap.icon} mr-1"></i> ${day.overlap.label}
           </span>
-          <div style="font-size: 0.74rem; color: #334155; line-height: 1.35;">
+          <div style="font-size: 0.74rem; color: #4A5568; line-height: 1.35;">
             ${day.overlap.text}
           </div>
         </div>
@@ -36280,8 +35960,8 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       return `
         <tr>
           <td>
-            <strong style="font-size: 0.88rem; color: #0f172a; display: block;">${day.day}</strong>
-            <div style="font-size: 0.74rem; color: #64748b; margin-top: 2px;">
+            <strong style="font-size: 0.88rem; color: #13294B; display: block;">${day.day}</strong>
+            <div style="font-size: 0.74rem; color: #4A5568; margin-top: 2px;">
               ${day.date.replace(day.day + ', ', '')}
             </div>
           </td>
@@ -36313,26 +35993,26 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       <head>
         <title>Sri Vidya E.M High School - Institutional Leave Policy & Governance Rules</title>
         <style>
-          body { font-family: \'Segoe UI\', Tahoma, Geneva, Verdana, sans-serif; padding: 35px; color: #1e293b; line-height: 1.6; }
-          .header { text-align: center; border-bottom: 2px solid #0f172a; padding-bottom: 15px; margin-bottom: 25px; }
-          .title { font-size: 22px; font-weight: 800; color: #0f172a; text-transform: uppercase; margin: 0; }
-          .subtitle { font-size: 13px; color: #475569; margin-top: 4px; }
+          body { font-family: \'Segoe UI\', Tahoma, Geneva, Verdana, sans-serif; padding: 35px; color: #1A202C; line-height: 1.6; }
+          .header { text-align: center; border-bottom: 2px solid #13294B; padding-bottom: 15px; margin-bottom: 25px; }
+          .title { font-size: 22px; font-weight: 800; color: #13294B; text-transform: uppercase; margin: 0; }
+          .subtitle { font-size: 13px; color: #4A5568; margin-top: 4px; }
           .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin: 20px 0; }
-          .card { border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 12px 15px; background: #f8fafc; }
-          .card h4 { margin: 0 0 5px 0; font-size: 14px; color: #1e40af; }
-          .card p { margin: 0; font-size: 12px; color: #334155; }
+          .card { border: 1.5px solid #EAE2D3; border-radius: 8px; padding: 12px 15px; background: #F4EFE6; }
+          .card h4 { margin: 0 0 5px 0; font-size: 14px; color: #0C1B33; }
+          .card p { margin: 0; font-size: 12px; color: #4A5568; }
           table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 12px; }
-          th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; }
-          th { background: #f1f5f9; font-weight: 700; }
+          th, td { border: 1px solid #EAE2D3; padding: 8px 10px; text-align: left; }
+          th { background: #F4EFE6; font-weight: 700; }
           .footer { margin-top: 40px; display: flex; justify-content: space-between; align-items: flex-end; }
-          .signature-box { text-align: center; width: 220px; border-top: 1px solid #000; padding-top: 6px; font-size: 12px; }
+          .signature-box { text-align: center; width: 220px; border-top: 1px solid #0C1B33; padding-top: 6px; font-size: 12px; }
         </style>
       </head>
       <body>
         <div class="header">
           <h1 class="title">SRI VIDYA E.M HIGH SCHOOL</h1>
           <div class="subtitle">Recognized by Govt. of Andhra Pradesh &bull; Affiliated to Board of Secondary Education, AP</div>
-          <div style="font-weight: 800; font-size: 15px; margin-top: 10px; color: #b45309;">INSTITUTIONAL FACULTY &amp; STUDENT LEAVE GOVERNANCE POLICY (2026–27)</div>
+          <div style="font-weight: 800; font-size: 15px; margin-top: 10px; color: #8A6116;">INSTITUTIONAL FACULTY &amp; STUDENT LEAVE GOVERNANCE POLICY (2026–27)</div>
         </div>
         <h3>1. Statutory Entitlements (AP SCERT Guidelines)</h3>
         <div class="grid">
@@ -36395,7 +36075,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
             </tr>
           </tbody>
         </table>
-        <div style="margin-top: 25px; padding: 12px; background: #fffbeb; border: 1px solid #fde047; border-radius: 6px; font-size: 11.5px; color: #78350f;">
+        <div style="margin-top: 25px; padding: 12px; background: #FBF3DB; border: 1px solid #B48327; border-radius: 6px; font-size: 11.5px; color: #8A6116;">
           <strong>Department Concurrency Rule:</strong> No more than 1 faculty member per academic department may be on leave on any single working day without explicit sanction from Principal Smt. Gorle Varalakshmi.
         </div>
         <div class="footer">
@@ -36429,17 +36109,17 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       <head>
         <title>Student Leave Slip - ${slip.slipId}</title>
         <style>
-          body { font-family: \'Segoe UI\', Tahoma, Geneva, Verdana, sans-serif; padding: 30px; color: #0f172a; }
-          .ticket { border: 2px dashed #0284c7; padding: 25px; border-radius: 12px; background: #f0f9ff; max-width: 600px; margin: auto; }
-          .header { text-align: center; border-bottom: 1.5px solid #0284c7; padding-bottom: 12px; margin-bottom: 15px; }
-          .header h2 { margin: 0; color: #0369a1; font-size: 18px; }
-          .header p { margin: 3px 0 0 0; font-size: 11px; color: #475569; }
-          .title { font-size: 14px; font-weight: 800; color: #0c4a6e; text-align: center; margin-bottom: 15px; text-transform: uppercase; }
+          body { font-family: \'Segoe UI\', Tahoma, Geneva, Verdana, sans-serif; padding: 30px; color: #13294B; }
+          .ticket { border: 2px dashed #13294B; padding: 25px; border-radius: 12px; background: #F4EFE6; max-width: 600px; margin: auto; }
+          .header { text-align: center; border-bottom: 1.5px solid #13294B; padding-bottom: 12px; margin-bottom: 15px; }
+          .header h2 { margin: 0; color: #13294B; font-size: 18px; }
+          .header p { margin: 3px 0 0 0; font-size: 11px; color: #4A5568; }
+          .title { font-size: 14px; font-weight: 800; color: #0C1B33; text-align: center; margin-bottom: 15px; text-transform: uppercase; }
           .row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 13px; }
-          .row span { color: #64748b; }
-          .row strong { color: #0f172a; }
-          .footer { margin-top: 30px; display: flex; justify-content: space-between; align-items: flex-end; padding-top: 15px; border-top: 1px solid #cbd5e1; font-size: 11px; }
-          .stamp { border: 1.5px solid #16a34a; color: #16a34a; padding: 4px 10px; border-radius: 4px; font-weight: 800; text-transform: uppercase; font-size: 11px; }
+          .row span { color: #4A5568; }
+          .row strong { color: #13294B; }
+          .footer { margin-top: 30px; display: flex; justify-content: space-between; align-items: flex-end; padding-top: 15px; border-top: 1px solid #EAE2D3; font-size: 11px; }
+          .stamp { border: 1.5px solid #8A6116; color: #8A6116; padding: 4px 10px; border-radius: 4px; font-weight: 800; text-transform: uppercase; font-size: 11px; }
         </style>
       </head>
       <body>
@@ -36511,12 +36191,12 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       <head>
         <title>Sri Vidya - Leave History Register</title>
         <style>
-          body { font-family: Arial, sans-serif; padding: 25px; color: #1e293b; }
-          h2 { margin: 0; color: #0f172a; }
-          p { margin: 3px 0 15px 0; color: #64748b; font-size: 13px; }
+          body { font-family: Arial, sans-serif; padding: 25px; color: #1A202C; }
+          h2 { margin: 0; color: #13294B; }
+          p { margin: 3px 0 15px 0; color: #4A5568; font-size: 13px; }
           table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 11px; }
-          th, td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; }
-          th { background: #f1f5f9; }
+          th, td { border: 1px solid #EAE2D3; padding: 6px 8px; text-align: left; }
+          th { background: #F4EFE6; }
           button { display: none !important; }
         </style>
       </head>
@@ -36576,7 +36256,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           <td><span class="portal-badge badge-success" style="font-weight:700;">${remainingBalance} Days Left</span></td>
           <td>
             <div style="display:flex; align-items:center; gap:0.5rem;">
-              <div style="flex:1; background:#e2e8f0; height:6px; border-radius:3px; overflow:hidden;">
+              <div style="flex:1; background:#EAE2D3; height:6px; border-radius:3px; overflow:hidden;">
                 <div style="width:${attRate}%; background:var(--color-primary); height:100%;"></div>
               </div>
               <small style="font-weight:600;">${attRate}%</small>
@@ -36673,10 +36353,10 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         <td><small>${s.lab}</small></td>
         <td>
           <div style="display:flex; align-items:center; gap:0.5rem;">
-            <div style="flex:1; background:#e2e8f0; height:6px; border-radius:3px; overflow:hidden;">
-              <div style="width:${s.progress}; background:#10b981; height:100%;"></div>
+            <div style="flex:1; background:#EAE2D3; height:6px; border-radius:3px; overflow:hidden;">
+              <div style="width:${s.progress}; background:#B48327; height:100%;"></div>
             </div>
-            <small style="font-weight:700; color:#10b981;">${s.progress}</small>
+            <small style="font-weight:700; color:#B48327;">${s.progress}</small>
           </div>
         </td>
       </tr>
@@ -36906,11 +36586,11 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
               <span>${dateFormatted}</span>
             </div>
           </td>
-          <td><strong style="color: #0f172a; font-size: 0.9rem;">${row.class}</strong></td>
+          <td><strong style="color: #13294B; font-size: 0.9rem;">${row.class}</strong></td>
           <td style="text-align:center;"><span class="portal-badge badge-primary" style="font-weight: 700;">Sec ${row.section}</span></td>
-          <td style="text-align:center;"><strong class="text-emerald" style="font-size:0.95rem;">${row.present}</strong> <span style="color:#94a3b8; font-size:0.8rem;">/ ${row.total}</span></td>
+          <td style="text-align:center;"><strong class="text-emerald" style="font-size:0.95rem;">${row.present}</strong> <span style="color:#4A5568; font-size:0.8rem;">/ ${row.total}</span></td>
           <td style="text-align:center;"><strong class="text-red" style="font-size:0.95rem;">${row.absent}</strong></td>
-          <td style="text-align:center;"><strong style="color:${row.late > 0 ? '#d97706' : '#94a3b8'}; font-size:0.95rem;">${row.late}</strong></td>
+          <td style="text-align:center;"><strong style="color:${row.late > 0 ? '#B48327' : '#4A5568'}; font-size:0.95rem;">${row.late}</strong></td>
           <td>
             <div class="att-turnout-wrap">
               <div class="att-turnout-header">
@@ -37031,7 +36711,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       <tr>
         <td>
           <div style="display:flex; align-items:center; gap:0.6rem;">
-            <div style="width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg, #2563eb, #1e40af); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.85rem;">
+            <div style="width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg, #13294B, #0C1B33); color:#FFFFFF; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.85rem;">
               ${t.name.split(' ').map(n=>n[0]).join('').slice(0,2)}
             </div>
             <div>
@@ -37083,7 +36763,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
 
       return `
         <tr>
-          <td><strong style="color: #0f172a; font-size: 0.9rem;">${row.class}-${row.section}</strong></td>
+          <td><strong style="color: #13294B; font-size: 0.9rem;">${row.class}-${row.section}</strong></td>
           <td><strong>${row.teacher}</strong></td>
           <td style="text-align:center;">${row.total}</td>
           <td style="text-align:center;"><strong class="text-emerald" style="font-size:0.95rem;">${row.present}</strong></td>
@@ -37147,7 +36827,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         const barColor = pctNum >= 97 ? 'bg-emerald' : pctNum >= 90 ? 'bg-blue' : 'bg-amber';
         return `
         <tr>
-          <td><strong style="color: #0f172a; font-size: 0.9rem;">${m.class}</strong></td>
+          <td><strong style="color: #13294B; font-size: 0.9rem;">${m.class}</strong></td>
           <td style="text-align:center;">${m.strength}</td>
           <td style="text-align:center;">${m.days}</td>
           <td style="text-align:center;">${m.studentDays}</td>
@@ -37187,7 +36867,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         const barColor = pctNum >= 95 ? 'bg-emerald' : pctNum >= 90 ? 'bg-blue' : 'bg-amber';
         return `
         <tr>
-          <td><strong style="color: #0f172a; font-size: 0.9rem;">${d.dept}</strong></td>
+          <td><strong style="color: #13294B; font-size: 0.9rem;">${d.dept}</strong></td>
           <td style="text-align:center;">${d.staffCount} Staff</td>
           <td style="text-align:center;">${d.days} Days</td>
           <td style="text-align:center;">${d.staffDays}</td>
@@ -37785,8 +37465,8 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         <tr>
           <td>
             <div style="display:flex; flex-direction:column; gap:0.2rem;">
-              <strong style="font-family:monospace; color:#2563eb; font-size:0.85rem;">${ex.id}</strong>
-              <small style="color:#0f172a; font-weight:700; font-size:0.8rem;">${ex.examName}</small>
+              <strong style="font-family:monospace; color:#13294B; font-size:0.85rem;">${ex.id}</strong>
+              <small style="color:#13294B; font-weight:700; font-size:0.8rem;">${ex.examName}</small>
             </div>
           </td>
           <td>
@@ -37797,24 +37477,24 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           </td>
           <td>
             <div style="display:flex; flex-direction:column; gap:0.2rem;">
-              <strong style="color:#1e293b; font-size:0.86rem;">${ex.subject}</strong>
+              <strong style="color:#1A202C; font-size:0.86rem;">${ex.subject}</strong>
               <span class="portal-badge badge-neutral" style="font-family:monospace; font-size:0.7rem; align-self:flex-start;">${ex.paperCode}</span>
             </div>
           </td>
           <td>
             <div style="display:flex; flex-direction:column; gap:0.2rem;">
-              <strong style="color:#0f172a; font-size:0.84rem;">${ex.date}</strong>
+              <strong style="color:#13294B; font-size:0.84rem;">${ex.date}</strong>
               <small class="text-muted"><i class="fa-regular fa-calendar-check"></i> ${ex.day}</small>
             </div>
           </td>
           <td>
             <div style="display:flex; flex-direction:column; gap:0.2rem;">
-              <strong style="color:#0f172a; font-size:0.82rem;">${ex.startTime} – ${ex.endTime}</strong>
-              <small style="color:#2563eb; font-size:0.72rem; font-weight:600;">${ex.session} (${ex.duration})</small>
+              <strong style="color:#13294B; font-size:0.82rem;">${ex.startTime} – ${ex.endTime}</strong>
+              <small style="color:#13294B; font-size:0.72rem; font-weight:600;">${ex.session} (${ex.duration})</small>
             </div>
           </td>
           <td>
-            <div style="font-size:0.82rem; color:#334155;">
+            <div style="font-size:0.82rem; color:#4A5568;">
               <i class="fa-solid fa-door-open text-amber mr-1"></i>
               <strong>${ex.room}</strong>
             </div>
@@ -37822,11 +37502,11 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           <td style="text-align:center;">
             <div style="display:inline-flex; flex-direction:column; align-items:center;">
               <strong class="text-emerald" style="font-size:0.9rem;">${ex.maxMarks} Marks</strong>
-              <small style="font-size:0.7rem; color:#475569;" title="${ex.passingCriteria}">${ex.passingCriteria.substring(0, 24)}...</small>
+              <small style="font-size:0.7rem; color:#4A5568;" title="${ex.passingCriteria}">${ex.passingCriteria.substring(0, 24)}...</small>
             </div>
           </td>
           <td>
-            <div style="font-size:0.82rem; color:#1e293b;">
+            <div style="font-size:0.82rem; color:#1A202C;">
               <i class="fa-solid fa-user-shield text-primary mr-1"></i>
               <strong>${ex.invigilators}</strong>
             </div>
@@ -38128,16 +37808,16 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       tbody.innerHTML = EXAM_ROOMS_ALLOCATION.map(r => `
         <tr>
           <td>
-            <strong style="color:#0f172a; font-size:0.875rem;"><i class="fa-solid fa-door-open text-primary mr-1"></i> ${r.roomName}</strong>
+            <strong style="color:#13294B; font-size:0.875rem;"><i class="fa-solid fa-door-open text-primary mr-1"></i> ${r.roomName}</strong>
           </td>
           <td>
-            <strong style="color:#2563eb; font-size:0.85rem;">${r.capacity}</strong>
+            <strong style="color:#13294B; font-size:0.85rem;">${r.capacity}</strong>
           </td>
           <td>
-            <div style="font-size:0.82rem; color:#334155; font-weight:600;">${r.classesAllocated}</div>
+            <div style="font-size:0.82rem; color:#4A5568; font-weight:600;">${r.classesAllocated}</div>
           </td>
           <td>
-            <div style="font-size:0.82rem; color:#0f172a;"><i class="fa-solid fa-user-shield text-muted mr-1"></i> ${r.invigilator}</div>
+            <div style="font-size:0.82rem; color:#13294B;"><i class="fa-solid fa-user-shield text-muted mr-1"></i> ${r.invigilator}</div>
           </td>
           <td style="text-align:center;">
             <span class="portal-badge badge-success" style="font-size:0.75rem;"><i class="fa-solid fa-circle-check"></i> ${r.status}</span>
@@ -38211,10 +37891,10 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     if (container) {
       if (conflicts.length === 0) {
         container.innerHTML = `
-          <div style="background:#ecfdf5; border:1px solid #a7f3d0; border-radius:10px; padding:1.75rem; text-align:center;">
-            <div style="font-size:2.5rem; color:#10b981; margin-bottom:0.5rem;"><i class="fa-solid fa-circle-check"></i></div>
-            <h4 style="color:#065f46; font-size:1.15rem; font-weight:800; margin:0 0 0.5rem;">0 Conflicts Detected Across Datesheet</h4>
-            <p style="color:#047857; font-size:0.875rem; margin:0 auto; max-width:550px;">
+          <div style="background:#FBF3DB; border:1px solid #FBF3DB; border-radius:10px; padding:1.75rem; text-align:center;">
+            <div style="font-size:2.5rem; color:#B48327; margin-bottom:0.5rem;"><i class="fa-solid fa-circle-check"></i></div>
+            <h4 style="color:#8A6116; font-size:1.15rem; font-weight:800; margin:0 0 0.5rem;">0 Conflicts Detected Across Datesheet</h4>
+            <p style="color:#8A6116; font-size:0.875rem; margin:0 auto; max-width:550px;">
               Every examination paper is isolated. Class bell schedules, hall capacities (1 student per desk), and invigilator rosters are 100% verified with zero timetable overlaps.
             </p>
           </div>
@@ -38223,12 +37903,12 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         container.innerHTML = `
           <div style="display:flex; flex-direction:column; gap:0.75rem;">
             ${conflicts.map(c => `
-              <div style="background:#fff1f2; border:1px solid #fecdd3; border-left:4px solid #ef4444; border-radius:6px; padding:0.75rem 1rem;">
+              <div style="background:#FBF3DB; border:1px solid #FBF3DB; border-left:4px solid #B48327; border-radius:6px; padding:0.75rem 1rem;">
                 <div style="display:flex; justify-content:space-between; align-items:center;">
-                  <strong style="color:#991b1b; font-size:0.9rem;"><i class="fa-solid fa-triangle-exclamation mr-1"></i> ${c.type}</strong>
+                  <strong style="color:#8A6116; font-size:0.9rem;"><i class="fa-solid fa-triangle-exclamation mr-1"></i> ${c.type}</strong>
                   <span class="portal-badge badge-danger">${c.severity}</span>
                 </div>
-                <div style="color:#7f1d1d; font-size:0.8125rem; margin-top:0.35rem;">${c.detail}</div>
+                <div style="color:#8A6116; font-size:0.8125rem; margin-top:0.35rem;">${c.detail}</div>
               </div>
             `).join('')}
           </div>
@@ -38255,14 +37935,14 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       tbody.innerHTML = EXAM_SCHEDULE_PAPERS.map(p => `
         <tr>
           <td>
-            <strong style="color:#0f172a; font-size:0.85rem;"><i class="fa-solid fa-user-tie text-primary mr-1"></i> ${p.invigilators}</strong>
+            <strong style="color:#13294B; font-size:0.85rem;"><i class="fa-solid fa-user-tie text-primary mr-1"></i> ${p.invigilators}</strong>
           </td>
           <td>
-            <div style="font-size:0.82rem; font-weight:600; color:#1e40af;">${p.date} (${p.day})</div>
-            <small style="color:#64748b;">${p.startTime} – ${p.endTime}</small>
+            <div style="font-size:0.82rem; font-weight:600; color:#0C1B33;">${p.date} (${p.day})</div>
+            <small style="color:#4A5568;">${p.startTime} – ${p.endTime}</small>
           </td>
           <td>
-            <strong style="font-size:0.82rem; color:#334155;">${p.room}</strong>
+            <strong style="font-size:0.82rem; color:#4A5568;">${p.room}</strong>
           </td>
           <td style="text-align:center;">
             <span class="portal-badge badge-success" style="font-size:0.72rem;"><i class="fa-solid fa-check"></i> Duty Ready</span>
@@ -38288,15 +37968,15 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     const container = document.getElementById('printableExamScheduleModalBody');
     if (container) {
       container.innerHTML = `
-        <div style="background:#ffffff; padding:2rem; border:1px solid #cbd5e1; border-radius:8px; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+        <div style="background:#FFFFFF; padding:2rem; border:1px solid #EAE2D3; border-radius:8px; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
           <!-- Official School Header -->
-          <div style="text-align:center; border-bottom:2px solid #0f172a; padding-bottom:1rem; margin-bottom:1.5rem;">
-            <div style="font-size:1.45rem; font-weight:800; color:#0f172a; letter-spacing:0.5px;">SRI VIDYA ENGLISH MEDIUM HIGH SCHOOL</div>
-            <div style="font-size:0.85rem; color:#475569; margin-top:0.25rem;">Recognized by Govt. of Andhra Pradesh (Affiliation No: AP-SKLM-2017) • Srikakulam</div>
-            <div style="font-size:1.1rem; font-weight:800; color:#1e40af; margin-top:0.5rem; text-transform:uppercase;">
+          <div style="text-align:center; border-bottom:2px solid #13294B; padding-bottom:1rem; margin-bottom:1.5rem;">
+            <div style="font-size:1.45rem; font-weight:800; color:#13294B; letter-spacing:0.5px;">SRI VIDYA ENGLISH MEDIUM HIGH SCHOOL</div>
+            <div style="font-size:0.85rem; color:#4A5568; margin-top:0.25rem;">Recognized by Govt. of Andhra Pradesh (Affiliation No: AP-SKLM-2017) • Srikakulam</div>
+            <div style="font-size:1.1rem; font-weight:800; color:#0C1B33; margin-top:0.5rem; text-transform:uppercase;">
               Official Examination Datesheet &amp; Timetable (Academic Year 2026–2027)
             </div>
-            <div style="font-size:0.85rem; color:#64748b; margin-top:0.25rem;">
+            <div style="font-size:0.85rem; color:#4A5568; margin-top:0.25rem;">
               Series: <strong>Summative Assessment 1 (SA-1) / Half-Yearly Examinations</strong> • Forenoon Session (09:30 AM – 12:30 PM)
             </div>
           </div>
@@ -38304,45 +37984,45 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           <!-- Datesheet Table -->
           <table style="width:100%; border-collapse:collapse; margin-bottom:1.5rem; font-size:0.825rem;">
             <thead>
-              <tr style="background:#f1f5f9; border-bottom:2px solid #cbd5e1;">
-                <th style="padding:0.6rem; text-align:left; border:1px solid #cbd5e1;">Date &amp; Day</th>
-                <th style="padding:0.6rem; text-align:center; border:1px solid #cbd5e1;">Timings &amp; Session</th>
-                <th style="padding:0.6rem; text-align:left; border:1px solid #cbd5e1;">Subject &amp; Paper Code</th>
-                <th style="padding:0.6rem; text-align:center; border:1px solid #cbd5e1;">Class</th>
-                <th style="padding:0.6rem; text-align:center; border:1px solid #cbd5e1;">Max Marks</th>
-                <th style="padding:0.6rem; text-align:center; border:1px solid #cbd5e1;">Pass Min</th>
-                <th style="padding:0.6rem; text-align:left; border:1px solid #cbd5e1;">Allotted Hall</th>
-                <th style="padding:0.6rem; text-align:left; border:1px solid #cbd5e1;">Chief Invigilator</th>
+              <tr style="background:#F4EFE6; border-bottom:2px solid #EAE2D3;">
+                <th style="padding:0.6rem; text-align:left; border:1px solid #EAE2D3;">Date &amp; Day</th>
+                <th style="padding:0.6rem; text-align:center; border:1px solid #EAE2D3;">Timings &amp; Session</th>
+                <th style="padding:0.6rem; text-align:left; border:1px solid #EAE2D3;">Subject &amp; Paper Code</th>
+                <th style="padding:0.6rem; text-align:center; border:1px solid #EAE2D3;">Class</th>
+                <th style="padding:0.6rem; text-align:center; border:1px solid #EAE2D3;">Max Marks</th>
+                <th style="padding:0.6rem; text-align:center; border:1px solid #EAE2D3;">Pass Min</th>
+                <th style="padding:0.6rem; text-align:left; border:1px solid #EAE2D3;">Allotted Hall</th>
+                <th style="padding:0.6rem; text-align:left; border:1px solid #EAE2D3;">Chief Invigilator</th>
               </tr>
             </thead>
             <tbody>
               ${EXAM_SCHEDULE_PAPERS.map(p => `
-                <tr style="border-bottom:1px solid #e2e8f0;">
-                  <td style="padding:0.6rem; border:1px solid #cbd5e1;">
+                <tr style="border-bottom:1px solid #EAE2D3;">
+                  <td style="padding:0.6rem; border:1px solid #EAE2D3;">
                     <strong>${p.date}</strong><br>
-                    <small style="color:#64748b;">${p.day}</small>
+                    <small style="color:#4A5568;">${p.day}</small>
                   </td>
-                  <td style="padding:0.6rem; text-align:center; border:1px solid #cbd5e1;">
+                  <td style="padding:0.6rem; text-align:center; border:1px solid #EAE2D3;">
                     <strong>${p.startTime} – ${p.endTime}</strong><br>
-                    <small style="color:#2563eb;">${p.session}</small>
+                    <small style="color:#13294B;">${p.session}</small>
                   </td>
-                  <td style="padding:0.6rem; border:1px solid #cbd5e1;">
+                  <td style="padding:0.6rem; border:1px solid #EAE2D3;">
                     <strong>${p.subject}</strong><br>
-                    <span style="font-family:monospace; font-size:0.75rem; color:#475569;">${p.paperCode}</span>
+                    <span style="font-family:monospace; font-size:0.75rem; color:#4A5568;">${p.paperCode}</span>
                   </td>
-                  <td style="padding:0.6rem; text-align:center; border:1px solid #cbd5e1;">
+                  <td style="padding:0.6rem; text-align:center; border:1px solid #EAE2D3;">
                     <strong>${p.class}</strong>
                   </td>
-                  <td style="padding:0.6rem; text-align:center; border:1px solid #cbd5e1; font-weight:700; color:#059669;">
+                  <td style="padding:0.6rem; text-align:center; border:1px solid #EAE2D3; font-weight:700; color:#8A6116;">
                     ${p.maxMarks}
                   </td>
-                  <td style="padding:0.6rem; text-align:center; border:1px solid #cbd5e1; color:#b45309;">
+                  <td style="padding:0.6rem; text-align:center; border:1px solid #EAE2D3; color:#8A6116;">
                     35% (35)
                   </td>
-                  <td style="padding:0.6rem; border:1px solid #cbd5e1;">
+                  <td style="padding:0.6rem; border:1px solid #EAE2D3;">
                     ${p.room}
                   </td>
-                  <td style="padding:0.6rem; border:1px solid #cbd5e1;">
+                  <td style="padding:0.6rem; border:1px solid #EAE2D3;">
                     ${p.invigilators}
                   </td>
                 </tr>
@@ -38351,7 +38031,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           </table>
 
           <!-- Important Candidate Rules & Notes -->
-          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:0.85rem 1rem; margin-bottom:1.5rem; font-size:0.78rem; line-height:1.45; color:#334155;">
+          <div style="background:#F4EFE6; border:1px solid #EAE2D3; border-radius:6px; padding:0.85rem 1rem; margin-bottom:1.5rem; font-size:0.78rem; line-height:1.45; color:#4A5568;">
             <strong>Mandatory Candidate Guidelines:</strong>
             <ol style="margin:0.35rem 0 0 1.2rem; padding:0;">
               <li>Candidates must report to their allotted examination hall exactly 15 minutes before the warning bell (09:15 AM).</li>
@@ -38362,21 +38042,21 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           </div>
 
           <!-- Signoff Section -->
-          <div style="display:flex; justify-content:space-between; margin-top:2.5rem; padding-top:1rem; border-top:1px dashed #cbd5e1; font-size:0.825rem;">
+          <div style="display:flex; justify-content:space-between; margin-top:2.5rem; padding-top:1rem; border-top:1px dashed #EAE2D3; font-size:0.825rem;">
             <div style="text-align:center;">
               <div>___________________________</div>
               <div style="font-weight:700; margin-top:0.35rem;">Examination In-Charge</div>
-              <div style="color:#64748b; font-size:0.75rem;">Sri P. Satyanarayana</div>
+              <div style="color:#4A5568; font-size:0.75rem;">Sri P. Satyanarayana</div>
             </div>
             <div style="text-align:center;">
               <div>___________________________</div>
               <div style="font-weight:700; margin-top:0.35rem;">Vice Principal (Chief Superintendent)</div>
-              <div style="color:#64748b; font-size:0.75rem;">Sri Navva Anand</div>
+              <div style="color:#4A5568; font-size:0.75rem;">Sri Navva Anand</div>
             </div>
             <div style="text-align:center;">
               <div>___________________________</div>
               <div style="font-weight:700; margin-top:0.35rem;">Principal / Headmaster</div>
-              <div style="color:#64748b; font-size:0.75rem;">Sri Ch. Nageswara Rao</div>
+              <div style="color:#4A5568; font-size:0.75rem;">Sri Ch. Nageswara Rao</div>
             </div>
           </div>
         </div>
@@ -38623,7 +38303,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     const kpiConflicts = document.getElementById('kpiInvigilationConflicts');
     if (kpiConflicts) {
       kpiConflicts.textContent = conflicts.length === 0 ? '0 (Clean)' : `${conflicts.length} Clashes`;
-      kpiConflicts.style.color = conflicts.length === 0 ? '#10b981' : '#ef4444';
+      kpiConflicts.style.color = conflicts.length === 0 ? '#B48327' : '#B48327';
     }
 
     const kpiSuper = document.getElementById('kpiSuperintendentStatus');
@@ -38706,8 +38386,8 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     if (filtered.length === 0) {
       tbody.innerHTML = `
         <tr>
-          <td colspan="7" style="text-align:center; padding:2.5rem 1rem; color:#64748b;">
-            <i class="fa-solid fa-clipboard-user" style="font-size:2.4rem; color:#94a3b8; margin-bottom:0.75rem; display:block;"></i>
+          <td colspan="7" style="text-align:center; padding:2.5rem 1rem; color:#4A5568;">
+            <i class="fa-solid fa-clipboard-user" style="font-size:2.4rem; color:#4A5568; margin-bottom:0.75rem; display:block;"></i>
             <strong>No Invigilation Duties Found</strong>
             <p class="text-xs mb-0">No active duty allocations match the selected filters. Use "Assign Duty" to deploy invigilators.</p>
           </td>
@@ -38720,7 +38400,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       const isFn = d.session && d.session.includes('FN');
       const shiftBadgeClass = isFn ? 'badge-primary' : 'badge-warning';
       const utilPercent = Math.min(100, Math.round((d.assignedStudents / (d.capacity || 1)) * 100));
-      const barColor = utilPercent > 95 ? '#ef4444' : (utilPercent > 80 ? '#f59e0b' : '#10b981');
+      const barColor = utilPercent > 95 ? '#B48327' : (utilPercent > 80 ? '#B48327' : '#B48327');
 
       let statusBadgeClass = 'badge-neutral';
       let statusIcon = 'fa-circle-question';
@@ -38749,28 +38429,28 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
               <span class="portal-badge ${shiftBadgeClass}" style="font-size:0.72rem; width:fit-content;">
                 <i class="fa-solid fa-calendar-day mr-1"></i> ${d.session || 'FN'}
               </span>
-              <strong style="color:#0f172a; font-size:0.86rem; line-height:1.25;">${d.examSession || d.examName || 'SA-1 Examination'}</strong>
-              <div style="font-size:0.75rem; color:#475569; display:flex; align-items:center; gap:0.4rem;">
+              <strong style="color:#13294B; font-size:0.86rem; line-height:1.25;">${d.examSession || d.examName || 'SA-1 Examination'}</strong>
+              <div style="font-size:0.75rem; color:#4A5568; display:flex; align-items:center; gap:0.4rem;">
                 <i class="fa-solid fa-clock text-muted"></i> ${d.date} (${d.day || 'Duty Day'})
               </div>
-              ${d.subject ? `<span style="font-size:0.74rem; color:#6366f1; font-weight:600;"><i class="fa-solid fa-book-open mr-1"></i> ${d.subject}</span>` : ''}
+              ${d.subject ? `<span style="font-size:0.74rem; color:#13294B; font-weight:600;"><i class="fa-solid fa-book-open mr-1"></i> ${d.subject}</span>` : ''}
             </div>
           </td>
 
           <!-- 2. Room -->
           <td>
             <div style="display:flex; flex-direction:column; gap:0.2rem;">
-              <div style="font-size:0.86rem; color:#1e293b; font-weight:700;">
+              <div style="font-size:0.86rem; color:#1A202C; font-weight:700;">
                 <i class="fa-solid fa-door-open text-amber mr-1"></i> ${d.hall || d.room}
               </div>
               <small class="text-muted" style="font-size:0.74rem;">
                 <i class="fa-solid fa-location-dot mr-1 text-slate-400"></i> ${d.roomLocation || 'Ground Floor'}
               </small>
               <div style="display:inline-flex; align-items:center; gap:0.35rem; margin-top:0.2rem;">
-                <span class="badge" style="background:#e0f2fe; color:#0369a1; font-size:0.68rem; font-weight:700; border-radius:4px; padding:2px 6px;">
+                <span class="badge" style="background:#FBF3DB; color:#13294B; font-size:0.68rem; font-weight:700; border-radius:4px; padding:2px 6px;">
                   Desks: ${d.capacity || 80}
                 </span>
-                <span class="badge" style="background:#f1f5f9; color:#475569; font-size:0.68rem; font-weight:600; border-radius:4px; padding:2px 6px;">
+                <span class="badge" style="background:#F4EFE6; color:#4A5568; font-size:0.68rem; font-weight:600; border-radius:4px; padding:2px 6px;">
                   CCTV Monitored
                 </span>
               </div>
@@ -38781,14 +38461,14 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           <td>
             <div style="display:flex; flex-direction:column; gap:0.2rem;">
               <div style="display:flex; align-items:center; gap:0.4rem;">
-                <strong style="color:#1d4ed8; font-size:0.88rem;">${d.invigilator}</strong>
+                <strong style="color:#13294B; font-size:0.88rem;">${d.invigilator}</strong>
                 <span class="portal-badge badge-neutral" style="font-family:monospace; font-size:0.68rem; padding:1px 5px;">${d.empCode}</span>
               </div>
-              <small style="color:#475569; font-weight:600; font-size:0.75rem;">${d.dept}</small>
-              <div style="font-size:0.72rem; color:#64748b; display:flex; align-items:center; gap:0.5rem; margin-top:0.1rem;">
+              <small style="color:#4A5568; font-weight:600; font-size:0.75rem;">${d.dept}</small>
+              <div style="font-size:0.72rem; color:#4A5568; display:flex; align-items:center; gap:0.5rem; margin-top:0.1rem;">
                 <span><i class="fa-solid fa-phone mr-1"></i> ${d.phone || '+91 94400 00000'}</span>
               </div>
-              <div style="margin-top:0.25rem; font-size:0.74rem; color:#047857; background:#ecfdf5; border:1px solid #a7f3d0; border-radius:4px; padding:2px 6px; width:fit-content;">
+              <div style="margin-top:0.25rem; font-size:0.74rem; color:#8A6116; background:#FBF3DB; border:1px solid #FBF3DB; border-radius:4px; padding:2px 6px; width:fit-content;">
                 <i class="fa-solid fa-user-clock mr-1 text-emerald"></i> Reliever: <strong>${d.relief}</strong>
               </div>
             </div>
@@ -38797,10 +38477,10 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           <!-- 4. Duty Time -->
           <td>
             <div style="display:flex; flex-direction:column; gap:0.25rem;">
-              <strong style="color:#0f172a; font-size:0.85rem; font-family:monospace;">
+              <strong style="color:#13294B; font-size:0.85rem; font-family:monospace;">
                 <i class="fa-solid fa-stopwatch mr-1 text-primary"></i> ${d.dutyTime || d.time}
               </strong>
-              <div style="font-size:0.74rem; color:#b45309; background:#fffbeb; border:1px solid #fde68a; padding:0.18rem 0.5rem; border-radius:4px; width:fit-content;">
+              <div style="font-size:0.74rem; color:#8A6116; background:#FBF3DB; border:1px solid #FBF3DB; padding:0.18rem 0.5rem; border-radius:4px; width:fit-content;">
                 <i class="fa-solid fa-bell mr-1"></i> Reporting: <strong>${d.reportingTime}</strong>
               </div>
               <small class="text-muted" style="font-size:0.72rem;">Shift Window: 3h 45m (Includes Handover)</small>
@@ -38811,13 +38491,13 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           <td>
             <div style="display:flex; flex-direction:column; gap:0.25rem; min-width:140px;">
               <div style="display:flex; justify-content:space-between; align-items:baseline;">
-                <strong style="font-size:0.86rem; color:#0f172a;">${d.assignedStudents} <span style="font-size:0.72rem; font-weight:normal; color:#64748b;">/ ${d.capacity} Desks</span></strong>
+                <strong style="font-size:0.86rem; color:#13294B;">${d.assignedStudents} <span style="font-size:0.72rem; font-weight:normal; color:#4A5568;">/ ${d.capacity} Desks</span></strong>
                 <span style="font-size:0.72rem; font-weight:700; color:${barColor};">${utilPercent}%</span>
               </div>
-              <div style="width:100%; height:6px; background:#e2e8f0; border-radius:3px; overflow:hidden;">
+              <div style="width:100%; height:6px; background:#EAE2D3; border-radius:3px; overflow:hidden;">
                 <div style="width:${utilPercent}%; height:100%; background:${barColor}; border-radius:3px;"></div>
               </div>
-              <div style="font-size:0.73rem; color:#475569; margin-top:0.1rem;">
+              <div style="font-size:0.73rem; color:#4A5568; margin-top:0.1rem;">
                 <i class="fa-solid fa-users-rectangle mr-1 text-muted"></i> ${d.classes || 'Class X-A & IX-A'}
               </div>
             </div>
@@ -39023,30 +38703,30 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
 
     if (badge) {
       badge.textContent = clashes.length === 0 ? '0 Clashes Detected' : `${clashes.length} Active Conflict(s)`;
-      badge.style.background = clashes.length === 0 ? '#ecfdf5' : '#fef2f2';
-      badge.style.color = clashes.length === 0 ? '#047857' : '#dc2626';
+      badge.style.background = clashes.length === 0 ? '#FBF3DB' : '#FBF3DB';
+      badge.style.color = clashes.length === 0 ? '#8A6116' : '#8A6116';
     }
 
     if (container) {
       if (clashes.length === 0) {
         container.innerHTML = `
-          <div style="background:#ecfdf5; border:1px solid #a7f3d0; border-radius:8px; padding:1.5rem; text-align:center;">
+          <div style="background:#FBF3DB; border:1px solid #FBF3DB; border-radius:8px; padding:1.5rem; text-align:center;">
             <i class="fa-solid fa-circle-check text-emerald" style="font-size:2.2rem; margin-bottom:0.75rem; display:block;"></i>
-            <h5 style="color:#065f46; font-weight:700; margin-bottom:0.35rem;">Zero Invigilation Conflicts Detected</h5>
-            <p style="color:#047857; font-size:0.84rem; margin-bottom:0;">
+            <h5 style="color:#8A6116; font-weight:700; margin-bottom:0.35rem;">Zero Invigilation Conflicts Detected</h5>
+            <p style="color:#8A6116; font-size:0.84rem; margin-bottom:0;">
               All invigilators have compliant shift intervals, no double-room allocations, and seating capacities adhere strictly to AP Board norms.
             </p>
           </div>
         `;
       } else {
         container.innerHTML = clashes.map(c => `
-          <div style="background:#fff; border:1px solid #fecaca; border-left:4px solid #ef4444; border-radius:8px; padding:1rem; margin-bottom:0.85rem; display:flex; justify-content:space-between; align-items:center;">
+          <div style="background:#FFFFFF; border:1px solid #FBF3DB; border-left:4px solid #B48327; border-radius:8px; padding:1rem; margin-bottom:0.85rem; display:flex; justify-content:space-between; align-items:center;">
             <div>
               <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.25rem;">
-                <span class="badge" style="background:#fee2e2; color:#b91c1c; font-size:0.72rem; font-weight:700;">${c.type}</span>
-                <strong style="color:#0f172a; font-size:0.86rem;">${c.staff}</strong>
+                <span class="badge" style="background:#FBF3DB; color:#8A6116; font-size:0.72rem; font-weight:700;">${c.type}</span>
+                <strong style="color:#13294B; font-size:0.86rem;">${c.staff}</strong>
               </div>
-              <p style="margin:0; font-size:0.82rem; color:#475569;">${c.description}</p>
+              <p style="margin:0; font-size:0.82rem; color:#4A5568;">${c.description}</p>
             </div>
             <button class="btn btn-outline-danger btn-sm" onclick="portalApp.autoResolveSingleConflict('${c.staff}')" style="white-space:nowrap; font-size:0.78rem;">
               <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Auto-Rebalance
@@ -39125,33 +38805,33 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     const printBody = document.getElementById('printableInvigilationRegisterBody');
     if (printBody) {
       printBody.innerHTML = duties.map((d, idx) => `
-        <tr style="border-bottom:1px solid #cbd5e1;">
+        <tr style="border-bottom:1px solid #EAE2D3;">
           <td style="padding:7px 10px; font-weight:700; text-align:center;">${idx + 1}</td>
           <td style="padding:7px 10px;">
             <strong>${d.date}</strong><br>
-            <span style="font-size:0.75rem; color:#475569;">${d.session} (${d.examName || 'SA-1'})</span>
+            <span style="font-size:0.75rem; color:#4A5568;">${d.session} (${d.examName || 'SA-1'})</span>
           </td>
           <td style="padding:7px 10px;">
             <strong>${d.hall}</strong><br>
-            <span style="font-size:0.75rem; color:#64748b;">${d.roomLocation || 'Main Block'}</span>
+            <span style="font-size:0.75rem; color:#4A5568;">${d.roomLocation || 'Main Block'}</span>
           </td>
           <td style="padding:7px 10px;">
-            <strong style="color:#0f172a;">${d.invigilator}</strong> (${d.empCode})<br>
-            <span style="font-size:0.75rem; color:#475569;">Reliever: ${d.relief}</span>
+            <strong style="color:#13294B;">${d.invigilator}</strong> (${d.empCode})<br>
+            <span style="font-size:0.75rem; color:#4A5568;">Reliever: ${d.relief}</span>
           </td>
           <td style="padding:7px 10px; font-family:monospace; text-align:center;">
             <strong>${d.dutyTime}</strong><br>
-            <span style="font-size:0.75rem; color:#b45309;">Rep: ${d.reportingTime}</span>
+            <span style="font-size:0.75rem; color:#8A6116;">Rep: ${d.reportingTime}</span>
           </td>
           <td style="padding:7px 10px; text-align:center;">
             <strong>${d.assignedStudents} / ${d.capacity}</strong><br>
-            <span style="font-size:0.74rem; color:#475569;">${d.classes}</span>
+            <span style="font-size:0.74rem; color:#4A5568;">${d.classes}</span>
           </td>
           <td style="padding:7px 10px; text-align:center;">
-            <span style="display:inline-block; border:1px solid #0f172a; padding:1px 6px; font-size:0.72rem; font-weight:700;">${d.status}</span>
+            <span style="display:inline-block; border:1px solid #13294B; padding:1px 6px; font-size:0.72rem; font-weight:700;">${d.status}</span>
           </td>
-          <td style="padding:7px 10px; min-width:90px; border-left:1px dashed #cbd5e1;">
-            <div style="height:25px; border-bottom:1px dotted #94a3b8; margin-top:10px;"></div>
+          <td style="padding:7px 10px; min-width:90px; border-left:1px dashed #EAE2D3;">
+            <div style="height:25px; border-bottom:1px dotted #4A5568; margin-top:10px;"></div>
           </td>
         </tr>
       `).join('');
@@ -39226,11 +38906,11 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     tbody.innerHTML = filtered.map(m => `
       <tr>
         <td style="text-align:center;">
-          <strong style="font-family:monospace; font-size:0.9rem; color:#0f172a;">#${m.roll}</strong>
+          <strong style="font-family:monospace; font-size:0.9rem; color:#13294B;">#${m.roll}</strong>
         </td>
         <td>
           <div style="display:flex; flex-direction:column; gap:0.2rem;">
-            <strong style="color:#0f172a; font-size:0.88rem;">${m.name}</strong>
+            <strong style="color:#13294B; font-size:0.88rem;">${m.name}</strong>
             <span class="portal-badge badge-neutral" style="font-family:monospace; font-size:0.7rem; width:fit-content;">${m.admNo}</span>
           </div>
         </td>
@@ -39253,7 +38933,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           ${m.status === 'Missing Entry' ? '<span class="tab-missing-badge"><i class="fa-solid fa-triangle-exclamation"></i> Missing</span>' : '<span class="tab-entered-badge"><i class="fa-solid fa-circle-check"></i> Entered</span>'}
         </td>
         <td>
-          <small style="color:#475569; line-height:1.35; display:block;">${m.notes}</small>
+          <small style="color:#4A5568; line-height:1.35; display:block;">${m.notes}</small>
         </td>
       </tr>
     `).join('');
@@ -39314,34 +38994,34 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       <tr>
         <td style="text-align:center;">
           <div style="display:inline-flex; flex-direction:column; align-items:center; gap:0.2rem;">
-            <strong style="font-family:monospace; font-size:0.86rem; color:#0f172a;">${s.id}</strong>
+            <strong style="font-family:monospace; font-size:0.86rem; color:#13294B;">${s.id}</strong>
             <small class="text-muted" style="font-size:0.7rem;">Batch</small>
           </div>
         </td>
         <td>
           <div style="display:flex; flex-direction:column; gap:0.2rem;">
-            <strong style="color:#0f172a; font-size:0.88rem;">${s.subject}</strong>
+            <strong style="color:#13294B; font-size:0.88rem;">${s.subject}</strong>
             <span class="profile-tag tag-primary" style="font-weight:700; font-size:0.72rem; width:fit-content;">${s.class}</span>
           </div>
         </td>
         <td>
           <div style="display:flex; flex-direction:column; gap:0.2rem;">
-            <strong style="color:#1d4ed8; font-size:0.84rem;">${s.teacher}</strong>
+            <strong style="color:#13294B; font-size:0.84rem;">${s.teacher}</strong>
             <small class="text-muted" style="font-size:0.72rem;"><i class="fa-regular fa-clock"></i> ${s.submittedDate}</small>
           </div>
         </td>
         <td style="text-align:center;">
-          <div style="font-size:0.78rem; font-weight:600; color:#334155; background:#f8fafc; border:1px solid #e2e8f0; padding:0.35rem 0.5rem; border-radius:6px;">
+          <div style="font-size:0.78rem; font-weight:600; color:#4A5568; background:#F4EFE6; border:1px solid #EAE2D3; padding:0.35rem 0.5rem; border-radius:6px;">
             ${s.stats}
           </div>
         </td>
         <td>
-          <div style="font-size:0.84rem; color:#0f172a; font-weight:700;">
+          <div style="font-size:0.84rem; color:#13294B; font-weight:700;">
             <i class="fa-solid fa-user-shield text-primary" style="margin-right:0.3rem;"></i>${s.reviewer}
           </div>
         </td>
         <td>
-          <div style="font-size:0.82rem; line-height:1.4; color:${s.status === 'Changes Requested' ? '#b91c1c' : '#334155'}; background:${s.status === 'Changes Requested' ? '#fef2f2' : '#f8fafc'}; border:1px solid ${s.status === 'Changes Requested' ? '#fecaca' : '#e2e8f0'}; padding:0.45rem 0.65rem; border-radius:6px;">
+          <div style="font-size:0.82rem; line-height:1.4; color:${s.status === 'Changes Requested' ? '#8A6116' : '#4A5568'}; background:${s.status === 'Changes Requested' ? '#FBF3DB' : '#F4EFE6'}; border:1px solid ${s.status === 'Changes Requested' ? '#FBF3DB' : '#EAE2D3'}; padding:0.45rem 0.65rem; border-radius:6px;">
             ${s.status === 'Changes Requested' ? '<i class="fa-solid fa-triangle-exclamation text-red" style="margin-right:0.3rem;"></i>' : '<i class="fa-solid fa-circle-check text-emerald" style="margin-right:0.3rem;"></i>'}
             ${s.remarks}
           </div>
@@ -39420,18 +39100,18 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       pubHeading.innerHTML = isClassXResultsPublished 
         ? `<i class="fa-solid fa-circle-check text-emerald mr-1"></i> Quarterly Examination 2026 Results Officially Published`
         : `<i class="fa-solid fa-lock text-amber mr-1"></i> Quarterly Examination 2026 Results Unpublished (Pending Reviewer Sign-Off)`;
-      pubHeading.style.color = isClassXResultsPublished ? '#166534' : '#b45309';
+      pubHeading.style.color = isClassXResultsPublished ? '#8A6116' : '#8A6116';
     }
     if (pubSub) {
       pubSub.innerHTML = `Verified by Designated Reviewer <strong>Sri Navva Anand (VP)</strong> &bull; Authorized by Principal <strong>Smt. G. Varalakshmi</strong>`;
     }
 
     const rowsHtml = rep.subjects.map(s => `
-      <tr style="border-bottom: 1px solid #e2e8f0; vertical-align: middle;">
+      <tr style="border-bottom: 1px solid #EAE2D3; vertical-align: middle;">
         <td style="padding: 0.75rem 0.85rem; text-align: left;">
-          <strong style="color: #0f172a; font-size: 0.88rem; display: block; line-height: 1.3;">${s.name}</strong>
+          <strong style="color: #13294B; font-size: 0.88rem; display: block; line-height: 1.3;">${s.name}</strong>
         </td>
-        <td style="padding: 0.75rem 0.5rem; text-align: center; color: #64748b; font-weight: 600; font-size: 0.85rem;">
+        <td style="padding: 0.75rem 0.5rem; text-align: center; color: #4A5568; font-weight: 600; font-size: 0.85rem;">
           ${s.max}
         </td>
         <td style="padding: 0.75rem 0.5rem; text-align: center;">
@@ -39441,7 +39121,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           <span class="portal-badge badge-neutral" style="font-weight: 700; font-size: 0.8rem; padding: 0.2rem 0.5rem;">${s.theory} / 80</span>
         </td>
         <td style="padding: 0.75rem 0.5rem; text-align: center;">
-          ${s.mod > 0 ? `<span class="tab-moderated-badge" style="font-size: 0.72rem; padding: 0.18rem 0.45rem;">+${s.mod}</span>` : '<span style="color:#94a3b8; font-weight:600;">&mdash;</span>'}
+          ${s.mod > 0 ? `<span class="tab-moderated-badge" style="font-size: 0.72rem; padding: 0.18rem 0.45rem;">+${s.mod}</span>` : '<span style="color:#4A5568; font-weight:600;">&mdash;</span>'}
         </td>
         <td style="padding: 0.75rem 0.5rem; text-align: center;">
           <strong class="text-emerald" style="font-size: 0.98rem; font-weight: 800;">${s.total}</strong>
@@ -39450,64 +39130,64 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           <span class="portal-badge ${s.grade.startsWith('A') ? 'badge-success' : 'badge-primary'}" style="font-weight: 800; font-size: 0.8rem; padding: 0.2rem 0.55rem; border-radius: 6px;">${s.grade}</span>
         </td>
         <td style="padding: 0.75rem 0.5rem; text-align: center;">
-          <strong style="font-size: 0.88rem; color: #1e293b;">${s.gp.toFixed(1)}</strong>
+          <strong style="font-size: 0.88rem; color: #1A202C;">${s.gp.toFixed(1)}</strong>
         </td>
         <td style="padding: 0.75rem 0.85rem; text-align: left;">
-          <small style="color: #475569; font-size: 0.78rem; line-height: 1.35; display: block;">${s.remarks}</small>
+          <small style="color: #4A5568; font-size: 0.78rem; line-height: 1.35; display: block;">${s.remarks}</small>
         </td>
       </tr>
     `).join('');
 
     canvas.innerHTML = `
       <!-- Institutional Header -->
-      <div style="border-bottom: 3px double #0f172a; padding-bottom: 1.15rem; margin-bottom: 1.35rem; text-align: center;">
+      <div style="border-bottom: 3px double #13294B; padding-bottom: 1.15rem; margin-bottom: 1.35rem; text-align: center;">
         <div style="display: flex; justify-content: center; align-items: center; gap: 1.1rem; margin-bottom: 0.5rem;">
-          <img src="/assets/images/school-logo.jpg" alt="Logo" style="width: 64px; height: 64px; object-fit: contain; border-radius: 50%; box-shadow: 0 2px 6px rgba(0,0,0,0.1);" onerror="this.style.display='none'">
+          <img src="/assets/images/school-logo.jpg" alt="Logo" style="width: 64px; height: 64px; object-fit: contain; border-radius: 50%; box-shadow: 0 2px 6px rgba(12, 27, 51, 0.1);" onerror="this.style.display='none'">
           <div style="text-align: left;">
-            <h2 style="font-size: 1.65rem; font-weight: 900; color: #0f172a; margin: 0; letter-spacing: 0.04em; line-height: 1.2;">SRI VIDYA E.M HIGH SCHOOL</h2>
-            <div style="font-size: 0.85rem; font-weight: 700; color: #475569; margin-top: 2px;">(Recognized by Govt. of Andhra Pradesh &bull; Regd. No. 4392/B3/2017)</div>
-            <div style="font-size: 0.8rem; color: #64748b; margin-top: 1px;">Tilak Road, Guntur &bull; Affiliated to Board of Secondary Education, AP</div>
+            <h2 style="font-size: 1.65rem; font-weight: 900; color: #13294B; margin: 0; letter-spacing: 0.04em; line-height: 1.2;">SRI VIDYA E.M HIGH SCHOOL</h2>
+            <div style="font-size: 0.85rem; font-weight: 700; color: #4A5568; margin-top: 2px;">(Recognized by Govt. of Andhra Pradesh &bull; Regd. No. 4392/B3/2017)</div>
+            <div style="font-size: 0.8rem; color: #4A5568; margin-top: 1px;">Tilak Road, Guntur &bull; Affiliated to Board of Secondary Education, AP</div>
           </div>
         </div>
         <div style="margin-top: 0.65rem;">
-          <span style="display: inline-block; background: #0f172a; color: #ffffff; font-size: 0.8rem; font-weight: 800; padding: 0.35rem 1.4rem; border-radius: 9999px; text-transform: uppercase; letter-spacing: 0.08em; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+          <span style="display: inline-block; background: #13294B; color: #FFFFFF; font-size: 0.8rem; font-weight: 800; padding: 0.35rem 1.4rem; border-radius: 9999px; text-transform: uppercase; letter-spacing: 0.08em; box-shadow: 0 2px 4px rgba(12, 27, 51, 0.1);">
             Cumulative Student Academic Performance &amp; Progress Report &bull; Academic Year 2026–27
           </span>
         </div>
       </div>
 
       <!-- Student Bio & Attendance Card -->
-      <div style="display: grid; grid-template-columns: 1.9fr 1.1fr; gap: 1.25rem; margin-bottom: 1.35rem; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 1.15rem 1.35rem;">
+      <div style="display: grid; grid-template-columns: 1.9fr 1.1fr; gap: 1.25rem; margin-bottom: 1.35rem; background: #F4EFE6; border: 1px solid #EAE2D3; border-radius: 10px; padding: 1.15rem 1.35rem;">
         <div>
           <table style="width: 100%; border-collapse: collapse; font-size: 0.86rem; line-height: 1.8;">
             <tr>
-              <td style="width: 155px; color: #475569; font-weight: 700;">Student Full Name:</td>
-              <td><strong style="color: #0f172a; font-size: 1rem; letter-spacing: 0.01em;">${rep.name}</strong></td>
+              <td style="width: 155px; color: #4A5568; font-weight: 700;">Student Full Name:</td>
+              <td><strong style="color: #13294B; font-size: 1rem; letter-spacing: 0.01em;">${rep.name}</strong></td>
             </tr>
             <tr>
-              <td style="color: #475569; font-weight: 700;">Admission No / Roll:</td>
+              <td style="color: #4A5568; font-weight: 700;">Admission No / Roll:</td>
               <td>
                 <span class="portal-badge badge-neutral font-weight-bold" style="font-family: monospace; font-size: 0.78rem;">${rep.admNo}</span>
-                <span style="color: #64748b; margin: 0 0.35rem;">&bull;</span>
+                <span style="color: #4A5568; margin: 0 0.35rem;">&bull;</span>
                 <strong>Roll ${rep.rollNo}</strong>
-                <span style="color: #64748b; margin: 0 0.35rem;">&bull;</span>
+                <span style="color: #4A5568; margin: 0 0.35rem;">&bull;</span>
                 Class: <strong class="text-primary">${rep.class}</strong>
               </td>
             </tr>
             <tr>
-              <td style="color: #475569; font-weight: 700;">Father / Guardian:</td>
-              <td><strong style="color: #1e293b;">${rep.father}</strong></td>
+              <td style="color: #4A5568; font-weight: 700;">Father / Guardian:</td>
+              <td><strong style="color: #1A202C;">${rep.father}</strong></td>
             </tr>
             <tr>
-              <td style="color: #475569; font-weight: 700;">Date of Birth:</td>
-              <td><span style="color: #1e293b; font-weight: 600;">${rep.dob}</span></td>
+              <td style="color: #4A5568; font-weight: 700;">Date of Birth:</td>
+              <td><span style="color: #1A202C; font-weight: 600;">${rep.dob}</span></td>
             </tr>
           </table>
         </div>
-        <div style="border-left: 2px solid #e2e8f0; padding-left: 1.5rem; display: flex; flex-direction: column; justify-content: center;">
-          <div style="font-size: 0.72rem; font-weight: 800; color: #64748b; text-transform: uppercase; letter-spacing: 0.06em;">CAMPUS ATTENDANCE RECORD</div>
-          <div style="font-size: 1.85rem; font-weight: 900; color: #16a34a; line-height: 1.1; margin: 0.25rem 0;">${rep.attendance.percentage}</div>
-          <div style="font-size: 0.82rem; font-weight: 600; color: #334155; margin-bottom: 0.35rem;">
+        <div style="border-left: 2px solid #EAE2D3; padding-left: 1.5rem; display: flex; flex-direction: column; justify-content: center;">
+          <div style="font-size: 0.72rem; font-weight: 800; color: #4A5568; text-transform: uppercase; letter-spacing: 0.06em;">CAMPUS ATTENDANCE RECORD</div>
+          <div style="font-size: 1.85rem; font-weight: 900; color: #8A6116; line-height: 1.1; margin: 0.25rem 0;">${rep.attendance.percentage}</div>
+          <div style="font-size: 0.82rem; font-weight: 600; color: #4A5568; margin-bottom: 0.35rem;">
             ${rep.attendance.presentDays} Days Present of ${rep.attendance.workingDays} Working Days
           </div>
           <div>
@@ -39521,23 +39201,23 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       <!-- Scholastic Assessment Table -->
       <div style="margin-bottom: 1.35rem;">
         <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.6rem;">
-          <h4 style="font-size: 0.95rem; font-weight: 800; color: #0f172a; margin: 0; text-transform: uppercase; letter-spacing: 0.04em;">
+          <h4 style="font-size: 0.95rem; font-weight: 800; color: #13294B; margin: 0; text-transform: uppercase; letter-spacing: 0.04em;">
             <i class="fa-solid fa-book-open text-primary mr-1"></i> Part 1: Scholastic Performance
           </h4>
-          <span style="font-size: 0.78rem; font-weight: 700; color: #64748b;">10-Point AP SSC &amp; CBSE Normalized Scale</span>
+          <span style="font-size: 0.78rem; font-weight: 700; color: #4A5568;">10-Point AP SSC &amp; CBSE Normalized Scale</span>
         </div>
-        <table class="data-table" style="width: 100%; border: 1.5px solid #cbd5e1; border-radius: 8px; overflow: hidden; border-collapse: separate; border-spacing: 0;">
+        <table class="data-table" style="width: 100%; border: 1.5px solid #EAE2D3; border-radius: 8px; overflow: hidden; border-collapse: separate; border-spacing: 0;">
           <thead>
-            <tr style="background: #f1f5f9; border-bottom: 2px solid #cbd5e1;">
-              <th style="width: 23%; text-align: left; padding: 0.75rem 0.85rem; font-size: 0.74rem; font-weight: 800; text-transform: uppercase; color: #334155; letter-spacing: 0.04em;">Subject Name</th>
-              <th style="width: 7%; text-align: center; padding: 0.75rem 0.5rem; font-size: 0.74rem; font-weight: 800; text-transform: uppercase; color: #334155; letter-spacing: 0.04em;">Max</th>
-              <th style="width: 11%; text-align: center; padding: 0.75rem 0.5rem; font-size: 0.74rem; font-weight: 800; text-transform: uppercase; color: #334155; letter-spacing: 0.04em;">Internal (20)</th>
-              <th style="width: 11%; text-align: center; padding: 0.75rem 0.5rem; font-size: 0.74rem; font-weight: 800; text-transform: uppercase; color: #334155; letter-spacing: 0.04em;">Theory (80)</th>
-              <th style="width: 8%; text-align: center; padding: 0.75rem 0.5rem; font-size: 0.74rem; font-weight: 800; text-transform: uppercase; color: #334155; letter-spacing: 0.04em;">Grace</th>
-              <th style="width: 10%; text-align: center; padding: 0.75rem 0.5rem; font-size: 0.74rem; font-weight: 800; text-transform: uppercase; color: #334155; letter-spacing: 0.04em;">Total</th>
-              <th style="width: 8%; text-align: center; padding: 0.75rem 0.5rem; font-size: 0.74rem; font-weight: 800; text-transform: uppercase; color: #334155; letter-spacing: 0.04em;">Grade</th>
-              <th style="width: 9%; text-align: center; padding: 0.75rem 0.5rem; font-size: 0.74rem; font-weight: 800; text-transform: uppercase; color: #334155; letter-spacing: 0.04em;">Grade Point</th>
-              <th style="width: 13%; text-align: left; padding: 0.75rem 0.85rem; font-size: 0.74rem; font-weight: 800; text-transform: uppercase; color: #334155; letter-spacing: 0.04em;">Teacher Remark</th>
+            <tr style="background: #F4EFE6; border-bottom: 2px solid #EAE2D3;">
+              <th style="width: 23%; text-align: left; padding: 0.75rem 0.85rem; font-size: 0.74rem; font-weight: 800; text-transform: uppercase; color: #4A5568; letter-spacing: 0.04em;">Subject Name</th>
+              <th style="width: 7%; text-align: center; padding: 0.75rem 0.5rem; font-size: 0.74rem; font-weight: 800; text-transform: uppercase; color: #4A5568; letter-spacing: 0.04em;">Max</th>
+              <th style="width: 11%; text-align: center; padding: 0.75rem 0.5rem; font-size: 0.74rem; font-weight: 800; text-transform: uppercase; color: #4A5568; letter-spacing: 0.04em;">Internal (20)</th>
+              <th style="width: 11%; text-align: center; padding: 0.75rem 0.5rem; font-size: 0.74rem; font-weight: 800; text-transform: uppercase; color: #4A5568; letter-spacing: 0.04em;">Theory (80)</th>
+              <th style="width: 8%; text-align: center; padding: 0.75rem 0.5rem; font-size: 0.74rem; font-weight: 800; text-transform: uppercase; color: #4A5568; letter-spacing: 0.04em;">Grace</th>
+              <th style="width: 10%; text-align: center; padding: 0.75rem 0.5rem; font-size: 0.74rem; font-weight: 800; text-transform: uppercase; color: #4A5568; letter-spacing: 0.04em;">Total</th>
+              <th style="width: 8%; text-align: center; padding: 0.75rem 0.5rem; font-size: 0.74rem; font-weight: 800; text-transform: uppercase; color: #4A5568; letter-spacing: 0.04em;">Grade</th>
+              <th style="width: 9%; text-align: center; padding: 0.75rem 0.5rem; font-size: 0.74rem; font-weight: 800; text-transform: uppercase; color: #4A5568; letter-spacing: 0.04em;">Grade Point</th>
+              <th style="width: 13%; text-align: left; padding: 0.75rem 0.85rem; font-size: 0.74rem; font-weight: 800; text-transform: uppercase; color: #4A5568; letter-spacing: 0.04em;">Teacher Remark</th>
             </tr>
           </thead>
           <tbody>
@@ -39548,79 +39228,79 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
 
       <!-- Summary KPI Row -->
       <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; margin-bottom: 1.35rem; text-align: center;">
-        <div style="background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 8px; padding: 0.85rem 0.6rem;">
-          <div style="font-size: 0.72rem; font-weight: 800; color: #1e40af; text-transform: uppercase; letter-spacing: 0.04em;">GRAND TOTAL MARKS</div>
-          <div style="font-size: 1.45rem; font-weight: 900; color: #1e40af; margin-top: 0.2rem;">${rep.grandTotal} / ${rep.maxGrandTotal}</div>
-          <small class="text-muted" style="font-size: 0.78rem;">Percentage: <strong style="color: #1e40af;">${rep.percentage}</strong></small>
+        <div style="background: #EAE2D3; border: 1.5px solid #FBF3DB; border-radius: 8px; padding: 0.85rem 0.6rem;">
+          <div style="font-size: 0.72rem; font-weight: 800; color: #0C1B33; text-transform: uppercase; letter-spacing: 0.04em;">GRAND TOTAL MARKS</div>
+          <div style="font-size: 1.45rem; font-weight: 900; color: #0C1B33; margin-top: 0.2rem;">${rep.grandTotal} / ${rep.maxGrandTotal}</div>
+          <small class="text-muted" style="font-size: 0.78rem;">Percentage: <strong style="color: #0C1B33;">${rep.percentage}</strong></small>
         </div>
-        <div style="background: #f0fdf4; border: 1.5px solid #bbf7d0; border-radius: 8px; padding: 0.85rem 0.6rem;">
-          <div style="font-size: 0.72rem; font-weight: 800; color: #166534; text-transform: uppercase; letter-spacing: 0.04em;">OVERALL CGPA</div>
-          <div style="font-size: 1.45rem; font-weight: 900; color: #166534; margin-top: 0.2rem;">${rep.cgpa}</div>
+        <div style="background: #FBF3DB; border: 1.5px solid #FBF3DB; border-radius: 8px; padding: 0.85rem 0.6rem;">
+          <div style="font-size: 0.72rem; font-weight: 800; color: #8A6116; text-transform: uppercase; letter-spacing: 0.04em;">OVERALL CGPA</div>
+          <div style="font-size: 1.45rem; font-weight: 900; color: #8A6116; margin-top: 0.2rem;">${rep.cgpa}</div>
           <small class="text-muted" style="font-size: 0.78rem;">10-Point AP SSC Standard</small>
         </div>
-        <div style="background: #fefce8; border: 1.5px solid #fef08a; border-radius: 8px; padding: 0.85rem 0.6rem;">
-          <div style="font-size: 0.72rem; font-weight: 800; color: #854d0e; text-transform: uppercase; letter-spacing: 0.04em;">CLASS STANDING</div>
-          <div style="font-size: 1.45rem; font-weight: 900; color: #854d0e; margin-top: 0.2rem;">${rep.rank}</div>
+        <div style="background: #FBF3DB; border: 1.5px solid #FBF3DB; border-radius: 8px; padding: 0.85rem 0.6rem;">
+          <div style="font-size: 0.72rem; font-weight: 800; color: #8A6116; text-transform: uppercase; letter-spacing: 0.04em;">CLASS STANDING</div>
+          <div style="font-size: 1.45rem; font-weight: 900; color: #8A6116; margin-top: 0.2rem;">${rep.rank}</div>
           <small class="text-muted" style="font-size: 0.78rem;">Class X-A Merit List</small>
         </div>
-        <div style="background: #faf5ff; border: 1.5px solid #e9d5ff; border-radius: 8px; padding: 0.85rem 0.6rem;">
-          <div style="font-size: 0.72rem; font-weight: 800; color: #6b21a8; text-transform: uppercase; letter-spacing: 0.04em;">FINAL RESULT</div>
-          <div style="font-size: 1.15rem; font-weight: 900; color: #6b21a8; margin-top: 0.35rem;">${rep.resultStatus}</div>
+        <div style="background: #FBF3DB; border: 1.5px solid #FBF3DB; border-radius: 8px; padding: 0.85rem 0.6rem;">
+          <div style="font-size: 0.72rem; font-weight: 800; color: #8A6116; text-transform: uppercase; letter-spacing: 0.04em;">FINAL RESULT</div>
+          <div style="font-size: 1.15rem; font-weight: 900; color: #8A6116; margin-top: 0.35rem;">${rep.resultStatus}</div>
           <small class="text-muted" style="font-size: 0.78rem;"><i class="fa-solid fa-circle-check text-emerald"></i> Certified Promoted</small>
         </div>
       </div>
 
       <!-- Co-Scholastic & Life Skills -->
-      <div style="background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 1rem 1.25rem; margin-bottom: 1.5rem;">
-        <h4 style="font-size: 0.9rem; font-weight: 800; color: #0f172a; margin: 0 0 0.65rem 0; text-transform: uppercase; letter-spacing: 0.04em;">
+      <div style="background: #F4EFE6; border: 1.5px solid #EAE2D3; border-radius: 8px; padding: 1rem 1.25rem; margin-bottom: 1.5rem;">
+        <h4 style="font-size: 0.9rem; font-weight: 800; color: #13294B; margin: 0 0 0.65rem 0; text-transform: uppercase; letter-spacing: 0.04em;">
           <i class="fa-solid fa-heart-pulse text-red mr-1"></i> Part 2: Co-Scholastic &amp; Life Skills Assessment
         </h4>
         <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.65rem; font-size: 0.84rem;">
           <div style="display: flex; align-items: center; gap: 0.4rem;">
             <i class="fa-solid fa-check text-emerald" style="font-size: 0.8rem;"></i>
-            <span style="color: #475569; font-weight: 600;">1. Discipline &amp; Values:</span>
+            <span style="color: #4A5568; font-weight: 600;">1. Discipline &amp; Values:</span>
             <strong class="text-emerald">${rep.coScholastic.discipline}</strong>
           </div>
           <div style="display: flex; align-items: center; gap: 0.4rem;">
             <i class="fa-solid fa-check text-emerald" style="font-size: 0.8rem;"></i>
-            <span style="color: #475569; font-weight: 600;">2. Sports &amp; Physical Fitness:</span>
+            <span style="color: #4A5568; font-weight: 600;">2. Sports &amp; Physical Fitness:</span>
             <strong class="text-emerald">${rep.coScholastic.sports}</strong>
           </div>
           <div style="display: flex; align-items: center; gap: 0.4rem;">
             <i class="fa-solid fa-check text-emerald" style="font-size: 0.8rem;"></i>
-            <span style="color: #475569; font-weight: 600;">3. Arts, Music &amp; Culture:</span>
+            <span style="color: #4A5568; font-weight: 600;">3. Arts, Music &amp; Culture:</span>
             <strong class="text-emerald">${rep.coScholastic.arts}</strong>
           </div>
           <div style="display: flex; align-items: center; gap: 0.4rem;">
             <i class="fa-solid fa-check text-emerald" style="font-size: 0.8rem;"></i>
-            <span style="color: #475569; font-weight: 600;">4. Leadership &amp; Service:</span>
+            <span style="color: #4A5568; font-weight: 600;">4. Leadership &amp; Service:</span>
             <strong class="text-emerald">${rep.coScholastic.leadership}</strong>
           </div>
         </div>
       </div>
 
       <!-- Institutional Sign-Off Block -->
-      <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1.5px dashed #cbd5e1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; align-items: flex-end; text-align: center;">
+      <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1.5px dashed #EAE2D3; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; align-items: flex-end; text-align: center;">
         <div>
-          <div style="font-family: 'Brush Script MT', cursive, sans-serif; font-size: 1.4rem; color: #1e40af; font-weight: 700; height: 32px;">B. Narayana</div>
-          <div style="border-top: 1.5px solid #475569; padding-top: 4px; font-size: 0.76rem; font-weight: 800; color: #1e293b; text-transform: uppercase; letter-spacing: 0.02em; white-space: nowrap;">B. NARAYANA</div>
-          <div style="font-size: 0.7rem; font-weight: 600; color: #64748b;">CLASS TEACHER</div>
+          <div style="font-family: 'Brush Script MT', cursive, sans-serif; font-size: 1.4rem; color: #0C1B33; font-weight: 700; height: 32px;">B. Narayana</div>
+          <div style="border-top: 1.5px solid #4A5568; padding-top: 4px; font-size: 0.76rem; font-weight: 800; color: #1A202C; text-transform: uppercase; letter-spacing: 0.02em; white-space: nowrap;">B. NARAYANA</div>
+          <div style="font-size: 0.7rem; font-weight: 600; color: #4A5568;">CLASS TEACHER</div>
         </div>
         <div>
-          <div style="display: inline-block; border: 2px solid #16a34a; border-radius: 50%; width: 62px; height: 62px; padding: 6px; color: #16a34a; font-size: 0.62rem; font-weight: 800; text-transform: uppercase; line-height: 1.1; margin-bottom: 4px;">
+          <div style="display: inline-block; border: 2px solid #8A6116; border-radius: 50%; width: 62px; height: 62px; padding: 6px; color: #8A6116; font-size: 0.62rem; font-weight: 800; text-transform: uppercase; line-height: 1.1; margin-bottom: 4px;">
             SRI VIDYA<br>OFFICIAL<br>SEAL
           </div>
-          <div style="font-size: 0.72rem; font-weight: 800; color: #166534; letter-spacing: 0.02em; white-space: nowrap;">APPROVED FOR PUBLICATION</div>
+          <div style="font-size: 0.72rem; font-weight: 800; color: #8A6116; letter-spacing: 0.02em; white-space: nowrap;">APPROVED FOR PUBLICATION</div>
         </div>
         <div>
-          <div style="font-family: 'Brush Script MT', cursive, sans-serif; font-size: 1.4rem; color: #15803d; font-weight: 700; height: 32px;">Navva Anand</div>
-          <div style="border-top: 1.5px solid #475569; padding-top: 4px; font-size: 0.76rem; font-weight: 800; color: #1e293b; text-transform: uppercase; letter-spacing: 0.02em; white-space: nowrap;">NAVVA ANAND</div>
-          <div style="font-size: 0.7rem; font-weight: 600; color: #64748b;">DESIGNATED REVIEWER (VP)</div>
+          <div style="font-family: 'Brush Script MT', cursive, sans-serif; font-size: 1.4rem; color: #8A6116; font-weight: 700; height: 32px;">Navva Anand</div>
+          <div style="border-top: 1.5px solid #4A5568; padding-top: 4px; font-size: 0.76rem; font-weight: 800; color: #1A202C; text-transform: uppercase; letter-spacing: 0.02em; white-space: nowrap;">NAVVA ANAND</div>
+          <div style="font-size: 0.7rem; font-weight: 600; color: #4A5568;">DESIGNATED REVIEWER (VP)</div>
         </div>
         <div>
-          <div style="font-family: 'Brush Script MT', cursive, sans-serif; font-size: 1.45rem; color: #0f172a; font-weight: 700; height: 32px;">G. Varalakshmi</div>
-          <div style="border-top: 1.5px solid #475569; padding-top: 4px; font-size: 0.76rem; font-weight: 800; color: #1e293b; text-transform: uppercase; letter-spacing: 0.02em; white-space: nowrap;">G. VARALAKSHMI</div>
-          <div style="font-size: 0.7rem; font-weight: 600; color: #64748b; white-space: nowrap;">PRINCIPAL &amp; CORRESPONDENT</div>
+          <div style="font-family: 'Brush Script MT', cursive, sans-serif; font-size: 1.45rem; color: #13294B; font-weight: 700; height: 32px;">G. Varalakshmi</div>
+          <div style="border-top: 1.5px solid #4A5568; padding-top: 4px; font-size: 0.76rem; font-weight: 800; color: #1A202C; text-transform: uppercase; letter-spacing: 0.02em; white-space: nowrap;">G. VARALAKSHMI</div>
+          <div style="font-size: 0.7rem; font-weight: 600; color: #4A5568; white-space: nowrap;">PRINCIPAL &amp; CORRESPONDENT</div>
         </div>
       </div>
     `;
@@ -39669,12 +39349,12 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       if (restrictedNotice) {
         restrictedNotice.style.display = 'block';
         restrictedNotice.innerHTML = `
-          <div class="c-restricted-container" style="background: #ffffff; border: 2px dashed #f59e0b; border-radius: 12px; padding: 3rem 2rem; text-align: center; margin: 1.5rem 0; box-shadow: 0 4px 15px rgba(0,0,0,0.04);">
-            <div style="width: 70px; height: 70px; border-radius: 50%; background: #fef3c7; color: #b45309; display: inline-flex; align-items: center; justify-content: center; font-size: 2rem; margin-bottom: 1.25rem;">
+          <div class="c-restricted-container" style="background: #FFFFFF; border: 2px dashed #B48327; border-radius: 12px; padding: 3rem 2rem; text-align: center; margin: 1.5rem 0; box-shadow: 0 4px 15px rgba(12, 27, 51, 0.04);">
+            <div style="width: 70px; height: 70px; border-radius: 50%; background: #FBF3DB; color: #8A6116; display: inline-flex; align-items: center; justify-content: center; font-size: 2rem; margin-bottom: 1.25rem;">
               <i class="fa-solid fa-lock"></i>
             </div>
-            <h3 style="color: #92400e; font-size: 1.35rem; font-weight: 800; margin-bottom: 0.5rem;">Restricted Safeguarding &amp; Guidance Desk</h3>
-            <p style="color: #475569; font-size: 0.92rem; max-width: 620px; margin: 0 auto 1.5rem auto; line-height: 1.6;">
+            <h3 style="color: #8A6116; font-size: 1.35rem; font-weight: 800; margin-bottom: 0.5rem;">Restricted Safeguarding &amp; Guidance Desk</h3>
+            <p style="color: #4A5568; font-size: 0.92rem; max-width: 620px; margin: 0 auto 1.5rem auto; line-height: 1.6;">
               Student psychological evaluation dossiers, emotional welfare records, and safeguarding intervention plans are strictly classified under <strong>Andhra Pradesh Child Protection &amp; POCSO Regulations</strong>.
               <br><br>
               Access is partitioned and restricted to <strong>Principal Smt. Gorle Varalakshmi</strong>, <strong>Vice Principal Sri Navva Anand</strong>, and the <strong>Designated Student Welfare Counselor</strong>. General clerk or office search cannot access these records.
@@ -39715,26 +39395,26 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
             <span class="portal-badge ${c.statusBadge}" style="font-weight: 800; font-size: 0.76rem;">
               <i class="fa-solid fa-lock mr-1"></i> ${c.restrictedStatus}
             </span>
-            <div style="font-size: 0.74rem; color: #64748b; margin-top: 3px; font-weight: 600;">
+            <div style="font-size: 0.74rem; color: #4A5568; margin-top: 3px; font-weight: 600;">
               ${c.sessionCount} Sessions Held &bull; ${c.safeguardingLevel}
             </div>
           </td>
           <td>
-            <strong style="color: #0f172a; font-size: 0.9rem;">${c.student}</strong>
-            <div style="font-size: 0.78rem; color: #64748b; margin-top: 2px;">
+            <strong style="color: #13294B; font-size: 0.9rem;">${c.student}</strong>
+            <div style="font-size: 0.78rem; color: #4A5568; margin-top: 2px;">
               <span class="font-mono">${c.id}</span> &bull; <span class="profile-tag tag-primary">${c.class}</span> &bull; ${c.admNo}
             </div>
           </td>
           <td>
-            <strong style="color: #1e293b; font-size: 0.86rem; display: block; line-height: 1.3;">${c.focusArea}</strong>
+            <strong style="color: #1A202C; font-size: 0.86rem; display: block; line-height: 1.3;">${c.focusArea}</strong>
             <small class="text-muted" style="display: block; margin-top: 2px; line-height: 1.3;">${c.reason}</small>
           </td>
           <td>
-            <strong style="color: #0f172a; font-size: 0.85rem;"><i class="fa-solid fa-user-doctor text-primary mr-1"></i> ${c.counselor}</strong>
-            <div style="font-size: 0.74rem; color: #64748b; margin-top: 2px;">${c.counselorTitle}</div>
+            <strong style="color: #13294B; font-size: 0.85rem;"><i class="fa-solid fa-user-doctor text-primary mr-1"></i> ${c.counselor}</strong>
+            <div style="font-size: 0.74rem; color: #4A5568; margin-top: 2px;">${c.counselorTitle}</div>
           </td>
           <td>
-            <div style="font-weight: 700; color: #047857; font-size: 0.85rem;">
+            <div style="font-weight: 700; color: #8A6116; font-size: 0.85rem;">
               <i class="fa-regular fa-calendar-check text-emerald"></i> ${c.followUpDate}
             </div>
             <small class="text-muted" style="display: block; margin-top: 2px;">${c.followUpSession}</small>
@@ -39813,15 +39493,15 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     const body = document.getElementById('counsellingDocketBody');
     if (body) {
       body.innerHTML = `
-        <div style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 8px; padding: 1.25rem; margin-bottom: 1rem;">
+        <div style="background: #F4EFE6; border: 1.5px solid #EAE2D3; border-radius: 8px; padding: 1.25rem; margin-bottom: 1rem;">
           <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem;">
             <div>
-              <h4 style="margin: 0; color: #0f172a; font-size: 1.1rem;">${c.student}</h4>
+              <h4 style="margin: 0; color: #13294B; font-size: 1.1rem;">${c.student}</h4>
               <small class="text-muted">Adm No: <strong>${c.admNo}</strong> &bull; Class: <strong class="text-primary">${c.class}</strong> &bull; Case Ref: <strong class="font-mono text-amber">${c.id}</strong></small>
             </div>
             <span class="portal-badge ${c.statusBadge}"><i class="fa-solid fa-lock"></i> ${c.restrictedStatus}</span>
           </div>
-          <div style="font-size: 0.85rem; line-height: 1.7; color: #334155;">
+          <div style="font-size: 0.85rem; line-height: 1.7; color: #4A5568;">
             <div><strong>Guidance Focus:</strong> ${c.focusArea}</div>
             <div><strong>Authorized Counselor:</strong> ${c.counselor} (${c.counselorTitle})</div>
             <div><strong>Safeguarding Level:</strong> ${c.safeguardingLevel}</div>
@@ -39830,19 +39510,19 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           </div>
         </div>
 
-        <div style="background: #fff; border: 1.5px solid #fed7aa; border-radius: 8px; padding: 1.15rem; margin-bottom: 1rem;">
-          <div style="font-weight: 800; font-size: 0.82rem; color: #9a3412; text-transform: uppercase; margin-bottom: 0.4rem;">
+        <div style="background: #FFFFFF; border: 1.5px solid #FBF3DB; border-radius: 8px; padding: 1.15rem; margin-bottom: 1rem;">
+          <div style="font-weight: 800; font-size: 0.82rem; color: #8A6116; text-transform: uppercase; margin-bottom: 0.4rem;">
             <i class="fa-solid fa-user-pen text-amber mr-1"></i> Clinical Observations &amp; Care Roadmap
           </div>
-          <div style="font-size: 0.88rem; color: #431407; line-height: 1.6;">
+          <div style="font-size: 0.88rem; color: #8A6116; line-height: 1.6;">
             ${c.reason}
           </div>
-          <div style="font-size: 0.85rem; color: #431407; margin-top: 0.65rem; border-top: 1px dashed #fdba74; padding-top: 0.5rem; line-height: 1.5;">
+          <div style="font-size: 0.85rem; color: #8A6116; margin-top: 0.65rem; border-top: 1px dashed #B48327; padding-top: 0.5rem; line-height: 1.5;">
             <strong>Confidential Progress Notes:</strong> ${c.confidentialNotes || 'Routine observation active. Positive response to zero-period guidance intervention.'}
           </div>
         </div>
 
-        <div style="background: #f1f5f9; border-radius: 6px; padding: 0.75rem 1rem; font-size: 0.75rem; color: #64748b; display: flex; justify-content: space-between; align-items: center;">
+        <div style="background: #F4EFE6; border-radius: 6px; padding: 0.75rem 1rem; font-size: 0.75rem; color: #4A5568; display: flex; justify-content: space-between; align-items: center;">
           <span><i class="fa-solid fa-shield-halved text-primary"></i> Confidentiality Classification: Level 3 Statutory Safeguarding</span>
           <span>Endorsed: Principal Smt. Gorle Varalakshmi</span>
         </div>
@@ -40148,7 +39828,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       class: 'Class VIII-B',
       scheme: 'Staff Ward Institutional Subsidy',
       requested: '100% Tuition Fee Waiver (Staff Benefit)',
-      evidence: 'Parent Faculty Employment ID #FAC-2019-012',
+      evidence: 'Parent Faculty Employment ID #FBF3DB-2019-012',
       eligibilityReview: 'Authorized Faculty Dependent Verification',
       proposedAmount: '₹13,500',
       approver: 'Smt. Gorle Varalakshmi (Principal)',
@@ -40380,7 +40060,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       const isBalanceZero = !r.balance || r.balance === '₹0' || r.balance === '0';
       const balanceHtml = isBalanceZero 
         ? '<span class="text-muted" style="font-weight:600;">₹0</span>' 
-        : '<span style="color:#b45309; font-weight:700;">' + r.balance + '</span>';
+        : '<span style="color:#8A6116; font-weight:700;">' + r.balance + '</span>';
 
       return '<tr>' +
         '<td>' +
@@ -40388,10 +40068,10 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           '<div class="font-mono text-muted" style="font-size:0.75rem;">' + r.admNo + '</div>' +
         '</td>' +
         '<td>' + r.class + '</td>' +
-        '<td><span class="font-mono" style="color:#1e40af; font-weight:600;">' + r.invoiceNo + '</span></td>' +
+        '<td><span class="font-mono" style="color:#0C1B33; font-weight:600;">' + r.invoiceNo + '</span></td>' +
         '<td>' + r.feeHead + '</td>' +
         '<td style="text-align: right; font-weight:600;">' + r.totalDue + '</td>' +
-        '<td style="text-align: right; font-weight:700; color:#16a34a;">' + r.amountPaid + '</td>' +
+        '<td style="text-align: right; font-weight:700; color:#8A6116;">' + r.amountPaid + '</td>' +
         '<td style="text-align: right;">' + balanceHtml + '</td>' +
         '<td style="font-size:0.83rem;">' + r.paymentDate + '</td>' +
         '<td>' +
@@ -40808,7 +40488,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         return '<tr>' +
           '<td><strong class="font-mono">' + r.receiptNo + '</strong><br><small class="text-muted">' + r.invoiceNo + '</small></td>' +
           '<td>' + r.student + ' (' + r.class + ')</td>' +
-          '<td style="font-weight:700; color:#16a34a;">' + r.amountPaid + '</td>' +
+          '<td style="font-weight:700; color:#8A6116;">' + r.amountPaid + '</td>' +
           '<td><span class="portal-badge badge-info" style="font-size:0.75rem;">' + r.paymentMethod + '</span></td>' +
           '<td><span class="portal-badge badge-success" style="font-size:0.75rem;"><i class="fa-solid fa-check mr-1"></i>Matched 100%</span></td>' +
           '<td><button class="btn btn-sm btn-outline-success" style="padding:2px 8px; font-size:0.75rem;" onclick="showToast(\'Reconciliation locked for ' + r.receiptNo + '\', \'success\')">Verify</button></td>' +
@@ -40841,7 +40521,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         : '<span class="portal-badge badge-warning" style="font-size:0.75rem;">' + (d.overdueDays || 15) + ' Days</span>';
 
       const disputeBadge = d.disputed
-        ? '<div style="font-size:0.72rem; color:#b91c1c; font-weight:700; margin-top:2px;"><i class="fa-solid fa-gavel mr-1"></i>Disputed by Parent</div>'
+        ? '<div style="font-size:0.72rem; color:#8A6116; font-weight:700; margin-top:2px;"><i class="fa-solid fa-gavel mr-1"></i>Disputed by Parent</div>'
         : '';
 
       return '<tr>' +
@@ -40851,12 +40531,12 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           disputeBadge +
         '</td>' +
         '<td>' + d.class + '</td>' +
-        '<td><span class="font-mono" style="color:#1e40af; font-weight:600;">' + (d.invoiceNo || 'INV-2026-00' + d.admNo.slice(-2)) + '</span></td>' +
+        '<td><span class="font-mono" style="color:#0C1B33; font-weight:600;">' + (d.invoiceNo || 'INV-2026-00' + d.admNo.slice(-2)) + '</span></td>' +
         '<td>' + d.head + '</td>' +
         '<td style="font-size:0.83rem;">' + (d.dueDate || '15 Oct 2026') + '</td>' +
         '<td style="text-align: right; font-weight:600;">' + (d.amountDue || d.amount) + '</td>' +
-        '<td style="text-align: right; font-weight:600; color:#16a34a;">' + (d.amountPaid || '₹0') + '</td>' +
-        '<td style="text-align: right; font-weight:800; color:#dc2626;">' + (d.balance || d.amount) + '</td>' +
+        '<td style="text-align: right; font-weight:600; color:#8A6116;">' + (d.amountPaid || '₹0') + '</td>' +
+        '<td style="text-align: right; font-weight:800; color:#8A6116;">' + (d.balance || d.amount) + '</td>' +
         '<td style="text-align: center;">' + daysBadge + '</td>' +
         '<td>' +
           '<span class="portal-badge badge-info" style="font-size:0.73rem;">' + (d.reminderStatus || d.reminder) + '</span>' +
@@ -41042,7 +40722,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         '<td><strong class="font-mono">' + fs.academicYear + '</strong></td>' +
         '<td><strong>' + fs.className + '</strong></td>' +
         '<td>' + fs.feeHead + '</td>' +
-        '<td style="font-weight:800; color:#0f172a;">' + fs.amount + '</td>' +
+        '<td style="font-weight:800; color:#13294B;">' + fs.amount + '</td>' +
         '<td><span style="font-size:0.83rem;">' + fs.instalmentSchedule + '</span></td>' +
         '<td><span style="font-size:0.83rem;">' + fs.dueDates + '</span></td>' +
         '<td><span class="portal-badge badge-info" style="font-size:0.73rem;">' + fs.applicability + '</span></td>' +
@@ -41250,9 +40930,9 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         '</td>' +
         '<td><strong>' + c.scheme + '</strong></td>' +
         '<td>' + c.requested + '</td>' +
-        '<td><span style="font-size:0.8rem; color:#475569;"><i class="fa-solid fa-paperclip mr-1"></i>' + c.evidence + '</span></td>' +
+        '<td><span style="font-size:0.8rem; color:#4A5568;"><i class="fa-solid fa-paperclip mr-1"></i>' + c.evidence + '</span></td>' +
         '<td><span class="portal-badge badge-info" style="font-size:0.73rem;">' + c.eligibilityReview + '</span></td>' +
-        '<td style="font-weight:800; color:#16a34a; text-align:right;">' + c.proposedAmount + '</td>' +
+        '<td style="font-weight:800; color:#8A6116; text-align:right;">' + c.proposedAmount + '</td>' +
         '<td style="font-size:0.83rem;">' + c.approver + '</td>' +
         '<td style="text-align: center;">' + decisionBadge + '</td>' +
         '<td style="text-align: center;">' +
@@ -41484,14 +41164,14 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         : '<span class="portal-badge badge-secondary" style="font-size:0.75rem;">Pending Disbursement</span>';
 
       return '<tr>' +
-        '<td><strong class="font-mono" style="color:#1e40af;">' + r.originalPayment + '</strong></td>' +
+        '<td><strong class="font-mono" style="color:#0C1B33;">' + r.originalPayment + '</strong></td>' +
         '<td>' +
           '<div style="font-weight:700; color:var(--color-text-dark);">' + r.student + '</div>' +
           '<div class="font-mono text-muted" style="font-size:0.75rem;">' + r.admNo + ' &bull; ' + r.class + '</div>' +
         '</td>' +
         '<td style="font-size:0.83rem;">' + r.refundReason + '</td>' +
         '<td style="text-align: right; font-weight:700;">' + r.requestedAmount + '</td>' +
-        '<td style="text-align: right; font-weight:800; color:#dc2626;">' + r.approvedAmount + '</td>' +
+        '<td style="text-align: right; font-weight:800; color:#8A6116;">' + r.approvedAmount + '</td>' +
         '<td style="text-align: center;">' + statusBadge + '</td>' +
         '<td style="text-align: center;">' + payBadge + '</td>' +
         '<td style="text-align: center;">' +
@@ -41593,11 +41273,11 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     if (!body || !footer) return;
 
     body.innerHTML = 
-      '<div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:6px; padding:10px 14px; margin-bottom:1rem;">' +
-        '<div style="font-weight:700; color:#1e40af; font-size:0.92rem;">' +
+      '<div style="background:#EAE2D3; border:1px solid #FBF3DB; border-radius:6px; padding:10px 14px; margin-bottom:1rem;">' +
+        '<div style="font-weight:700; color:#0C1B33; font-size:0.92rem;">' +
           '<i class="fa-solid fa-shield-halved mr-1"></i> Segregation of Duties Statutory Guard' +
         '</div>' +
-        '<div style="font-size:0.83rem; color:#1e3a8a; margin-top:2px;">' +
+        '<div style="font-size:0.83rem; color:#13294B; margin-top:2px;">' +
           'This refund request was initiated by <strong>' + item.recordedBy + '</strong>. Financial regulations strictly forbid the initiating cashier from approving refund disbursements. Independent executive approval by the Principal is required.' +
         '</div>' +
       '</div>' +
@@ -41606,7 +41286,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         '<div><span class="text-muted">Original Payment:</span> <strong>' + item.originalPayment + '</strong></div>' +
         '<div><span class="text-muted">Student:</span> <strong>' + item.student + ' (' + item.admNo + ')</strong></div>' +
         '<div><span class="text-muted">Class & Section:</span> <strong>' + item.class + '</strong></div>' +
-        '<div><span class="text-muted">Requested Amount:</span> <strong style="color:#dc2626; font-size:1.05rem;">' + item.requestedAmount + '</strong></div>' +
+        '<div><span class="text-muted">Requested Amount:</span> <strong style="color:#8A6116; font-size:1.05rem;">' + item.requestedAmount + '</strong></div>' +
         '<div><span class="text-muted">Initiation Date:</span> <strong>' + item.date + '</strong></div>' +
         '<div style="grid-column:span 2;"><span class="text-muted">Refund Reason:</span> <strong>' + item.refundReason + '</strong></div>' +
         '<div style="grid-column:span 2;"><span class="text-muted">Recorded By:</span> <span class="portal-badge badge-warning">' + item.recordedBy + '</span></div>' +
@@ -41764,7 +41444,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
 
     tbody.innerHTML = data.map(function(t) {
       const isCredit = t.amount.startsWith('+');
-      const amtColor = isCredit ? '#16a34a' : '#dc2626';
+      const amtColor = isCredit ? '#8A6116' : '#8A6116';
 
       const typeBadge = isCredit
         ? '<span class="portal-badge badge-success" style="font-size:0.75rem;"><i class="fa-solid fa-arrow-down-left mr-1"></i>Credit</span>'
@@ -41778,10 +41458,10 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         : '<span class="portal-badge badge-warning" style="font-size:0.73rem;"><i class="fa-solid fa-clock mr-1"></i>Pending Bank Match</span>';
 
       return '<tr>' +
-        '<td><strong class="font-mono" style="color:#0f172a;">' + t.txnId + '</strong></td>' +
+        '<td><strong class="font-mono" style="color:#13294B;">' + t.txnId + '</strong></td>' +
         '<td>' + typeBadge + ' <small style="margin-left:4px; font-weight:600;">' + t.type + '</small></td>' +
         '<td style="text-align: right; font-weight:800; font-size:0.95rem; color:' + amtColor + ';">' + t.amount + '</td>' +
-        '<td><span style="font-size:0.83rem; font-family:var(--font-mono, monospace); color:#334155;">' + t.ref + '</span></td>' +
+        '<td><span style="font-size:0.83rem; font-family:var(--font-mono, monospace); color:#4A5568;">' + t.ref + '</span></td>' +
         '<td style="font-size:0.82rem;">' + t.date + '</td>' +
         '<td style="text-align: center;">' + statusBadge + '</td>' +
         '<td style="text-align: center;">' +
@@ -46533,7 +46213,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
             <td><strong>${c.entity}</strong></td>
             <td>${c.day} &bull; ${c.period}</td>
             <td><small>${c.time}</small></td>
-            <td><span style="font-size:0.8125rem; color:#475569;">${c.details}</span></td>
+            <td><span style="font-size:0.8125rem; color:#4A5568;">${c.details}</span></td>
             <td><button type="button" class="btn btn-xs btn-primary" onclick="portalApp.autoResolveSingleConflict('${c.id}')"><i class="fa-solid fa-wand-magic-sparkles"></i> Resolve</button></td>
           </tr>
         `).join('');
@@ -46619,7 +46299,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       <div class="table-responsive">
         <table class="data-table" style="width:100%; border-collapse:collapse;">
           <thead>
-            <tr style="background:#f8fafc; border-bottom:2px solid #e2e8f0;">
+            <tr style="background:#F4EFE6; border-bottom:2px solid #EAE2D3;">
               <th style="width:14%; text-align:center; padding:0.75rem;"><i class="fa-regular fa-clock"></i> Day &amp; Period</th>
               ${days.map(d => `<th style="width:14.3%; text-align:center; padding:0.75rem;">${d}</th>`).join('')}
             </tr>
@@ -46630,21 +46310,21 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     classData.periods.forEach((p, pIdx) => {
       if (p.isBreak) {
         html += `
-          <tr style="background:#fefce8; border-top:1px solid #fef08a; border-bottom:1px solid #fef08a;">
-            <td style="text-align:center; font-weight:700; color:#854d0e; padding:0.6rem; font-size:0.8125rem;">
-              ${p.period}<br><small style="color:#a16207;">${p.time}</small>
+          <tr style="background:#FBF3DB; border-top:1px solid #FBF3DB; border-bottom:1px solid #FBF3DB;">
+            <td style="text-align:center; font-weight:700; color:#8A6116; padding:0.6rem; font-size:0.8125rem;">
+              ${p.period}<br><small style="color:#8A6116;">${p.time}</small>
             </td>
-            <td colspan="6" style="text-align:center; font-weight:700; color:#854d0e; letter-spacing:0.04em; padding:0.6rem; font-size:0.85rem;">
+            <td colspan="6" style="text-align:center; font-weight:700; color:#8A6116; letter-spacing:0.04em; padding:0.6rem; font-size:0.85rem;">
               <i class="${p.icon || 'fa-solid fa-bell'} mr-1"></i> ${p.title} (${p.time})
             </td>
           </tr>
         `;
       } else {
         html += `
-          <tr style="border-bottom:1px solid #e2e8f0;">
-            <td style="text-align:center; font-weight:700; background:#f8fafc; padding:0.6rem; vertical-align:middle;">
-              <div style="font-size:0.875rem; color:#0f172a;">${p.period}</div>
-              <div style="font-size:0.75rem; color:#64748b; margin-top:0.15rem;"><i class="fa-regular fa-clock"></i> ${p.time}</div>
+          <tr style="border-bottom:1px solid #EAE2D3;">
+            <td style="text-align:center; font-weight:700; background:#F4EFE6; padding:0.6rem; vertical-align:middle;">
+              <div style="font-size:0.875rem; color:#13294B;">${p.period}</div>
+              <div style="font-size:0.75rem; color:#4A5568; margin-top:0.15rem;"><i class="fa-regular fa-clock"></i> ${p.time}</div>
             </td>
         `;
 
@@ -46654,7 +46334,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
 
           html += `
             <td style="padding:0.5rem; vertical-align:top;">
-              <div class="tt-slot-card" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:6px; padding:0.5rem; transition:all 0.2s ease;">
+              <div class="tt-slot-card" style="background:#FFFFFF; border:1px solid #EAE2D3; border-radius:6px; padding:0.5rem; transition:all 0.2s ease;">
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.35rem;">
                   <span class="portal-badge ${badgeClass}" style="font-size:0.75rem; font-weight:700; padding:0.15rem 0.55rem; border-radius:4px;">
                     ${slot.subject}
@@ -46665,11 +46345,11 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
                     </button>
                   ` : ''}
                 </div>
-                <div style="font-size:0.8rem; font-weight:600; color:#1e293b; display:flex; align-items:center; gap:0.3rem;">
+                <div style="font-size:0.8rem; font-weight:600; color:#1A202C; display:flex; align-items:center; gap:0.3rem;">
                   <i class="fa-solid fa-chalkboard-user text-muted" style="font-size:0.75rem;"></i> ${slot.teacher}
                 </div>
-                <div style="font-size:0.72rem; color:#64748b; margin-top:0.25rem; display:flex; align-items:center; gap:0.25rem;">
-                  <span class="tt-room-pill" style="font-size:0.7rem; background:#f1f5f9; padding:0.1rem 0.4rem; border-radius:3px;">
+                <div style="font-size:0.72rem; color:#4A5568; margin-top:0.25rem; display:flex; align-items:center; gap:0.25rem;">
+                  <span class="tt-room-pill" style="font-size:0.7rem; background:#F4EFE6; padding:0.1rem 0.4rem; border-radius:3px;">
                     <i class="fa-solid fa-door-open text-primary"></i> ${slot.room || classData.room}
                   </span>
                 </div>
@@ -47080,12 +46760,12 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     const banner = document.getElementById('subRosterStatusBanner');
     if (banner && bannerText) {
       if (pendingCount > 0) {
-        banner.style.background = '#fefce8';
-        banner.style.borderLeft = '4px solid #eab308';
+        banner.style.background = '#FBF3DB';
+        banner.style.borderLeft = '4px solid #B48327';
         bannerText.innerHTML = '<strong>' + pendingCount + ' Period(s) Require Emergency Replacement:</strong> All remaining slots have assigned coverage. Review workload and confirm allocation before bell time.';
       } else {
-        banner.style.background = '#ecfdf5';
-        banner.style.borderLeft = '4px solid #10b981';
+        banner.style.background = '#FBF3DB';
+        banner.style.borderLeft = '4px solid #B48327';
         bannerText.innerHTML = '<strong class="text-emerald">All ' + totalPeriodsToCover + ' Affected Periods Fully Covered:</strong> Replacement teachers have verified free periods with 0 schedule collisions. Ready to publish and dispatch.';
       }
     }
@@ -47102,10 +46782,10 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           <!-- 1. Absent Teacher -->
           <td>
             <div class="sub-teacher-cell">
-              <span class="sub-teacher-name" style="color:#b91c1c; font-weight:700;">
+              <span class="sub-teacher-name" style="color:#8A6116; font-weight:700;">
                 <i class="fa-solid fa-user-xmark mr-1"></i> ${item.absentTeacher}
               </span>
-              <span class="sub-subject-pill" style="background:#fee2e2; color:#991b1b;">
+              <span class="sub-subject-pill" style="background:#FBF3DB; color:#8A6116;">
                 ${item.absentTeacherDept || 'Faculty'}
               </span>
               <span class="sub-reason-text" title="${item.absentReason}">
@@ -47117,8 +46797,8 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           <!-- 2. Affected Class -->
           <td style="text-align:center;">
             <div class="sub-class-cell">
-              <strong style="color:#0f172a; font-size:0.9rem;">${item.class}</strong>
-              <span class="tt-room-pill" style="display:inline-flex; align-items:center; gap:0.25rem; font-size:0.75rem; background:#f1f5f9; padding:0.15rem 0.5rem; border-radius:4px; margin-top:0.2rem;">
+              <strong style="color:#13294B; font-size:0.9rem;">${item.class}</strong>
+              <span class="tt-room-pill" style="display:inline-flex; align-items:center; gap:0.25rem; font-size:0.75rem; background:#F4EFE6; padding:0.15rem 0.5rem; border-radius:4px; margin-top:0.2rem;">
                 <i class="fa-solid fa-door-open text-primary"></i> ${item.room}
               </span>
             </div>
@@ -47127,8 +46807,8 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           <!-- 3. Period -->
           <td style="text-align:center;">
             <div class="sub-period-badge">
-              <strong style="color:#1e293b; font-size:0.9rem;">${item.period}</strong>
-              <span class="sub-time-meta" style="display:block; font-size:0.75rem; color:#64748b; margin-top:0.15rem;">
+              <strong style="color:#1A202C; font-size:0.9rem;">${item.period}</strong>
+              <span class="sub-time-meta" style="display:block; font-size:0.75rem; color:#4A5568; margin-top:0.15rem;">
                 <i class="fa-regular fa-clock"></i> ${item.time}
               </span>
             </div>
@@ -47140,7 +46820,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
               <span class="portal-badge badge-primary" style="font-size:0.75rem; font-weight:700; padding:0.2rem 0.6rem; border-radius:9999px;">
                 ${item.originalSubject}
               </span>
-              <span style="font-size:0.75rem; color:#475569; line-height:1.3;" title="${item.topic}">
+              <span style="font-size:0.75rem; color:#4A5568; line-height:1.3;" title="${item.topic}">
                 <i class="fa-solid fa-book-bookmark text-muted"></i> ${item.topic}
               </span>
             </div>
@@ -47149,11 +46829,11 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           <!-- 5. Available Replacement Teacher -->
           <td>
             ${isUnassigned ? `
-              <div style="background:#fef2f2; border:1px dashed #f87171; border-radius:6px; padding:0.4rem 0.6rem;">
-                <span style="color:#dc2626; font-weight:700; font-size:0.8125rem; display:block;">
+              <div style="background:#FBF3DB; border:1px dashed #B48327; border-radius:6px; padding:0.4rem 0.6rem;">
+                <span style="color:#8A6116; font-weight:700; font-size:0.8125rem; display:block;">
                   <i class="fa-solid fa-triangle-exclamation"></i> Unassigned
                 </span>
-                <span style="font-size:0.75rem; color:#991b1b; display:block;">Emergency Cover Needed</span>
+                <span style="font-size:0.75rem; color:#8A6116; display:block;">Emergency Cover Needed</span>
                 <button type="button" class="btn btn-xs btn-primary mt-1" style="font-size:0.72rem; padding:0.2rem 0.5rem;" onclick="portalApp.openFindAvailableTeacherModal('${item.period}', '${item.id}')">
                   <i class="fa-solid fa-magnifying-glass"></i> Find Free Teacher
                 </button>
@@ -47163,12 +46843,12 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
                 <span class="sub-teacher-name text-primary" style="font-weight:700;">
                   <i class="fa-solid fa-user-check text-emerald"></i> ${item.replacementTeacher}
                 </span>
-                <span class="sub-role-text" style="font-size:0.75rem; color:#64748b;">${item.replacementRole}</span>
+                <span class="sub-role-text" style="font-size:0.75rem; color:#4A5568;">${item.replacementRole}</span>
                 <div style="display:flex; gap:0.35rem; align-items:center; flex-wrap:wrap; margin-top:0.2rem;">
-                  <span class="sub-free-badge" style="font-size:0.7rem; color:#047857; background:#dcfce7; padding:0.12rem 0.45rem; border-radius:4px; font-weight:600;">
+                  <span class="sub-free-badge" style="font-size:0.7rem; color:#8A6116; background:#FBF3DB; padding:0.12rem 0.45rem; border-radius:4px; font-weight:600;">
                     <i class="fa-solid fa-circle-check"></i> ${item.replacementFree}
                   </span>
-                  <span style="font-size:0.7rem; color:#4338ca; background:#e0e7ff; padding:0.12rem 0.45rem; border-radius:4px; font-weight:600;" title="Current teaching load today">
+                  <span style="font-size:0.7rem; color:#0C1B33; background:#FBF3DB; padding:0.12rem 0.45rem; border-radius:4px; font-weight:600;" title="Current teaching load today">
                     <i class="fa-solid fa-gauge"></i> ${item.replacementWorkload}
                   </span>
                 </div>
@@ -47181,7 +46861,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
             <span class="portal-badge ${item.statusBadge}" style="font-size:0.72rem; font-weight:700; padding:0.3rem 0.65rem; border-radius:9999px; text-transform:uppercase; letter-spacing:0.04em; display:inline-block;">
               ${item.status}
             </span>
-            ${item.notified ? '<span style="display:block; font-size:0.7rem; color:#059669; margin-top:0.25rem;"><i class="fa-solid fa-paper-plane"></i> SMS Dispatched</span>' : ''}
+            ${item.notified ? '<span style="display:block; font-size:0.7rem; color:#8A6116; margin-top:0.25rem;"><i class="fa-solid fa-paper-plane"></i> SMS Dispatched</span>' : ''}
           </td>
 
           <!-- Actions -->
@@ -47275,8 +46955,8 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       return `
         <tr>
           <td>
-            <div style="font-weight:700; color:#0f172a;">${t.name}</div>
-            <div style="font-size:0.75rem; color:#64748b;">${t.role}</div>
+            <div style="font-weight:700; color:#13294B;">${t.name}</div>
+            <div style="font-size:0.75rem; color:#4A5568;">${t.role}</div>
           </td>
           <td>
             <span class="portal-badge badge-primary" style="font-size:0.75rem;">${t.dept}</span>
@@ -47423,22 +47103,22 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         const periodsHtml = ['Period 1', 'Period 2', 'Period 3', 'Period 4', 'Period 5', 'Period 6', 'Period 7', 'Period 8'].map(pKey => {
           const p = t.periods[pKey];
           if (!p || p.status === 'Free') {
-            return '<td style="text-align:center; background:#f0fdf4; color:#166534; font-size:0.75rem; font-weight:700;">FREE</td>';
+            return '<td style="text-align:center; background:#FBF3DB; color:#8A6116; font-size:0.75rem; font-weight:700;">FREE</td>';
           }
           if (p.status === 'Substituted') {
-            return '<td style="text-align:center; background:#fef3c7; color:#92400e; font-size:0.72rem; font-weight:700;" title="' + (p.subject || '') + '">SUB<br><small>' + (p.class || '') + '</small></td>';
+            return '<td style="text-align:center; background:#FBF3DB; color:#8A6116; font-size:0.72rem; font-weight:700;" title="' + (p.subject || '') + '">SUB<br><small>' + (p.class || '') + '</small></td>';
           }
           if (p.status === 'On Leave') {
-            return '<td style="text-align:center; background:#fee2e2; color:#991b1b; font-size:0.72rem; font-weight:700;">LEAVE</td>';
+            return '<td style="text-align:center; background:#FBF3DB; color:#8A6116; font-size:0.72rem; font-weight:700;">LEAVE</td>';
           }
-          return '<td style="text-align:center; background:#f1f5f9; color:#0f172a; font-size:0.72rem; font-weight:600;" title="' + (p.subject || '') + '">' + (p.class || 'Class') + '</td>';
+          return '<td style="text-align:center; background:#F4EFE6; color:#13294B; font-size:0.72rem; font-weight:600;" title="' + (p.subject || '') + '">' + (p.class || 'Class') + '</td>';
         }).join('');
 
         return `
           <tr>
             <td>
-              <div style="font-weight:700; color:#0f172a;">${t.name}</div>
-              <div style="font-size:0.75rem; color:#64748b;">${t.role}</div>
+              <div style="font-weight:700; color:#13294B;">${t.name}</div>
+              <div style="font-size:0.75rem; color:#4A5568;">${t.role}</div>
             </td>
             ${periodsHtml}
             <td style="text-align:center;">
@@ -47464,12 +47144,12 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       }
 
       list.innerHTML = targetSlots.map(slot => `
-        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:0.6rem 0.85rem; display:flex; justify-content:space-between; align-items:center;">
+        <div style="background:#F4EFE6; border:1px solid #EAE2D3; border-radius:6px; padding:0.6rem 0.85rem; display:flex; justify-content:space-between; align-items:center;">
           <div>
-            <div style="font-weight:700; font-size:0.875rem; color:#0f172a;">
+            <div style="font-weight:700; font-size:0.875rem; color:#13294B;">
               To: ${slot.replacementTeacher} <span class="portal-badge badge-primary" style="font-size:0.7rem;">Covering Faculty</span>
             </div>
-            <div style="font-size:0.75rem; color:#475569; margin-top:0.2rem;">
+            <div style="font-size:0.75rem; color:#4A5568; margin-top:0.2rem;">
               "SRI VIDYA EM SCHOOL: You are deputed to cover <strong>${slot.class}</strong> in <strong>${slot.period} (${slot.time})</strong> in Room <strong>${slot.room}</strong> for ${slot.absentTeacher} (${slot.originalSubject}). Ref: #${slot.id}"
             </div>
           </div>
@@ -47521,7 +47201,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           <div class="alert alert-warning" style="margin-bottom:0.75rem; font-size:0.875rem;">
             <i class="fa-solid fa-triangle-exclamation"></i> <strong>Warning:</strong> You have <strong>${pendingSlots.length} unassigned slot(s)</strong> (${pendingSlots.map(p => p.class + ' ' + p.period).join(', ')}). All students must have assigned supervision before publishing.
           </div>
-          <div style="font-size:0.8125rem; color:#64748b;">
+          <div style="font-size:0.8125rem; color:#4A5568;">
             Click 'Find Available Teacher' to complete allocations before finalizing the official publication.
           </div>
         `;
@@ -47530,7 +47210,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           <div class="alert alert-success" style="margin-bottom:0.75rem; font-size:0.875rem;">
             <i class="fa-solid fa-circle-check"></i> <strong>Validation Cleared (0 Gaps):</strong> All 6 affected class periods have verified replacement teachers with 0 timetable collisions.
           </div>
-          <div style="font-size:0.8125rem; color:#64748b;">
+          <div style="font-size:0.8125rem; color:#4A5568;">
             Ready to publish official roster to the Staff Room digital board and issue daily print register.
           </div>
         `;
@@ -47562,59 +47242,59 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     const dateStr = new Date().toLocaleDateString('en-IN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
 
     modalBody.innerHTML = `
-      <div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:8px; padding:2rem; font-family:'Inter', sans-serif; color:#0f172a;">
-        <div style="text-align:center; border-bottom:2px solid #0f172a; padding-bottom:1rem; margin-bottom:1.25rem;">
+      <div style="background:#FFFFFF; border:1px solid #EAE2D3; border-radius:8px; padding:2rem; font-family:'Inter', sans-serif; color:#13294B;">
+        <div style="text-align:center; border-bottom:2px solid #13294B; padding-bottom:1rem; margin-bottom:1.25rem;">
           <h2 style="margin:0; font-size:1.45rem; font-weight:800; text-transform:uppercase; letter-spacing:0.04em;">
             SRI VIDYA ENGLISH MEDIUM HIGH SCHOOL
           </h2>
-          <div style="font-size:0.85rem; color:#475569; margin-top:0.25rem;">
+          <div style="font-size:0.85rem; color:#4A5568; margin-top:0.25rem;">
             Recognized by Govt. of Andhra Pradesh • School Code: 281115 • Visakhapatnam – 530026
           </div>
-          <div style="font-size:1.05rem; font-weight:700; color:#1e293b; margin-top:0.6rem; text-transform:uppercase; letter-spacing:0.03em;">
+          <div style="font-size:1.05rem; font-weight:700; color:#1A202C; margin-top:0.6rem; text-transform:uppercase; letter-spacing:0.03em;">
             DAILY FACULTY DEPUTATION &amp; SUBSTITUTION REGISTER
           </div>
-          <div style="font-size:0.85rem; font-weight:600; color:#2563eb; margin-top:0.2rem;">
+          <div style="font-size:0.85rem; font-weight:600; color:#13294B; margin-top:0.2rem;">
             ${dateStr} • Academic Term 1 (2026–2027)
           </div>
         </div>
 
         <table style="width:100%; border-collapse:collapse; margin-top:1rem; font-size:0.85rem;">
           <thead>
-            <tr style="background:#f1f5f9; border-bottom:2px solid #0f172a;">
-              <th style="padding:0.6rem; border:1px solid #cbd5e1; text-align:center; width:6%;">S.No</th>
-              <th style="padding:0.6rem; border:1px solid #cbd5e1; text-align:left; width:18%;">Absent Faculty &amp; Reason</th>
-              <th style="padding:0.6rem; border:1px solid #cbd5e1; text-align:center; width:12%;">Class &amp; Room</th>
-              <th style="padding:0.6rem; border:1px solid #cbd5e1; text-align:center; width:14%;">Period &amp; Time</th>
-              <th style="padding:0.6rem; border:1px solid #cbd5e1; text-align:left; width:16%;">Original Subject</th>
-              <th style="padding:0.6rem; border:1px solid #cbd5e1; text-align:left; width:20%;">Deputed / Substitute Faculty</th>
-              <th style="padding:0.6rem; border:1px solid #cbd5e1; text-align:center; width:14%;">Teacher Signature</th>
+            <tr style="background:#F4EFE6; border-bottom:2px solid #13294B;">
+              <th style="padding:0.6rem; border:1px solid #EAE2D3; text-align:center; width:6%;">S.No</th>
+              <th style="padding:0.6rem; border:1px solid #EAE2D3; text-align:left; width:18%;">Absent Faculty &amp; Reason</th>
+              <th style="padding:0.6rem; border:1px solid #EAE2D3; text-align:center; width:12%;">Class &amp; Room</th>
+              <th style="padding:0.6rem; border:1px solid #EAE2D3; text-align:center; width:14%;">Period &amp; Time</th>
+              <th style="padding:0.6rem; border:1px solid #EAE2D3; text-align:left; width:16%;">Original Subject</th>
+              <th style="padding:0.6rem; border:1px solid #EAE2D3; text-align:left; width:20%;">Deputed / Substitute Faculty</th>
+              <th style="padding:0.6rem; border:1px solid #EAE2D3; text-align:center; width:14%;">Teacher Signature</th>
             </tr>
           </thead>
           <tbody>
             ${SUBSTITUTION_PLANNER_DATA.map((item, idx) => `
               <tr>
-                <td style="padding:0.55rem; border:1px solid #cbd5e1; text-align:center; font-weight:700;">${idx + 1}</td>
-                <td style="padding:0.55rem; border:1px solid #cbd5e1;">
+                <td style="padding:0.55rem; border:1px solid #EAE2D3; text-align:center; font-weight:700;">${idx + 1}</td>
+                <td style="padding:0.55rem; border:1px solid #EAE2D3;">
                   <strong>${item.absentTeacher}</strong><br>
-                  <small style="color:#64748b;">${item.absentReason}</small>
+                  <small style="color:#4A5568;">${item.absentReason}</small>
                 </td>
-                <td style="padding:0.55rem; border:1px solid #cbd5e1; text-align:center;">
+                <td style="padding:0.55rem; border:1px solid #EAE2D3; text-align:center;">
                   <strong>${item.class}</strong><br>
                   <small>${item.room}</small>
                 </td>
-                <td style="padding:0.55rem; border:1px solid #cbd5e1; text-align:center;">
+                <td style="padding:0.55rem; border:1px solid #EAE2D3; text-align:center;">
                   <strong>${item.period}</strong><br>
                   <small>${item.time}</small>
                 </td>
-                <td style="padding:0.55rem; border:1px solid #cbd5e1;">
+                <td style="padding:0.55rem; border:1px solid #EAE2D3;">
                   <strong>${item.originalSubject}</strong><br>
-                  <small style="color:#64748b;">${item.topic}</small>
+                  <small style="color:#4A5568;">${item.topic}</small>
                 </td>
-                <td style="padding:0.55rem; border:1px solid #cbd5e1;">
+                <td style="padding:0.55rem; border:1px solid #EAE2D3;">
                   <strong>${item.replacementTeacher}</strong><br>
-                  <small style="color:#64748b;">${item.replacementRole}</small>
+                  <small style="color:#4A5568;">${item.replacementRole}</small>
                 </td>
-                <td style="padding:0.55rem; border:1px solid #cbd5e1; text-align:center; color:#94a3b8;">
+                <td style="padding:0.55rem; border:1px solid #EAE2D3; text-align:center; color:#4A5568;">
                   ____________________
                 </td>
               </tr>
@@ -47624,16 +47304,16 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
 
         <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:2rem; margin-top:3.5rem; text-align:center; font-size:0.85rem;">
           <div>
-            <div style="border-top:1px solid #0f172a; padding-top:0.4rem; font-weight:700;">Academic Coordinator</div>
-            <div style="color:#64748b; font-size:0.75rem;">Timetable Verification</div>
+            <div style="border-top:1px solid #13294B; padding-top:0.4rem; font-weight:700;">Academic Coordinator</div>
+            <div style="color:#4A5568; font-size:0.75rem;">Timetable Verification</div>
           </div>
           <div>
-            <div style="border-top:1px solid #0f172a; padding-top:0.4rem; font-weight:700;">Vice Principal</div>
-            <div style="color:#64748b; font-size:0.75rem;">Faculty Deputation Sign-off</div>
+            <div style="border-top:1px solid #13294B; padding-top:0.4rem; font-weight:700;">Vice Principal</div>
+            <div style="color:#4A5568; font-size:0.75rem;">Faculty Deputation Sign-off</div>
           </div>
           <div>
-            <div style="border-top:1px solid #0f172a; padding-top:0.4rem; font-weight:700;">Principal</div>
-            <div style="color:#64748b; font-size:0.75rem;">Institutional Attestation</div>
+            <div style="border-top:1px solid #13294B; padding-top:0.4rem; font-weight:700;">Principal</div>
+            <div style="color:#4A5568; font-size:0.75rem;">Institutional Attestation</div>
           </div>
         </div>
       </div>
@@ -47671,7 +47351,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       maintenanceStatus: 'Active Window',
       maintenanceBlackoutPeriods: [8],
       icon: 'fa-atom',
-      color: '#3b82f6'
+      color: '#13294B'
     },
     {
       id: 'FAC-02',
@@ -47689,7 +47369,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       maintenanceStatus: 'Upcoming Tomorrow',
       maintenanceBlackoutPeriods: [7, 8],
       icon: 'fa-flask-vial',
-      color: '#10b981'
+      color: '#B48327'
     },
     {
       id: 'FAC-03',
@@ -47707,7 +47387,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       maintenanceStatus: 'Operational',
       maintenanceBlackoutPeriods: [],
       icon: 'fa-dna',
-      color: '#0d9488'
+      color: '#B48327'
     },
     {
       id: 'FAC-04',
@@ -47725,7 +47405,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       maintenanceStatus: 'Operational',
       maintenanceBlackoutPeriods: [],
       icon: 'fa-desktop',
-      color: '#6366f1'
+      color: '#13294B'
     },
     {
       id: 'FAC-05',
@@ -47743,7 +47423,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       maintenanceStatus: 'Operational',
       maintenanceBlackoutPeriods: [],
       icon: 'fa-chalkboard-user',
-      color: '#8b5cf6'
+      color: '#13294B'
     },
     {
       id: 'FAC-06',
@@ -47761,7 +47441,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       maintenanceStatus: 'Operational',
       maintenanceBlackoutPeriods: [],
       icon: 'fa-masks-theater',
-      color: '#f59e0b'
+      color: '#B48327'
     }
   ];
 
@@ -47968,9 +47648,9 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
             <span style="display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:6px; background:${fac.color}15; color:${fac.color};">
               <i class="fa-solid ${fac.icon}"></i>
             </span>
-            <strong style="color:#0f172a; font-size:0.9rem; font-weight:700;">${fac.name}</strong>
+            <strong style="color:#13294B; font-size:0.9rem; font-weight:700;">${fac.name}</strong>
           </div>
-          <div style="font-size:0.75rem; color:#64748b; margin-left:2rem;">
+          <div style="font-size:0.75rem; color:#4A5568; margin-left:2rem;">
             <i class="fa-solid fa-location-dot text-muted mr-1"></i> ${fac.room} • <strong class="text-dark">${fac.inChargeShort}</strong>
           </div>
         </div>
@@ -47978,8 +47658,8 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
 
       const capacityHtml = `
         <div style="display:flex; flex-direction:column; gap:0.2rem;">
-          <strong style="color:#0f172a; font-size:0.875rem;">${fac.capacity}</strong>
-          <small style="color:#64748b; font-size:0.72rem; line-height:1.25;" title="${fac.capacityFull}">
+          <strong style="color:#13294B; font-size:0.875rem;">${fac.capacity}</strong>
+          <small style="color:#4A5568; font-size:0.72rem; line-height:1.25;" title="${fac.capacityFull}">
             ${fac.capacityFull.length > 40 ? fac.capacityFull.substring(0, 38) + '...' : fac.capacityFull}
           </small>
         </div>
@@ -47995,7 +47675,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
             <span class="portal-badge badge-success" style="font-size:0.72rem; font-weight:700;">
               ${freePeriods.length} Periods Open
             </span>
-            <small style="font-size:0.7rem; color:#059669; font-weight:600;">${slotsLabel}</small>
+            <small style="font-size:0.7rem; color:#8A6116; font-weight:600;">${slotsLabel}</small>
           </div>
         `;
       }
@@ -48005,20 +47685,20 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         const isNow = activeBooking.status === 'In-Use';
         const badgeClass = isNow ? 'badge-warning' : 'badge-primary';
         bookingHtml = `
-          <div style="display:flex; flex-direction:column; gap:0.2rem; background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:0.4rem 0.6rem;">
+          <div style="display:flex; flex-direction:column; gap:0.2rem; background:#F4EFE6; border:1px solid #EAE2D3; border-radius:6px; padding:0.4rem 0.6rem;">
             <div style="display:flex; justify-content:space-between; align-items:center;">
-              <strong style="color:#0f172a; font-size:0.825rem;">${activeBooking.class}</strong>
+              <strong style="color:#13294B; font-size:0.825rem;">${activeBooking.class}</strong>
               <span class="portal-badge ${badgeClass}" style="font-size:0.68rem; padding:0.15rem 0.45rem;">${activeBooking.status}</span>
             </div>
-            <div style="font-size:0.75rem; color:#2563eb; font-weight:600;">${activeBooking.periodText}</div>
-            <div style="font-size:0.72rem; color:#475569; text-overflow:ellipsis; overflow:hidden; white-space:nowrap; max-width:220px;" title="${activeBooking.topic}">
+            <div style="font-size:0.75rem; color:#13294B; font-weight:600;">${activeBooking.periodText}</div>
+            <div style="font-size:0.72rem; color:#4A5568; text-overflow:ellipsis; overflow:hidden; white-space:nowrap; max-width:220px;" title="${activeBooking.topic}">
               ${activeBooking.topic}
             </div>
           </div>
         `;
       } else {
         bookingHtml = `
-          <div style="display:inline-flex; align-items:center; gap:0.4rem; color:#10b981; font-size:0.8rem; font-weight:600;">
+          <div style="display:inline-flex; align-items:center; gap:0.4rem; color:#B48327; font-size:0.8rem; font-weight:600;">
             <i class="fa-solid fa-circle-check"></i> Available Now
           </div>
         `;
@@ -48028,15 +47708,15 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       if (activeBooking && activeBooking.equipment) {
         equipmentHtml = `
           <div style="display:flex; flex-direction:column; gap:0.2rem;">
-            <div style="font-size:0.75rem; color:#1e293b; font-weight:600;" title="${activeBooking.equipment}">
+            <div style="font-size:0.75rem; color:#1A202C; font-weight:600;" title="${activeBooking.equipment}">
               <i class="fa-solid fa-microchip text-primary mr-1"></i> ${activeBooking.equipment.length > 35 ? activeBooking.equipment.substring(0, 33) + '...' : activeBooking.equipment}
             </div>
-            <span style="font-size:0.68rem; color:#059669; font-weight:600;"><i class="fa-solid fa-circle-check"></i> Pre-Staged by Attendant</span>
+            <span style="font-size:0.68rem; color:#8A6116; font-weight:600;"><i class="fa-solid fa-circle-check"></i> Pre-Staged by Attendant</span>
           </div>
         `;
       } else {
         equipmentHtml = `
-          <div style="font-size:0.75rem; color:#64748b;" title="${fac.equipmentInventory}">
+          <div style="font-size:0.75rem; color:#4A5568;" title="${fac.equipmentInventory}">
             <i class="fa-solid fa-toolbox text-muted mr-1"></i> ${fac.equipmentInventory.length > 35 ? fac.equipmentInventory.substring(0, 33) + '...' : fac.equipmentInventory}
           </div>
         `;
@@ -48047,19 +47727,19 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         maintenanceHtml = `
           <div style="display:flex; flex-direction:column; gap:0.2rem;">
             <span class="portal-badge badge-danger" style="font-size:0.68rem; font-weight:700;"><i class="fa-solid fa-ban"></i> Blackout Restricted</span>
-            <small style="font-size:0.7rem; color:#dc2626;" title="${fac.maintenanceRestriction}">${fac.maintenanceRestriction.substring(0, 28)}...</small>
+            <small style="font-size:0.7rem; color:#8A6116;" title="${fac.maintenanceRestriction}">${fac.maintenanceRestriction.substring(0, 28)}...</small>
           </div>
         `;
       } else if (fac.maintenanceStatus.includes('Upcoming')) {
         maintenanceHtml = `
           <div style="display:flex; flex-direction:column; gap:0.2rem;">
             <span class="portal-badge badge-warning" style="font-size:0.68rem;"><i class="fa-solid fa-clock mr-1"></i> Scheduled Soon</span>
-            <small style="font-size:0.7rem; color:#b45309;" title="${fac.maintenanceRestriction}">${fac.maintenanceRestriction.substring(0, 28)}...</small>
+            <small style="font-size:0.7rem; color:#8A6116;" title="${fac.maintenanceRestriction}">${fac.maintenanceRestriction.substring(0, 28)}...</small>
           </div>
         `;
       } else {
         maintenanceHtml = `
-          <div style="display:flex; align-items:center; gap:0.35rem; color:#059669; font-size:0.78rem; font-weight:600;">
+          <div style="display:flex; align-items:center; gap:0.35rem; color:#8A6116; font-size:0.78rem; font-weight:600;">
             <i class="fa-solid fa-circle-check"></i> Operational (Clear)
           </div>
         `;
@@ -48334,10 +48014,10 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     if (container) {
       if (conflicts.length === 0) {
         container.innerHTML = `
-          <div style="background:#ecfdf5; border:1px solid #a7f3d0; border-radius:10px; padding:1.5rem; text-align:center;">
-            <div style="font-size:2.5rem; color:#10b981; margin-bottom:0.5rem;"><i class="fa-solid fa-circle-check"></i></div>
-            <h4 style="color:#065f46; font-size:1.15rem; font-weight:800; margin:0 0 0.5rem;">0 Conflicts Detected Across All Facilities</h4>
-            <p style="color:#047857; font-size:0.875rem; margin:0 auto; max-width:550px;">
+          <div style="background:#FBF3DB; border:1px solid #FBF3DB; border-radius:10px; padding:1.5rem; text-align:center;">
+            <div style="font-size:2.5rem; color:#B48327; margin-bottom:0.5rem;"><i class="fa-solid fa-circle-check"></i></div>
+            <h4 style="color:#8A6116; font-size:1.15rem; font-weight:800; margin:0 0 0.5rem;">0 Conflicts Detected Across All Facilities</h4>
+            <p style="color:#8A6116; font-size:0.875rem; margin:0 auto; max-width:550px;">
               Every laboratory and auditorium booking is fully isolated. Workstation capacity, timetable bell periods, and scheduled safety maintenance windows are completely conflict-free.
             </p>
           </div>
@@ -48346,12 +48026,12 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         container.innerHTML = `
           <div style="display:flex; flex-direction:column; gap:0.75rem;">
             ${conflicts.map(c => `
-              <div style="background:#fff1f2; border:1px solid #fecdd3; border-left:4px solid #ef4444; border-radius:6px; padding:0.75rem 1rem;">
+              <div style="background:#FBF3DB; border:1px solid #FBF3DB; border-left:4px solid #B48327; border-radius:6px; padding:0.75rem 1rem;">
                 <div style="display:flex; justify-content:space-between; align-items:center;">
-                  <strong style="color:#991b1b; font-size:0.9rem;"><i class="fa-solid fa-triangle-exclamation mr-1"></i> ${c.type} (${c.facility})</strong>
+                  <strong style="color:#8A6116; font-size:0.9rem;"><i class="fa-solid fa-triangle-exclamation mr-1"></i> ${c.type} (${c.facility})</strong>
                   <span class="portal-badge badge-danger">${c.severity}</span>
                 </div>
-                <div style="color:#7f1d1d; font-size:0.8125rem; margin-top:0.35rem;">${c.detail}</div>
+                <div style="color:#8A6116; font-size:0.8125rem; margin-top:0.35rem;">${c.detail}</div>
               </div>
             `).join('')}
           </div>
@@ -48393,18 +48073,18 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
 
       return `
         <tr>
-          <td><strong style="font-family:monospace; color:#2563eb;">${b.id}</strong></td>
+          <td><strong style="font-family:monospace; color:#13294B;">${b.id}</strong></td>
           <td>
-            <strong style="color:#0f172a; font-size:0.85rem;">${b.facilityName}</strong>
+            <strong style="color:#13294B; font-size:0.85rem;">${b.facilityName}</strong>
           </td>
           <td>
-            <div style="font-size:0.8rem; font-weight:600; color:#334155;">${b.periodText}</div>
-            <small style="color:#64748b; font-size:0.72rem;">${b.date}</small>
+            <div style="font-size:0.8rem; font-weight:600; color:#4A5568;">${b.periodText}</div>
+            <small style="color:#4A5568; font-size:0.72rem;">${b.date}</small>
           </td>
-          <td><strong style="color:#0f172a; font-size:0.85rem;">${b.class}</strong></td>
+          <td><strong style="color:#13294B; font-size:0.85rem;">${b.class}</strong></td>
           <td>
-            <div style="font-size:0.8rem; font-weight:600; color:#0f172a;">${b.faculty}</div>
-            <div style="font-size:0.75rem; color:#64748b;" title="${b.topic}">${b.topic.length > 30 ? b.topic.substring(0, 28) + '...' : b.topic}</div>
+            <div style="font-size:0.8rem; font-weight:600; color:#13294B;">${b.faculty}</div>
+            <div style="font-size:0.75rem; color:#4A5568;" title="${b.topic}">${b.topic.length > 30 ? b.topic.substring(0, 28) + '...' : b.topic}</div>
           </td>
           <td style="text-align:center;">
             <span class="portal-badge ${badgeClass}" style="font-size:0.72rem; padding:0.2rem 0.5rem;">${b.status}</span>
@@ -48426,14 +48106,14 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       tbody.innerHTML = LAB_MAINTENANCE_SCHEDULE.map(m => `
         <tr>
           <td>
-            <strong style="color:#0f172a; font-size:0.875rem;">${m.facilityName}</strong>
-            <div style="font-size:0.72rem; color:#64748b;">${m.safetyMandate}</div>
+            <strong style="color:#13294B; font-size:0.875rem;">${m.facilityName}</strong>
+            <div style="font-size:0.72rem; color:#4A5568;">${m.safetyMandate}</div>
           </td>
           <td>
-            <div style="font-size:0.8125rem; font-weight:600; color:#b45309;"><i class="fa-solid fa-clock mr-1"></i> ${m.window}</div>
+            <div style="font-size:0.8125rem; font-weight:600; color:#8A6116;"><i class="fa-solid fa-clock mr-1"></i> ${m.window}</div>
           </td>
           <td>
-            <div style="font-size:0.8125rem; color:#334155; line-height:1.35;">${m.policy}</div>
+            <div style="font-size:0.8125rem; color:#4A5568; line-height:1.35;">${m.policy}</div>
           </td>
           <td style="text-align:center;">
             <span class="portal-badge ${m.statusBadge}">${m.status}</span>
@@ -48448,15 +48128,15 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     const container = document.getElementById('printableFacilityScheduleModalBody');
     if (container) {
       container.innerHTML = `
-        <div style="background:#ffffff; padding:2rem; border:1px solid #cbd5e1; border-radius:8px; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+        <div style="background:#FFFFFF; padding:2rem; border:1px solid #EAE2D3; border-radius:8px; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
           <!-- School Official Header -->
-          <div style="text-align:center; border-bottom:2px solid #0f172a; padding-bottom:1rem; margin-bottom:1.5rem;">
-            <div style="font-size:1.4rem; font-weight:800; color:#0f172a; letter-spacing:0.5px;">SRI VIDYA ENGLISH MEDIUM HIGH SCHOOL</div>
-            <div style="font-size:0.85rem; color:#475569; margin-top:0.25rem;">Recognized by Govt. of Andhra Pradesh • Science & Technology Campus Wing</div>
-            <div style="font-size:1.05rem; font-weight:700; color:#2563eb; margin-top:0.5rem; text-transform:uppercase;">
+          <div style="text-align:center; border-bottom:2px solid #13294B; padding-bottom:1rem; margin-bottom:1.5rem;">
+            <div style="font-size:1.4rem; font-weight:800; color:#13294B; letter-spacing:0.5px;">SRI VIDYA ENGLISH MEDIUM HIGH SCHOOL</div>
+            <div style="font-size:0.85rem; color:#4A5568; margin-top:0.25rem;">Recognized by Govt. of Andhra Pradesh • Science & Technology Campus Wing</div>
+            <div style="font-size:1.05rem; font-weight:700; color:#13294B; margin-top:0.5rem; text-transform:uppercase;">
               Laboratories & Specialized Halls Allocation Register
             </div>
-            <div style="font-size:0.8rem; color:#64748b; margin-top:0.25rem;">
+            <div style="font-size:0.8rem; color:#4A5568; margin-top:0.25rem;">
               Date: <strong>${new Date().toLocaleDateString('en-IN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</strong> • Academic Term I
             </div>
           </div>
@@ -48464,32 +48144,32 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           <!-- Summary Matrix -->
           <table style="width:100%; border-collapse:collapse; margin-bottom:1.5rem; font-size:0.825rem;">
             <thead>
-              <tr style="background:#f1f5f9; border-bottom:2px solid #cbd5e1;">
-                <th style="padding:0.6rem; text-align:left; border:1px solid #cbd5e1;">Facility & Room</th>
-                <th style="padding:0.6rem; text-align:center; border:1px solid #cbd5e1;">Capacity</th>
-                <th style="padding:0.6rem; text-align:left; border:1px solid #cbd5e1;">Allocated Class & Period</th>
-                <th style="padding:0.6rem; text-align:left; border:1px solid #cbd5e1;">Faculty In-Charge</th>
-                <th style="padding:0.6rem; text-align:left; border:1px solid #cbd5e1;">Experiment Topic / Purpose</th>
-                <th style="padding:0.6rem; text-align:center; border:1px solid #cbd5e1;">Status</th>
+              <tr style="background:#F4EFE6; border-bottom:2px solid #EAE2D3;">
+                <th style="padding:0.6rem; text-align:left; border:1px solid #EAE2D3;">Facility & Room</th>
+                <th style="padding:0.6rem; text-align:center; border:1px solid #EAE2D3;">Capacity</th>
+                <th style="padding:0.6rem; text-align:left; border:1px solid #EAE2D3;">Allocated Class & Period</th>
+                <th style="padding:0.6rem; text-align:left; border:1px solid #EAE2D3;">Faculty In-Charge</th>
+                <th style="padding:0.6rem; text-align:left; border:1px solid #EAE2D3;">Experiment Topic / Purpose</th>
+                <th style="padding:0.6rem; text-align:center; border:1px solid #EAE2D3;">Status</th>
               </tr>
             </thead>
             <tbody>
               ${LAB_HALL_FACILITIES.map(fac => {
                 const b = LAB_HALL_BOOKINGS.find(bk => bk.facilityId === fac.id && (bk.status === 'In-Use' || bk.status === 'Confirmed'));
                 return `
-                  <tr style="border-bottom:1px solid #e2e8f0;">
-                    <td style="padding:0.6rem; border:1px solid #cbd5e1;">
+                  <tr style="border-bottom:1px solid #EAE2D3;">
+                    <td style="padding:0.6rem; border:1px solid #EAE2D3;">
                       <strong>${fac.name}</strong><br>
-                      <small style="color:#64748b;">${fac.room}</small>
+                      <small style="color:#4A5568;">${fac.room}</small>
                     </td>
-                    <td style="padding:0.6rem; text-align:center; border:1px solid #cbd5e1;">${fac.capacity}</td>
-                    <td style="padding:0.6rem; border:1px solid #cbd5e1;">
-                      ${b ? `<strong>${b.class}</strong><br><small style="color:#2563eb;">${b.periodText}</small>` : '<span style="color:#10b981;">Open for Booking</span>'}
+                    <td style="padding:0.6rem; text-align:center; border:1px solid #EAE2D3;">${fac.capacity}</td>
+                    <td style="padding:0.6rem; border:1px solid #EAE2D3;">
+                      ${b ? `<strong>${b.class}</strong><br><small style="color:#13294B;">${b.periodText}</small>` : '<span style="color:#B48327;">Open for Booking</span>'}
                     </td>
-                    <td style="padding:0.6rem; border:1px solid #cbd5e1;">${b ? b.faculty : fac.inCharge}</td>
-                    <td style="padding:0.6rem; border:1px solid #cbd5e1;">${b ? b.topic : 'Scheduled Practical Slot'}</td>
-                    <td style="padding:0.6rem; text-align:center; border:1px solid #cbd5e1;">
-                      <span style="font-weight:700; color:${b ? '#b45309' : '#059669'};">${b ? b.status : 'Available'}</span>
+                    <td style="padding:0.6rem; border:1px solid #EAE2D3;">${b ? b.faculty : fac.inCharge}</td>
+                    <td style="padding:0.6rem; border:1px solid #EAE2D3;">${b ? b.topic : 'Scheduled Practical Slot'}</td>
+                    <td style="padding:0.6rem; text-align:center; border:1px solid #EAE2D3;">
+                      <span style="font-weight:700; color:${b ? '#8A6116' : '#8A6116'};">${b ? b.status : 'Available'}</span>
                     </td>
                   </tr>
                 `;
@@ -48498,21 +48178,21 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           </table>
 
           <!-- Signoff Section -->
-          <div style="display:flex; justify-content:space-between; margin-top:2.5rem; padding-top:1rem; border-top:1px dashed #cbd5e1; font-size:0.825rem;">
+          <div style="display:flex; justify-content:space-between; margin-top:2.5rem; padding-top:1rem; border-top:1px dashed #EAE2D3; font-size:0.825rem;">
             <div style="text-align:center;">
               <div>___________________________</div>
               <div style="font-weight:700; margin-top:0.35rem;">Science & IT HOD</div>
-              <div style="color:#64748b; font-size:0.75rem;">Sri Navva Anand</div>
+              <div style="color:#4A5568; font-size:0.75rem;">Sri Navva Anand</div>
             </div>
             <div style="text-align:center;">
               <div>___________________________</div>
               <div style="font-weight:700; margin-top:0.35rem;">Vice Principal (Scheduling)</div>
-              <div style="color:#64748b; font-size:0.75rem;">Sri Navva Anand</div>
+              <div style="color:#4A5568; font-size:0.75rem;">Sri Navva Anand</div>
             </div>
             <div style="text-align:center;">
               <div>___________________________</div>
               <div style="font-weight:700; margin-top:0.35rem;">Principal / Headmaster</div>
-              <div style="color:#64748b; font-size:0.75rem;">Sri Ch. Nageswara Rao</div>
+              <div style="color:#4A5568; font-size:0.75rem;">Sri Ch. Nageswara Rao</div>
             </div>
           </div>
         </div>
@@ -48571,35 +48251,35 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       <tr>
         <td style="text-align:center;">
           <div style="display:inline-flex; flex-direction:column; align-items:center; gap:0.3rem;">
-            <span style="font-weight:800; color:#0f172a; font-size:0.9rem; font-family:monospace; letter-spacing:0.02em;">${item.id}</span>
+            <span style="font-weight:800; color:#13294B; font-size:0.9rem; font-family:monospace; letter-spacing:0.02em;">${item.id}</span>
             <span class="portal-badge ${item.severityBadge}" style="font-size:0.7rem; font-weight:700; padding:0.2rem 0.6rem; border-radius:9999px; text-transform:uppercase; letter-spacing:0.03em;">${item.severity}</span>
           </div>
         </td>
         <td>
           <div style="display:flex; flex-direction:column; gap:0.3rem; align-items:flex-start;">
-            <strong style="color:#0f172a; font-size:0.88rem; font-weight:700; line-height:1.25;">${item.category}</strong>
+            <strong style="color:#13294B; font-size:0.88rem; font-weight:700; line-height:1.25;">${item.category}</strong>
             <span class="portal-badge ${item.statusBadge}" style="font-size:0.72rem; font-weight:600; padding:0.18rem 0.55rem; border-radius:9999px;">${item.status}</span>
           </div>
         </td>
         <td>
-          <div style="display:flex; align-items:flex-start; gap:0.55rem; font-size:0.86rem; color:#1e293b; line-height:1.45;">
+          <div style="display:flex; align-items:flex-start; gap:0.55rem; font-size:0.86rem; color:#1A202C; line-height:1.45;">
             <i class="fa-solid fa-circle-exclamation text-red" style="margin-top:0.2rem; font-size:0.85rem; flex-shrink:0;"></i>
             <span>${item.details}</span>
           </div>
         </td>
         <td style="text-align:center;">
           <div style="display:inline-flex; flex-direction:column; align-items:center; gap:0.3rem;">
-            <strong style="color:#1e293b; font-size:0.84rem; white-space:nowrap;">${periodParts[0]}</strong>
-            ${periodParts[1] ? `<span style="display:inline-flex; align-items:center; gap:0.3rem; font-size:0.75rem; font-weight:600; color:#2563eb; background:#eff6ff; border:1px solid #bfdbfe; padding:0.18rem 0.55rem; border-radius:6px; white-space:nowrap;"><i class="fa-regular fa-clock"></i> ${periodParts[1]}</span>` : ''}
+            <strong style="color:#1A202C; font-size:0.84rem; white-space:nowrap;">${periodParts[0]}</strong>
+            ${periodParts[1] ? `<span style="display:inline-flex; align-items:center; gap:0.3rem; font-size:0.75rem; font-weight:600; color:#13294B; background:#EAE2D3; border:1px solid #FBF3DB; padding:0.18rem 0.55rem; border-radius:6px; white-space:nowrap;"><i class="fa-regular fa-clock"></i> ${periodParts[1]}</span>` : ''}
           </div>
         </td>
         <td>
-          <div style="font-size:0.8rem; color:#475569; line-height:1.4; background:#f8fafc; border:1px solid #e2e8f0; padding:0.45rem 0.65rem; border-radius:8px;">
+          <div style="font-size:0.8rem; color:#4A5568; line-height:1.4; background:#F4EFE6; border:1px solid #EAE2D3; padding:0.45rem 0.65rem; border-radius:8px;">
             <i class="fa-solid fa-layer-group text-muted" style="margin-right:0.3rem;"></i>${item.impactedResources}
           </div>
         </td>
         <td>
-          <div style="display:flex; align-items:flex-start; gap:0.45rem; font-size:0.825rem; color:#047857; font-weight:600; line-height:1.4; background:#ecfdf5; border:1px solid #a7f3d0; padding:0.45rem 0.65rem; border-radius:8px;">
+          <div style="display:flex; align-items:flex-start; gap:0.45rem; font-size:0.825rem; color:#8A6116; font-weight:600; line-height:1.4; background:#FBF3DB; border:1px solid #FBF3DB; padding:0.45rem 0.65rem; border-radius:8px;">
             <i class="fa-solid fa-wand-magic-sparkles text-emerald" style="margin-top:0.2rem; flex-shrink:0;"></i>
             <span>${item.recommendation}</span>
           </div>
@@ -48674,37 +48354,37 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
 
         <table class="data-table" style="width:100%; border-collapse:collapse; margin-top:0.5rem;">
           <thead>
-            <tr style="background:#f1f5f9; border-bottom:2px solid #0f172a;">
-              <th style="padding:0.6rem; border:1px solid #cbd5e1; text-align:center;">Period &amp; Time</th>
-              <th style="padding:0.6rem; border:1px solid #cbd5e1;">Monday</th>
-              <th style="padding:0.6rem; border:1px solid #cbd5e1;">Tuesday</th>
-              <th style="padding:0.6rem; border:1px solid #cbd5e1;">Wednesday</th>
-              <th style="padding:0.6rem; border:1px solid #cbd5e1;">Thursday</th>
-              <th style="padding:0.6rem; border:1px solid #cbd5e1;">Friday</th>
-              <th style="padding:0.6rem; border:1px solid #cbd5e1;">Saturday</th>
+            <tr style="background:#F4EFE6; border-bottom:2px solid #13294B;">
+              <th style="padding:0.6rem; border:1px solid #EAE2D3; text-align:center;">Period &amp; Time</th>
+              <th style="padding:0.6rem; border:1px solid #EAE2D3;">Monday</th>
+              <th style="padding:0.6rem; border:1px solid #EAE2D3;">Tuesday</th>
+              <th style="padding:0.6rem; border:1px solid #EAE2D3;">Wednesday</th>
+              <th style="padding:0.6rem; border:1px solid #EAE2D3;">Thursday</th>
+              <th style="padding:0.6rem; border:1px solid #EAE2D3;">Friday</th>
+              <th style="padding:0.6rem; border:1px solid #EAE2D3;">Saturday</th>
             </tr>
           </thead>
           <tbody>
             ${classData.periods.map(p => {
               if (p.isBreak) {
                 return `
-                  <tr style="background:#fefce8; text-align:center; font-weight:700; color:#854d0e;">
-                    <td style="padding:0.4rem; border:1px solid #cbd5e1;">${p.period}<br><small>${p.time}</small></td>
-                    <td colspan="6" style="padding:0.4rem; border:1px solid #cbd5e1;">${p.title}</td>
+                  <tr style="background:#FBF3DB; text-align:center; font-weight:700; color:#8A6116;">
+                    <td style="padding:0.4rem; border:1px solid #EAE2D3;">${p.period}<br><small>${p.time}</small></td>
+                    <td colspan="6" style="padding:0.4rem; border:1px solid #EAE2D3;">${p.title}</td>
                   </tr>
                 `;
               }
               const cells = (p.slots || []).map(s => `
-                <td style="padding:0.5rem; border:1px solid #cbd5e1; font-size:0.825rem;">
+                <td style="padding:0.5rem; border:1px solid #EAE2D3; font-size:0.825rem;">
                   <strong>${s.subject}</strong><br>
-                  <small style="color:#475569;">${s.teacher}</small><br>
-                  <span style="font-size:0.7rem; color:#64748b;">[${s.room}]</span>
+                  <small style="color:#4A5568;">${s.teacher}</small><br>
+                  <span style="font-size:0.7rem; color:#4A5568;">[${s.room}]</span>
                 </td>
               `).join('');
               return `
                 <tr>
-                  <td style="padding:0.5rem; border:1px solid #cbd5e1; text-align:center; font-weight:700; background:#f8fafc;">
-                    ${p.period}<br><small style="color:#64748b;">${p.time}</small>
+                  <td style="padding:0.5rem; border:1px solid #EAE2D3; text-align:center; font-weight:700; background:#F4EFE6;">
+                    ${p.period}<br><small style="color:#4A5568;">${p.time}</small>
                   </td>
                   ${cells}
                 </tr>
@@ -48776,7 +48456,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     tbody.innerHTML = schedule.map(row => {
       if (row.isBreak || row.isCoaching) {
         return `
-          <tr style="background:#f8fafc; font-weight:600; text-align:center;">
+          <tr style="background:#F4EFE6; font-weight:600; text-align:center;">
             <td><strong>${row.period}</strong><br><small class="text-muted">${row.timing}</small></td>
             <td colspan="6" style="letter-spacing:1px; color:var(--color-primary);">${row.title}</td>
           </tr>
@@ -48784,7 +48464,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       }
       const dayCells = (row.slots || []).map(slot => `
         <td style="font-size:0.85rem;">
-          <div style="font-weight:600; color:#1e293b;">${slot}</div>
+          <div style="font-weight:600; color:#1A202C;">${slot}</div>
         </td>
       `).join('');
 
@@ -49405,13 +49085,13 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
 
       let statusBadge = '<span class="badge badge-success" style="font-size:0.78rem; padding:4px 8px;"><i class="fa-solid fa-circle-check mr-1"></i> Present</span>';
       if (status === 'Late Arrival') {
-        statusBadge = '<span class="badge badge-warning" style="font-size:0.78rem; padding:4px 8px; color:#1e293b;"><i class="fa-solid fa-clock mr-1"></i> Late Arrival</span>';
+        statusBadge = '<span class="badge badge-warning" style="font-size:0.78rem; padding:4px 8px; color:#1A202C;"><i class="fa-solid fa-clock mr-1"></i> Late Arrival</span>';
       } else if (status === 'Half Day') {
         statusBadge = '<span class="badge badge-info" style="font-size:0.78rem; padding:4px 8px;"><i class="fa-solid fa-adjust mr-1"></i> Half Day</span>';
       } else if (status === 'Absent') {
         statusBadge = '<span class="badge badge-danger" style="font-size:0.78rem; padding:4px 8px;"><i class="fa-solid fa-circle-xmark mr-1"></i> Absent</span>';
       } else if (status === 'On Duty / Leave') {
-        statusBadge = '<span class="badge" style="background:#e0e7ff; color:#3730a3; font-size:0.78rem; padding:4px 8px;"><i class="fa-solid fa-briefcase mr-1"></i> On Duty</span>';
+        statusBadge = '<span class="badge" style="background:#FBF3DB; color:#0C1B33; font-size:0.78rem; padding:4px 8px;"><i class="fa-solid fa-briefcase mr-1"></i> On Duty</span>';
       }
 
       let checkOutDisplay = checkOut || '-';
@@ -49442,18 +49122,18 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         '<td><span class="teacher-id-badge">' + empId + '</span></td>' +
         '<td>' +
           '<div style="display:flex; align-items:center; gap:8px;">' +
-            '<div style="width:32px; height:32px; border-radius:50%; background:linear-gradient(135deg, #1e3a8a, #3b82f6); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.75rem; flex-shrink:0;">' +
+            '<div style="width:32px; height:32px; border-radius:50%; background:linear-gradient(135deg, #13294B, #13294B); color:#FFFFFF; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.75rem; flex-shrink:0;">' +
               name.split(' ').map(n => n[0]).filter(c => /[A-Za-z]/.test(c)).slice(0, 2).join('') +
             '</div>' +
             '<div>' +
-              '<div style="font-weight:700; color:#1e293b; font-size:0.88rem;">' + name + '</div>' +
-              '<div style="font-size:0.74rem; color:#64748b;">' + (record.designation || 'Staff') + '</div>' +
+              '<div style="font-weight:700; color:#1A202C; font-size:0.88rem;">' + name + '</div>' +
+              '<div style="font-size:0.74rem; color:#4A5568;">' + (record.designation || 'Staff') + '</div>' +
             '</div>' +
           '</div>' +
         '</td>' +
-        '<td><span class="badge badge-light" style="background:#f8fafc; border:1px solid #e2e8f0; font-size:0.8rem; padding:4px 8px; color:#334155;">' + dept + '</span></td>' +
-        '<td style="font-size:0.84rem; color:#475569; font-weight:600;">' + date + '</td>' +
-        '<td><span style="font-weight:700; font-size:0.85rem; color:#1e293b;"><i class="fa-solid fa-arrow-right-to-bracket text-success mr-1"></i>' + checkIn + '</span></td>' +
+        '<td><span class="badge badge-light" style="background:#F4EFE6; border:1px solid #EAE2D3; font-size:0.8rem; padding:4px 8px; color:#4A5568;">' + dept + '</span></td>' +
+        '<td style="font-size:0.84rem; color:#4A5568; font-weight:600;">' + date + '</td>' +
+        '<td><span style="font-weight:700; font-size:0.85rem; color:#1A202C;"><i class="fa-solid fa-arrow-right-to-bracket text-success mr-1"></i>' + checkIn + '</span></td>' +
         '<td><span style="font-weight:600; font-size:0.85rem;">' + checkOutDisplay + '</span></td>' +
         '<td>' + statusBadge + '</td>' +
         '<td>' + lateDisplay + '</td>' +
@@ -49851,7 +49531,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     let pHtml = '';
     parsedAttendanceImportRows.forEach(r => {
       const valBadge = r.isDuplicate ?
-        '<span class="badge badge-warning" style="color:#1e293b;"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Duplicate (Will Update)</span>' :
+        '<span class="badge badge-warning" style="color:#1A202C;"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Duplicate (Will Update)</span>' :
         '<span class="badge badge-success"><i class="fa-solid fa-check mr-1"></i> Valid New</span>';
 
       pHtml += '<tr>' +
@@ -50068,7 +49748,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     if (pending.length === 0) {
       container.innerHTML = '<div class="text-center py-5 text-muted">' +
         '<i class="fa-solid fa-clipboard-check fa-3x mb-3 text-success" style="opacity:0.5;"></i>' +
-        '<div style="font-weight:700; font-size:1.1rem; color:#1e293b;">All Correction Requests Reviewed</div>' +
+        '<div style="font-weight:700; font-size:1.1rem; color:#1A202C;">All Correction Requests Reviewed</div>' +
         '<div style="font-size:0.85rem;">There are no attendance corrections pending administrative review.</div>' +
         '</div>';
       openModal('attendanceCorrectionsModal');
@@ -50077,30 +49757,30 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
 
     let html = '';
     pending.forEach(corr => {
-      html += '<div class="card mb-3 shadow-sm border-0" style="border-left:4px solid #f59e0b !important; border-radius:8px; background:#fff;">' +
+      html += '<div class="card mb-3 shadow-sm border-0" style="border-left:4px solid #B48327 !important; border-radius:8px; background:#FFFFFF;">' +
         '<div class="card-body p-3">' +
           '<div class="d-flex justify-content-between align-items-start mb-2">' +
             '<div>' +
-              '<span class="badge badge-warning font-mono mr-2" style="color:#1e293b;">' + corr.id + '</span>' +
-              '<strong style="font-size:0.95rem; color:#1e293b;">' + corr.employeeName + ' (' + corr.employeeId + ')</strong>' +
-              '<span class="badge badge-light ml-2" style="background:#f1f5f9; color:#475569;">' + corr.department + '</span>' +
+              '<span class="badge badge-warning font-mono mr-2" style="color:#1A202C;">' + corr.id + '</span>' +
+              '<strong style="font-size:0.95rem; color:#1A202C;">' + corr.employeeName + ' (' + corr.employeeId + ')</strong>' +
+              '<span class="badge badge-light ml-2" style="background:#F4EFE6; color:#4A5568;">' + corr.department + '</span>' +
             '</div>' +
-            '<span class="badge badge-warning" style="color:#1e293b;"><i class="fa-solid fa-clock mr-1"></i> Pending Review</span>' +
+            '<span class="badge badge-warning" style="color:#1A202C;"><i class="fa-solid fa-clock mr-1"></i> Pending Review</span>' +
           '</div>' +
 
           '<div class="att-compare-box mb-2" style="padding:10px;">' +
             '<div class="att-compare-grid">' +
               '<div>' +
-                '<div style="font-size:0.75rem; text-transform:uppercase; font-weight:700; color:#991b1b; margin-bottom:4px;">Original Punch Record</div>' +
-                '<div style="font-size:0.83rem; color:#7f1d1d;">' +
+                '<div style="font-size:0.75rem; text-transform:uppercase; font-weight:700; color:#8A6116; margin-bottom:4px;">Original Punch Record</div>' +
+                '<div style="font-size:0.83rem; color:#8A6116;">' +
                   'In: <strong>' + corr.originalValues.checkIn + '</strong> &bull; ' +
                   'Out: <strong>' + (corr.originalValues.checkOut || 'Missing') + '</strong> &bull; ' +
                   'Status: <strong>' + corr.originalValues.status + '</strong>' +
                 '</div>' +
               '</div>' +
               '<div>' +
-                '<div style="font-size:0.75rem; text-transform:uppercase; font-weight:700; color:#166534; margin-bottom:4px;">Proposed Correction</div>' +
-                '<div style="font-size:0.83rem; color:#14532d;">' +
+                '<div style="font-size:0.75rem; text-transform:uppercase; font-weight:700; color:#8A6116; margin-bottom:4px;">Proposed Correction</div>' +
+                '<div style="font-size:0.83rem; color:#8A6116;">' +
                   'In: <strong>' + corr.revisedValues.checkIn + '</strong> &bull; ' +
                   'Out: <strong>' + corr.revisedValues.checkOut + '</strong> &bull; ' +
                   'Status: <strong>' + corr.revisedValues.status + '</strong>' +
@@ -50109,13 +49789,13 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
             '</div>' +
           '</div>' +
 
-          '<div style="font-size:0.84rem; color:#334155; margin-bottom:8px;">' +
+          '<div style="font-size:0.84rem; color:#4A5568; margin-bottom:8px;">' +
             '<strong>Reason:</strong> ' + corr.reason +
             (corr.supportingDoc ? ' <span class="text-muted">(Doc Ref: ' + corr.supportingDoc + ')</span>' : '') +
           '</div>' +
 
-          '<div class="d-flex justify-content-between align-items-center pt-2" style="border-top:1px solid #f1f5f9;">' +
-            '<div style="font-size:0.76rem; color:#64748b;">Submitted by: ' + corr.submittedBy + '</div>' +
+          '<div class="d-flex justify-content-between align-items-center pt-2" style="border-top:1px solid #F4EFE6;">' +
+            '<div style="font-size:0.76rem; color:#4A5568;">Submitted by: ' + corr.submittedBy + '</div>' +
             '<div class="d-flex" style="gap:8px;">' +
               '<button type="button" class="btn btn-outline-danger btn-sm" onclick="portalApp.rejectAttendanceCorrection(\'' + corr.id + '\')">' +
                 '<i class="fa-solid fa-xmark mr-1"></i> Decline' +
@@ -50207,13 +49887,13 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     let html = '';
     history.forEach(step => {
       html += '<div class="att-audit-step">' +
-        '<div style="font-weight:700; font-size:0.9rem; color:#1e293b;">' + step.action + '</div>' +
-        '<div style="font-size:0.76rem; color:#64748b; margin-bottom:4px;">' +
+        '<div style="font-weight:700; font-size:0.9rem; color:#1A202C;">' + step.action + '</div>' +
+        '<div style="font-size:0.76rem; color:#4A5568; margin-bottom:4px;">' +
           '<i class="fa-solid fa-clock mr-1"></i> ' + step.timestamp + ' &bull; By: <strong>' + step.recordedBy + '</strong>' +
         '</div>' +
-        '<div style="font-size:0.83rem; color:#334155; background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:8px 12px; margin-top:6px;">' +
+        '<div style="font-size:0.83rem; color:#4A5568; background:#F4EFE6; border:1px solid #EAE2D3; border-radius:6px; padding:8px 12px; margin-top:6px;">' +
           step.details +
-          (step.values ? '<div style="margin-top:4px; font-size:0.78rem; color:#475569;">Recorded Values: In: <strong>' + (step.values.checkIn || '-') + '</strong> | Out: <strong>' + (step.values.checkOut || '-') + '</strong> | Status: <strong>' + (step.values.status || '-') + '</strong></div>' : '') +
+          (step.values ? '<div style="margin-top:4px; font-size:0.78rem; color:#4A5568;">Recorded Values: In: <strong>' + (step.values.checkIn || '-') + '</strong> | Out: <strong>' + (step.values.checkOut || '-') + '</strong> | Status: <strong>' + (step.values.status || '-') + '</strong></div>' : '') +
         '</div>' +
       '</div>';
     });
@@ -50243,9 +49923,9 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         '<td>' + r.department + '</td>' +
         '<td style="text-align:center; font-weight:600;">' + (r.checkIn || '-') + '</td>' +
         '<td style="text-align:center; font-weight:600;">' + (r.checkOut || '-') + '</td>' +
-        '<td style="text-align:center;"><span class="badge badge-light" style="border:1px solid #cbd5e1;">' + r.status + '</span></td>' +
+        '<td style="text-align:center;"><span class="badge badge-light" style="border:1px solid #EAE2D3;">' + r.status + '</span></td>' +
         '<td style="font-size:0.78rem;">' + r.source + '</td>' +
-        '<td style="text-align:center; font-family:cursive; color:#64748b;">Verified</td>' +
+        '<td style="text-align:center; font-family:cursive; color:#4A5568;">Verified</td>' +
       '</tr>';
     });
 
@@ -50305,9 +49985,9 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         '<td style="font-weight:700;">' + s.name + '</td>' +
         '<td>' + s.department + '</td>' +
         '<td style="text-align:center;">' + workingDays + '</td>' +
-        '<td style="text-align:center; font-weight:700; color:#16a34a;">' + present + '</td>' +
-        '<td style="text-align:center; color:#d97706;">' + late + '</td>' +
-        '<td style="text-align:center; color:#dc2626;">' + absences + '</td>' +
+        '<td style="text-align:center; font-weight:700; color:#8A6116;">' + present + '</td>' +
+        '<td style="text-align:center; color:#B48327;">' + late + '</td>' +
+        '<td style="text-align:center; color:#8A6116;">' + absences + '</td>' +
         '<td style="text-align:center; font-weight:700;">' + rate + '%</td>' +
       '</tr>';
     });
@@ -50436,34 +50116,34 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
 
   function ensureAppraisalState() {
     ensureTeachersEnriched();
-    if (!state.appraisals || state.appraisals.length < 8) {
+    if (!Array.isArray(state.appraisals) || state.appraisals.length === 0) {
       state.appraisals = [
         {
           id: 'APP-2026-001',
-          employeeId: 'SV-FAC-0105',
-          employeeName: 'Sri M. Srinivas',
-          department: 'Social Studies',
-          designation: 'Faculty Member',
+          employeeId: 'SV-TEA-001',
+          employeeName: 'P. Sunitha (Senior Teacher)',
+          department: 'Mathematics',
+          designation: 'Senior Faculty & Mathematics HOD',
           isTeaching: true,
           reviewPeriod: 'Academic Year 2025–26',
           reviewer: 'Principal Smt. Gorle Varalakshmi',
           reviewerRole: 'Principal & Executive Evaluator',
-          objectives: 'CBSE Class X Social Studies pass rate > 95% with zero academic failures; complete digital pedagogy workshops.',
+          objectives: 'SSC Class X Mathematics pass rate > 98% with zero academic failures; mentor junior mathematics faculty.',
           criteria: 'Curriculum Delivery (5/5), Student Engagement (4.5/5), Formative Feedback (4.5/5), Classroom Discipline (5/5), Professional Development (4.5/5)',
           selfAssessment: {
-            rating: '4.5 / 5.0',
-            reflection: 'Conducted weekly remedial doubt clinics and utilized smart interactive displays for map analysis.',
-            evidenceDoc: 'CBSE_Board_Pass_Percentages_2026.pdf',
+            rating: '4.7 / 5.0',
+            reflection: 'Conducted weekly remedial doubt clinics for Class X-A & IX-A and completed syllabus ahead of pre-board schedule.',
+            evidenceDoc: 'Class_X_Maths_Performance_2026.pdf',
             submittedAt: '2026-10-15'
           },
-          reviewerComments: 'Demonstrated exceptional pedagogical leadership. Student engagement and exam preparedness exceeded board standards.',
+          reviewerComments: 'Demonstrated exceptional pedagogical leadership. Student engagement and board exam preparedness exceeded expectations.',
           meetingDate: '2026-10-24 15:30',
           meetingDateFormatted: '2026-10-24 at 03:30 PM (Chamber)',
-          developmentGoals: 'Attend CBSE National Pedagogy Workshop; lead secondary school curriculum committee.',
+          developmentGoals: 'Lead high-school mathematics olympiad coaching and digital assessment rubric standardization.',
           status: 'Completed',
           rating: '4.8 - Outstanding',
           acknowledgement: {
-            employee: 'Signed & Acknowledged by Sri M. Srinivas on 2026-10-25',
+            employee: 'Signed & Acknowledged by P. Sunitha on 2026-10-25',
             reviewer: 'Authorized by Principal Smt. Gorle Varalakshmi on 2026-10-26'
           }
         },
@@ -50477,12 +50157,12 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           reviewPeriod: 'Academic Year 2025–26',
           reviewer: 'Principal Smt. Gorle Varalakshmi',
           reviewerRole: 'Principal & Executive Evaluator',
-          objectives: 'CBSE Affiliation portal annual compliance renewal; statutory staff attendance audit with zero non-conformances.',
+          objectives: 'Board affiliation portal annual compliance renewal; statutory staff attendance audit with zero non-conformances.',
           criteria: 'Process Efficiency (5/5), Timely Record Keeping (5/5), Asset Custody (4.5/5), Punctuality & Shift Adherence (5/5), Inter-Departmental Collaboration (5/5)',
           selfAssessment: {
             rating: '4.8 / 5.0',
-            reflection: 'Streamlined CBSE affiliation dossier submission 15 days ahead of deadline.',
-            evidenceDoc: 'CBSE_Affiliation_Filing_Confirmation.pdf',
+            reflection: 'Streamlined affiliation dossier submission 15 days ahead of deadline and digitized staff leave registers.',
+            evidenceDoc: 'Affiliation_Filing_Confirmation.pdf',
             submittedAt: '2026-10-18'
           },
           reviewerComments: 'Exemplary administrative vigilance. Office workflows and board liaison executed with utmost precision.',
@@ -50498,156 +50178,80 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         },
         {
           id: 'APP-2026-003',
-          employeeId: 'SV-FAC-0103',
-          employeeName: 'Sri K. Anand Kumar',
-          department: 'English',
-          designation: 'Faculty Member',
+          employeeId: 'SV-TEA-002',
+          employeeName: 'K. Ramesh',
+          department: 'Natural Sciences',
+          designation: 'Faculty - General Science',
           isTeaching: true,
           reviewPeriod: 'Academic Year 2025–26',
           reviewer: 'Vice Principal Sri Navva Anand',
           reviewerRole: 'Vice Principal & Academic Evaluator',
-          objectives: 'Class X English communicative language fluency & creative writing portfolio development.',
-          criteria: 'Curriculum Delivery (4/5), Student Engagement (4/5), Formative Feedback (4/5), Classroom Discipline (4.5/5), Professional Development (4/5)',
+          objectives: 'Middle & high school General Science & Biology practical demonstrations and formative lab assessments.',
+          criteria: 'Curriculum Delivery (4.5/5), Student Engagement (4.5/5), Formative Feedback (4/5), Classroom Discipline (4.5/5), Professional Development (4/5)',
           selfAssessment: {
-            rating: '4.0 / 5.0',
-            reflection: 'Organized inter-school debate and school magazine editorial club.',
-            evidenceDoc: 'School_Literary_Club_Report.pdf',
+            rating: '4.3 / 5.0',
+            reflection: 'Organized hands-on biology specimen labs for Classes VI–VIII and science exhibition projects.',
+            evidenceDoc: 'Science_Lab_Activity_Report.pdf',
             submittedAt: '2026-10-20'
           },
-          reviewerComments: 'Solid linguistic instruction. Recommended to incorporate more structured grammar drills for slow learners.',
+          reviewerComments: 'Strong practical instruction and student curiosity building. Continue structured weekly concept quizzes.',
           meetingDate: '2026-10-28 11:30',
           meetingDateFormatted: '2026-10-28 at 11:30 AM (VP Office)',
-          developmentGoals: 'Complete British Council Secondary English Teaching Certification.',
+          developmentGoals: 'Integrate interactive 3D biology simulations into upper-primary science lessons.',
           status: 'Under Review',
-          rating: '4.1 - Very Good',
+          rating: '4.3 - Very Good',
           acknowledgement: null
         },
         {
           id: 'APP-2026-004',
-          employeeId: 'SV-STF-0203',
-          employeeName: 'Sri V. Suresh Babu',
-          department: 'Science Laboratories',
-          designation: 'Senior Science Laboratory Assistant',
+          employeeId: 'SV-STF-0202',
+          employeeName: 'Sri B. Kishore',
+          department: 'Finance & Accounts',
+          designation: 'Senior Accounts Officer & Cashier',
           isTeaching: false,
           reviewPeriod: 'Academic Year 2025–26',
-          reviewer: 'Vice Principal Sri Navva Anand',
-          reviewerRole: 'Vice Principal & Academic Evaluator',
-          objectives: 'Physics & Chemistry laboratory apparatus readiness, chemical storage safety audits, and CBSE practicals setup.',
-          criteria: 'Lab Safety & Chemical Custody (5/5), Apparatus Calibration (4.5/5), Practical Exam Setup (5/5), Punctuality (4.5/5)',
+          reviewer: 'Principal Smt. Gorle Varalakshmi',
+          reviewerRole: 'Principal & Executive Evaluator',
+          objectives: 'Tuition fee collection reconciliation, monthly payroll & EPF disbursal, and statutory financial audit readiness.',
+          criteria: 'Financial Accuracy (5/5), Bank Reconciliation Timeliness (4.5/5), Audit Readiness (5/5), Punctuality (5/5)',
           selfAssessment: {
-            rating: '4.5 / 5.0',
-            reflection: 'Maintained zero glass breakage during term practicals; updated MSDS sheets for all reagents.',
-            evidenceDoc: 'Lab_Safety_Audit_Report_2026.pdf',
+            rating: '4.7 / 5.0',
+            reflection: 'Completed monthly payroll & EPF filings on schedule with 100% voucher reconciliation.',
+            evidenceDoc: 'Annual_Fee_Reconciliation_2026.pdf',
             submittedAt: '2026-10-22'
           },
-          reviewerComments: 'Awaiting formal review meeting with Vice Principal scheduled for tomorrow morning.',
+          reviewerComments: 'Consistent accuracy in accounts and fee ledger management. Scheduled for final sign-off.',
           meetingDate: '2026-10-31 10:30',
-          meetingDateFormatted: '2026-10-31 at 10:30 AM (Science Lab)',
-          developmentGoals: 'Procure digital sensor-based physics apparatus and attend chemical disposal training.',
+          meetingDateFormatted: '2026-10-31 at 10:30 AM (Accounts Desk)',
+          developmentGoals: 'Automate digital receipt reconciliation reports for quarterly board reviews.',
           status: 'Under Review',
-          rating: '4.6 - Excellent',
+          rating: '4.7 - Outstanding',
           acknowledgement: null
         },
         {
           id: 'APP-2026-005',
-          employeeId: 'SV-STF-0210',
-          employeeName: 'Sri D. Ramana',
-          department: 'Finance & Accounts',
-          designation: 'Assistant Accounts Clerk & Billing',
-          isTeaching: false,
+          employeeId: 'SV-TEA-003',
+          employeeName: 'Sri K. Rajesh',
+          department: 'Physical Science',
+          designation: 'Faculty - Physical Science',
+          isTeaching: true,
           reviewPeriod: 'Academic Year 2025–26',
-          reviewer: 'Principal Smt. Gorle Varalakshmi',
-          reviewerRole: 'Principal & Executive Evaluator',
-          objectives: 'Daily fee reconciliation, Tally Prime accounting entries, and fee receipt dispatch.',
-          criteria: 'Billing Accuracy (4/5), Cash Counter Punctuality (4.5/5), Parent Communication (4/5)',
+          reviewer: 'Vice Principal Sri Navva Anand',
+          reviewerRole: 'Vice Principal & Academic Evaluator',
+          objectives: 'Physics & Chemistry conceptual clarity for Classes VII–IX and laboratory practical readiness.',
+          criteria: 'Curriculum Delivery (4.5/5), Lab Demonstration (4.5/5), Formative Feedback (4/5), Classroom Discipline (4.5/5)',
           selfAssessment: {
-            rating: '4.0 / 5.0',
-            reflection: 'Processed over 1,500 fee receipts with zero accounting discrepancies.',
-            evidenceDoc: 'Fee_Receipt_Reconciliation_Ledger.pdf',
+            rating: '4.2 / 5.0',
+            reflection: 'Conducted weekly numerical problem-solving workshops in Physics & Chemistry.',
+            evidenceDoc: 'Physical_Science_Term_Summary.pdf',
             submittedAt: '2026-10-25'
           },
-          reviewerComments: 'Interim review draft saved. Scheduled for discussion.',
+          reviewerComments: 'Self-assessment received. Formal review meeting scheduled upon return from leave.',
           meetingDate: null,
           meetingDateFormatted: 'To be scheduled',
-          developmentGoals: 'Undergo Tally Prime Advanced GST Taxation Training.',
+          developmentGoals: 'Develop standardized experiment worksheets for Classes VIII and IX.',
           status: 'Self-Assessment Submitted',
-          rating: '4.0 - Very Good',
-          acknowledgement: null
-        },
-        {
-          id: 'APP-2026-006',
-          employeeId: 'SV-STF-0207',
-          employeeName: 'Sri P. Appa Rao',
-          department: 'Transport Operations',
-          designation: 'Transport & Fleet Logistics Supervisor',
-          isTeaching: false,
-          reviewPeriod: 'Academic Year 2025–26',
-          reviewer: 'Vice Principal Sri Navva Anand',
-          reviewerRole: 'Vice Principal & Academic Evaluator',
-          objectives: '14 school bus fleet roadworthiness, driver punctuality, and zero transit incidents.',
-          criteria: 'Fleet Fitness & RTO Compliance (4.5/5), Route Timing Adherence (4.5/5), Student Safety (5/5)',
-          selfAssessment: {
-            rating: '4.0 / 5.0',
-            reflection: 'Conducted bi-monthly bus mechanical fitness inspections; GPS units active 100%.',
-            evidenceDoc: 'Fleet_Inspection_Log_2026.pdf',
-            submittedAt: '2026-10-10'
-          },
-          reviewerComments: 'Please attach certified driver medical fitness test certificates before final closure.',
-          meetingDate: '2026-10-22 16:00',
-          meetingDateFormatted: '2026-10-22 at 04:00 PM',
-          developmentGoals: 'Implement digital driver breathalyzer logging terminal.',
-          status: 'Returned for Revision',
-          rating: 'Pending Revision',
-          acknowledgement: null
-        },
-        {
-          id: 'APP-2026-007',
-          employeeId: 'SV-STF-0204',
-          employeeName: 'Sri G. Ranga Rao',
-          department: 'Library & Learning Resource',
-          designation: 'Head Librarian & Media In-Charge',
-          isTeaching: false,
-          reviewPeriod: 'Academic Year 2025–26',
-          reviewer: 'Principal Smt. Gorle Varalakshmi',
-          reviewerRole: 'Principal & Executive Evaluator',
-          objectives: 'Library automation, digital cataloging, and reading circle engagement.',
-          criteria: 'Catalog System (4.5/5), Book Circulation (4.5/5), Student Reading Hours (5/5)',
-          selfAssessment: {
-            rating: '4.5 / 5.0',
-            reflection: 'Cataloged 1,200 new reference books and launched weekend reading club.',
-            evidenceDoc: 'Library_Circulation_Ledger_2026.pdf',
-            submittedAt: '2026-10-24'
-          },
-          reviewerComments: 'Excellent book circulation management and positive student reading club outcomes.',
-          meetingDate: '2026-10-27 15:00',
-          meetingDateFormatted: '2026-10-27 at 03:00 PM',
-          developmentGoals: 'Integrate RFID self-checkout kiosk.',
-          status: 'Completed',
-          rating: '4.7 - Outstanding',
-          acknowledgement: {
-            employee: 'Signed & Acknowledged by Sri G. Ranga Rao on 2026-10-27',
-            reviewer: 'Authorized by Principal Smt. Gorle Varalakshmi on 2026-10-28'
-          }
-        },
-        {
-          id: 'APP-2026-008',
-          employeeId: 'SV-FAC-0104',
-          employeeName: 'Smt. S. Aruna',
-          department: 'Biological Science',
-          designation: 'Faculty Member',
-          isTeaching: true,
-          reviewPeriod: 'Academic Year 2026–27',
-          reviewer: 'Vice Principal Sri Navva Anand',
-          reviewerRole: 'Vice Principal & Academic Evaluator',
-          objectives: 'High school biology practical experiment mastery and eco-club botanical garden maintenance.',
-          criteria: 'Instructional Clarity (4.5/5), Lab Demonstration (4.5/5), Remedial Biology (4/5)',
-          selfAssessment: null,
-          reviewerComments: 'Draft review initiated for upcoming mid-term evaluation.',
-          meetingDate: null,
-          meetingDateFormatted: 'Not Scheduled',
-          developmentGoals: 'Organize inter-school science exhibition.',
-          status: 'Draft',
-          rating: 'Draft In Progress',
+          rating: '4.2 - Very Good',
           acknowledgement: null
         }
       ];
@@ -50696,9 +50300,9 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     const authBadge = document.getElementById('appraisalAuthBadge');
     if (authBadge) {
       if (isAuthorized) {
-        authBadge.innerHTML = '<span class="badge py-2 px-3" style="background:#ecfdf5; color:#047857; border:1px solid #a7f3d0; font-size:0.78rem; font-weight:700; border-radius:6px; white-space:nowrap; display:inline-flex; align-items:center; gap:6px;"><i class="fa-solid fa-lock-open text-success me-1"></i> Executive Access Active</span>';
+        authBadge.innerHTML = '<span class="badge py-2 px-3" style="background:#FBF3DB; color:#8A6116; border:1px solid #FBF3DB; font-size:0.78rem; font-weight:700; border-radius:6px; white-space:nowrap; display:inline-flex; align-items:center; gap:6px;"><i class="fa-solid fa-lock-open text-success me-1"></i> Executive Access Active</span>';
       } else {
-        authBadge.innerHTML = '<span class="badge py-2 px-3" style="background:#fef2f2; color:#991b1b; border:1px solid #fecaca; font-size:0.78rem; font-weight:700; border-radius:6px; white-space:nowrap; display:inline-flex; align-items:center; gap:6px;"><i class="fa-solid fa-lock text-danger me-1"></i> Confidential View Locked</span>';
+        authBadge.innerHTML = '<span class="badge py-2 px-3" style="background:#FBF3DB; color:#8A6116; border:1px solid #FBF3DB; font-size:0.78rem; font-weight:700; border-radius:6px; white-space:nowrap; display:inline-flex; align-items:center; gap:6px;"><i class="fa-solid fa-lock text-danger me-1"></i> Confidential View Locked</span>';
       }
     }
 
@@ -50744,9 +50348,9 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       if (self) {
         selfCell = isAuthorized ?
           '<div>' +
-            '<span class="badge badge-light" style="font-weight:700; color:#1d4ed8; background:#eff6ff; border:1px solid #bfdbfe;">' + self.rating + '</span>' +
-            '<div style="font-size:0.75rem; color:#475569; margin-top:2px; max-width:170px;">' + self.reflection.slice(0, 50) + '...</div>' +
-            (self.evidenceDoc ? '<div style="margin-top:2px;"><span class="badge badge-light" style="font-size:0.7rem; background:#f1f5f9;"><i class="fa-solid fa-paperclip mr-1"></i>Doc Attached</span></div>' : '') +
+            '<span class="badge badge-light" style="font-weight:700; color:#13294B; background:#EAE2D3; border:1px solid #FBF3DB;">' + self.rating + '</span>' +
+            '<div style="font-size:0.75rem; color:#4A5568; margin-top:2px; max-width:170px;">' + self.reflection.slice(0, 50) + '...</div>' +
+            (self.evidenceDoc ? '<div style="margin-top:2px;"><span class="badge badge-light" style="font-size:0.7rem; background:#F4EFE6;"><i class="fa-solid fa-paperclip mr-1"></i>Doc Attached</span></div>' : '') +
           '</div>' :
           '<span class="confidential-lock" title="Confidential self-assessment restricted"><i class="fa-solid fa-lock"></i> Confidential</span>';
       }
@@ -50754,7 +50358,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       let commentsCell = '<span class="text-muted" style="font-size:0.78rem;">None recorded</span>';
       if (comments) {
         commentsCell = isAuthorized ?
-          '<div style="max-width:200px; font-size:0.82rem; color:#334155; line-height:1.4;">' +
+          '<div style="max-width:200px; font-size:0.82rem; color:#4A5568; line-height:1.4;">' +
             (rating !== '-' && !rating.includes('Pending') ? '<div class="appraisal-rating-pill mb-1"><i class="fa-solid fa-star"></i> ' + rating + '</div>' : '') +
             '<div>' + comments + '</div>' +
           '</div>' :
@@ -50762,7 +50366,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       }
 
       let goalsCell = isAuthorized ?
-        '<div style="max-width:180px; font-size:0.82rem; color:#334155;">' + goals + '</div>' :
+        '<div style="max-width:180px; font-size:0.82rem; color:#4A5568;">' + goals + '</div>' :
         '<span class="confidential-lock"><i class="fa-solid fa-lock"></i> Restricted</span>';
 
       let ackCell = '<span class="text-muted" style="font-size:0.76rem;">Pending Mutual Sign-off</span>';
@@ -50802,7 +50406,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       }
 
       rowsHtml += '<tr data-appraisal-id="' + app.id + '">' +
-        '<td style="white-space:nowrap;"><span class="leave-id-badge" style="white-space:nowrap; display:inline-flex; align-items:center; gap:6px; font-family:inherit; background:#f0f9ff; border:1px solid #bae6fd; color:#0369a1; font-size:0.8rem; font-weight:700; padding:5px 10px; border-radius:6px;"><i class="fa-solid fa-calendar-days text-primary"></i> ' + period + '</span></td>' +
+        '<td style="white-space:nowrap;"><span class="leave-id-badge" style="white-space:nowrap; display:inline-flex; align-items:center; gap:6px; font-family:inherit; background:#F4EFE6; border:1px solid #FBF3DB; color:#13294B; font-size:0.8rem; font-weight:700; padding:5px 10px; border-radius:6px;"><i class="fa-solid fa-calendar-days text-primary"></i> ' + period + '</span></td>' +
         '<td>' +
           '<div class="faculty-name-cell">' +
             '<div class="faculty-avatar-circle">' +
@@ -50815,14 +50419,14 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           '</div>' +
         '</td>' +
         '<td>' +
-          '<div style="font-weight:600; font-size:0.84rem; color:#1e293b;">' + reviewer + '</div>' +
-          '<div style="font-size:0.74rem; color:#64748b;">' + (app.reviewerRole || 'Reviewer') + '</div>' +
+          '<div style="font-weight:600; font-size:0.84rem; color:#1A202C;">' + reviewer + '</div>' +
+          '<div style="font-size:0.74rem; color:#4A5568;">' + (app.reviewerRole || 'Reviewer') + '</div>' +
         '</td>' +
-        '<td><div style="max-width:200px; font-size:0.82rem; color:#334155; line-height:1.4;">' + objectives + '</div></td>' +
-        '<td><div style="max-width:180px; font-size:0.78rem; color:#475569; line-height:1.35;">' + criteria + '</div></td>' +
+        '<td><div style="max-width:200px; font-size:0.82rem; color:#4A5568; line-height:1.4;">' + objectives + '</div></td>' +
+        '<td><div style="max-width:180px; font-size:0.78rem; color:#4A5568; line-height:1.35;">' + criteria + '</div></td>' +
         '<td>' + selfCell + '</td>' +
         '<td>' + commentsCell + '</td>' +
-        '<td><div style="font-size:0.8rem; font-weight:600; color:#1e293b;"><i class="fa-solid fa-clock mr-1 text-muted"></i>' + meeting + '</div></td>' +
+        '<td><div style="font-size:0.8rem; font-weight:600; color:#1A202C;"><i class="fa-solid fa-clock mr-1 text-muted"></i>' + meeting + '</div></td>' +
         '<td>' + goalsCell + '</td>' +
         '<td>' +
           '<div>' + statusBadge + '</div>' +
@@ -51286,15 +50890,15 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     const countEl = document.getElementById('workloadConflictCount');
 
     if (conflictCount > 0) {
-      if (conflictCard) conflictCard.style.borderTop = '3px solid #ef4444';
+      if (conflictCard) conflictCard.style.borderTop = '3px solid #B48327';
       if (conflictIconWrap) {
         conflictIconWrap.className = 'metric-icon-wrap';
-        conflictIconWrap.style.background = 'rgba(239, 68, 68, 0.1)';
-        conflictIconWrap.style.color = '#ef4444';
+        conflictIconWrap.style.background = 'rgba(180, 131, 39, 0.1)';
+        conflictIconWrap.style.color = '#B48327';
       }
       if (conflictIcon) {
         conflictIcon.className = 'fa-solid fa-triangle-exclamation';
-        conflictIcon.style.color = '#ef4444';
+        conflictIcon.style.color = '#B48327';
       }
       if (countEl) countEl.className = 'metric-value text-danger';
       if (conflictSub) {
@@ -51302,7 +50906,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         conflictSub.innerHTML = '<i class="fa-solid fa-circle-exclamation me-1"></i>' + conflictCount + ' Overlap Requires Rebalancing';
       }
     } else {
-      if (conflictCard) conflictCard.style.borderTop = '3px solid #10b981';
+      if (conflictCard) conflictCard.style.borderTop = '3px solid #B48327';
       if (conflictIconWrap) {
         conflictIconWrap.className = 'metric-icon-wrap icon-emerald';
         conflictIconWrap.style.background = '';
@@ -51359,16 +50963,16 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     }
 
     tbody.innerHTML = data.map(f => {
-      const classesChips = (f.assignedClasses || []).map(c => '<span class="class-allocation-chip" style="display:inline-flex; align-items:center; gap:6px; background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe; font-size:0.75rem; font-weight:600; padding:3px 9px; border-radius:5px;"><i class="fa-solid fa-chalkboard text-primary me-1" style="font-size:0.75rem;"></i>' + c + '</span>').join(' ');
+      const classesChips = (f.assignedClasses || []).map(c => '<span class="class-allocation-chip" style="display:inline-flex; align-items:center; gap:6px; background:#EAE2D3; color:#13294B; border:1px solid #FBF3DB; font-size:0.75rem; font-weight:600; padding:3px 9px; border-radius:5px;"><i class="fa-solid fa-chalkboard text-primary me-1" style="font-size:0.75rem;"></i>' + c + '</span>').join(' ');
       const periods = f.weeklyPeriods || 24;
       const pct = Math.min(100, Math.round((periods / 30) * 100));
       const isOverload = periods > 26;
       const isOptimal = periods >= 20 && periods <= 26;
-      const barColor = isOverload ? '#ef4444' : (isOptimal ? '#10b981' : '#f59e0b');
+      const barColor = isOverload ? '#B48327' : (isOptimal ? '#B48327' : '#B48327');
 
       const conflictDisplay = f.workloadConflict
-        ? '<span class="badge badge-danger p-2" style="background:#fee2e2; color:#b91c1c; border:1px solid #fca5a5; font-size:0.78rem; font-weight:600; display:inline-flex; align-items:center; gap:6px;"><i class="fa-solid fa-triangle-exclamation"></i> ' + f.workloadConflict + '</span>'
-        : '<span class="badge badge-success p-2" style="background:#dcfce7; color:#15803d; border:1px solid #86efac; font-size:0.78rem; font-weight:600; display:inline-flex; align-items:center; gap:6px;"><i class="fa-solid fa-circle-check"></i> Balanced (No Conflict)</span>';
+        ? '<span class="badge badge-danger p-2" style="background:#FBF3DB; color:#8A6116; border:1px solid #FBF3DB; font-size:0.78rem; font-weight:600; display:inline-flex; align-items:center; gap:6px;"><i class="fa-solid fa-triangle-exclamation"></i> ' + f.workloadConflict + '</span>'
+        : '<span class="badge badge-success p-2" style="background:#FBF3DB; color:#8A6116; border:1px solid #FBF3DB; font-size:0.78rem; font-weight:600; display:inline-flex; align-items:center; gap:6px;"><i class="fa-solid fa-circle-check"></i> Balanced (No Conflict)</span>';
 
       const initials = (f.name || 'Faculty').split(' ').map(n => n[0]).filter(c => /[A-Za-z]/.test(c)).slice(0, 2).join('');
       const empId = f.employeeId || f.displayId || f.id || 'SV-FAC';
@@ -51378,17 +50982,17 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       return '<tr>' +
         '<td>' +
           '<div class="faculty-name-cell" style="display:flex; align-items:center; gap:12px;">' +
-            '<div class="faculty-avatar-circle" style="width:38px; height:38px; border-radius:50%; background:#e0f2fe; color:#0369a1; font-weight:700; font-size:0.85rem; display:flex; align-items:center; justify-content:center;">' + initials + '</div>' +
+            '<div class="faculty-avatar-circle" style="width:38px; height:38px; border-radius:50%; background:#FBF3DB; color:#13294B; font-weight:700; font-size:0.85rem; display:flex; align-items:center; justify-content:center;">' + initials + '</div>' +
             '<div>' +
-              '<div class="faculty-name-link" style="font-weight:700; font-size:0.88rem; color:#1e293b;">' + f.name + '</div>' +
-              '<div class="faculty-designation" style="font-size:0.75rem; color:#64748b;"><span class="badge badge-light" style="background:#f1f5f9; border:1px solid #cbd5e1; font-size:0.72rem; padding:2px 6px; font-weight:600;">' + empId + '</span> &bull; ' + role + '</div>' +
+              '<div class="faculty-name-link" style="font-weight:700; font-size:0.88rem; color:#1A202C;">' + f.name + '</div>' +
+              '<div class="faculty-designation" style="font-size:0.75rem; color:#4A5568;"><span class="badge badge-light" style="background:#F4EFE6; border:1px solid #EAE2D3; font-size:0.72rem; padding:2px 6px; font-weight:600;">' + empId + '</span> &bull; ' + role + '</div>' +
             '</div>' +
           '</div>' +
         '</td>' +
-        '<td><span class="badge badge-light font-weight-bold" style="background:#f0fdf4; color:#166534; border:1px solid #bbf7d0; font-size:0.8rem; padding:5px 10px; border-radius:6px;">' + subjects + '</span></td>' +
+        '<td><span class="badge badge-light font-weight-bold" style="background:#FBF3DB; color:#8A6116; border:1px solid #FBF3DB; font-size:0.8rem; padding:5px 10px; border-radius:6px;">' + subjects + '</span></td>' +
         '<td>' +
-          '<div style="display:flex; align-items:center; gap:8px;"><strong style="font-size:0.92rem; color:#1e293b;">' + periods + '</strong><span class="text-muted" style="font-size:0.78rem;">/ 28 max</span></div>' +
-          '<div class="workload-progress-wrap" style="height:6px; background:#e2e8f0; border-radius:3px; margin-top:5px; overflow:hidden; width:130px;"><div style="height:100%; border-radius:3px; background:' + barColor + '; width: ' + pct + '%;"></div></div>' +
+          '<div style="display:flex; align-items:center; gap:8px;"><strong style="font-size:0.92rem; color:#1A202C;">' + periods + '</strong><span class="text-muted" style="font-size:0.78rem;">/ 28 max</span></div>' +
+          '<div class="workload-progress-wrap" style="height:6px; background:#EAE2D3; border-radius:3px; margin-top:5px; overflow:hidden; width:130px;"><div style="height:100%; border-radius:3px; background:' + barColor + '; width: ' + pct + '%;"></div></div>' +
         '</td>' +
         '<td><div style="display:flex; flex-wrap:wrap; gap:5px; max-width:240px;">' + classesChips + '</div></td>' +
         '<td>' + conflictDisplay + '</td>' +
@@ -51525,10 +51129,10 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       return '<tr>' +
         '<td>' +
           '<div class="faculty-name-cell" style="display:flex; align-items:center; gap:12px;">' +
-            '<div class="faculty-avatar-circle" style="width:38px; height:38px; border-radius:50%; background:#e0f2fe; color:#0369a1; font-weight:700; font-size:0.85rem; display:flex; align-items:center; justify-content:center;">' + initials + '</div>' +
+            '<div class="faculty-avatar-circle" style="width:38px; height:38px; border-radius:50%; background:#FBF3DB; color:#13294B; font-weight:700; font-size:0.85rem; display:flex; align-items:center; justify-content:center;">' + initials + '</div>' +
             '<div>' +
-              '<div class="faculty-name-link" style="font-weight:700; font-size:0.88rem; color:#1e293b;">' + m.name + '</div>' +
-              '<div class="faculty-designation" style="font-size:0.75rem; color:#64748b;"><span class="badge badge-light" style="background:#f1f5f9; border:1px solid #cbd5e1; font-size:0.72rem; padding:2px 6px; font-weight:600;">' + empId + '</span> &bull; ' + role + '</div>' +
+              '<div class="faculty-name-link" style="font-weight:700; font-size:0.88rem; color:#1A202C;">' + m.name + '</div>' +
+              '<div class="faculty-designation" style="font-size:0.75rem; color:#4A5568;"><span class="badge badge-light" style="background:#F4EFE6; border:1px solid #EAE2D3; font-size:0.72rem; padding:2px 6px; font-weight:600;">' + empId + '</span> &bull; ' + role + '</div>' +
             '</div>' +
           '</div>' +
         '</td>' +
@@ -51684,7 +51288,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     tbody.innerHTML = schedule.map(row => {
       if (row.isBreak || row.isCoaching) {
         return `
-          <tr style="background:#f8fafc; font-weight:600; text-align:center;">
+          <tr style="background:#F4EFE6; font-weight:600; text-align:center;">
             <td><strong>${row.period}</strong><br><small class="text-muted">${row.timing}</small></td>
             <td colspan="6" style="letter-spacing:1px; color:var(--color-primary);">${row.title}</td>
           </tr>
@@ -51692,7 +51296,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       }
       const dayCells = (row.slots || []).map(slot => `
         <td style="font-size:0.85rem;">
-          <div style="font-weight:600; color:#1e293b;">${slot}</div>
+          <div style="font-weight:600; color:#1A202C;">${slot}</div>
         </td>
       `).join('');
 
@@ -51966,7 +51570,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       return `
         <div class="perm-card ${isEnforced ? 'enabled' : 'disabled'}">
           <div class="perm-card-header">
-            <div class="perm-icon-wrap" style="background: rgba(37, 99, 235, 0.1); color: var(--color-primary);"><i class="fa-solid ${d.icon}"></i></div>
+            <div class="perm-icon-wrap" style="background: rgba(19, 41, 75, 0.1); color: var(--color-primary);"><i class="fa-solid ${d.icon}"></i></div>
             <div class="perm-info">
               <h4>${d.title}</h4>
               <p>${d.desc}</p>
@@ -51999,7 +51603,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       return `
         <div class="perm-card ${isEnforced ? 'enabled' : 'disabled'}">
           <div class="perm-card-header">
-            <div class="perm-icon-wrap" style="background: rgba(99, 102, 241, 0.12); color: #6366f1;"><i class="fa-solid ${d.icon}"></i></div>
+            <div class="perm-icon-wrap" style="background: rgba(19, 41, 75, 0.12); color: #13294B;"><i class="fa-solid ${d.icon}"></i></div>
             <div class="perm-info">
               <h4>${d.title}</h4>
               <p>${d.desc}</p>
@@ -52091,7 +51695,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     if (cardEl) {
       cardEl.innerHTML = `
         <div class="teacher-perm-profile" style="border-left: 4px solid var(--color-primary);">
-          <div class="t-perm-avatar" style="background:var(--color-primary); color:#fff;"><i class="fa-solid fa-users-gear"></i></div>
+          <div class="t-perm-avatar" style="background:var(--color-primary); color:#FFFFFF;"><i class="fa-solid fa-users-gear"></i></div>
           <div class="t-perm-meta">
             <div style="display:flex; align-items:center; gap:8px;">
               <h3>${dept.name}</h3>
@@ -53601,7 +53205,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     if (academicClassesRegistry) return academicClassesRegistry;
 
     try {
-      const cached = localStorage.getItem('sv_academic_classes_registry_v2');
+      const cached = localStorage.getItem('sv_academic_classes_registry_v3');
       if (cached) {
         const parsed = JSON.parse(cached);
         if (Array.isArray(parsed) && parsed.length >= 10) {
@@ -53623,15 +53227,15 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         capacity: 50,
         enrolled: 44,
         status: 'Active',
-        teacher: 'Sri B. Narayana (M.Sc, B.Ed)',
+        teacher: 'Sri Navva Anand (Vice Principal)',
         teacherDetails: {
-          name: 'Sri B. Narayana',
-          empId: 'EMP-T01',
-          designation: 'Senior Mathematics Master & Class Coordinator',
-          qualification: 'M.Sc (Mathematics), B.Ed (Gold Medalist)',
-          phone: '+91 98480 22331',
-          email: 'b.narayana@srividya.edu.in',
-          experience: '16 Years Teaching Excellence in AP SSC Curricula'
+          name: 'Sri Navva Anand',
+          empId: 'SV200002',
+          designation: 'Vice Principal & Discipline Head',
+          qualification: 'M.Sc (Physics), B.Ed',
+          phone: '+91 99664 22096',
+          email: 'navva.anand@srividya.edu',
+          experience: '17 Years Teaching & Administration'
         },
         subjects: [
           { code: 'MTH-101', name: 'Mathematics & Vedic Arithmetic', periods: 8, faculty: 'Sri B. Narayana (EMP-T01)', textbook: 'AP SCERT Class X Maths Vol 1 & 2' },
@@ -53691,16 +53295,8 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         capacity: 50,
         enrolled: 46,
         status: 'Active',
-        teacher: 'Sri M. Raju (M.Sc, B.Ed)',
-        teacherDetails: {
-          name: 'Sri M. Raju',
-          empId: 'EMP-T03',
-          designation: 'Physical Science Faculty & STEM Mentor',
-          qualification: 'M.Sc (Physics), B.Ed',
-          phone: '+91 98480 44553',
-          email: 'm.raju@srividya.edu.in',
-          experience: '11 Years Lab & Classroom Instruction'
-        },
+        teacher: '',
+        teacherDetails: null,
         subjects: [],
         attendance: { todayPresent: 44, total: 46, avgRate: '92.8%', trend: '+1.2%', defaulters: [] },
         exams: [],
@@ -53718,16 +53314,8 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         capacity: 50,
         enrolled: 45,
         status: 'Active',
-        teacher: 'Sri CH. Venkateswara Rao (M.Sc, B.Ed)',
-        teacherDetails: {
-          name: 'Sri CH. Venkateswara Rao',
-          empId: 'EMP-T05',
-          designation: 'Telugu Language Head & Literary Coordinator',
-          qualification: 'M.A (Telugu), B.Ed',
-          phone: '+91 98480 66775',
-          email: 'ch.venkateswara@srividya.edu.in',
-          experience: '15 Years in Mother Tongue Pedagogy'
-        },
+        teacher: '',
+        teacherDetails: null,
         subjects: [],
         attendance: { todayPresent: 43, total: 45, avgRate: '95.2%', trend: '+2.1%', defaulters: [] },
         exams: [],
@@ -53745,16 +53333,8 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         capacity: 50,
         enrolled: 42,
         status: 'Active',
-        teacher: 'Smt. N. Sirisha (B.Sc, B.Ed)',
-        teacherDetails: {
-          name: 'Smt. N. Sirisha',
-          empId: 'EMP-T06',
-          designation: 'Biological Sciences Faculty & Eco Club Incharge',
-          qualification: 'B.Sc (BZC), B.Ed',
-          phone: '+91 98480 77886',
-          email: 'n.sirisha@srividya.edu.in',
-          experience: '9 Years Science Instruction'
-        },
+        teacher: '',
+        teacherDetails: null,
         subjects: [],
         attendance: { todayPresent: 40, total: 42, avgRate: '94.0%', trend: '+1.0%', defaulters: [] },
         exams: [],
@@ -53772,16 +53352,8 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         capacity: 50,
         enrolled: 40,
         status: 'Active',
-        teacher: 'Sri A. Prasad (B.Sc, B.Ed)',
-        teacherDetails: {
-          name: 'Sri A. Prasad',
-          empId: 'EMP-T07',
-          designation: 'Middle School Science Master',
-          qualification: 'B.Sc, B.Ed',
-          phone: '+91 98480 88997',
-          email: 'a.prasad@srividya.edu.in',
-          experience: '8 Years Elementary & Middle School'
-        },
+        teacher: '',
+        teacherDetails: null,
         subjects: [],
         attendance: { todayPresent: 38, total: 40, avgRate: '93.5%', trend: '+0.7%', defaulters: [] },
         exams: [],
@@ -53799,16 +53371,8 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         capacity: 50,
         enrolled: 38,
         status: 'Active',
-        teacher: 'Smt. R. Kavitha (B.A, D.Ed)',
-        teacherDetails: {
-          name: 'Smt. R. Kavitha',
-          empId: 'EMP-T08',
-          designation: 'Primary Section Coordinator',
-          qualification: 'B.A, D.Ed',
-          phone: '+91 98480 99008',
-          email: 'r.kavitha@srividya.edu.in',
-          experience: '13 Years Primary Education'
-        },
+        teacher: '',
+        teacherDetails: null,
         subjects: [],
         attendance: { todayPresent: 36, total: 38, avgRate: '94.8%', trend: '+1.5%', defaulters: [] },
         exams: [],
@@ -53826,16 +53390,8 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         capacity: 50,
         enrolled: 44,
         status: 'Active',
-        teacher: 'Sri S. Gopal (B.Sc, B.Ed)',
-        teacherDetails: {
-          name: 'Sri S. Gopal',
-          empId: 'EMP-T09',
-          designation: 'Primary Maths & Activities Lead',
-          qualification: 'B.Sc, B.Ed',
-          phone: '+91 98481 00119',
-          email: 's.gopal@srividya.edu.in',
-          experience: '7 Years Experience'
-        },
+        teacher: '',
+        teacherDetails: null,
         subjects: [],
         attendance: { todayPresent: 42, total: 44, avgRate: '95.0%', trend: '+1.2%', defaulters: [] },
         exams: [],
@@ -53853,16 +53409,8 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         capacity: 50,
         enrolled: 45,
         status: 'Active',
-        teacher: 'Smt. Y. Anusha (B.A, D.Ed)',
-        teacherDetails: {
-          name: 'Smt. Y. Anusha',
-          empId: 'EMP-T10',
-          designation: 'Primary Faculty & Arts Mentor',
-          qualification: 'B.A, D.Ed',
-          phone: '+91 98481 11220',
-          email: 'y.anusha@srividya.edu.in',
-          experience: '6 Years Early Pedagogy'
-        },
+        teacher: '',
+        teacherDetails: null,
         subjects: [],
         attendance: { todayPresent: 44, total: 45, avgRate: '96.2%', trend: '+2.0%', defaulters: [] },
         exams: [],
@@ -53880,16 +53428,8 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         capacity: 50,
         enrolled: 36,
         status: 'Active',
-        teacher: 'Smt. G. Lakshmi (B.Sc, D.Ed)',
-        teacherDetails: {
-          name: 'Smt. G. Lakshmi',
-          empId: 'EMP-T11',
-          designation: 'Foundational Stage Educator',
-          qualification: 'B.Sc, D.Ed',
-          phone: '+91 98481 22331',
-          email: 'g.lakshmi@srividya.edu.in',
-          experience: '5 Years Primary Instruction'
-        },
+        teacher: '',
+        teacherDetails: null,
         subjects: [],
         attendance: { todayPresent: 34, total: 36, avgRate: '94.5%', trend: '+0.8%', defaulters: [] },
         exams: [],
@@ -53907,16 +53447,8 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         capacity: 50,
         enrolled: 39,
         status: 'Active',
-        teacher: 'Smt. P. Sunitha (B.A, D.Ed)',
-        teacherDetails: {
-          name: 'Smt. P. Sunitha',
-          empId: 'EMP-T12',
-          designation: 'Class I Lead Educator',
-          qualification: 'B.A, D.Ed',
-          phone: '+91 98481 33442',
-          email: 'p.sunitha@srividya.edu.in',
-          experience: '9 Years Early Literacy'
-        },
+        teacher: '',
+        teacherDetails: null,
         subjects: [],
         attendance: { todayPresent: 37, total: 39, avgRate: '95.5%', trend: '+1.6%', defaulters: [] },
         exams: [],
@@ -53934,16 +53466,8 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         capacity: 50,
         enrolled: 32,
         status: 'Active',
-        teacher: 'Smt. K. Bhavani (B.A, PPT)',
-        teacherDetails: {
-          name: 'Smt. K. Bhavani',
-          empId: 'EMP-T13',
-          designation: 'Upper Kindergarten Lead Teacher',
-          qualification: 'B.A, Pre-Primary Training (PPT)',
-          phone: '+91 98481 44553',
-          email: 'k.bhavani@srividya.edu.in',
-          experience: '10 Years Kindergarten Pedagogy'
-        },
+        teacher: '',
+        teacherDetails: null,
         subjects: [],
         attendance: { todayPresent: 30, total: 32, avgRate: '93.8%', trend: '+0.5%', defaulters: [] },
         exams: [],
@@ -53960,17 +53484,9 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         shift: 'Pre-Primary Shift (09:00 AM – 01:00 PM)',
         capacity: 50,
         enrolled: 30,
-        status: 'Enrolment Open',
-        teacher: 'Smt. M. Lavanya (B.A, PPT)',
-        teacherDetails: {
-          name: 'Smt. M. Lavanya',
-          empId: 'EMP-T14',
-          designation: 'Lower Kindergarten Lead Teacher',
-          qualification: 'B.A, Montessori & PPT Certified',
-          phone: '+91 98481 55664',
-          email: 'm.lavanya@srividya.edu.in',
-          experience: '8 Years Early Childhood Instruction'
-        },
+        status: 'Active',
+        teacher: '',
+        teacherDetails: null,
         subjects: [],
         attendance: { todayPresent: 28, total: 30, avgRate: '93.0%', trend: '+1.0%', defaulters: [] },
         exams: [],
@@ -53988,8 +53504,8 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         capacity: 50,
         enrolled: 30,
         status: 'Active',
-        teacher: 'Smt. K. Bhavani (B.A, PPT)',
-        teacherDetails: { name: 'Smt. K. Bhavani', empId: 'EMP-T11', designation: 'Pre-Primary Lead Educator', qualification: 'B.A, PPT', phone: '+91 98480 44552', email: 'k.bhavani@srividya.edu.in', experience: '8 Years' },
+        teacher: '',
+        teacherDetails: null,
         subjects: [],
         attendance: { todayPresent: 28, total: 30, avgRate: '93.3%', trend: '+0.5%', defaulters: [] },
         exams: [],
@@ -54157,7 +53673,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
 
           <!-- 2. Class -->
           <td>
-            <div style="font-weight:800; font-size:0.95rem; color:var(--color-text-dark, #0f172a);">
+            <div style="font-weight:800; font-size:0.95rem; color:var(--color-text-dark, #13294B);">
               <i class="fa-solid fa-shapes text-primary mr-1"></i>${c.className}
             </div>
             <small class="text-muted">${c.wing}</small>
@@ -54165,14 +53681,14 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
 
           <!-- 3. Section -->
           <td>
-            <span class="portal-badge badge-neutral font-weight-bold" style="border:1px solid #cbd5e1;">${c.section}</span>
+            <span class="portal-badge badge-neutral font-weight-bold" style="border:1px solid #EAE2D3;">${c.section}</span>
           </td>
 
           <!-- 4. Class Teacher -->
           <td>
-            <div style="font-weight:700; color:var(--color-text-dark, #0f172a);">
+            ${c.teacher ? `<div style="font-weight:700; color:var(--color-text-dark, #13294B);">
               <i class="fa-solid fa-chalkboard-user text-muted mr-1"></i>${c.teacher}
-            </div>
+            </div>` : ''}
             <small class="text-muted"><i class="fa-solid fa-door-open mr-1"></i>${c.room}</small>
           </td>
 
@@ -54246,7 +53762,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       const matchQ = !q ||
         item.className.toLowerCase().includes(q) ||
         item.section.toLowerCase().includes(q) ||
-        item.teacher.toLowerCase().includes(q) ||
+        (item.teacher || '').toLowerCase().includes(q) ||
         item.room.toLowerCase().includes(q);
       const matchYear = !year || item.year.includes(year);
       const matchWing = !wing || item.wing === wing;
@@ -54383,6 +53899,17 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     const card = document.getElementById('detailClassTeacherCard');
     if (!card) return;
 
+    if (!cls.teacher && !cls.teacherDetails) {
+      card.innerHTML = `
+        <div class="class-teacher-avatar">—</div>
+        <div class="class-teacher-meta">
+          <div class="class-teacher-name text-muted">No Class Teacher Assigned</div>
+          <div class="text-sm text-muted mt-1">Use "Assign Class Teacher" to designate a faculty member for ${cls.className} - ${cls.section}.</div>
+        </div>
+      `;
+      return;
+    }
+
     const t = cls.teacherDetails || {
       name: cls.teacher,
       empId: 'EMP-T01',
@@ -54426,7 +53953,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           <span class="staff-id-pill">${s.code}</span>
           <span class="portal-badge badge-primary">Prescribed</span>
         </div>
-        <div style="font-weight:700; color:var(--color-text-dark, #0f172a); font-size:0.9rem;">${s.name}</div>
+        <div style="font-weight:700; color:var(--color-text-dark, #13294B); font-size:0.9rem;">${s.name}</div>
         <div class="text-sm text-muted"><i class="fa-solid fa-chalkboard-user mr-1 text-primary"></i>${s.faculty}</div>
       </div>
     `).join('');
@@ -54601,7 +54128,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     const wing = document.getElementById('newClassWing')?.value || 'High School';
     const className = document.getElementById('newClassName')?.value || 'Class';
     const section = document.getElementById('newClassSection')?.value || 'Section A';
-    const teacher = document.getElementById('newClassTeacher')?.value || 'Sri B. Narayana (M.Sc, B.Ed)';
+    const teacher = (document.getElementById('newClassTeacher')?.value || '').trim();
     const room = document.getElementById('newClassRoom')?.value || 'Room 205';
     const capacity = Math.min(50, Math.max(10, parseInt(document.getElementById('newClassCapacity')?.value || '50', 10)));
     const status = document.getElementById('newClassStatus')?.value || 'Active';
@@ -54624,7 +54151,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       enrolled: 0,
       status: status,
       teacher: teacher,
-      teacherDetails: {
+      teacherDetails: teacher ? {
         name: teacher.split(' (')[0],
         empId: 'EMP-T' + Math.floor(10 + Math.random() * 50),
         designation: `Class Teacher & Coordinator (${className})`,
@@ -54632,7 +54159,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         phone: '+91 98480 ' + Math.floor(10000 + Math.random() * 90000),
         email: 'faculty@srividya.edu.in',
         experience: 'Certified AP SSC Educator'
-      },
+      } : null,
       subjects: [],
       attendance: { todayPresent: 0, total: 0, avgRate: '100%', defaulters: [] },
       exams: [],
@@ -54642,7 +54169,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
 
     list.unshift(newClass);
     try {
-      localStorage.setItem('sv_academic_classes_registry_v2', JSON.stringify(list));
+      localStorage.setItem('sv_academic_classes_registry_v3', JSON.stringify(list));
     } catch (e) {}
     closeModal('createClassSectionModal');
     renderAcademicClasses();
@@ -54659,10 +54186,11 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     const selectEl = document.getElementById('assignTeacherSelect');
 
     if (idInput) idInput.value = cls.id;
-    if (displayInput) displayInput.value = `${cls.className} - ${cls.section} (Current: ${cls.teacher})`;
+    if (displayInput) displayInput.value = `${cls.className} - ${cls.section} (Current: ${cls.teacher || 'Unassigned'})`;
 
     if (selectEl) {
       const teachers = [
+        'Sri Navva Anand (Vice Principal)',
         'Sri B. Narayana (M.Sc, B.Ed) - Mathematics',
         'Smt. T. Padmavathi (M.A, B.Ed) - English',
         'Sri M. Raju (M.Sc, B.Ed) - Physical Science',
@@ -54698,6 +54226,9 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         email: 'faculty@srividya.edu.in',
         experience: 'Experienced Faculty'
       };
+      try {
+        localStorage.setItem('sv_academic_classes_registry_v3', JSON.stringify(list));
+      } catch (e) {}
       closeModal('assignClassTeacherModal');
       renderAcademicClasses();
       if (document.getElementById('classDetailModal')?.classList.contains('show')) {
@@ -54744,7 +54275,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         cls.status = 'Active';
       }
       try {
-        localStorage.setItem('sv_academic_classes_registry_v2', JSON.stringify(list));
+        localStorage.setItem('sv_academic_classes_registry_v3', JSON.stringify(list));
       } catch (e) {}
       closeModal('setClassCapacityModal');
       renderAcademicClasses();
@@ -55616,8 +55147,64 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     return academicSubjectsRegistry;
   }
 
+  function syncSubjectsFromTeacherDashboard(list) {
+    if (!Array.isArray(list)) return;
+    let teacherProgress = null;
+    try {
+      const raw = localStorage.getItem('sv_teacher_syllabus_progress_v1');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length > 0) teacherProgress = parsed;
+      }
+    } catch (e) {}
+
+    if (!teacherProgress) {
+      teacherProgress = [
+        { adminSubjectId: 'SUBJ-TEL-105-X', completed: 3, total: 4 },
+        { adminSubjectId: 'SUBJ-HIN-107-X', completed: 0, total: 14 },
+        { adminSubjectId: 'SUBJ-ENG-104-X', completed: 3, total: 4 },
+        { adminSubjectId: 'SUBJ-MTH-101-X', completed: 12, total: 14 },
+        { adminSubjectId: 'SUBJ-SCI-102-X', completed: 10, total: 14 },
+        { adminSubjectId: 'SUBJ-SCI-102-X', completed: 4, total: 5 },
+        { adminSubjectId: 'SUBJ-BIO-103-X', completed: 8, total: 10 },
+        { adminSubjectId: 'SUBJ-SOC-106-X', completed: 3, total: 4 },
+        { adminSubjectId: 'SUBJ-MTH-201-IX', completed: 4, total: 5 }
+      ];
+    }
+
+    const grouped = {};
+    teacherProgress.forEach(item => {
+      if (!item || !item.adminSubjectId) return;
+      if (!grouped[item.adminSubjectId]) grouped[item.adminSubjectId] = { completed: 0, total: 0 };
+      grouped[item.adminSubjectId].completed += Number(item.completed || 0);
+      grouped[item.adminSubjectId].total += Number(item.total || 0);
+    });
+
+    list.forEach(s => {
+      const entry = grouped[s.id];
+      if (!entry || entry.total <= 0) return;
+      s.teacherUnitsCompleted = entry.completed;
+      s.teacherUnitsTotal = entry.total;
+      s.completionPct = Math.round((entry.completed / entry.total) * 100);
+      if (s.status !== 'Archived / Inactive') {
+        if (s.completionPct >= 85) s.status = 'Ahead of Schedule';
+        else if (s.completionPct >= 75) s.status = 'On Track';
+        else s.status = 'Behind Target';
+      }
+    });
+  }
+
+  if (typeof window !== 'undefined') {
+    window.addEventListener('storage', function (ev) {
+      if (ev.key === 'sv_teacher_syllabus_progress_v1' && academicSubjectsRegistry) {
+        renderAcademicSubjects();
+      }
+    });
+  }
+
   function updateAcademicSubjectsKPIs() {
     const list = ensureAcademicSubjectsState();
+    syncSubjectsFromTeacherDashboard(list);
     const activeList = list.filter(s => s.status !== 'Archived / Inactive');
 
     const totalSubjs = list.length;
@@ -55662,7 +55249,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
 
           <!-- 2. Subject Name -->
           <td>
-            <div style="font-weight:800; font-size:0.92rem; color:var(--color-text-dark, #0f172a);">
+            <div style="font-weight:800; font-size:0.92rem; color:var(--color-text-dark, #13294B);">
               ${s.name}
             </div>
             <small class="text-muted"><i class="fa-solid fa-book mr-1"></i>${s.periods} Periods / Wk</small>
@@ -55670,7 +55257,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
 
           <!-- 3. Class -->
           <td>
-            <span class="portal-badge badge-neutral font-weight-bold" style="border:1px solid #cbd5e1;">${s.className}</span>
+            <span class="portal-badge badge-neutral font-weight-bold" style="border:1px solid #EAE2D3;">${s.className}</span>
           </td>
 
           <!-- 4. Academic Year -->
@@ -55682,9 +55269,9 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
 
           <!-- 5. Assigned Teacher -->
           <td>
-            <div style="font-weight:700; color:var(--color-text-dark, #0f172a);">
+            ${s.teacher ? `<div style="font-weight:700; color:var(--color-text-dark, #13294B);">
               <i class="fa-solid fa-chalkboard-user text-muted mr-1"></i>${s.teacher}
-            </div>
+            </div>` : ''}
           </td>
 
           <!-- 6. Syllabus Version -->
@@ -55697,7 +55284,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
             <div class="capacity-progress-wrap" style="min-width:140px;">
               <div style="display:flex; justify-content:space-between; font-size:0.8rem;">
                 <strong class="text-success">${s.completionPct}% Covered</strong>
-                <span class="text-muted">${s.chapters ? s.chapters.filter(c => c.completed).length : 0}/${s.chapters ? s.chapters.length : 0} Units</span>
+                <span class="text-muted">${s.teacherUnitsCompleted !== undefined ? s.teacherUnitsCompleted : (s.chapters ? s.chapters.filter(c => c.completed).length : 0)}/${s.teacherUnitsTotal !== undefined ? s.teacherUnitsTotal : (s.chapters ? s.chapters.length : 0)} Units</span>
               </div>
               <div class="capacity-progress-bar">
                 <div class="capacity-progress-fill ${barClass}" style="width:${s.completionPct}%;"></div>
@@ -55760,7 +55347,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       const matchQ = !q ||
         item.code.toLowerCase().includes(q) ||
         item.name.toLowerCase().includes(q) ||
-        item.teacher.toLowerCase().includes(q) ||
+        (item.teacher || '').toLowerCase().includes(q) ||
         (item.textbook && item.textbook.toLowerCase().includes(q));
       const matchCls = !cls || item.className.includes(cls);
       const matchYr = !yr || item.year.includes(yr);
@@ -55885,8 +55472,8 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
 
     container.innerHTML = objs.map((obj, idx) => `
       <div class="learning-obj-item">
-        <div style="font-weight:800; color:var(--color-primary, #1e40af); font-size:1rem;">${idx + 1}.</div>
-        <div style="font-size:0.9rem; color:var(--color-text-dark, #0f172a); font-weight:600;">${obj}</div>
+        <div style="font-weight:800; color:var(--color-primary, #0C1B33); font-size:1rem;">${idx + 1}.</div>
+        <div style="font-size:0.9rem; color:var(--color-text-dark, #13294B); font-weight:600;">${obj}</div>
       </div>
     `).join('');
   }
@@ -55904,7 +55491,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         <div style="display:flex; align-items:center; gap:12px;">
           <input type="checkbox" ${c.completed ? 'checked' : ''} onchange="portalApp.toggleChapterComplete('${subj.id}', ${idx})" style="width:18px; height:18px; cursor:pointer;">
           <div>
-            <div style="font-weight:700; color:var(--color-text-dark, #0f172a);">
+            <div style="font-weight:700; color:var(--color-text-dark, #13294B);">
               <span class="portal-badge badge-primary mr-1">${c.num}</span> ${c.title}
             </div>
             <small class="text-muted">${c.periods} Contact Periods • Date/Milestone: ${c.date}</small>
@@ -55922,6 +55509,17 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
   function renderDetailTeacher(subj) {
     const card = document.getElementById('subjTeacherCard');
     if (!card) return;
+
+    if (!subj.teacher && !subj.teacherDetails) {
+      card.innerHTML = `
+        <div class="class-teacher-avatar">—</div>
+        <div class="class-teacher-meta">
+          <div class="class-teacher-name text-muted">No Teacher Assigned</div>
+          <div class="text-sm text-muted mt-1">Use "Assign Teacher &amp; Class" to designate a faculty member for ${subj.code}.</div>
+        </div>
+      `;
+      return;
+    }
 
     const t = subj.teacherDetails || {
       name: subj.teacher,
@@ -56096,7 +55694,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     const name = document.getElementById('newSubjName')?.value || 'Subject';
     const className = document.getElementById('newSubjClass')?.value || 'Class X';
     const year = document.getElementById('newSubjYear')?.value || '2026–27';
-    const teacher = document.getElementById('newSubjTeacher')?.value || 'Sri B. Narayana (M.Sc, B.Ed)';
+    const teacher = (document.getElementById('newSubjTeacher')?.value || '').trim();
     const version = document.getElementById('newSubjVersion')?.value || 'v4.2 (AP SCERT)';
     const periods = parseInt(document.getElementById('newSubjPeriods')?.value || '6', 10);
     const textbook = document.getElementById('newSubjTextbook')?.value || 'AP SCERT Reader';
@@ -56111,7 +55709,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       className: className,
       year: year,
       teacher: teacher,
-      teacherDetails: {
+      teacherDetails: teacher ? {
         name: teacher.split(' (')[0],
         empId: 'EMP-T' + Math.floor(10 + Math.random() * 50),
         designation: `Faculty in ${name}`,
@@ -56119,7 +55717,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         phone: '+91 98480 ' + Math.floor(10000 + Math.random() * 90000),
         email: 'faculty@srividya.edu.in',
         experience: 'Certified SCERT Faculty'
-      },
+      } : null,
       version: version,
       completionPct: 0,
       status: 'On Track',
@@ -56222,7 +55820,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     const classSelect = document.getElementById('assignSubjClassSelect');
 
     if (idInput) idInput.value = subj.id;
-    if (displayInput) displayInput.value = `${subj.code} - ${subj.name} (Current: ${subj.teacher})`;
+    if (displayInput) displayInput.value = `${subj.code} - ${subj.name} (Current: ${subj.teacher || 'Unassigned'})`;
 
     if (teacherSelect) {
       const teachers = [
@@ -56236,7 +55834,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         'Smt. R. Kavitha (B.A, D.Ed) - Primary',
         'Sri S. Gopal (B.Sc, B.Ed) - Mathematics & Coding'
       ];
-      teacherSelect.innerHTML = teachers.map(t => `<option value="${t}">${t}</option>`).join('');
+      teacherSelect.innerHTML = `<option value="">-- Leave Empty / Unassigned --</option>` + teachers.map(t => `<option value="${t}">${t}</option>`).join('');
     }
 
     if (classSelect) classSelect.value = subj.className;
@@ -56253,24 +55851,24 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
 
     const list = ensureAcademicSubjectsState();
     const subj = list.find(s => s.id === subjId);
-    if (subj && newTeacher) {
-      subj.teacher = newTeacher;
+    if (subj) {
+      subj.teacher = (newTeacher || '').trim();
       subj.className = newClass;
-      subj.teacherDetails = {
-        name: newTeacher.split(' (')[0],
+      subj.teacherDetails = subj.teacher ? {
+        name: subj.teacher.split(' (')[0],
         empId: 'EMP-T' + Math.floor(10 + Math.random() * 50),
         designation: `Faculty in ${subj.name}`,
-        qualification: newTeacher.includes('(') ? newTeacher.split('(')[1].replace(')', '') : 'B.Ed',
+        qualification: subj.teacher.includes('(') ? subj.teacher.split('(')[1].replace(')', '') : 'B.Ed',
         phone: '+91 98480 ' + Math.floor(10000 + Math.random() * 90000),
         email: 'faculty@srividya.edu.in',
         experience: 'Certified SCERT Faculty'
-      };
+      } : null;
       closeModal('assignSubjectTeacherModal');
       renderAcademicSubjects();
       if (document.getElementById('subjectDetailModal')?.classList.contains('show')) {
         renderDetailTeacher(subj);
       }
-      showToast(`Assigned ${newTeacher} to ${subj.name} (${newClass})`, 'success');
+      showToast(subj.teacher ? `Assigned ${subj.teacher} to ${subj.name} (${newClass})` : `Cleared assigned teacher for ${subj.name} (${newClass})`, 'success');
     }
   }
 
@@ -57682,12 +57280,13 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       const visibleEvents = dayEvents.length > 4 ? dayEvents.slice(0, maxVisible) : dayEvents;
 
       visibleEvents.forEach(evt => {
+        const rawTitle = (evt && evt.title ? String(evt.title) : '').trim();
+        if (!rawTitle) return;
         const meta = getCalendarCategoryMeta(evt.category);
         const isMultiDay = evt.startDate !== evt.endDate;
-        const safeTitle = evt.title.replace(/"/g, '&quot;');
+        const safeTitle = rawTitle.replace(/"/g, '&quot;');
         let rangeClass = '';
-        let showLabel = true;
-        let labelText = evt.title;
+        let labelText = rawTitle;
 
         if (isMultiDay) {
           const isStart = (dateStr === evt.startDate);
@@ -57696,11 +57295,9 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
             rangeClass = 'is-range-start';
           } else if (isEnd && !isStart) {
             rangeClass = 'is-range-end';
-            showLabel = (dayOfWeek === 0);
           } else if (!isStart && !isEnd) {
             rangeClass = (dayOfWeek === 0) ? 'is-range-start' : 'is-range-mid';
-            showLabel = (dayOfWeek === 0);
-            if (dayOfWeek === 0) labelText = evt.title + ' (cont.)';
+            if (dayOfWeek === 0) labelText = rawTitle + ' (cont.)';
           }
           if (dayOfWeek === 6 && !isEnd) {
             rangeClass = (isStart || dayOfWeek === 0) ? '' : 'is-range-end';
@@ -57708,12 +57305,8 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         }
 
         rowHtml += '    <div class="calendar-event-pill ' + meta.pillClass + ' ' + rangeClass + '" onclick="portalApp.openAddCalendarEventModal(\'' + evt.id + '\')" title="' + safeTitle + ' (' + evt.category + ') • ' + evt.affectedClasses + '">';
-        if (showLabel) {
-          rowHtml += '      <i class="bi ' + meta.icon + ' pill-icon"></i>';
-          rowHtml += '      <span class="pill-text">' + labelText + '</span>';
-        } else {
-          rowHtml += '      <span class="pill-text" style="opacity:0.45; font-size:0.62rem;">•</span>';
-        }
+        rowHtml += '      <i class="bi ' + meta.icon + ' pill-icon"></i>';
+        rowHtml += '      <span class="pill-text">' + labelText + '</span>';
         rowHtml += '    </div>';
       });
 
@@ -57877,8 +57470,8 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       let catBadge = '<span class="badge bg-primary-subtle text-primary border border-primary-subtle px-2 py-1">' + evt.category + '</span>';
       if (evt.category === 'Examination') catBadge = '<span class="badge bg-warning-subtle text-warning border border-warning-subtle px-2 py-1"><i class="bi bi-clipboard2-check me-1"></i>Exam</span>';
       else if (evt.category === 'Holiday') catBadge = '<span class="badge bg-danger-subtle text-danger border border-danger-subtle px-2 py-1"><i class="bi bi-heart me-1"></i>Holiday</span>';
-      else if (evt.category === 'Festival') catBadge = '<span class="badge px-2 py-1" style="background:#fff7ed; color:#c2410c; border:1px solid #fed7aa;"><i class="bi bi-stars me-1"></i>Festival</span>';
-      else if (evt.category === 'Birthday') catBadge = '<span class="badge px-2 py-1" style="background:#fdf2f8; color:#be185d; border:1px solid #fbcfe8;"><i class="bi bi-cake2-fill me-1"></i>Birthday</span>';
+      else if (evt.category === 'Festival') catBadge = '<span class="badge px-2 py-1" style="background:#FBF3DB; color:#8A6116; border:1px solid #FBF3DB;"><i class="bi bi-stars me-1"></i>Festival</span>';
+      else if (evt.category === 'Birthday') catBadge = '<span class="badge px-2 py-1" style="background:#FBF3DB; color:#8A6116; border:1px solid #FBF3DB;"><i class="bi bi-cake2-fill me-1"></i>Birthday</span>';
       else if (evt.category === 'Institutional Event') catBadge = '<span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1"><i class="bi bi-flag me-1"></i>Institutional</span>';
       else if (evt.category === 'Sports & Co-Curricular') catBadge = '<span class="badge bg-info-subtle text-info border border-info-subtle px-2 py-1"><i class="bi bi-trophy me-1"></i>Sports</span>';
       else if (evt.category === 'Parent-Teacher Meeting') catBadge = '<span class="badge bg-secondary-subtle text-dark border px-2 py-1"><i class="bi bi-people me-1"></i>PTM</span>';
@@ -58958,7 +58551,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     slots.forEach(slot => {
       let subjBadge = '<span class="badge bg-primary-subtle text-primary border border-primary-subtle px-2 py-1">' + slot.subject + '</span>';
       if (slot.subject.includes('Science')) subjBadge = '<span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1"><i class="bi bi-flask me-1"></i>' + slot.subject + '</span>';
-      else if (slot.subject.includes('English')) subjBadge = '<span class="badge bg-purple-subtle text-dark border px-2 py-1" style="background-color:#f3e8ff;">' + slot.subject + '</span>';
+      else if (slot.subject.includes('English')) subjBadge = '<span class="badge bg-purple-subtle text-dark border px-2 py-1" style="background-color:#FBF3DB;">' + slot.subject + '</span>';
       else if (slot.subject.includes('Social')) subjBadge = '<span class="badge bg-info-subtle text-info border border-info-subtle px-2 py-1">' + slot.subject + '</span>';
       else if (slot.subject.includes('Telugu') || slot.subject.includes('Hindi')) subjBadge = '<span class="badge bg-warning-subtle text-warning border border-warning-subtle px-2 py-1">' + slot.subject + '</span>';
       else if (slot.subject.includes('Computer')) subjBadge = '<span class="badge bg-primary text-white px-2 py-1"><i class="bi bi-laptop me-1"></i>Computer Lab</span>';
@@ -60027,7 +59620,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
 
       let subjBadge = '<span class="badge bg-primary-subtle text-primary border border-primary-subtle px-2 py-1">' + lp.subject + '</span>';
       if (lp.subject.includes('Science')) subjBadge = '<span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1">' + lp.subject + '</span>';
-      else if (lp.subject.includes('English')) subjBadge = '<span class="badge bg-purple-subtle text-dark border px-2 py-1" style="background-color:#f3e8ff;">' + lp.subject + '</span>';
+      else if (lp.subject.includes('English')) subjBadge = '<span class="badge bg-purple-subtle text-dark border px-2 py-1" style="background-color:#FBF3DB;">' + lp.subject + '</span>';
       else if (lp.subject.includes('Telugu') || lp.subject.includes('Hindi')) subjBadge = '<span class="badge bg-warning-subtle text-warning border border-warning-subtle px-2 py-1">' + lp.subject + '</span>';
       else if (lp.subject.includes('Social')) subjBadge = '<span class="badge bg-info-subtle text-info border border-info-subtle px-2 py-1">' + lp.subject + '</span>';
       else if (lp.subject.includes('Computer')) subjBadge = '<span class="badge bg-dark text-white px-2 py-1">' + lp.subject + '</span>';
@@ -60573,13 +60166,13 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       return `
         <tr>
           <td>
-            <div style="font-weight:700; color:var(--color-text-dark, #0f172a);"><i class="fa-solid fa-file-signature mr-1 text-primary"></i> ${ex.examName}</div>
+            <div style="font-weight:700; color:var(--color-text-dark, #13294B);"><i class="fa-solid fa-file-signature mr-1 text-primary"></i> ${ex.examName}</div>
           </td>
           <td>
             <span class="portal-badge badge-primary font-weight-bold" style="white-space:nowrap;">${ex.class}</span>
           </td>
           <td>
-            <strong style="color:var(--color-text-dark, #0f172a);">${ex.subject}</strong>
+            <strong style="color:var(--color-text-dark, #13294B);">${ex.subject}</strong>
           </td>
           <td style="white-space:nowrap;">
             <div style="font-weight:600;"><i class="fa-regular fa-calendar mr-1 text-muted"></i> ${ex.date}</div>
@@ -60775,11 +60368,11 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       return `
         <tr>
           <td>
-            <div style="font-weight:800; font-size:0.92rem; color:var(--color-text-dark, #0f172a);"><i class="fa-solid fa-shapes text-primary mr-1"></i> ${res.class}</div>
+            <div style="font-weight:800; font-size:0.92rem; color:var(--color-text-dark, #13294B);"><i class="fa-solid fa-shapes text-primary mr-1"></i> ${res.class}</div>
             <small class="text-muted">${res.exam}</small>
           </td>
           <td>
-            <div style="font-size:0.85rem; font-weight:700; color:var(--color-text-dark, #0f172a);">${res.marks}</div>
+            <div style="font-size:0.85rem; font-weight:700; color:var(--color-text-dark, #13294B);">${res.marks}</div>
           </td>
           <td>
             <div style="font-size:0.82rem; font-weight:600;"><span class="portal-badge badge-neutral">${res.gradeScales}</span></div>
@@ -60978,14 +60571,14 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       return `
         <tr>
           <td style="white-space:nowrap;">
-            <div style="font-weight:800; font-size:0.92rem; color:var(--color-text-dark, #0f172a); white-space:nowrap;"><i class="fa-solid fa-shapes text-primary mr-1"></i> ${rep.class}</div>
+            <div style="font-weight:800; font-size:0.92rem; color:var(--color-text-dark, #13294B); white-space:nowrap;"><i class="fa-solid fa-shapes text-primary mr-1"></i> ${rep.class}</div>
             <small class="text-muted">${rep.wing}</small>
           </td>
           <td>
-            <div style="font-size:0.85rem; font-weight:700; color:var(--color-text-dark, #0f172a);">${rep.performance}</div>
+            <div style="font-size:0.85rem; font-weight:700; color:var(--color-text-dark, #13294B);">${rep.performance}</div>
           </td>
           <td>
-            <div style="font-size:0.82rem; font-weight:600; color:#1e293b;"><i class="fa-solid fa-chart-simple mr-1 text-primary"></i> ${rep.subjectAverages}</div>
+            <div style="font-size:0.82rem; font-weight:600; color:#1A202C;"><i class="fa-solid fa-chart-simple mr-1 text-primary"></i> ${rep.subjectAverages}</div>
           </td>
           <td>
             <div class="capacity-progress-wrap">
@@ -61595,12 +61188,12 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
               : '<span class="portal-badge badge-warning" style="font-size:0.75rem;">Scheduled</span>');
 
           return '<tr>' +
-            '<td><strong style="color:#0f172a; font-family:var(--font-mono, monospace); font-size:0.83rem;">' + m.time + '</strong></td>' +
+            '<td><strong style="color:#13294B; font-family:var(--font-mono, monospace); font-size:0.83rem;">' + m.time + '</strong></td>' +
             '<td>' +
               '<div style="font-weight:700; color:var(--color-text-dark);">' + m.attendee + '</div>' +
               '<small class="text-muted"><i class="fa-solid fa-phone mr-1"></i>' + m.phone + '</small>' +
             '</td>' +
-            '<td><span style="font-size:0.83rem; color:#475569;">' + m.org + '</span></td>' +
+            '<td><span style="font-size:0.83rem; color:#4A5568;">' + m.org + '</span></td>' +
             '<td><span style="font-size:0.84rem;">' + m.purpose + '</span></td>' +
             '<td><span class="portal-badge badge-info" style="font-size:0.75rem;"><i class="fa-solid fa-location-dot mr-1"></i>' + m.location + '</span></td>' +
             '<td style="text-align:center;">' + arrivalBadge + '</td>' +
@@ -61666,8 +61259,8 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         reschedTbody.innerHTML = reschedList.map(function(res) {
           return '<tr>' +
             '<td><strong>' + res.attendee + '</strong><br><small class="text-muted"><i class="fa-solid fa-phone mr-1"></i>' + res.phone + '</small></td>' +
-            '<td><small style="color:#64748b; text-decoration:line-through;">' + res.originalSlot + '</small></td>' +
-            '<td><strong style="color:#7e22ce; font-size:0.8rem;">' + res.proposedSlot + '</strong><br><small class="text-muted">' + res.reason + '</small></td>' +
+            '<td><small style="color:#4A5568; text-decoration:line-through;">' + res.originalSlot + '</small></td>' +
+            '<td><strong style="color:#8A6116; font-size:0.8rem;">' + res.proposedSlot + '</strong><br><small class="text-muted">' + res.reason + '</small></td>' +
             '<td style="text-align:center;">' +
               '<div style="display:inline-flex; gap:3px;">' +
                 '<button class="btn btn-sm btn-success" style="padding:2px 6px; font-size:0.73rem;" title="Approve Proposed Reschedule" onclick="portalApp.approveRescheduleRequest(\'' + res.reqId + '\')"><i class="fa-solid fa-check"></i></button>' +
@@ -61687,7 +61280,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       } else {
         upcomingTbody.innerHTML = APPOINTMENTS_OVERVIEW_DATA.upcomingAppointments.map(function(u) {
           return '<tr>' +
-            '<td><strong class="font-mono" style="color:#0f172a; font-size:0.82rem;">' + u.date + '</strong><br><small class="text-muted">' + u.time + '</small></td>' +
+            '<td><strong class="font-mono" style="color:#13294B; font-size:0.82rem;">' + u.date + '</strong><br><small class="text-muted">' + u.time + '</small></td>' +
             '<td><strong>' + u.attendee + '</strong><br><small class="text-muted">' + u.phone + '</small></td>' +
             '<td><span style="font-size:0.82rem;">' + u.purpose + '</span></td>' +
             '<td style="text-align:center;">' +
@@ -61712,7 +61305,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           return '<tr>' +
             '<td><strong class="font-mono">' + c.meetingId + '</strong><br><small class="text-muted">' + c.date + '</small></td>' +
             '<td><strong>' + c.attendee + '</strong></td>' +
-            '<td><span style="font-size:0.8rem; color:#15803d;">' + c.outcome + '</span></td>' +
+            '<td><span style="font-size:0.8rem; color:#8A6116;">' + c.outcome + '</span></td>' +
             '<td style="text-align:center;">' +
               '<div style="display:inline-flex; gap:4px;">' +
                 '<button class="btn btn-sm btn-outline-secondary" style="padding:2px 6px; font-size:0.73rem;" title="View Notes" onclick="portalApp.openMeetingNotesModal(\'' + c.meetingId + '\')"><i class="fa-solid fa-lock"></i></button>' +
@@ -62127,7 +61720,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         }
 
         html += '<tr>' +
-          '<td><strong class="font-mono" style="color:#0f172a; font-size:0.83rem;">' + s.time + '</strong></td>' +
+          '<td><strong class="font-mono" style="color:#13294B; font-size:0.83rem;">' + s.time + '</strong></td>' +
           '<td style="text-align: center;">' + typeBadge + '</td>' +
           '<td><span class="portal-badge badge-secondary" style="font-size:0.75rem;">' + catContent + '</span></td>' +
           '<td>' + agendaContent + '</td>' +
@@ -62147,8 +61740,8 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
 
     days.forEach(function(day) {
       const isCurrentDay = (day === 'Thursday');
-      html += '<div style="border:1.5px solid ' + (isCurrentDay ? 'var(--color-primary, #0284c7)' : 'var(--color-border)') + '; border-radius:8px; padding:0.75rem; background:#fff;">' +
-        '<div style="font-weight:800; font-size:0.85rem; color:' + (isCurrentDay ? 'var(--color-primary, #0284c7)' : '#334155') + '; border-bottom:1px solid #e2e8f0; padding-bottom:4px; margin-bottom:8px; display:flex; justify-content:space-between;">' +
+      html += '<div style="border:1.5px solid ' + (isCurrentDay ? 'var(--color-primary, #13294B)' : 'var(--color-border)') + '; border-radius:8px; padding:0.75rem; background:#FFFFFF;">' +
+        '<div style="font-weight:800; font-size:0.85rem; color:' + (isCurrentDay ? 'var(--color-primary, #13294B)' : '#4A5568') + '; border-bottom:1px solid #EAE2D3; padding-bottom:4px; margin-bottom:8px; display:flex; justify-content:space-between;">' +
           '<span>' + day + '</span>' +
           (isCurrentDay ? '<span class="portal-badge badge-primary" style="font-size:0.65rem;">Today</span>' : '') +
         '</div>' +
@@ -62156,16 +61749,16 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
 
       if (isCurrentDay) {
         slots.slice(0, 5).forEach(function(s) {
-          const color = s.type === 'available' ? '#16a34a' : (s.type === 'booked' ? '#0284c7' : '#d97706');
-          const bg = s.type === 'available' ? '#f0fdf4' : (s.type === 'booked' ? '#eff6ff' : '#fffbeb');
+          const color = s.type === 'available' ? '#8A6116' : (s.type === 'booked' ? '#13294B' : '#B48327');
+          const bg = s.type === 'available' ? '#FBF3DB' : (s.type === 'booked' ? '#EAE2D3' : '#FBF3DB');
           const text = (s.isPrivate && !isAuthorized) ? '[Confidential Slot]' : (s.type === 'available' ? 'Available Window' : s.attendee);
           html += '<div style="padding:5px 7px; border-left:3px solid ' + color + '; background:' + bg + '; border-radius:4px; font-size:0.75rem;">' +
-            '<div style="font-weight:700; color:#0f172a;">' + s.time + '</div>' +
+            '<div style="font-weight:700; color:#13294B;">' + s.time + '</div>' +
             '<div class="text-truncate">' + text + '</div>' +
           '</div>';
         });
       } else {
-        html += '<div style="font-size:0.75rem; color:#94a3b8; padding:8px 0; text-align:center;">5 Scheduled Slots</div>';
+        html += '<div style="font-size:0.75rem; color:#4A5568; padding:8px 0; text-align:center;">5 Scheduled Slots</div>';
       }
 
       html += '</div></div>';
@@ -62176,25 +61769,25 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
   }
 
   function renderCalendarMonthView(container, slots, isAuthorized) {
-    let html = '<div style="background:#fff; border:1px solid var(--color-border); border-radius:8px; padding:1.25rem;">' +
+    let html = '<div style="background:#FFFFFF; border:1px solid var(--color-border); border-radius:8px; padding:1.25rem;">' +
       '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">' +
-        '<h4 style="margin:0; font-size:1rem; font-weight:800; color:#0f172a;">October 2026 - Academic Schedule Matrix</h4>' +
+        '<h4 style="margin:0; font-size:1rem; font-weight:800; color:#13294B;">October 2026 - Academic Schedule Matrix</h4>' +
         '<span class="portal-badge badge-success"><i class="fa-solid fa-check mr-1"></i>All Days Synchronized</span>' +
       '</div>' +
       '<div style="display:grid; grid-template-columns:repeat(7, 1fr); gap:6px; text-align:center;">' +
-        '<div style="font-weight:800; font-size:0.75rem; color:#64748b;">SUN</div>' +
-        '<div style="font-weight:800; font-size:0.75rem; color:#64748b;">MON</div>' +
-        '<div style="font-weight:800; font-size:0.75rem; color:#64748b;">TUE</div>' +
-        '<div style="font-weight:800; font-size:0.75rem; color:#64748b;">WED</div>' +
-        '<div style="font-weight:800; font-size:0.75rem; color:#64748b;">THU</div>' +
-        '<div style="font-weight:800; font-size:0.75rem; color:#64748b;">FRI</div>' +
-        '<div style="font-weight:800; font-size:0.75rem; color:#64748b;">SAT</div>';
+        '<div style="font-weight:800; font-size:0.75rem; color:#4A5568;">SUN</div>' +
+        '<div style="font-weight:800; font-size:0.75rem; color:#4A5568;">MON</div>' +
+        '<div style="font-weight:800; font-size:0.75rem; color:#4A5568;">TUE</div>' +
+        '<div style="font-weight:800; font-size:0.75rem; color:#4A5568;">WED</div>' +
+        '<div style="font-weight:800; font-size:0.75rem; color:#4A5568;">THU</div>' +
+        '<div style="font-weight:800; font-size:0.75rem; color:#4A5568;">FRI</div>' +
+        '<div style="font-weight:800; font-size:0.75rem; color:#4A5568;">SAT</div>';
 
     for (let day = 1; day <= 31; day++) {
       const isToday = (day === 29);
-      html += '<div style="min-height:55px; padding:4px; border:1px solid ' + (isToday ? '#0284c7' : '#f1f5f9') + '; border-radius:6px; background:' + (isToday ? '#eff6ff' : '#fafafa') + '; font-size:0.75rem; text-align:left;">' +
-        '<strong style="color:' + (isToday ? '#0284c7' : '#334155') + ';">' + day + '</strong>' +
-        (isToday ? '<div style="font-size:0.68rem; font-weight:700; color:#0284c7; margin-top:2px;">5 Hearings</div>' : '') +
+      html += '<div style="min-height:55px; padding:4px; border:1px solid ' + (isToday ? '#13294B' : '#F4EFE6') + '; border-radius:6px; background:' + (isToday ? '#EAE2D3' : '#FFFFFF') + '; font-size:0.75rem; text-align:left;">' +
+        '<strong style="color:' + (isToday ? '#13294B' : '#4A5568') + ';">' + day + '</strong>' +
+        (isToday ? '<div style="font-size:0.68rem; font-weight:700; color:#13294B; margin-top:2px;">5 Hearings</div>' : '') +
       '</div>';
     }
 
@@ -62209,13 +61802,13 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       const attendeeText = isPrivate ? '[Private Agenda - Restricted Leadership Jurisdiction]' : s.attendee;
       const purposeText = isPrivate ? 'Confidential Administrative Consultation' : s.purpose;
 
-      html += '<div style="display:flex; align-items:center; justify-content:space-between; background:#fff; border:1px solid var(--color-border); border-radius:8px; padding:0.9rem 1.15rem; gap:1rem; flex-wrap:wrap;">' +
+      html += '<div style="display:flex; align-items:center; justify-content:space-between; background:#FFFFFF; border:1px solid var(--color-border); border-radius:8px; padding:0.9rem 1.15rem; gap:1rem; flex-wrap:wrap;">' +
         '<div style="display:flex; align-items:center; gap:1rem;">' +
-          '<div style="min-width:140px; font-weight:800; font-family:var(--font-mono, monospace); font-size:0.9rem; color:#0f172a;">' + s.time + '</div>' +
+          '<div style="min-width:140px; font-weight:800; font-family:var(--font-mono, monospace); font-size:0.9rem; color:#13294B;">' + s.time + '</div>' +
           '<div>' +
             '<div style="font-weight:700; color:var(--color-text-dark);">' + attendeeText + '</div>' +
-            '<div style="font-size:0.83rem; color:#475569;">' + purposeText + '</div>' +
-            '<div style="font-size:0.78rem; color:#64748b; margin-top:2px;"><i class="fa-solid fa-location-dot mr-1"></i>' + s.location + ' &bull; ' + s.category + '</div>' +
+            '<div style="font-size:0.83rem; color:#4A5568;">' + purposeText + '</div>' +
+            '<div style="font-size:0.78rem; color:#4A5568; margin-top:2px;"><i class="fa-solid fa-location-dot mr-1"></i>' + s.location + ' &bull; ' + s.category + '</div>' +
           '</div>' +
         '</div>' +
         '<div>' +
@@ -62352,12 +61945,12 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         : '<span class="text-muted" style="font-size:0.75rem;">General / External</span>';
 
       return '<tr>' +
-        '<td><strong class="font-mono" style="color:#1e40af;">' + r.id + '</strong></td>' +
+        '<td><strong class="font-mono" style="color:#0C1B33;">' + r.id + '</strong></td>' +
         '<td><div style="font-weight:700;">' + r.requester + '</div><small class="text-muted">' + r.category + '</small></td>' +
         '<td><span style="font-size:0.83rem;">' + r.category + '</span></td>' +
         '<td><div style="font-size:0.82rem;"><i class="fa-solid fa-phone mr-1"></i>' + r.phone + '</div><small class="text-muted">' + (r.email || '') + '</small></td>' +
         '<td>' + studentHtml + '</td>' +
-        '<td><span style="font-size:0.83rem;">' + r.purpose + '</span>' + (r.clarificationNote ? '<div style="font-size:0.72rem; color:#b45309; margin-top:2px;"><em>Note: ' + r.clarificationNote + '</em></div>' : '') + '</td>' +
+        '<td><span style="font-size:0.83rem;">' + r.purpose + '</span>' + (r.clarificationNote ? '<div style="font-size:0.72rem; color:#8A6116; margin-top:2px;"><em>Note: ' + r.clarificationNote + '</em></div>' : '') + '</td>' +
         '<td><div style="font-weight:700; font-size:0.82rem;">' + r.preferredDate + '</div><small class="font-mono text-muted">' + r.preferredSlot + '</small></td>' +
         '<td style="text-align: center;">' + confBadge + '</td>' +
         '<td><span style="font-size:0.82rem;">' + r.assignedOfficial + '</span></td>' +
@@ -62434,9 +62027,9 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     if (!body || !footer) return;
 
     body.innerHTML = 
-      '<div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:6px; padding:10px 14px; margin-bottom:1rem;">' +
-        '<div style="font-weight:700; color:#1e40af; font-size:0.92rem;"><i class="fa-solid fa-file-signature mr-1"></i> Official Request Dossier: ' + req.id + '</div>' +
-        '<div style="font-size:0.82rem; color:#1e3a8a; margin-top:2px;">Submitted by ' + req.requester + ' (' + req.category + ') on ' + req.preferredDate + '</div>' +
+      '<div style="background:#EAE2D3; border:1px solid #FBF3DB; border-radius:6px; padding:10px 14px; margin-bottom:1rem;">' +
+        '<div style="font-weight:700; color:#0C1B33; font-size:0.92rem;"><i class="fa-solid fa-file-signature mr-1"></i> Official Request Dossier: ' + req.id + '</div>' +
+        '<div style="font-size:0.82rem; color:#13294B; margin-top:2px;">Submitted by ' + req.requester + ' (' + req.category + ') on ' + req.preferredDate + '</div>' +
       '</div>' +
       '<div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; font-size:0.86rem;">' +
         '<div><span class="text-muted">Requester:</span> <strong>' + req.requester + '</strong></div>' +
@@ -62447,7 +62040,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         '<div><span class="text-muted">Preferred Time:</span> <strong>' + req.preferredDate + ', ' + req.preferredSlot + '</strong></div>' +
         '<div><span class="text-muted">Confidentiality:</span> <span class="portal-badge badge-warning">' + req.confidentiality + '</span></div>' +
         '<div><span class="text-muted">Current Status:</span> <span class="portal-badge badge-info">' + req.status + '</span></div>' +
-        '<div style="grid-column:span 2;"><span class="text-muted">Detailed Purpose / Agenda:</span><div style="background:#f8fafc; padding:8px 10px; border-radius:6px; border:1px solid #e2e8f0; margin-top:4px;">' + req.purpose + '</div></div>' +
+        '<div style="grid-column:span 2;"><span class="text-muted">Detailed Purpose / Agenda:</span><div style="background:#F4EFE6; padding:8px 10px; border-radius:6px; border:1px solid #EAE2D3; margin-top:4px;">' + req.purpose + '</div></div>' +
       '</div>';
 
     footer.innerHTML = 
@@ -62738,10 +62331,10 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     if (!modalBody) return;
 
     modalBody.innerHTML = 
-      '<div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:10px 14px; margin-bottom:1rem;">' +
-        '<div style="font-weight:800; color:#0f172a; font-size:1rem;"><i class="fa-solid fa-user-clock mr-1"></i> ' + visitorName + '</div>' +
-        '<div style="font-size:0.83rem; color:#475569;">Contact: ' + phone + ' &bull; Total Recorded Visits: ' + historyList.length + '</div>' +
-        '<div style="font-size:0.75rem; color:#15803d; margin-top:2px;"><i class="fa-solid fa-shield-check mr-1"></i>90-Day Retention Policy Compliant</div>' +
+      '<div style="background:#F4EFE6; border:1px solid #EAE2D3; border-radius:6px; padding:10px 14px; margin-bottom:1rem;">' +
+        '<div style="font-weight:800; color:#13294B; font-size:1rem;"><i class="fa-solid fa-user-clock mr-1"></i> ' + visitorName + '</div>' +
+        '<div style="font-size:0.83rem; color:#4A5568;">Contact: ' + phone + ' &bull; Total Recorded Visits: ' + historyList.length + '</div>' +
+        '<div style="font-size:0.75rem; color:#8A6116; margin-top:2px;"><i class="fa-solid fa-shield-check mr-1"></i>90-Day Retention Policy Compliant</div>' +
       '</div>' +
       '<div class="table-container">' +
         '<table class="data-table" style="font-size:0.83rem;">' +
@@ -62815,10 +62408,10 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       }
 
       return '<tr>' +
-        '<td><strong class="font-mono" style="color:#0f172a;">' + m.meetingId + '</strong><br><small class="text-muted">' + m.date + '</small></td>' +
+        '<td><strong class="font-mono" style="color:#13294B;">' + m.meetingId + '</strong><br><small class="text-muted">' + m.date + '</small></td>' +
         '<td><strong>' + m.attendee + '</strong><br><small class="text-muted">' + m.participants + '</small></td>' +
         '<td><span style="font-size:0.83rem;">' + m.purpose + '</span></td>' +
-        '<td><span style="font-size:0.83rem; color:#15803d; font-weight:600;">' + m.outcome + '</span></td>' +
+        '<td><span style="font-size:0.83rem; color:#8A6116; font-weight:600;">' + m.outcome + '</span></td>' +
         '<td style="text-align: center;">' + statusBadge + '</td>' +
         '<td style="text-align: center;">' +
           '<div style="display:inline-flex; gap:4px; justify-content:center;">' +
@@ -63522,9 +63115,9 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         statusBadge = '<span class="portal-badge badge-danger"><i class="fa-solid fa-ban mr-1"></i>Retracted</span>';
       }
 
-      let categoryBadge = '<span class="badge" style="background:#e0f2fe; color:#0369a1; font-size:0.75rem; font-weight:700;">' + ann.category + '</span>';
-      if (ann.category === 'Emergency') categoryBadge = '<span class="badge" style="background:#fee2e2; color:#b91c1c; font-size:0.75rem; font-weight:700;">Emergency</span>';
-      if (ann.category === 'Holiday') categoryBadge = '<span class="badge" style="background:#fef3c7; color:#b45309; font-size:0.75rem; font-weight:700;">Holiday</span>';
+      let categoryBadge = '<span class="badge" style="background:#FBF3DB; color:#13294B; font-size:0.75rem; font-weight:700;">' + ann.category + '</span>';
+      if (ann.category === 'Emergency') categoryBadge = '<span class="badge" style="background:#FBF3DB; color:#8A6116; font-size:0.75rem; font-weight:700;">Emergency</span>';
+      if (ann.category === 'Holiday') categoryBadge = '<span class="badge" style="background:#FBF3DB; color:#8A6116; font-size:0.75rem; font-weight:700;">Holiday</span>';
 
       const attachHtml = ann.attachment
         ? '<span class="text-primary" style="font-size:0.8rem; font-weight:600; cursor:pointer;" onclick="portalApp.showToast(\'Opening ' + ann.attachment + '\', \'info\')"><i class="fa-solid fa-paperclip mr-1"></i>' + ann.attachment + '</span>'
@@ -63549,24 +63142,24 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
 
       return '<tr>' +
         '<td>' +
-          '<div style="font-weight:700; color:#0f172a; line-height:1.25;">' + ann.title + '</div>' +
+          '<div style="font-weight:700; color:#13294B; line-height:1.25;">' + ann.title + '</div>' +
           '<div style="display:flex; align-items:center; gap:6px; margin-top:4px;">' +
             categoryBadge +
-            '<span style="font-size:0.75rem; color:#64748b; font-family:monospace;">' + ann.id + '</span>' +
+            '<span style="font-size:0.75rem; color:#4A5568; font-family:monospace;">' + ann.id + '</span>' +
           '</div>' +
         '</td>' +
-        '<td><div style="font-size:0.82rem; color:#475569; max-width:280px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">' + ann.message + '</div></td>' +
+        '<td><div style="font-size:0.82rem; color:#4A5568; max-width:280px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">' + ann.message + '</div></td>' +
         '<td>' +
-          '<div style="font-size:0.83rem; font-weight:600; color:#1e293b;">' + ann.audience + '</div>' +
-          '<div style="font-size:0.75rem; color:#64748b;">' + ann.applicable + '</div>' +
+          '<div style="font-size:0.83rem; font-weight:600; color:#1A202C;">' + ann.audience + '</div>' +
+          '<div style="font-size:0.75rem; color:#4A5568;">' + ann.applicable + '</div>' +
         '</td>' +
         '<td>' + attachHtml + '</td>' +
         '<td>' +
-          '<div style="font-size:0.8rem; font-weight:600; color:#0f172a;"><i class="fa-solid fa-calendar-check mr-1 text-primary"></i>' + ann.publishDate + '</div>' +
-          '<div style="font-size:0.74rem; color:#64748b;">Expires: ' + ann.expiryDate + '</div>' +
+          '<div style="font-size:0.8rem; font-weight:600; color:#13294B;"><i class="fa-solid fa-calendar-check mr-1 text-primary"></i>' + ann.publishDate + '</div>' +
+          '<div style="font-size:0.74rem; color:#4A5568;">Expires: ' + ann.expiryDate + '</div>' +
         '</td>' +
         '<td>' +
-          '<div style="font-size:0.82rem; font-weight:600; color:#1e293b;">' + ann.author + '</div>' +
+          '<div style="font-size:0.82rem; font-weight:600; color:#1A202C;">' + ann.author + '</div>' +
           '<div style="margin-top:3px;">' + statusBadge + '</div>' +
         '</td>' +
         '<td style="text-align:center;">' + actionButtons + '</td>' +
@@ -63713,10 +63306,10 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     if (!body) return;
 
     body.innerHTML = 
-      '<div style="background:linear-gradient(135deg, #1e3a8a, #0f172a); color:#fff; border-radius:8px; padding:1.25rem; margin-bottom:1rem;">' +
-        '<div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em; color:#93c5fd; font-weight:700;">Sri Vidya E.M. High School • Official Announcement</div>' +
-        '<h3 style="margin:6px 0 2px 0; font-size:1.2rem; color:#fff;">' + ann.title + '</h3>' +
-        '<div style="font-size:0.78rem; color:#cbd5e1;">Author: ' + ann.author + ' • Published: ' + ann.publishDate + '</div>' +
+      '<div style="background:linear-gradient(135deg, #13294B, #13294B); color:#FFFFFF; border-radius:8px; padding:1.25rem; margin-bottom:1rem;">' +
+        '<div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em; color:#FBF3DB; font-weight:700;">Sri Vidya E.M. High School • Official Announcement</div>' +
+        '<h3 style="margin:6px 0 2px 0; font-size:1.2rem; color:#FFFFFF;">' + ann.title + '</h3>' +
+        '<div style="font-size:0.78rem; color:#EAE2D3;">Author: ' + ann.author + ' • Published: ' + ann.publishDate + '</div>' +
       '</div>' +
       '<div style="padding:0.5rem 0.25rem;">' +
         '<div style="display:flex; gap:8px; margin-bottom:12px;">' +
@@ -63724,10 +63317,10 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           '<span class="portal-badge badge-primary"><i class="fa-solid fa-users mr-1"></i>' + ann.audience + ' (' + ann.applicable + ')</span>' +
           '<span class="portal-badge badge-success">' + ann.status + '</span>' +
         '</div>' +
-        '<div style="font-size:0.9rem; line-height:1.6; color:#1e293b; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:1.2rem;">' +
+        '<div style="font-size:0.9rem; line-height:1.6; color:#1A202C; background:#F4EFE6; border:1px solid #EAE2D3; border-radius:8px; padding:1.2rem;">' +
           ann.message +
         '</div>' +
-        (ann.attachment ? '<div style="margin-top:12px; font-size:0.85rem; font-weight:600; color:#1d4ed8;"><i class="fa-solid fa-file-pdf mr-1 text-danger"></i> Attached File: ' + ann.attachment + '</div>' : '') +
+        (ann.attachment ? '<div style="margin-top:12px; font-size:0.85rem; font-weight:600; color:#13294B;"><i class="fa-solid fa-file-pdf mr-1 text-danger"></i> Attached File: ' + ann.attachment + '</div>' : '') +
       '</div>';
 
     openModal('previewAnnouncementModal');
@@ -63758,17 +63351,17 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     const body = document.getElementById('previewAnnouncementBody');
     if (body) {
       body.innerHTML = 
-        '<div style="background:linear-gradient(135deg, #1e3a8a, #0f172a); color:#fff; border-radius:8px; padding:1.25rem; margin-bottom:1rem;">' +
-          '<div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em; color:#93c5fd; font-weight:700;">Live Device Staging Preview</div>' +
-          '<h3 style="margin:6px 0 2px 0; font-size:1.2rem; color:#fff;">' + mockAnn.title + '</h3>' +
-          '<div style="font-size:0.78rem; color:#cbd5e1;">Author: ' + mockAnn.author + '</div>' +
+        '<div style="background:linear-gradient(135deg, #13294B, #13294B); color:#FFFFFF; border-radius:8px; padding:1.25rem; margin-bottom:1rem;">' +
+          '<div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em; color:#FBF3DB; font-weight:700;">Live Device Staging Preview</div>' +
+          '<h3 style="margin:6px 0 2px 0; font-size:1.2rem; color:#FFFFFF;">' + mockAnn.title + '</h3>' +
+          '<div style="font-size:0.78rem; color:#EAE2D3;">Author: ' + mockAnn.author + '</div>' +
         '</div>' +
         '<div style="padding:0.5rem 0.25rem;">' +
           '<div style="display:flex; gap:8px; margin-bottom:12px;">' +
             '<span class="portal-badge badge-info">' + mockAnn.category + '</span>' +
             '<span class="portal-badge badge-primary">' + mockAnn.audience + ' (' + mockAnn.applicable + ')</span>' +
           '</div>' +
-          '<div style="font-size:0.9rem; line-height:1.6; color:#1e293b; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:1.2rem;">' +
+          '<div style="font-size:0.9rem; line-height:1.6; color:#1A202C; background:#F4EFE6; border:1px solid #EAE2D3; border-radius:8px; padding:1.2rem;">' +
             mockAnn.message +
           '</div>' +
         '</div>';
@@ -63856,28 +63449,28 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       const ackHtml = 
         '<div>' +
           '<div style="display:flex; justify-content:space-between; font-size:0.75rem; font-weight:700; margin-bottom:2px;">' +
-            '<span style="color:#059669;">' + cir.acknowledgedCount + ' / ' + cir.totalCount + ' Signed</span>' +
+            '<span style="color:#8A6116;">' + cir.acknowledgedCount + ' / ' + cir.totalCount + ' Signed</span>' +
             '<span>' + ackPercent + '%</span>' +
           '</div>' +
-          '<div style="height:5px; background:#e2e8f0; border-radius:3px; overflow:hidden;">' +
-            '<div style="width:' + ackPercent + '%; height:100%; background:#10b981;"></div>' +
+          '<div style="height:5px; background:#EAE2D3; border-radius:3px; overflow:hidden;">' +
+            '<div style="width:' + ackPercent + '%; height:100%; background:#B48327;"></div>' +
           '</div>' +
-          '<div style="font-size:0.72rem; color:#64748b; margin-top:2px;">' + cir.ackRequirement + '</div>' +
+          '<div style="font-size:0.72rem; color:#4A5568; margin-top:2px;">' + cir.ackRequirement + '</div>' +
         '</div>';
 
       return '<tr>' +
-        '<td><strong style="color:#1e3a8a; font-family:monospace; font-size:0.83rem;">' + cir.circularNo + '</strong></td>' +
+        '<td><strong style="color:#13294B; font-family:monospace; font-size:0.83rem;">' + cir.circularNo + '</strong></td>' +
         '<td>' +
-          '<div style="font-weight:700; color:#0f172a; line-height:1.25;">' + cir.title + '</div>' +
+          '<div style="font-weight:700; color:#13294B; line-height:1.25;">' + cir.title + '</div>' +
           '<div style="margin-top:3px;">' +
             '<span class="text-primary" style="font-size:0.78rem; font-weight:600; cursor:pointer;" onclick="portalApp.downloadCircularDoc(\'' + cir.circularNo + '\')">' +
               '<i class="fa-solid fa-file-pdf mr-1 text-danger"></i>' + cir.document +
             '</span>' +
           '</div>' +
         '</td>' +
-        '<td><span style="font-size:0.82rem; font-weight:600; color:#334155;">' + cir.issueDate + '</span></td>' +
+        '<td><span style="font-size:0.82rem; font-weight:600; color:#4A5568;">' + cir.issueDate + '</span></td>' +
         '<td><span class="portal-badge badge-primary" style="font-size:0.75rem;">' + cir.audience + '</span></td>' +
-        '<td><div style="font-size:0.8rem; font-weight:600; color:#0f172a;"><i class="fa-solid fa-stamp mr-1 text-primary"></i>' + cir.approver + '</div></td>' +
+        '<td><div style="font-size:0.8rem; font-weight:600; color:#13294B;"><i class="fa-solid fa-stamp mr-1 text-primary"></i>' + cir.approver + '</div></td>' +
         '<td>' + ackHtml + '</td>' +
         '<td style="text-align:center;">' + statusBadge + '</td>' +
         '<td style="text-align:center;">' +
@@ -63980,19 +63573,19 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     if (!body) return;
 
     body.innerHTML = 
-      '<div style="border: 2px solid #1e3a8a; padding: 25px; border-radius: 6px; background: #fff; font-family:serif;">' +
-        '<div style="text-align: center; border-bottom: 2px solid #1e3a8a; padding-bottom: 12px; margin-bottom: 15px;">' +
-          '<div style="font-size: 1.3rem; font-weight: 800; color: #1e3a8a; letter-spacing: 1px;">SRI VIDYA ENGLISH MEDIUM HIGH SCHOOL</div>' +
-          '<div style="font-size: 0.8rem; color: #475569; margin-top: 3px;">Recognized by Govt. of Andhra Pradesh • Established 2017</div>' +
-          '<div style="display: flex; justify-content: space-between; margin-top: 15px; font-size: 0.82rem; font-family:sans-serif; color: #0f172a; font-weight: 700;">' +
+      '<div style="border: 2px solid #13294B; padding: 25px; border-radius: 6px; background: #FFFFFF; font-family:serif;">' +
+        '<div style="text-align: center; border-bottom: 2px solid #13294B; padding-bottom: 12px; margin-bottom: 15px;">' +
+          '<div style="font-size: 1.3rem; font-weight: 800; color: #13294B; letter-spacing: 1px;">SRI VIDYA ENGLISH MEDIUM HIGH SCHOOL</div>' +
+          '<div style="font-size: 0.8rem; color: #4A5568; margin-top: 3px;">Recognized by Govt. of Andhra Pradesh • Established 2017</div>' +
+          '<div style="display: flex; justify-content: space-between; margin-top: 15px; font-size: 0.82rem; font-family:sans-serif; color: #13294B; font-weight: 700;">' +
             '<span>Ref: ' + cir.circularNo + '</span>' +
             '<span>Date: ' + cir.issueDate + '</span>' +
           '</div>' +
         '</div>' +
         '<div style="text-align: center; margin: 15px 0 10px 0;">' +
-          '<h4 style="margin: 0; text-transform: uppercase; font-size: 1.05rem; font-weight: 800; text-decoration: underline; color: #0f172a;">' + cir.title + '</h4>' +
+          '<h4 style="margin: 0; text-transform: uppercase; font-size: 1.05rem; font-weight: 800; text-decoration: underline; color: #13294B;">' + cir.title + '</h4>' +
         '</div>' +
-        '<div style="font-size: 0.88rem; line-height: 1.6; color: #1e293b; margin: 15px 0;">' +
+        '<div style="font-size: 0.88rem; line-height: 1.6; color: #1A202C; margin: 15px 0;">' +
           cir.summary +
         '</div>' +
         '<div style="margin-top: 20px; font-size: 0.82rem; font-family:sans-serif;">' +
@@ -64001,11 +63594,11 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         '</div>' +
         '<div style="display: flex; justify-content: space-between; margin-top: 40px; font-family:sans-serif; font-size: 0.82rem;">' +
           '<div>' +
-            '<div style="border-top: 1px solid #0f172a; width: 140px; margin-bottom: 4px;"></div>' +
+            '<div style="border-top: 1px solid #13294B; width: 140px; margin-bottom: 4px;"></div>' +
             '<strong>Sri Navva Anand</strong><br>Vice Principal' +
           '</div>' +
           '<div style="text-align: right;">' +
-            '<div style="border-top: 1px solid #0f172a; width: 140px; margin-bottom: 4px; margin-left: auto;"></div>' +
+            '<div style="border-top: 1px solid #13294B; width: 140px; margin-bottom: 4px; margin-left: auto;"></div>' +
             '<strong>Smt. Gorle Varalakshmi</strong><br>Principal &amp; Correspondent' +
           '</div>' +
         '</div>' +
@@ -64085,22 +63678,22 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
 
       const summaryHtml = 
         '<div style="font-size:0.78rem;">' +
-          '<span style="color:#059669; font-weight:700;">' + sms.delivered + ' Delivered</span> • ' +
-          '<span style="color:#dc2626; font-weight:700;">' + sms.failed + ' Failed</span>' +
+          '<span style="color:#8A6116; font-weight:700;">' + sms.delivered + ' Delivered</span> • ' +
+          '<span style="color:#8A6116; font-weight:700;">' + sms.failed + ' Failed</span>' +
         '</div>';
 
       return '<tr>' +
         '<td>' +
-          '<div style="font-weight:700; color:#0f172a;">' + sms.campaignName + '</div>' +
-          '<div style="font-size:0.75rem; color:#64748b; font-family:monospace;">' + sms.campaignId + '</div>' +
+          '<div style="font-weight:700; color:#13294B;">' + sms.campaignName + '</div>' +
+          '<div style="font-size:0.75rem; color:#4A5568; font-family:monospace;">' + sms.campaignId + '</div>' +
         '</td>' +
         '<td>' +
-          '<div style="font-size:0.75rem; color:#1d4ed8; font-weight:700;">' + sms.dltTemplateId + ' • ' + sms.templateName + '</div>' +
-          '<div style="font-size:0.8rem; color:#475569; max-width:280px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">' + sms.messageText + '</div>' +
+          '<div style="font-size:0.75rem; color:#13294B; font-weight:700;">' + sms.dltTemplateId + ' • ' + sms.templateName + '</div>' +
+          '<div style="font-size:0.8rem; color:#4A5568; max-width:280px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">' + sms.messageText + '</div>' +
         '</td>' +
         '<td><span class="portal-badge badge-primary">' + sms.recipientGroup + '</span></td>' +
         '<td style="text-align:center; font-weight:700;">' + sms.recipientCount + '</td>' +
-        '<td><span style="font-size:0.8rem; color:#334155;">' + sms.schedule + '</span></td>' +
+        '<td><span style="font-size:0.8rem; color:#4A5568;">' + sms.schedule + '</span></td>' +
         '<td>' +
           summaryHtml +
           '<div style="margin-top:2px;">' + statusBadge + '</div>' +
@@ -64201,25 +63794,25 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     const body = document.getElementById('validateRecipientsBody');
     if (body) {
       body.innerHTML = 
-        '<div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:8px; padding:1rem; margin-bottom:1rem;">' +
-          '<div style="font-weight:700; color:#1e3a8a; margin-bottom:4px;">TRAI Telecommunication &amp; DND Gate Verification</div>' +
-          '<p style="font-size:0.83rem; color:#475569; margin:0;">All recipient phone numbers have been checked against the active Sri Vidya parent database.</p>' +
+        '<div style="background:#EAE2D3; border:1px solid #FBF3DB; border-radius:8px; padding:1rem; margin-bottom:1rem;">' +
+          '<div style="font-weight:700; color:#13294B; margin-bottom:4px;">TRAI Telecommunication &amp; DND Gate Verification</div>' +
+          '<p style="font-size:0.83rem; color:#4A5568; margin:0;">All recipient phone numbers have been checked against the active Sri Vidya parent database.</p>' +
         '</div>' +
         '<div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-bottom:1rem; text-align:center;">' +
-          '<div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:10px;">' +
-            '<div style="font-size:0.75rem; color:#64748b; font-weight:700;">TOTAL VALID</div>' +
-            '<div style="font-size:1.2rem; font-weight:800; color:#059669;">500 (100%)</div>' +
+          '<div style="background:#F4EFE6; border:1px solid #EAE2D3; border-radius:6px; padding:10px;">' +
+            '<div style="font-size:0.75rem; color:#4A5568; font-weight:700;">TOTAL VALID</div>' +
+            '<div style="font-size:1.2rem; font-weight:800; color:#8A6116;">500 (100%)</div>' +
           '</div>' +
-          '<div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:10px;">' +
-            '<div style="font-size:0.75rem; color:#64748b; font-weight:700;">DND REGISTERED</div>' +
-            '<div style="font-size:1.2rem; font-weight:800; color:#d97706;">4 Numbers</div>' +
+          '<div style="background:#F4EFE6; border:1px solid #EAE2D3; border-radius:6px; padding:10px;">' +
+            '<div style="font-size:0.75rem; color:#4A5568; font-weight:700;">DND REGISTERED</div>' +
+            '<div style="font-size:1.2rem; font-weight:800; color:#B48327;">4 Numbers</div>' +
           '</div>' +
-          '<div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:10px;">' +
-            '<div style="font-size:0.75rem; color:#64748b; font-weight:700;">CLEARANCE</div>' +
-            '<div style="font-size:1.2rem; font-weight:800; color:#1d4ed8;">Approved</div>' +
+          '<div style="background:#F4EFE6; border:1px solid #EAE2D3; border-radius:6px; padding:10px;">' +
+            '<div style="font-size:0.75rem; color:#4A5568; font-weight:700;">CLEARANCE</div>' +
+            '<div style="font-size:1.2rem; font-weight:800; color:#13294B;">Approved</div>' +
           '</div>' +
         '</div>' +
-        '<p style="font-size:0.8rem; color:#64748b; margin:0;">Emergency school alerts bypass commercial DND in accordance with Department of Telecommunications institutional guidelines.</p>';
+        '<p style="font-size:0.8rem; color:#4A5568; margin:0;">Emergency school alerts bypass commercial DND in accordance with Department of Telecommunications institutional guidelines.</p>';
     }
     openModal('validateRecipientsModal');
   }
@@ -64269,17 +63862,17 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
 
       return '<tr>' +
         '<td>' +
-          '<div style="font-weight:700; color:#0f172a;">' + eml.campaignName + '</div>' +
-          '<div style="font-size:0.75rem; color:#64748b; font-family:monospace;">' + eml.campaignId + '</div>' +
+          '<div style="font-weight:700; color:#13294B;">' + eml.campaignName + '</div>' +
+          '<div style="font-size:0.75rem; color:#4A5568; font-family:monospace;">' + eml.campaignId + '</div>' +
         '</td>' +
         '<td>' +
-          '<div style="font-weight:600; color:#1e293b; font-size:0.83rem;">' + eml.subject + '</div>' +
-          '<div style="font-size:0.78rem; color:#64748b; max-width:240px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + eml.messageSnippet + '</div>' +
+          '<div style="font-weight:600; color:#1A202C; font-size:0.83rem;">' + eml.subject + '</div>' +
+          '<div style="font-size:0.78rem; color:#4A5568; max-width:240px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + eml.messageSnippet + '</div>' +
         '</td>' +
         '<td><span class="portal-badge badge-primary" style="font-size:0.75rem;">' + eml.recipientGroup + ' (' + eml.recipientCount + ')</span></td>' +
         '<td>' + attachHtml + '</td>' +
-        '<td><span style="font-size:0.8rem; font-family:monospace; color:#334155;">' + eml.sender + '</span></td>' +
-        '<td><span style="font-size:0.78rem; color:#64748b;">' + eml.schedule + '</span></td>' +
+        '<td><span style="font-size:0.8rem; font-family:monospace; color:#4A5568;">' + eml.sender + '</span></td>' +
+        '<td><span style="font-size:0.78rem; color:#4A5568;">' + eml.schedule + '</span></td>' +
         '<td style="text-align:center;">' + statusBadge + '</td>' +
         '<td style="text-align:center;">' +
           '<div style="display:flex; justify-content:center; gap:5px;">' +
@@ -64390,14 +63983,14 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     tbody.innerHTML = data.map(function(push) {
       return '<tr>' +
         '<td>' +
-          '<div style="font-weight:700; color:#0f172a;"><i class="fa-solid fa-bell mr-1 text-primary"></i>' + push.title + '</div>' +
-          '<div style="font-size:0.75rem; color:#64748b; font-family:monospace;">' + push.pushId + '</div>' +
+          '<div style="font-weight:700; color:#13294B;"><i class="fa-solid fa-bell mr-1 text-primary"></i>' + push.title + '</div>' +
+          '<div style="font-size:0.75rem; color:#4A5568; font-family:monospace;">' + push.pushId + '</div>' +
         '</td>' +
-        '<td><div style="font-size:0.8rem; color:#475569; max-width:280px;">' + push.message + '</div></td>' +
+        '<td><div style="font-size:0.8rem; color:#4A5568; max-width:280px;">' + push.message + '</div></td>' +
         '<td><span class="portal-badge badge-primary" style="font-size:0.75rem;">' + push.audience + '</span></td>' +
-        '<td><span style="font-size:0.8rem; color:#334155;">' + push.schedule + '</span></td>' +
+        '<td><span style="font-size:0.8rem; color:#4A5568;">' + push.schedule + '</span></td>' +
         '<td style="text-align:center;"><span class="portal-badge badge-warning" style="font-size:0.75rem;"><i class="fa-solid fa-clock mr-1"></i>' + push.status + '</span></td>' +
-        '<td><code style="font-size:0.78rem; background:#eff6ff; color:#1d4ed8; padding:2px 6px; border-radius:4px;">' + push.destination + '</code></td>' +
+        '<td><code style="font-size:0.78rem; background:#EAE2D3; color:#13294B; padding:2px 6px; border-radius:4px;">' + push.destination + '</code></td>' +
         '<td style="text-align:center;">' +
           '<div style="display:flex; justify-content:center; gap:5px;">' +
             '<button type="button" class="btn btn-outline-secondary btn-sm" onclick="portalApp.showToast(\'Mobile Push Preview: ' + push.title + ' -> ' + push.destination + '\', \'info\')" title="Preview Push"><i class="fa-solid fa-eye"></i></button>' +
@@ -64449,28 +64042,28 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         statusBadge = '<span class="portal-badge badge-warning"><i class="fa-solid fa-rotate-left mr-1"></i>Reopened</span>';
       }
 
-      let priorityBadge = '<span class="badge" style="background:#f1f5f9; color:#475569; font-size:0.75rem;">Normal</span>';
-      if (enq.priority === 'High') priorityBadge = '<span class="badge" style="background:#fef3c7; color:#b45309; font-size:0.75rem; font-weight:700;">High</span>';
-      if (enq.priority === 'Urgent') priorityBadge = '<span class="badge" style="background:#fee2e2; color:#b91c1c; font-size:0.75rem; font-weight:700;">Urgent</span>';
+      let priorityBadge = '<span class="badge" style="background:#F4EFE6; color:#4A5568; font-size:0.75rem;">Normal</span>';
+      if (enq.priority === 'High') priorityBadge = '<span class="badge" style="background:#FBF3DB; color:#8A6116; font-size:0.75rem; font-weight:700;">High</span>';
+      if (enq.priority === 'Urgent') priorityBadge = '<span class="badge" style="background:#FBF3DB; color:#8A6116; font-size:0.75rem; font-weight:700;">Urgent</span>';
 
       return '<tr>' +
-        '<td><strong style="color:#1e3a8a; font-family:monospace; font-size:0.83rem;">' + enq.enquiryId + '</strong></td>' +
+        '<td><strong style="color:#13294B; font-family:monospace; font-size:0.83rem;">' + enq.enquiryId + '</strong></td>' +
         '<td>' +
-          '<div style="font-weight:700; color:#0f172a;">' + enq.requester + '</div>' +
-          '<div style="font-size:0.76rem; color:#64748b;">' + enq.phone + '</div>' +
+          '<div style="font-weight:700; color:#13294B;">' + enq.requester + '</div>' +
+          '<div style="font-size:0.76rem; color:#4A5568;">' + enq.phone + '</div>' +
         '</td>' +
         '<td>' +
-          '<div style="font-weight:600; color:#1e293b; font-size:0.83rem;">' + enq.studentName + '</div>' +
-          '<div style="font-size:0.75rem; color:#64748b;">' + enq.admNo + ' • ' + enq.grade + '</div>' +
+          '<div style="font-weight:600; color:#1A202C; font-size:0.83rem;">' + enq.studentName + '</div>' +
+          '<div style="font-size:0.75rem; color:#4A5568;">' + enq.admNo + ' • ' + enq.grade + '</div>' +
         '</td>' +
         '<td><span class="portal-badge badge-primary" style="font-size:0.75rem;">' + enq.category + '</span></td>' +
-        '<td><div style="font-size:0.8rem; font-weight:600; color:#0f172a;"><i class="fa-solid fa-user-tie mr-1 text-primary"></i>' + enq.assignedTo + '</div></td>' +
+        '<td><div style="font-size:0.8rem; font-weight:600; color:#13294B;"><i class="fa-solid fa-user-tie mr-1 text-primary"></i>' + enq.assignedTo + '</div></td>' +
         '<td>' +
-          '<div style="font-size:0.78rem; color:#334155;">' + enq.receivedDate + '</div>' +
+          '<div style="font-size:0.78rem; color:#4A5568;">' + enq.receivedDate + '</div>' +
           '<div style="margin-top:2px;">' + priorityBadge + '</div>' +
         '</td>' +
         '<td style="text-align:center;">' + statusBadge + '</td>' +
-        '<td><span style="font-size:0.8rem; color:#64748b;">' + enq.resolutionDate + '</span></td>' +
+        '<td><span style="font-size:0.8rem; color:#4A5568;">' + enq.resolutionDate + '</span></td>' +
         '<td style="text-align:center;">' +
           '<div style="display:flex; justify-content:center; gap:5px;">' +
             '<button type="button" class="btn btn-outline-primary btn-sm" onclick="portalApp.openReplyEnquiryModal(\'' + enq.enquiryId + '\')" title="Reply & Manage Enquiry"><i class="fa-solid fa-reply"></i></button>' +
@@ -64673,16 +64266,16 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     tbody.innerHTML = data.map(function(tpl) {
       return '<tr>' +
         '<td>' +
-          '<div style="font-weight:700; color:#0f172a;">' + tpl.name + '</div>' +
-          '<div style="font-size:0.75rem; color:#1d4ed8; font-family:monospace;">' + tpl.id + '</div>' +
+          '<div style="font-weight:700; color:#13294B;">' + tpl.name + '</div>' +
+          '<div style="font-size:0.75rem; color:#13294B; font-family:monospace;">' + tpl.id + '</div>' +
         '</td>' +
         '<td>' +
           '<span class="portal-badge badge-primary">' + tpl.channel + '</span>' +
-          '<div style="font-size:0.75rem; color:#64748b; margin-top:2px;">' + tpl.category + '</div>' +
+          '<div style="font-size:0.75rem; color:#4A5568; margin-top:2px;">' + tpl.category + '</div>' +
         '</td>' +
         '<td>' +
-          '<div style="font-size:0.82rem; color:#334155; max-width:320px;">' + tpl.content + '</div>' +
-          '<div style="font-size:0.74rem; color:#059669; font-family:monospace; margin-top:3px;"><i class="fa-solid fa-code mr-1"></i>' + tpl.variables + '</div>' +
+          '<div style="font-size:0.82rem; color:#4A5568; max-width:320px;">' + tpl.content + '</div>' +
+          '<div style="font-size:0.74rem; color:#8A6116; font-family:monospace; margin-top:3px;"><i class="fa-solid fa-code mr-1"></i>' + tpl.variables + '</div>' +
         '</td>' +
         '<td style="text-align:center;"><span class="portal-badge badge-success"><i class="fa-solid fa-shield-check mr-1"></i>' + tpl.status + '</span></td>' +
         '<td style="text-align:center;">' +
@@ -64930,15 +64523,15 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     tbody.innerHTML = list.map(item => `
       <tr>
         <td>
-          <div style="font-weight: 700; color: #0f172a;"><i class="fa-solid fa-graduation-cap text-primary mr-1"></i> ${item.className}</div>
+          <div style="font-weight: 700; color: #13294B;"><i class="fa-solid fa-graduation-cap text-primary mr-1"></i> ${item.className}</div>
           <small class="text-muted">In-Charge: ${item.classTeacher}</small>
         </td>
         <td><strong>${item.examined}</strong> / ${item.enrolled} Examined</td>
-        <td><span class="badge" style="background: #eff6ff; color: #1d4ed8; font-size: 0.85rem; font-weight: 800;">${item.gpa}</span></td>
-        <td style="max-width: 280px; font-size: 0.82rem; color: #334155;">${item.topSubjects}</td>
-        <td><span class="badge" style="background: #f0fdf4; color: #166534; font-weight: 800;">${item.passRate}</span></td>
+        <td><span class="badge" style="background: #EAE2D3; color: #13294B; font-size: 0.85rem; font-weight: 800;">${item.gpa}</span></td>
+        <td style="max-width: 280px; font-size: 0.82rem; color: #4A5568;">${item.topSubjects}</td>
+        <td><span class="badge" style="background: #FBF3DB; color: #8A6116; font-weight: 800;">${item.passRate}</span></td>
         <td>
-          <span class="badge" style="background: ${item.trendType === 'up' ? '#dcfce7; color: #15803d' : '#f1f5f9; color: #475569'}; font-weight: 700;">
+          <span class="badge" style="background: ${item.trendType === 'up' ? '#FBF3DB; color: #8A6116' : '#F4EFE6; color: #4A5568'}; font-weight: 700;">
             <i class="fa-solid ${item.trendType === 'up' ? 'fa-arrow-trend-up' : 'fa-arrows-left-right'} mr-1"></i> ${item.trend}
           </span>
         </td>
@@ -64975,8 +64568,8 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
             {
               label: 'Subject Average Score (%)',
               data: [91.2, 87.5, 89.4, 91.8, 88.5, 90.2, 88.0],
-              backgroundColor: 'rgba(37, 99, 235, 0.75)',
-              borderColor: '#1d4ed8',
+              backgroundColor: 'rgba(19, 41, 75, 0.75)',
+              borderColor: '#13294B',
               borderWidth: 1.5,
               borderRadius: 4
             },
@@ -64984,8 +64577,8 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
               label: 'Pass Percentage (%)',
               data: [100, 98.5, 100, 97.8, 98.2, 100, 99.1],
               type: 'line',
-              borderColor: '#10b981',
-              backgroundColor: '#10b981',
+              borderColor: '#B48327',
+              backgroundColor: '#B48327',
               borderWidth: 2.5,
               pointRadius: 4,
               fill: false
@@ -65010,7 +64603,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           labels: ['Grade A1 (91-100%)', 'Grade A2 (81-90%)', 'Grade B1 (71-80%)', 'Grade B2 (61-70%)', 'Grade C1/C2 (51-60%)', 'Grade D (35-50%)'],
           datasets: [{
             data: [275, 240, 168, 100, 52, 20],
-            backgroundColor: ['#2563eb', '#3b82f6', '#10b981', '#f59e0b', '#8b5cf6', '#ef4444'],
+            backgroundColor: ['#13294B', '#13294B', '#B48327', '#B48327', '#13294B', '#B48327'],
             borderWidth: 2,
             hoverOffset: 6
           }]
@@ -65035,15 +64628,15 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     tbody.innerHTML = list.map(item => `
       <tr>
         <td>
-          <div style="font-weight: 700; color: #0f172a;"><i class="fa-solid fa-users text-primary mr-1"></i> ${item.unit}</div>
+          <div style="font-weight: 700; color: #13294B;"><i class="fa-solid fa-users text-primary mr-1"></i> ${item.unit}</div>
           <small class="text-muted">${item.details}</small>
         </td>
         <td>${item.period}</td>
         <td><strong>${item.workingDays} Days</strong></td>
         <td>${item.avgPresent}</td>
-        <td><span class="badge" style="background: #eff6ff; color: #1d4ed8; font-weight: 800; font-size: 0.85rem;">${item.rate}</span></td>
+        <td><span class="badge" style="background: #EAE2D3; color: #13294B; font-weight: 800; font-size: 0.85rem;">${item.rate}</span></td>
         <td>
-          <span class="badge" style="background: ${item.status === 'Optimal' ? '#dcfce7; color: #15803d' : '#fef3c7; color: #92400e'}; font-weight: 700;">
+          <span class="badge" style="background: ${item.status === 'Optimal' ? '#FBF3DB; color: #8A6116' : '#FBF3DB; color: #8A6116'}; font-weight: 700;">
             <i class="fa-solid ${item.status === 'Optimal' ? 'fa-circle-check' : 'fa-triangle-exclamation'} mr-1"></i> ${item.compliance}
           </span>
         </td>
@@ -65083,8 +64676,8 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
             {
               label: 'Student Campus Attendance (%)',
               data: [96.2, 95.8, 97.1, 96.5, 96.8, 95.4, 97.5, 96.9, 97.2, 96.4, 97.0],
-              borderColor: '#2563eb',
-              backgroundColor: 'rgba(37, 99, 235, 0.1)',
+              borderColor: '#13294B',
+              backgroundColor: 'rgba(19, 41, 75, 0.1)',
               borderWidth: 2.5,
               pointRadius: 4,
               fill: true,
@@ -65093,7 +64686,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
             {
               label: 'Faculty & Staff Punctuality (%)',
               data: [98.1, 98.1, 96.3, 98.1, 100, 98.1, 96.3, 98.1, 100, 98.1, 98.1],
-              borderColor: '#10b981',
+              borderColor: '#B48327',
               borderWidth: 2,
               borderDash: [5, 5],
               pointRadius: 3,
@@ -65120,8 +64713,8 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           datasets: [{
             label: 'Attendance Rate (%)',
             data: [98.0, 97.2, 95.6, 95.0, 96.5, 93.6, 96.5, 96.4, 98.6, 97.8],
-            backgroundColor: 'rgba(16, 185, 129, 0.75)',
-            borderColor: '#059669',
+            backgroundColor: 'rgba(180, 131, 39, 0.75)',
+            borderColor: '#8A6116',
             borderWidth: 1.5,
             borderRadius: 4
           }]
@@ -65148,14 +64741,14 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     tbody.innerHTML = list.map(item => `
       <tr>
         <td>
-          <div style="font-weight: 700; color: #0f172a;"><i class="fa-solid fa-receipt text-primary mr-1"></i> ${item.head}</div>
+          <div style="font-weight: 700; color: #13294B;"><i class="fa-solid fa-receipt text-primary mr-1"></i> ${item.head}</div>
           <small class="text-muted">${item.notes}</small>
         </td>
         <td><strong>${item.demand}</strong></td>
-        <td><span style="font-weight: 800; color: #166534;">${item.collected}</span> <small class="text-muted">(${item.rate})</small></td>
-        <td><span style="font-weight: 800; color: #dc2626;">${item.dues}</span></td>
+        <td><span style="font-weight: 800; color: #8A6116;">${item.collected}</span> <small class="text-muted">(${item.rate})</small></td>
+        <td><span style="font-weight: 800; color: #8A6116;">${item.dues}</span></td>
         <td>${item.refunds}</td>
-        <td><span class="badge" style="background: #eff6ff; color: #1d4ed8; font-weight: 700;"><i class="fa-solid fa-circle-check mr-1"></i> ${item.status}</span></td>
+        <td><span class="badge" style="background: #EAE2D3; color: #13294B; font-weight: 700;"><i class="fa-solid fa-circle-check mr-1"></i> ${item.status}</span></td>
         <td class="text-end">
           <button class="btn btn-secondary btn-sm" onclick="portalApp.openReportDossierModal('financial', '${item.head}')" title="View Head Voucher Ledger">
             <i class="fa-solid fa-book mr-1"></i> Audited Voucher
@@ -65189,16 +64782,16 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
             {
               label: 'Assessed Demand (₹ Lakhs)',
               data: [25.0, 22.5, 18.0, 18.0, 18.95],
-              backgroundColor: 'rgba(148, 163, 184, 0.6)',
-              borderColor: '#64748b',
+              backgroundColor: 'rgba(74, 85, 104, 0.6)',
+              borderColor: '#4A5568',
               borderWidth: 1.5,
               borderRadius: 4
             },
             {
               label: 'Realized Collections (₹ Lakhs)',
               data: [23.8, 20.2, 15.6, 14.8, 13.85],
-              backgroundColor: 'rgba(16, 185, 129, 0.8)',
-              borderColor: '#059669',
+              backgroundColor: 'rgba(180, 131, 39, 0.8)',
+              borderColor: '#8A6116',
               borderWidth: 1.5,
               borderRadius: 4
             }
@@ -65222,7 +64815,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           labels: ['Tuition Fees (₹60.28L)', 'Term & Exams (₹12.82L)', 'STEM & Lab (₹8.33L)', 'Transport Logistics (₹4.93L)', 'Library & Sports (₹3.56L)'],
           datasets: [{
             data: [60.28, 12.82, 8.33, 4.93, 3.56],
-            backgroundColor: ['#2563eb', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899'],
+            backgroundColor: ['#13294B', '#B48327', '#B48327', '#13294B', '#B48327'],
             borderWidth: 2
           }]
         },
@@ -65246,7 +64839,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     tbody.innerHTML = list.map(item => `
       <tr>
         <td>
-          <div style="font-weight: 700; color: #0f172a;"><i class="fa-solid fa-id-badge text-primary mr-1"></i> ${item.name}</div>
+          <div style="font-weight: 700; color: #13294B;"><i class="fa-solid fa-id-badge text-primary mr-1"></i> ${item.name}</div>
           <small class="text-muted">ID: ${item.empId}</small>
         </td>
         <td>
@@ -65254,10 +64847,10 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           <small class="text-muted">${item.dept}</small>
         </td>
         <td><strong>${item.gross}</strong></td>
-        <td><span style="color: #dc2626; font-weight: 700;">-${item.deductions}</span></td>
-        <td><span style="color: #166534; font-weight: 800; font-size: 0.95rem;">${item.net}</span></td>
-        <td><code style="font-size: 0.8rem; background: #f1f5f9; padding: 2px 6px; border-radius: 4px;">${item.utr}</code></td>
-        <td><span class="badge" style="background: #dcfce7; color: #166534; font-weight: 700;"><i class="fa-solid fa-circle-check mr-1"></i> ${item.audit}</span></td>
+        <td><span style="color: #8A6116; font-weight: 700;">-${item.deductions}</span></td>
+        <td><span style="color: #8A6116; font-weight: 800; font-size: 0.95rem;">${item.net}</span></td>
+        <td><code style="font-size: 0.8rem; background: #F4EFE6; padding: 2px 6px; border-radius: 4px;">${item.utr}</code></td>
+        <td><span class="badge" style="background: #FBF3DB; color: #8A6116; font-weight: 700;"><i class="fa-solid fa-circle-check mr-1"></i> ${item.audit}</span></td>
         <td class="text-end">
           <button class="btn btn-secondary btn-sm" onclick="portalApp.openReportDossierModal('payroll', '${item.empId}')" title="View Payslip & Audit Trail">
             <i class="fa-solid fa-file-invoice mr-1"></i> Payslip
@@ -65290,8 +64883,8 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           datasets: [{
             label: 'Monthly Gross Salary Outlay (₹)',
             data: [840000, 480000, 260000, 145000, 120000],
-            backgroundColor: 'rgba(99, 102, 241, 0.75)',
-            borderColor: '#4f46e5',
+            backgroundColor: 'rgba(19, 41, 75, 0.75)',
+            borderColor: '#13294B',
             borderWidth: 1.5,
             borderRadius: 4
           }]
@@ -65314,7 +64907,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           labels: ['EPF Employee + Employer (₹1,08,000)', 'Professional Tax PT (₹18,600)', 'Income Tax TDS (₹26,000)'],
           datasets: [{
             data: [108000, 18600, 26000],
-            backgroundColor: ['#3b82f6', '#f59e0b', '#ef4444'],
+            backgroundColor: ['#13294B', '#B48327', '#B48327'],
             borderWidth: 2
           }]
         },
@@ -65338,15 +64931,15 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     tbody.innerHTML = list.map(item => `
       <tr>
         <td>
-          <div style="font-weight: 700; color: #0f172a;"><i class="fa-solid fa-school text-primary mr-1"></i> ${item.classSection}</div>
+          <div style="font-weight: 700; color: #13294B;"><i class="fa-solid fa-school text-primary mr-1"></i> ${item.classSection}</div>
           <small class="text-muted">${item.notes}</small>
         </td>
         <td><strong>${item.total}</strong> Students</td>
-        <td><span class="badge" style="background:#eff6ff; color:#1d4ed8; font-weight:700;">${item.boys} B</span></td>
-        <td><span class="badge" style="background:#fdf2f8; color:#be185d; font-weight:700;">${item.girls} G</span></td>
+        <td><span class="badge" style="background:#EAE2D3; color:#13294B; font-weight:700;">${item.boys} B</span></td>
+        <td><span class="badge" style="background:#FBF3DB; color:#8A6116; font-weight:700;">${item.girls} G</span></td>
         <td>${item.ageModal}</td>
-        <td><span class="badge" style="background: #fef3c7; color: #92400e; font-weight: 700;">${item.rteBeneficiaries} Beneficiaries</span></td>
-        <td><span class="badge" style="background: #dcfce7; color: #166534; font-weight: 700;"><i class="fa-solid fa-circle-check mr-1"></i> ${item.udiseSync}</span></td>
+        <td><span class="badge" style="background: #FBF3DB; color: #8A6116; font-weight: 700;">${item.rteBeneficiaries} Beneficiaries</span></td>
+        <td><span class="badge" style="background: #FBF3DB; color: #8A6116; font-weight: 700;"><i class="fa-solid fa-circle-check mr-1"></i> ${item.udiseSync}</span></td>
         <td class="text-end">
           <button class="btn btn-secondary btn-sm" onclick="portalApp.openReportDossierModal('demographics', '${item.classSection}')" title="Export Class Demographics">
             <i class="fa-solid fa-print mr-1"></i> Census Sheet
@@ -65380,16 +64973,16 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
             {
               label: 'Boys',
               data: [48, 51, 55, 29, 31, 42, 44, 46, 76, 40],
-              backgroundColor: 'rgba(37, 99, 235, 0.8)',
-              borderColor: '#1d4ed8',
+              backgroundColor: 'rgba(19, 41, 75, 0.8)',
+              borderColor: '#13294B',
               borderWidth: 1.5,
               borderRadius: 3
             },
             {
               label: 'Girls',
               data: [40, 43, 47, 25, 25, 36, 38, 40, 66, 33],
-              backgroundColor: 'rgba(236, 72, 153, 0.8)',
-              borderColor: '#db2777',
+              backgroundColor: 'rgba(180, 131, 39, 0.8)',
+              borderColor: '#8A6116',
               borderWidth: 1.5,
               borderRadius: 3
             }
@@ -65413,7 +65006,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           labels: ['Backward Classes (BC) - 48%', 'General / OC - 28%', 'Scheduled Castes (SC) - 14%', 'Scheduled Tribes (ST) - 6%', 'Minorities - 4%'],
           datasets: [{
             data: [410, 239, 120, 51, 35],
-            backgroundColor: ['#3b82f6', '#10b981', '#f59e0b', '#8b5cf6', '#06b6d4'],
+            backgroundColor: ['#13294B', '#B48327', '#B48327', '#13294B', '#13294B'],
             borderWidth: 2
           }]
         },
@@ -65437,16 +65030,16 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     tbody.innerHTML = list.map(item => `
       <tr>
         <td>
-          <div style="font-weight: 700; color: #0f172a;"><i class="fa-solid fa-door-open text-primary mr-1"></i> ${item.grade}</div>
+          <div style="font-weight: 700; color: #13294B;"><i class="fa-solid fa-door-open text-primary mr-1"></i> ${item.grade}</div>
           <small class="text-muted">${item.capacity}</small>
         </td>
         <td><strong>${item.enquiries}</strong> Enquiries</td>
         <td><strong>${item.applications}</strong> Applications</td>
-        <td><span style="color: #166534; font-weight: 800; font-size: 0.95rem;">${item.admissions} Confirmed</span></td>
+        <td><span style="color: #8A6116; font-weight: 800; font-size: 0.95rem;">${item.admissions} Confirmed</span></td>
         <td>${item.withdrawals} TCs</td>
-        <td><span class="badge" style="background: #eff6ff; color: #1d4ed8; font-weight: 800; font-size: 0.85rem;">${item.conversion}</span></td>
+        <td><span class="badge" style="background: #EAE2D3; color: #13294B; font-weight: 800; font-size: 0.85rem;">${item.conversion}</span></td>
         <td>
-          <span class="badge" style="background: ${item.status === 'Admissions Closed' ? '#fee2e2; color: #991b1b' : '#dcfce7; color: #166534'}; font-weight: 700;">
+          <span class="badge" style="background: ${item.status === 'Admissions Closed' ? '#FBF3DB; color: #8A6116' : '#FBF3DB; color: #8A6116'}; font-weight: 700;">
             ${item.status}
           </span>
         </td>
@@ -65479,7 +65072,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           datasets: [{
             label: 'Conversion Stage Candidates',
             data: [342, 278, 210, 185, 165],
-            backgroundColor: ['#93c5fd', '#60a5fa', '#3b82f6', '#2563eb', '#1d4ed8'],
+            backgroundColor: ['#FBF3DB', '#B48327', '#13294B', '#13294B', '#13294B'],
             borderRadius: 4
           }]
         },
@@ -65503,16 +65096,16 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
             {
               label: 'Enquiries Inflow',
               data: [15, 28, 65, 84, 72, 45, 18, 8, 4, 3],
-              borderColor: '#3b82f6',
-              backgroundColor: 'rgba(59, 130, 246, 0.1)',
+              borderColor: '#13294B',
+              backgroundColor: 'rgba(19, 41, 75, 0.1)',
               fill: true,
               tension: 0.3
             },
             {
               label: 'Confirmed Admissions',
               data: [4, 12, 38, 52, 36, 15, 5, 2, 1, 0],
-              borderColor: '#10b981',
-              backgroundColor: 'rgba(16, 185, 129, 0.1)',
+              borderColor: '#B48327',
+              backgroundColor: 'rgba(180, 131, 39, 0.1)',
               fill: true,
               tension: 0.3
             }
@@ -65538,15 +65131,15 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     tbody.innerHTML = list.map(item => `
       <tr>
         <td>
-          <div style="font-weight: 700; color: #0f172a;"><i class="fa-solid fa-list-check text-primary mr-1"></i> ${item.wing}</div>
+          <div style="font-weight: 700; color: #13294B;"><i class="fa-solid fa-list-check text-primary mr-1"></i> ${item.wing}</div>
           <small class="text-muted">${item.notes}</small>
         </td>
         <td>${item.scope}</td>
-        <td><span class="badge" style="background: #eff6ff; color: #1d4ed8; font-weight: 800; font-size: 0.85rem;">${item.metric}</span></td>
-        <td style="color: #b45309; font-weight: 600;">${item.pendingItems}</td>
+        <td><span class="badge" style="background: #EAE2D3; color: #13294B; font-weight: 800; font-size: 0.85rem;">${item.metric}</span></td>
+        <td style="color: #8A6116; font-weight: 600;">${item.pendingItems}</td>
         <td>${item.official}</td>
         <td>
-          <span class="badge" style="background: ${item.status === 'Optimal' ? '#dcfce7; color: #15803d' : '#fef3c7; color: #92400e'}; font-weight: 700;">
+          <span class="badge" style="background: ${item.status === 'Optimal' ? '#FBF3DB; color: #8A6116' : '#FBF3DB; color: #8A6116'}; font-weight: 700;">
             <i class="fa-solid ${item.status === 'Optimal' ? 'fa-circle-check' : 'fa-clock'} mr-1"></i> ${item.status}
           </span>
         </td>
@@ -65584,12 +65177,12 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           datasets: [{
             label: 'Institutional Health Index (%)',
             data: [98, 100, 96.8, 94, 100, 100],
-            backgroundColor: 'rgba(37, 99, 235, 0.25)',
-            borderColor: '#2563eb',
-            pointBackgroundColor: '#2563eb',
-            pointBorderColor: '#fff',
-            pointHoverBackgroundColor: '#fff',
-            pointHoverBorderColor: '#2563eb'
+            backgroundColor: 'rgba(19, 41, 75, 0.25)',
+            borderColor: '#13294B',
+            pointBackgroundColor: '#13294B',
+            pointBorderColor: '#FFFFFF',
+            pointHoverBackgroundColor: '#FFFFFF',
+            pointHoverBorderColor: '#13294B'
           }]
         },
         options: {
@@ -65610,8 +65203,8 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           datasets: [{
             label: 'Resolution SLA Efficiency (%)',
             data: [96.0, 100.0, 94.5, 92.0, 100.0, 100.0],
-            backgroundColor: 'rgba(16, 185, 129, 0.8)',
-            borderColor: '#059669',
+            backgroundColor: 'rgba(180, 131, 39, 0.8)',
+            borderColor: '#8A6116',
             borderWidth: 1.5,
             borderRadius: 4
           }]
@@ -65712,21 +65305,21 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     if (moduleType === 'academic') {
       if (title) title.textContent = 'Official Academic Diagnostic Dossier & Board Examination Audit';
       dossierContent = `
-        <div style="border-bottom: 2px solid #2563eb; padding-bottom: 0.75rem; margin-bottom: 1rem;">
+        <div style="border-bottom: 2px solid #13294B; padding-bottom: 0.75rem; margin-bottom: 1rem;">
           <div style="display:flex; justify-content:space-between; align-items:flex-start;">
             <div>
-              <h4 style="margin:0; color:#1e3a8a; font-weight:800;">SRI VIDYA E.M HIGH SCHOOL</h4>
-              <p style="margin:0; font-size:0.8rem; color:#64748b;">CBSE &amp; AP State Board Recognized &bull; U-DISE Code: 28111501008</p>
+              <h4 style="margin:0; color:#13294B; font-weight:800;">SRI VIDYA E.M HIGH SCHOOL</h4>
+              <p style="margin:0; font-size:0.8rem; color:#4A5568;">CBSE &amp; AP State Board Recognized &bull; U-DISE Code: 28111501008</p>
             </div>
             <div style="text-align:right;">
-              <span class="badge" style="background:#eff6ff; color:#1d4ed8; font-weight:700;">ACADEMIC EXCELLENCE AUDIT</span>
-              <div style="font-size:0.75rem; color:#64748b; margin-top:2px;">Generated: ${nowStr}</div>
+              <span class="badge" style="background:#EAE2D3; color:#13294B; font-weight:700;">ACADEMIC EXCELLENCE AUDIT</span>
+              <div style="font-size:0.75rem; color:#4A5568; margin-top:2px;">Generated: ${nowStr}</div>
             </div>
           </div>
         </div>
-        <p style="font-size:0.85rem; color:#334155; line-height:1.5;">This diagnostic report documents student performance metrics across the curriculum for Academic Year 2026-27 (Term 1 &amp; Half-Yearly Assessments). The institutional pass rate stands at <strong>100%</strong> with an overall school GPA of <strong>8.74 / 10</strong>.</p>
+        <p style="font-size:0.85rem; color:#4A5568; line-height:1.5;">This diagnostic report documents student performance metrics across the curriculum for Academic Year 2026-27 (Term 1 &amp; Half-Yearly Assessments). The institutional pass rate stands at <strong>100%</strong> with an overall school GPA of <strong>8.74 / 10</strong>.</p>
         <table class="table table-bordered table-sm mb-3" style="font-size:0.82rem;">
-          <thead style="background:#f1f5f9;">
+          <thead style="background:#F4EFE6;">
             <tr><th>Class</th><th>Enrolled</th><th>Examined</th><th>Class GPA</th><th>Pass Rate</th><th>Trend</th></tr>
           </thead>
           <tbody>
@@ -65737,20 +65330,20 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     } else if (moduleType === 'financial') {
       if (title) title.textContent = 'Audited Financial Ledger & Fee Realization Statement';
       dossierContent = `
-        <div style="border-bottom: 2px solid #2563eb; padding-bottom: 0.75rem; margin-bottom: 1rem;">
+        <div style="border-bottom: 2px solid #13294B; padding-bottom: 0.75rem; margin-bottom: 1rem;">
           <div style="display:flex; justify-content:space-between; align-items:flex-start;">
             <div>
-              <h4 style="margin:0; color:#1e3a8a; font-weight:800;">SRI VIDYA E.M HIGH SCHOOL</h4>
-              <p style="margin:0; font-size:0.8rem; color:#64748b;">Statutory Financial Ledger Statement &bull; FY 2026-27</p>
+              <h4 style="margin:0; color:#13294B; font-weight:800;">SRI VIDYA E.M HIGH SCHOOL</h4>
+              <p style="margin:0; font-size:0.8rem; color:#4A5568;">Statutory Financial Ledger Statement &bull; FY 2026-27</p>
             </div>
             <div style="text-align:right;">
-              <span class="badge" style="background:#f0fdf4; color:#166534; font-weight:700;">STATUTORY AUDITED</span>
-              <div style="font-size:0.75rem; color:#64748b; margin-top:2px;">Generated: ${nowStr}</div>
+              <span class="badge" style="background:#FBF3DB; color:#8A6116; font-weight:700;">STATUTORY AUDITED</span>
+              <div style="font-size:0.75rem; color:#4A5568; margin-top:2px;">Generated: ${nowStr}</div>
             </div>
           </div>
         </div>
         <table class="table table-bordered table-sm mb-3" style="font-size:0.82rem;">
-          <thead style="background:#f1f5f9;">
+          <thead style="background:#F4EFE6;">
             <tr><th>Head of Account</th><th>Assessed Demand</th><th>Realized Collections</th><th>Outstanding Dues</th><th>Refunds</th><th>Status</th></tr>
           </thead>
           <tbody>
@@ -65761,20 +65354,20 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     } else if (moduleType === 'payroll') {
       if (title) title.textContent = 'Confidential Staff Payroll & Statutory EPFO/ESI Disbursal Audit';
       dossierContent = `
-        <div style="border-bottom: 2px solid #dc2626; padding-bottom: 0.75rem; margin-bottom: 1rem;">
+        <div style="border-bottom: 2px solid #8A6116; padding-bottom: 0.75rem; margin-bottom: 1rem;">
           <div style="display:flex; justify-content:space-between; align-items:flex-start;">
             <div>
-              <h4 style="margin:0; color:#991b1b; font-weight:800;">SRI VIDYA E.M HIGH SCHOOL</h4>
-              <p style="margin:0; font-size:0.8rem; color:#64748b;">Confidential Staff Payroll Ledger &bull; October 2026 Disbursal</p>
+              <h4 style="margin:0; color:#8A6116; font-weight:800;">SRI VIDYA E.M HIGH SCHOOL</h4>
+              <p style="margin:0; font-size:0.8rem; color:#4A5568;">Confidential Staff Payroll Ledger &bull; October 2026 Disbursal</p>
             </div>
             <div style="text-align:right;">
-              <span class="badge" style="background:#fee2e2; color:#991b1b; font-weight:700;">CONFIDENTIAL RESTRICTED</span>
-              <div style="font-size:0.75rem; color:#64748b; margin-top:2px;">Generated: ${nowStr}</div>
+              <span class="badge" style="background:#FBF3DB; color:#8A6116; font-weight:700;">CONFIDENTIAL RESTRICTED</span>
+              <div style="font-size:0.75rem; color:#4A5568; margin-top:2px;">Generated: ${nowStr}</div>
             </div>
           </div>
         </div>
         <table class="table table-bordered table-sm mb-3" style="font-size:0.82rem;">
-          <thead style="background:#f1f5f9;">
+          <thead style="background:#F4EFE6;">
             <tr><th>Employee</th><th>Designation</th><th>Gross</th><th>Deductions</th><th>Net Disbursed</th><th>Bank UTR</th></tr>
           </thead>
           <tbody>
@@ -65785,15 +65378,15 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     } else {
       if (title) title.textContent = 'Sri Vidya Institutional Master Governance Dossier (AY 2026-27)';
       dossierContent = `
-        <div style="border-bottom: 2px solid #2563eb; padding-bottom: 0.75rem; margin-bottom: 1rem;">
+        <div style="border-bottom: 2px solid #13294B; padding-bottom: 0.75rem; margin-bottom: 1rem;">
           <div style="display:flex; justify-content:space-between; align-items:flex-start;">
             <div>
-              <h4 style="margin:0; color:#1e3a8a; font-weight:800;">SRI VIDYA E.M HIGH SCHOOL</h4>
-              <p style="margin:0; font-size:0.8rem; color:#64748b;">Integrated Institutional Executive Governance Dossier</p>
+              <h4 style="margin:0; color:#13294B; font-weight:800;">SRI VIDYA E.M HIGH SCHOOL</h4>
+              <p style="margin:0; font-size:0.8rem; color:#4A5568;">Integrated Institutional Executive Governance Dossier</p>
             </div>
             <div style="text-align:right;">
-              <span class="badge" style="background:#eff6ff; color:#1d4ed8; font-weight:700;">CONSOLIDATED AUDIT</span>
-              <div style="font-size:0.75rem; color:#64748b; margin-top:2px;">Generated: ${nowStr}</div>
+              <span class="badge" style="background:#EAE2D3; color:#13294B; font-weight:700;">CONSOLIDATED AUDIT</span>
+              <div style="font-size:0.75rem; color:#4A5568; margin-top:2px;">Generated: ${nowStr}</div>
             </div>
           </div>
         </div>
@@ -65809,19 +65402,19 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     }
 
     dossierContent += `
-      <div style="margin-top: 2.5rem; display: flex; justify-content: space-between; text-align: center; font-size: 0.8rem; color: #475569; border-top: 1px dashed #cbd5e1; padding-top: 1.5rem;">
+      <div style="margin-top: 2.5rem; display: flex; justify-content: space-between; text-align: center; font-size: 0.8rem; color: #4A5568; border-top: 1px dashed #EAE2D3; padding-top: 1.5rem;">
         <div>
-          <div style="border-bottom: 1px solid #94a3b8; width: 180px; margin: 0 auto 6px; height: 35px;"></div>
+          <div style="border-bottom: 1px solid #4A5568; width: 180px; margin: 0 auto 6px; height: 35px;"></div>
           <strong>Sri Navva Anand</strong><br>
           Vice Principal &amp; Academic Head
         </div>
         <div>
-          <div style="border-bottom: 1px solid #94a3b8; width: 180px; margin: 0 auto 6px; height: 35px;"></div>
+          <div style="border-bottom: 1px solid #4A5568; width: 180px; margin: 0 auto 6px; height: 35px;"></div>
           <strong>Sri S. Ramu</strong><br>
           Administrative &amp; Accounts Officer
         </div>
         <div>
-          <div style="border-bottom: 1px solid #94a3b8; width: 180px; margin: 0 auto 6px; height: 35px;"></div>
+          <div style="border-bottom: 1px solid #4A5568; width: 180px; margin: 0 auto 6px; height: 35px;"></div>
           <strong>Smt. Gorle Varalakshmi</strong><br>
           Principal &amp; Institutional Executive Head
         </div>
@@ -66370,29 +65963,29 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         tbody.innerHTML = list.map(item => `
       <tr>
         <td>
-          <div style="font-weight: 700; color: #0f172a;"><i class="fa-solid fa-stamp text-primary mr-1"></i> ${escapeHtml(item.id)}</div>
+          <div style="font-weight: 700; color: #13294B;"><i class="fa-solid fa-stamp text-primary mr-1"></i> ${escapeHtml(item.id)}</div>
           <small class="text-muted">${escapeHtml(item.impact || '')}</small>
         </td>
         <td>
-          <span class="badge" style="background:#eff6ff; color:#1d4ed8; font-weight:700; font-size:0.75rem;">${escapeHtml(item.module || item.category)}</span>
+          <span class="badge" style="background:#EAE2D3; color:#13294B; font-weight:700; font-size:0.75rem;">${escapeHtml(item.module || item.category)}</span>
         </td>
         <td>
-          <div style="font-weight: 600; color: #1e293b;">${escapeHtml(item.requester)}</div>
+          <div style="font-weight: 600; color: #1A202C;">${escapeHtml(item.requester)}</div>
           <small class="text-muted">${escapeHtml(item.dept || '')}</small>
         </td>
         <td>
-          <div style="font-size: 0.85rem; color: #475569;"><i class="fa-regular fa-calendar mr-1"></i> ${escapeHtml(item.requestDate || item.submittedOn)}</div>
+          <div style="font-size: 0.85rem; color: #4A5568;"><i class="fa-regular fa-calendar mr-1"></i> ${escapeHtml(item.requestDate || item.submittedOn)}</div>
         </td>
         <td>
-          <span class="badge" style="background: ${item.priority === 'Critical' ? '#fee2e2; color: #991b1b' : (item.priority === 'High' ? '#fef3c7; color: #92400e' : '#e0e7ff; color: #3730a3')}; font-weight: 700; font-size:0.75rem;">
+          <span class="badge" style="background: ${item.priority === 'Critical' ? '#FBF3DB; color: #8A6116' : (item.priority === 'High' ? '#FBF3DB; color: #8A6116' : '#FBF3DB; color: #0C1B33')}; font-weight: 700; font-size:0.75rem;">
             ${escapeHtml(item.priority)}
           </span>
         </td>
         <td>
-          <div style="font-weight: 600; color: #0369a1; font-size:0.85rem;"><i class="fa-solid fa-hourglass-half mr-1"></i> ${escapeHtml(item.approvalStage)}</div>
+          <div style="font-weight: 600; color: #13294B; font-size:0.85rem;"><i class="fa-solid fa-hourglass-half mr-1"></i> ${escapeHtml(item.approvalStage)}</div>
         </td>
         <td>
-          <div style="font-weight: 700; color: #0f172a; font-size:0.85rem;"><i class="fa-regular fa-clock mr-1 text-danger"></i> ${escapeHtml(item.dueDate)}</div>
+          <div style="font-weight: 700; color: #13294B; font-size:0.85rem;"><i class="fa-regular fa-clock mr-1 text-danger"></i> ${escapeHtml(item.dueDate)}</div>
         </td>
         <td class="text-end">
           <div class="record-actions-wrap d-inline-flex align-items-center justify-content-end gap-1 flex-nowrap">
@@ -66679,12 +66272,12 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         `;
       } else {
         container.innerHTML = relatedDecisions.map(d => `
-          <div style="border-left: 3px solid #2563eb; padding-left: 1rem; margin-bottom: 1rem;">
+          <div style="border-left: 3px solid #13294B; padding-left: 1rem; margin-bottom: 1rem;">
             <div style="display:flex; justify-content:space-between;">
               <strong>${d.decision || d.action} by ${d.decisionMaker || d.authority}</strong>
               <small class="text-muted">${d.timestamp}</small>
             </div>
-            <p style="margin: 4px 0; font-size: 0.85rem; color: #334155;">${d.reason || d.notes}</p>
+            <p style="margin: 4px 0; font-size: 0.85rem; color: #4A5568;">${d.reason || d.notes}</p>
             <small class="text-muted">Stage Transition: ${d.previousStage} &rarr; ${d.nextStage} &bull; Audit: ${d.audit}</small>
           </div>
         `).join('');
@@ -66704,30 +66297,30 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     tbody.innerHTML = list.map(item => `
       <tr>
         <td>
-          <div style="font-weight: 700; color: #0f172a;"><i class="fa-solid fa-list-check text-primary mr-1"></i> ${item.task || item.taskTitle}</div>
+          <div style="font-weight: 700; color: #13294B;"><i class="fa-solid fa-list-check text-primary mr-1"></i> ${item.task || item.taskTitle}</div>
           <small class="text-muted">Task ID: ${item.taskId}</small>
         </td>
         <td>
-          <div style="font-size: 0.85rem; font-weight: 600; color:#334155;">${item.assignedBy}</div>
+          <div style="font-size: 0.85rem; font-weight: 600; color:#4A5568;">${item.assignedBy}</div>
         </td>
         <td>
-          <div style="font-weight: 600; color: #1e40af; font-size:0.85rem;">${item.assignedTo}</div>
+          <div style="font-weight: 600; color: #0C1B33; font-size:0.85rem;">${item.assignedTo}</div>
         </td>
         <td>
-          <span style="font-weight: 700; color: #0f172a; font-size:0.85rem;"><i class="fa-regular fa-calendar mr-1"></i> ${item.dueDate}</span>
+          <span style="font-weight: 700; color: #13294B; font-size:0.85rem;"><i class="fa-regular fa-calendar mr-1"></i> ${item.dueDate}</span>
         </td>
         <td>
-          <span class="badge" style="background: ${item.priority === 'Critical' ? '#fee2e2; color: #991b1b' : (item.priority === 'High' ? '#fef3c7; color: #92400e' : '#f1f5f9; color: #475569')}; font-weight: 700;">
+          <span class="badge" style="background: ${item.priority === 'Critical' ? '#FBF3DB; color: #8A6116' : (item.priority === 'High' ? '#FBF3DB; color: #8A6116' : '#F4EFE6; color: #4A5568')}; font-weight: 700;">
             ${item.priority}
           </span>
         </td>
         <td>
-          <span class="badge" style="background: ${item.status.includes('Completed') ? '#dcfce7; color: #166534' : (item.status.includes('In Progress') ? '#fef3c7; color: #92400e' : '#e0e7ff; color: #3730a3')}; font-weight: 700;">
+          <span class="badge" style="background: ${item.status.includes('Completed') ? '#FBF3DB; color: #8A6116' : (item.status.includes('In Progress') ? '#FBF3DB; color: #8A6116' : '#FBF3DB; color: #0C1B33')}; font-weight: 700;">
             ${item.status}
           </span>
         </td>
         <td>
-          <code style="font-size:0.78rem; background:#f1f5f9; padding:2px 6px; border-radius:4px; color:#0f172a;">${item.relatedRecord}</code>
+          <code style="font-size:0.78rem; background:#F4EFE6; padding:2px 6px; border-radius:4px; color:#13294B;">${item.relatedRecord}</code>
         </td>
         <td class="text-end">
           <div class="record-actions-wrap d-inline-flex align-items-center justify-content-end gap-1 flex-nowrap">
@@ -66933,31 +66526,31 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     tbody.innerHTML = list.map(item => `
       <tr>
         <td>
-          <div style="font-weight: 700; color: #0f172a;"><i class="fa-solid fa-file-signature text-primary mr-1"></i> ${item.request || item.ref}</div>
+          <div style="font-weight: 700; color: #13294B;"><i class="fa-solid fa-file-signature text-primary mr-1"></i> ${item.request || item.ref}</div>
           <small class="text-muted">Audit: ${item.audit}</small>
         </td>
         <td>
-          <span class="badge" style="background: ${item.decision && item.decision.includes('Approved') ? '#dcfce7; color: #166534' : (item.decision && item.decision.includes('Returned') ? '#fef3c7; color: #92400e' : '#fee2e2; color: #991b1b')}; font-weight:700;">
+          <span class="badge" style="background: ${item.decision && item.decision.includes('Approved') ? '#FBF3DB; color: #8A6116' : (item.decision && item.decision.includes('Returned') ? '#FBF3DB; color: #8A6116' : '#FBF3DB; color: #8A6116')}; font-weight:700;">
             ${item.decision || item.action}
           </span>
         </td>
         <td>
-          <div style="font-weight: 600; color: #1e293b; font-size:0.85rem;">${item.decisionMaker || item.authority}</div>
+          <div style="font-weight: 600; color: #1A202C; font-size:0.85rem;">${item.decisionMaker || item.authority}</div>
         </td>
         <td>
           <small class="text-muted"><i class="fa-regular fa-clock mr-1"></i> ${item.timestamp}</small>
         </td>
-        <td style="max-width: 250px; font-size: 0.85rem; color: #334155;">
+        <td style="max-width: 250px; font-size: 0.85rem; color: #4A5568;">
           ${item.reason || item.notes}
         </td>
         <td>
-          <span class="badge" style="background:#f1f5f9; color:#475569; font-weight:600; font-size:0.75rem;">${item.previousStage || 'Initial'}</span>
+          <span class="badge" style="background:#F4EFE6; color:#4A5568; font-weight:600; font-size:0.75rem;">${item.previousStage || 'Initial'}</span>
         </td>
         <td>
-          <span class="badge" style="background:#eff6ff; color:#1d4ed8; font-weight:600; font-size:0.75rem;">${item.nextStage || 'Finalized'}</span>
+          <span class="badge" style="background:#EAE2D3; color:#13294B; font-weight:600; font-size:0.75rem;">${item.nextStage || 'Finalized'}</span>
         </td>
         <td class="text-end">
-          <span class="badge" style="background:#f8fafc; color:#334155; border:1px solid #e2e8f0; font-family:monospace; font-size:0.75rem;">
+          <span class="badge" style="background:#F4EFE6; color:#4A5568; border:1px solid #EAE2D3; font-family:monospace; font-size:0.75rem;">
             <i class="fa-solid fa-fingerprint text-primary mr-1"></i> ${item.audit || item.id}
           </span>
         </td>
@@ -66990,27 +66583,27 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     tbody.innerHTML = list.map(item => `
       <tr>
         <td>
-          <div style="font-weight: 700; color: #dc2626;"><i class="fa-solid fa-triangle-exclamation mr-1"></i> ${item.overdueRequest || item.issue}</div>
+          <div style="font-weight: 700; color: #8A6116;"><i class="fa-solid fa-triangle-exclamation mr-1"></i> ${item.overdueRequest || item.issue}</div>
           <small class="text-muted">${item.impact || ''}</small>
         </td>
         <td>
-          <div style="font-weight: 600; color: #1e293b; font-size:0.85rem;">${item.responsiblePerson || item.requester}</div>
+          <div style="font-weight: 600; color: #1A202C; font-size:0.85rem;">${item.responsiblePerson || item.requester}</div>
         </td>
         <td>
-          <span style="font-weight: 800; color: #dc2626; font-size:0.85rem;"><i class="fa-regular fa-clock mr-1"></i> ${item.timeOverdue || item.overdue}</span>
+          <span style="font-weight: 800; color: #8A6116; font-size:0.85rem;"><i class="fa-regular fa-clock mr-1"></i> ${item.timeOverdue || item.overdue}</span>
         </td>
         <td>
-          <span class="badge" style="background: ${item.priority === 'Critical' ? '#fee2e2; color: #991b1b' : '#fef3c7; color: #92400e'}; font-weight: 800;">
+          <span class="badge" style="background: ${item.priority === 'Critical' ? '#FBF3DB; color: #8A6116' : '#FBF3DB; color: #8A6116'}; font-weight: 800;">
             ${item.priority}
           </span>
         </td>
         <td>
-          <span class="badge" style="background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; font-weight: 700;">
+          <span class="badge" style="background: #FBF3DB; color: #8A6116; border: 1px solid #FBF3DB; font-weight: 700;">
             ${item.escalationLevel || item.slaLevel}
           </span>
         </td>
         <td>
-          <div style="font-weight: 600; color: #0284c7; font-size:0.85rem;">${item.nextAction || item.actionType}</div>
+          <div style="font-weight: 600; color: #13294B; font-size:0.85rem;">${item.nextAction || item.actionType}</div>
         </td>
         <td class="text-end">
           <button class="btn btn-danger btn-sm" onclick="portalApp.resolveEscalationAction('${item.id}')" title="Executive Policy Action">
@@ -67043,7 +66636,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       category: 'Admissions & Enrolment',
       domain: 'Academic',
       icon: 'fa-user-plus',
-      color: '#2563eb',
+      color: '#13294B',
       sla: '48 Hours',
       currentActiveStep: 8,
       totalSteps: 12,
@@ -67071,7 +66664,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       category: 'Daily Academic Governance',
       domain: 'Attendance',
       icon: 'fa-clipboard-user',
-      color: '#059669',
+      color: '#8A6116',
       sla: '10:00 AM Daily',
       currentActiveStep: 4,
       totalSteps: 8,
@@ -67095,7 +66688,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       category: 'Examinations & Grading',
       domain: 'Examinations',
       icon: 'fa-award',
-      color: '#7c3aed',
+      color: '#13294B',
       sla: '7 Days Post Exam',
       currentActiveStep: 6,
       totalSteps: 10,
@@ -67121,7 +66714,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       category: 'Financial Governance',
       domain: 'Finance',
       icon: 'fa-file-invoice-dollar',
-      color: '#d97706',
+      color: '#B48327',
       sla: '24 Hours',
       currentActiveStep: 5,
       totalSteps: 9,
@@ -67146,7 +66739,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       category: 'Human Resources & Faculty',
       domain: 'Staff HR',
       icon: 'fa-chalkboard-teacher',
-      color: '#0891b2',
+      color: '#13294B',
       sla: '3 Working Days',
       currentActiveStep: 6,
       totalSteps: 8,
@@ -67170,7 +66763,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       category: 'Faculty Administration',
       domain: 'Staff HR',
       icon: 'fa-user-clock',
-      color: '#e11d48',
+      color: '#8A6116',
       sla: '4 Hours',
       currentActiveStep: 3,
       totalSteps: 7,
@@ -67193,7 +66786,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       category: 'Executive Leadership & Visitors',
       domain: 'Administration',
       icon: 'fa-handshake',
-      color: '#4f46e5',
+      color: '#13294B',
       sla: '24 Hours',
       currentActiveStep: 5,
       totalSteps: 9,
@@ -67218,7 +66811,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       category: 'Statutory Records & TC',
       domain: 'Students',
       icon: 'fa-arrow-right-arrow-left',
-      color: '#0284c7',
+      color: '#13294B',
       sla: '48 Hours',
       currentActiveStep: 5,
       totalSteps: 9,
@@ -67243,7 +66836,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       category: 'Procurement & Assets',
       domain: 'Administration',
       icon: 'fa-cart-shopping',
-      color: '#ea580c',
+      color: '#8A6116',
       sla: '3 Working Days',
       currentActiveStep: 5,
       totalSteps: 9,
@@ -67268,7 +66861,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       category: 'Public & Internal Communications',
       domain: 'Communication',
       icon: 'fa-bullhorn',
-      color: '#84cc16',
+      color: '#B48327',
       sla: '2 Hours',
       currentActiveStep: 4,
       totalSteps: 7,
@@ -67317,13 +66910,13 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       return `
         <tr>
           <td>
-            <div style="font-weight: 800; color: #0f172a; font-size: 0.92rem; display: flex; align-items: center; gap: 8px;">
+            <div style="font-weight: 800; color: #13294B; font-size: 0.92rem; display: flex; align-items: center; gap: 8px;">
               <span style="display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:6px; background:${item.color}15; color:${item.color}; font-size:0.85rem;">
                 <i class="fa-solid ${item.icon}"></i>
               </span>
               <div>
                 ${item.code}: ${item.title}
-                <div style="font-size: 0.72rem; color: #64748b; font-weight: 500;">${item.category}</div>
+                <div style="font-size: 0.72rem; color: #4A5568; font-weight: 500;">${item.category}</div>
               </div>
             </div>
           </td>
@@ -67331,26 +66924,26 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
             <div class="workflow-step-chain">
               ${stepperDots}
             </div>
-            <div style="margin-top: 4px; font-size: 0.73rem; color: #64748b; font-weight: 600;">
-              Step ${item.currentActiveStep} of ${item.totalSteps} (${progressPercent}%) &bull; <strong style="color: #0f172a;">${activeStepObj.name}</strong>
+            <div style="margin-top: 4px; font-size: 0.73rem; color: #4A5568; font-weight: 600;">
+              Step ${item.currentActiveStep} of ${item.totalSteps} (${progressPercent}%) &bull; <strong style="color: #13294B;">${activeStepObj.name}</strong>
             </div>
           </td>
           <td>
-            <div style="font-weight: 700; color: #1e293b; font-size: 0.83rem;">${activeStepObj.responsibleUser}</div>
-            <div style="font-size: 0.72rem; color: #64748b;">${activeStepObj.responsibleRole}</div>
+            <div style="font-weight: 700; color: #1A202C; font-size: 0.83rem;">${activeStepObj.responsibleUser}</div>
+            <div style="font-size: 0.72rem; color: #4A5568;">${activeStepObj.responsibleRole}</div>
           </td>
           <td>
-            <span class="badge" style="background:#f1f5f9; color:#334155; font-size:0.75rem; font-weight:600; border:1px solid #cbd5e1;">
+            <span class="badge" style="background:#F4EFE6; color:#4A5568; font-size:0.75rem; font-weight:600; border:1px solid #EAE2D3;">
               <i class="fa-regular fa-clock mr-1"></i> ${activeStepObj.timestamp}
             </span>
           </td>
           <td style="max-width: 240px;">
-            <div style="font-size: 0.8rem; font-weight: 600; color: #0f172a; line-height: 1.35;">
+            <div style="font-size: 0.8rem; font-weight: 600; color: #13294B; line-height: 1.35;">
               <i class="fa-solid fa-arrow-right text-primary mr-1"></i> ${activeStepObj.nextAction}
             </div>
           </td>
           <td>
-            <span class="badge" style="background:${item.overallStatus === 'COMPLETED' ? '#dcfce7; color:#166534;' : '#eff6ff; color:#1d4ed8;'} font-weight:800; font-size:0.75rem; border:1px solid ${item.overallStatus === 'COMPLETED' ? '#86efac' : '#bfdbfe'};">
+            <span class="badge" style="background:${item.overallStatus === 'COMPLETED' ? '#FBF3DB; color:#8A6116;' : '#EAE2D3; color:#13294B;'} font-weight:800; font-size:0.75rem; border:1px solid ${item.overallStatus === 'COMPLETED' ? '#FBF3DB' : '#FBF3DB'};">
               ${item.overallStatus}
             </span>
           </td>
@@ -67404,14 +66997,14 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     const curActionEl = document.getElementById('modalWfCurrentActionBox');
     if (curActionEl) {
       curActionEl.innerHTML = `
-        <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:800; color:#b45309; margin-bottom:4px;">
+        <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:800; color:#8A6116; margin-bottom:4px;">
           <i class="fa-solid fa-triangle-exclamation mr-1"></i> Immediate Required Statutory Action (Step ${wf.currentActiveStep} of ${wf.totalSteps})
         </div>
-        <div style="font-size:0.95rem; font-weight:800; color:#92400e; margin-bottom:6px;">
+        <div style="font-size:0.95rem; font-weight:800; color:#8A6116; margin-bottom:6px;">
           ${currentObj.nextAction}
         </div>
-        <div style="font-size:0.8rem; color:#78350f;">
-          <strong>Responsible Official:</strong> ${currentObj.responsibleUser} (${currentObj.responsibleRole}) &bull; <strong>Recorded Status:</strong> <span class="badge" style="background:#fef3c7; color:#92400e; border:1px solid #fde68a;">${currentObj.status}</span>
+        <div style="font-size:0.8rem; color:#8A6116;">
+          <strong>Responsible Official:</strong> ${currentObj.responsibleUser} (${currentObj.responsibleRole}) &bull; <strong>Recorded Status:</strong> <span class="badge" style="background:#FBF3DB; color:#8A6116; border:1px solid #FBF3DB;">${currentObj.status}</span>
         </div>
       `;
     }
@@ -67420,19 +67013,19 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     if (container) {
       container.innerHTML = wf.steps.map(st => {
         let cardClass = 'wf-step-card pending-step';
-        let badgeHtml = '<span class="badge" style="background:#f1f5f9; color:#475569;">PENDING</span>';
+        let badgeHtml = '<span class="badge" style="background:#F4EFE6; color:#4A5568;">PENDING</span>';
         if (st.status === 'COMPLETED') {
           cardClass = 'wf-step-card completed-step';
-          badgeHtml = '<span class="badge" style="background:#dcfce7; color:#166534; font-weight:700;"><i class="fa-solid fa-check mr-1"></i> COMPLETED</span>';
+          badgeHtml = '<span class="badge" style="background:#FBF3DB; color:#8A6116; font-weight:700;"><i class="fa-solid fa-check mr-1"></i> COMPLETED</span>';
         } else if (st.status === 'IN_PROGRESS') {
           cardClass = 'wf-step-card active-step';
-          badgeHtml = '<span class="badge" style="background:#eff6ff; color:#1d4ed8; font-weight:800;"><i class="fa-solid fa-spinner fa-spin mr-1"></i> IN PROGRESS</span>';
+          badgeHtml = '<span class="badge" style="background:#EAE2D3; color:#13294B; font-weight:800;"><i class="fa-solid fa-spinner fa-spin mr-1"></i> IN PROGRESS</span>';
         }
 
         return `
           <div class="${cardClass}">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-              <div style="font-weight:800; font-size:0.92rem; color:#0f172a;">
+              <div style="font-weight:800; font-size:0.92rem; color:#13294B;">
                 Step ${st.stepNo}: ${st.name}
               </div>
               <div>${badgeHtml}</div>
@@ -67442,8 +67035,8 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
               <div><i class="fa-solid fa-shield text-secondary mr-1"></i> <strong>Role:</strong> ${st.responsibleRole}</div>
               <div><i class="fa-regular fa-clock text-muted mr-1"></i> <strong>Timestamp:</strong> ${st.timestamp}</div>
             </div>
-            <div style="margin-top:6px; font-size:0.82rem; color:#1e293b; background:#f8fafc; padding:6px 10px; border-radius:6px; border:1px solid #e2e8f0;">
-              <strong style="color:#0f172a;">Mandatory Next Action:</strong> ${st.nextAction}
+            <div style="margin-top:6px; font-size:0.82rem; color:#1A202C; background:#F4EFE6; padding:6px 10px; border-radius:6px; border:1px solid #EAE2D3;">
+              <strong style="color:#13294B;">Mandatory Next Action:</strong> ${st.nextAction}
             </div>
           </div>
         `;
@@ -67513,25 +67106,25 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     if (title) title.textContent = `Decision Clearance: ${item.id} (${item.module || item.category})`;
 
     body.innerHTML = `
-      <div style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 8px; padding: 1rem; margin-bottom: 1.25rem;">
+      <div style="background: #F4EFE6; border: 1.5px solid #EAE2D3; border-radius: 8px; padding: 1rem; margin-bottom: 1.25rem;">
         <div class="row g-2" style="font-size: 0.85rem;">
           <div class="col-6"><strong>Request Reference:</strong> ${item.id}</div>
-          <div class="col-6"><strong>Module:</strong> <span class="badge" style="background:#eff6ff; color:#1d4ed8; font-weight:700;">${item.module || item.category}</span></div>
+          <div class="col-6"><strong>Module:</strong> <span class="badge" style="background:#EAE2D3; color:#13294B; font-weight:700;">${item.module || item.category}</span></div>
           <div class="col-6"><strong>Requester:</strong> ${item.requester} (${item.dept})</div>
           <div class="col-6"><strong>Request Date:</strong> ${item.requestDate || item.submittedOn}</div>
-          <div class="col-6"><strong>Current Stage:</strong> <span style="font-weight:700; color:#0369a1;">${item.approvalStage}</span></div>
-          <div class="col-6"><strong>Due Date:</strong> <span style="font-weight:700; color:#dc2626;">${item.dueDate}</span></div>
+          <div class="col-6"><strong>Current Stage:</strong> <span style="font-weight:700; color:#13294B;">${item.approvalStage}</span></div>
+          <div class="col-6"><strong>Due Date:</strong> <span style="font-weight:700; color:#8A6116;">${item.dueDate}</span></div>
         </div>
       </div>
       <div class="mb-3">
         <label class="form-label text-sm font-bold">Request Summary &amp; Institutional Scope</label>
-        <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 0.75rem; font-size: 0.88rem; color: #334155;">
+        <div style="background: #FFFFFF; border: 1px solid #EAE2D3; border-radius: 6px; padding: 0.75rem; font-size: 0.88rem; color: #4A5568;">
           ${item.summary}
         </div>
       </div>
       <div class="mb-3">
         <label class="form-label text-sm font-bold">Attached Supporting Evidences / Vouchers</label>
-        <div style="background: #f1f5f9; border: 1px dashed #94a3b8; border-radius: 6px; padding: 0.75rem; font-size: 0.82rem; color: #475569;">
+        <div style="background: #F4EFE6; border: 1px dashed #4A5568; border-radius: 6px; padding: 0.75rem; font-size: 0.82rem; color: #4A5568;">
           <i class="fa-solid fa-file-circle-check text-success mr-1"></i> ${item.docs}
         </div>
       </div>
@@ -68535,23 +68128,23 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     tbody.innerHTML = SETTINGS_ROLES_DATA.map(r => `
       <tr>
         <td>
-          <div style="font-weight: 700; color: #0f172a; font-size: 0.88rem;">${r.name}</div>
-          <span class="badge" style="background: #eff6ff; color: #1d4ed8; font-weight: 600; font-size: 0.72rem;">${r.slug || r.id}</span>
+          <div style="font-weight: 700; color: #13294B; font-size: 0.88rem;">${r.name}</div>
+          <span class="badge" style="background: #EAE2D3; color: #13294B; font-weight: 600; font-size: 0.72rem;">${r.slug || r.id}</span>
         </td>
         <td>
-          <div style="font-size: 0.82rem; color: #475569; line-height: 1.45;">${r.description}</div>
+          <div style="font-size: 0.82rem; color: #4A5568; line-height: 1.45;">${r.description}</div>
         </td>
         <td>
-          <div style="font-weight: 600; color: #1e293b; font-size: 0.84rem;">${Array.isArray(r.assignedUsers) ? r.assignedUsers.join(', ') : r.assignedUsers}</div>
+          <div style="font-weight: 600; color: #1A202C; font-size: 0.84rem;">${Array.isArray(r.assignedUsers) ? r.assignedUsers.join(', ') : r.assignedUsers}</div>
           <small class="text-muted"><i class="fa-solid fa-user me-1"></i>${r.userCount || 1} assigned user(s)</small>
         </td>
         <td>
-          <span class="badge" style="background: #f8fafc; color: #334155; border: 1px solid #cbd5e1; font-weight: 600; font-size: 0.75rem;">
+          <span class="badge" style="background: #F4EFE6; color: #4A5568; border: 1px solid #EAE2D3; font-weight: 600; font-size: 0.75rem;">
             <i class="fa-solid fa-key me-1 text-primary"></i>${r.permissionsCount || r.template || 'Configurable'}
           </span>
         </td>
         <td>
-          <span class="badge" style="background: ${r.status === 'Active' ? '#f0fdf4' : '#fef2f2'}; color: ${r.status === 'Active' ? '#166534' : '#991b1b'}; border: 1px solid ${r.status === 'Active' ? '#bbf7d0' : '#fecaca'}; font-weight: 700;">
+          <span class="badge" style="background: ${r.status === 'Active' ? '#FBF3DB' : '#FBF3DB'}; color: ${r.status === 'Active' ? '#8A6116' : '#8A6116'}; border: 1px solid ${r.status === 'Active' ? '#FBF3DB' : '#FBF3DB'}; font-weight: 700;">
             <i class="fa-solid ${r.status === 'Active' ? 'fa-circle-check' : 'fa-circle-xmark'} me-1"></i>${r.status}
           </span>
         </td>
@@ -68787,7 +68380,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     const email = document.getElementById('profileEmail')?.value || document.getElementById('profContactEmail')?.value || 'admin@srividya.edu.in';
     const phone = document.getElementById('profilePhone')?.value || document.getElementById('profContactPhone')?.value || '+91 93985 78584 / 0891-2548911';
     const affil = document.getElementById('profileAffiliationBoard')?.value || document.getElementById('profAffiliationNo')?.value || 'AP SCERT & State Board of Secondary Education, AP (CBSE Aligned)';
-    const brandColor = document.getElementById('profilePrimaryBrandColor')?.value || document.getElementById('profPrimaryColor')?.value || '#1e3a8a';
+    const brandColor = document.getElementById('profilePrimaryBrandColor')?.value || document.getElementById('profPrimaryColor')?.value || '#13294B';
 
     const pName = document.getElementById('profilePreviewSchoolName');
     if (pName) pName.textContent = schoolName;
@@ -68977,9 +68570,9 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     }
 
     container.innerHTML = tempRoleAssignedUsers.map(name => `
-      <span class="badge py-1.5 px-2.5 d-inline-flex align-items-center gap-2" style="background:#f1f5f9; color:#0f172a; border:1px solid #cbd5e1; font-size:0.8rem; font-weight:600; border-radius:6px;">
+      <span class="badge py-1.5 px-2.5 d-inline-flex align-items-center gap-2" style="background:#F4EFE6; color:#13294B; border:1px solid #EAE2D3; font-size:0.8rem; font-weight:600; border-radius:6px;">
         <i class="fa-solid fa-user-check text-primary"></i> ${name}
-        <button type="button" onclick="portalApp.removeStaffFromRoleSelection('${name.replace(/'/g, "\\'")}')" style="background:none; border:none; padding:0; margin-left:4px; color:#94a3b8; cursor:pointer;" title="Remove user">
+        <button type="button" onclick="portalApp.removeStaffFromRoleSelection('${name.replace(/'/g, "\\'")}')" style="background:none; border:none; padding:0; margin-left:4px; color:#4A5568; cursor:pointer;" title="Remove user">
           <i class="fa-solid fa-xmark text-danger" style="font-size:0.75rem;"></i>
         </button>
       </span>
@@ -69085,7 +68678,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         const mp = perms[m] || { view: true, create: false, approve: false, archive: false, export: false };
         return `
           <tr>
-            <td class="text-start ps-3 fw-bold" style="color: #1e293b;">
+            <td class="text-start ps-3 fw-bold" style="color: #1A202C;">
               <i class="fa-solid fa-folder me-1.5 text-primary"></i> ${m}
             </td>
             <td><input type="checkbox" class="form-check-input" data-mod="${m}" data-act="view" ${mp.view ? 'checked' : ''}></td>
@@ -69288,11 +68881,11 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     }
 
     tbody.innerHTML = records.map(l => {
-      let resultBadge = `<span class="badge" style="background:#f0fdf4; color:#166534; border:1px solid #bbf7d0; font-weight:700;"><i class="fa-solid fa-circle-check me-1"></i>SUCCESS</span>`;
+      let resultBadge = `<span class="badge" style="background:#FBF3DB; color:#8A6116; border:1px solid #FBF3DB; font-weight:700;"><i class="fa-solid fa-circle-check me-1"></i>SUCCESS</span>`;
       if (l.result === 'DENIED' || l.result === 'FAILED' || l.result === 'BLOCKED') {
-        resultBadge = `<span class="badge" style="background:#fef2f2; color:#991b1b; border:1px solid #fecaca; font-weight:700;"><i class="fa-solid fa-triangle-exclamation me-1"></i>${l.result}</span>`;
+        resultBadge = `<span class="badge" style="background:#FBF3DB; color:#8A6116; border:1px solid #FBF3DB; font-weight:700;"><i class="fa-solid fa-triangle-exclamation me-1"></i>${l.result}</span>`;
       } else if (l.result === 'REVERSED') {
-        resultBadge = `<span class="badge" style="background:#fffbeb; color:#b45309; border:1px solid #fde68a; font-weight:700;"><i class="fa-solid fa-rotate-left me-1"></i>REVERSED</span>`;
+        resultBadge = `<span class="badge" style="background:#FBF3DB; color:#8A6116; border:1px solid #FBF3DB; font-weight:700;"><i class="fa-solid fa-rotate-left me-1"></i>REVERSED</span>`;
       }
       const moduleName = l.module || (l.action && l.action.includes('FEE') ? 'Fees & Finance' : l.action && l.action.includes('STUDENT') ? 'Students' : l.action && l.action.includes('FACULTY') ? 'Staff HR' : 'Settings & Access');
       const ref = l.record || l.target || l.id;
@@ -69301,14 +68894,14 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
 
       return `
         <tr>
-          <td><strong style="color:#0f172a; font-size:0.85rem;">${l.user}</strong><br><small class="text-muted">${l.role || 'Staff'}</small></td>
-          <td><span class="badge" style="background:#f1f5f9; color:#1e293b; font-weight:600; font-family:monospace; font-size:0.75rem;">${l.action}</span></td>
-          <td><span class="badge" style="background:#eff6ff; color:#1d4ed8; font-weight:700;">${moduleName}</span></td>
-          <td><code style="color:#0f172a; font-weight:600; font-size:0.78rem;">${ref}</code></td>
-          <td style="font-size:0.8rem; color:#475569; white-space:nowrap;"><i class="fa-regular fa-clock me-1 text-muted"></i>${l.timestamp}</td>
+          <td><strong style="color:#13294B; font-size:0.85rem;">${l.user}</strong><br><small class="text-muted">${l.role || 'Staff'}</small></td>
+          <td><span class="badge" style="background:#F4EFE6; color:#1A202C; font-weight:600; font-family:monospace; font-size:0.75rem;">${l.action}</span></td>
+          <td><span class="badge" style="background:#EAE2D3; color:#13294B; font-weight:700;">${moduleName}</span></td>
+          <td><code style="color:#13294B; font-weight:600; font-size:0.78rem;">${ref}</code></td>
+          <td style="font-size:0.8rem; color:#4A5568; white-space:nowrap;"><i class="fa-regular fa-clock me-1 text-muted"></i>${l.timestamp}</td>
           <td>${resultBadge}</td>
-          <td style="font-size:0.8rem; color:#334155; max-width:200px;">${reason}</td>
-          <td style="font-size:0.8rem; color:#059669; font-weight:500;">
+          <td style="font-size:0.8rem; color:#4A5568; max-width:200px;">${reason}</td>
+          <td style="font-size:0.8rem; color:#8A6116; font-weight:500;">
             <div class="d-flex align-items-center justify-content-between gap-2">
               <span class="text-truncate" style="max-width:180px;">${changed}</span>
               <button class="btn btn-sm btn-outline-primary py-0 px-2" style="font-size:0.72rem; height:24px;" onclick="portalApp.openAuditDiffModal('${l.id}')" title="Inspect Cryptographic Change Diff">
@@ -69328,23 +68921,23 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     tbody.innerHTML = SETTINGS_BACKUPS_DATA.map(b => `
       <tr>
         <td>
-          <strong style="color: #0f172a; font-size: 0.88rem;"><i class="fa-solid fa-database text-primary mr-1"></i>${b.id}</strong><br>
+          <strong style="color: #13294B; font-size: 0.88rem;"><i class="fa-solid fa-database text-primary mr-1"></i>${b.id}</strong><br>
           <small class="text-muted">${b.retention || 'Statutory 7 Years'}</small>
         </td>
         <td>
-          <span style="font-size:0.82rem; color:#1e293b; font-weight:500;">${b.timestamp}</span>
+          <span style="font-size:0.82rem; color:#1A202C; font-weight:500;">${b.timestamp}</span>
         </td>
         <td>
-          <span class="badge" style="background:#f1f5f9; color:#334155; font-weight:700;">${b.size}</span>
+          <span class="badge" style="background:#F4EFE6; color:#4A5568; font-weight:700;">${b.size}</span>
         </td>
         <td>
-          <span class="badge" style="background:#eff6ff; color:#1d4ed8; font-weight:700;">Full System Snapshot</span>
+          <span class="badge" style="background:#EAE2D3; color:#13294B; font-weight:700;">Full System Snapshot</span>
         </td>
         <td>
-          <span class="text-xs" style="color: #64748b; font-family: monospace;">${b.checksum ? b.checksum.substring(0, 16) + '...' : 'AES-256 / SHA-256'}</span>
+          <span class="text-xs" style="color: #4A5568; font-family: monospace;">${b.checksum ? b.checksum.substring(0, 16) + '...' : 'AES-256 / SHA-256'}</span>
         </td>
         <td>
-          <span class="badge" style="background:#f0fdf4; color:#166534; font-weight:700;">
+          <span class="badge" style="background:#FBF3DB; color:#8A6116; font-weight:700;">
             <i class="fa-solid fa-circle-check mr-1"></i>${b.status || 'VERIFIED & INTACT'}
           </span>
         </td>
@@ -69451,8 +69044,8 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       const scopeDef = RECORD_SCOPES[scopeKey] || RECORD_SCOPES.ALL;
 
       const roleDisplayBadge = (role === 'all')
-        ? `<span class="badge" style="background:#f1f5f9; color:#334155; font-weight:700;"><i class="fa-solid fa-users mr-1"></i>All Roles (Principal View)</span>`
-        : `<span class="badge" style="background:#eff6ff; color:#1d4ed8; font-weight:700;"><i class="fa-solid fa-user-tag mr-1"></i>${activeRoleKey.toUpperCase()}</span>`;
+        ? `<span class="badge" style="background:#F4EFE6; color:#4A5568; font-weight:700;"><i class="fa-solid fa-users mr-1"></i>All Roles (Principal View)</span>`
+        : `<span class="badge" style="background:#EAE2D3; color:#13294B; font-weight:700;"><i class="fa-solid fa-user-tag mr-1"></i>${activeRoleKey.toUpperCase()}</span>`;
 
       const renderUnivBadge = (actionKey, label, icon) => {
         const isGranted = !!perms[actionKey];
@@ -69517,10 +69110,10 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
                 <i class="fa-solid ${m.icon}"></i>
               </div>
               <div>
-                <strong style="color: #0f172a; font-size: 0.88rem;">${m.number}. ${m.name}</strong>
+                <strong style="color: #13294B; font-size: 0.88rem;">${m.number}. ${m.name}</strong>
                 <div class="d-flex gap-1 mt-1">
-                  <span class="badge" style="background:#f1f5f9; color:#475569; font-size:0.65rem;">${m.category}</span>
-                  ${m.sensitiveFields?.length ? `<span class="badge" style="background:#fdf2f8; color:#9d174d; font-size:0.65rem;"><i class="fa-solid fa-lock mr-1"></i>${m.sensitiveFields.length} Sensitive Field(s)</span>` : ''}
+                  <span class="badge" style="background:#F4EFE6; color:#4A5568; font-size:0.65rem;">${m.category}</span>
+                  ${m.sensitiveFields?.length ? `<span class="badge" style="background:#FBF3DB; color:#8A6116; font-size:0.65rem;"><i class="fa-solid fa-lock mr-1"></i>${m.sensitiveFields.length} Sensitive Field(s)</span>` : ''}
                 </div>
               </div>
             </div>
@@ -69608,7 +69201,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           <div class="col-md-4 col-sm-6">
             <div class="p-2 border rounded bg-white d-flex align-items-center justify-content-between">
               <div>
-                <strong style="font-size:0.8rem; color:#1e293b;"><i class="fa-solid ${action.icon} text-primary mr-1"></i> ${action.label}</strong>
+                <strong style="font-size:0.8rem; color:#1A202C;"><i class="fa-solid ${action.icon} text-primary mr-1"></i> ${action.label}</strong>
                 <span class="d-block text-muted text-xxs">${action.desc}</span>
               </div>
               <div class="form-check form-switch m-0 ms-2">
@@ -69825,13 +69418,13 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     }).join('');
 
     const sensitivePreviewHtml = perms.sensitive
-      ? `<span class="badge" style="background:#ecfdf5; color:#065f46; font-size:0.8rem; font-weight:700;"><i class="fa-solid fa-lock-open mr-1"></i> UNMASKED: State Bank of India A/C: 30981249811 (IFSC: SBIN0001824) | Aadhaar: 4821 9081 2341</span>`
-      : `<span class="badge" style="background:#fff1f2; color:#be123c; font-size:0.8rem; font-weight:700;"><i class="fa-solid fa-lock mr-1"></i> MASKED: State Bank of India A/C: ••••••••••811 (IFSC: ••••••••••) | Aadhaar: •••• •••• 2341 [Sensitive Permission Required]</span>`;
+      ? `<span class="badge" style="background:#FBF3DB; color:#8A6116; font-size:0.8rem; font-weight:700;"><i class="fa-solid fa-lock-open mr-1"></i> UNMASKED: State Bank of India A/C: 30981249811 (IFSC: SBIN0001824) | Aadhaar: 4821 9081 2341</span>`
+      : `<span class="badge" style="background:#FBF3DB; color:#8A6116; font-size:0.8rem; font-weight:700;"><i class="fa-solid fa-lock mr-1"></i> MASKED: State Bank of India A/C: ••••••••••811 (IFSC: ••••••••••) | Aadhaar: •••• •••• 2341 [Sensitive Permission Required]</span>`;
 
     container.innerHTML = `
       <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3 pb-2 border-bottom">
         <div>
-          <h6 class="font-bold mb-0" style="color:#0f172a; font-size:0.95rem;">
+          <h6 class="font-bold mb-0" style="color:#13294B; font-size:0.95rem;">
             Simulation Assessment: <strong>${user.name}</strong> as <em>${user.roleTitle}</em>
           </h6>
           <span class="text-xs text-muted">Target Module: <strong>${mod.number}. ${mod.name}</strong> (${mod.category} Domain)</span>
@@ -69857,7 +69450,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
 
       <div class="p-3 bg-white border rounded-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
         <div>
-          <span class="font-bold text-xs" style="color:#334155;"><i class="fa-solid fa-eye-slash text-muted mr-1"></i> Data Privacy &amp; Sensitive Field Filter:</span>
+          <span class="font-bold text-xs" style="color:#4A5568;"><i class="fa-solid fa-eye-slash text-muted mr-1"></i> Data Privacy &amp; Sensitive Field Filter:</span>
           <p class="text-xxs text-muted mb-0">Demonstrates automatic redaction of employee bank details, Aadhaar, and pastoral evaluation notes.</p>
         </div>
         <div>
@@ -70007,20 +69600,20 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     tbody.innerHTML = SETTINGS_WORKFLOWS_DATA.map(w => `
       <tr>
         <td>
-          <strong style="color:#0f172a; font-size:0.88rem;">${w.name}</strong><br>
-          <span class="badge" style="background:#f1f5f9; color:#475569; font-size:0.7rem;">${w.category}</span>
+          <strong style="color:#13294B; font-size:0.88rem;">${w.name}</strong><br>
+          <span class="badge" style="background:#F4EFE6; color:#4A5568; font-size:0.7rem;">${w.category}</span>
         </td>
         <td>
-          <span style="font-size:0.82rem; color:#1e293b; font-weight:500;">${w.stages}</span>
+          <span style="font-size:0.82rem; color:#1A202C; font-weight:500;">${w.stages}</span>
         </td>
         <td>
-          <strong style="font-size:0.82rem; color:#0f172a;"><i class="fa-solid fa-signature text-primary mr-1"></i>${w.approvers}</strong>
+          <strong style="font-size:0.82rem; color:#13294B;"><i class="fa-solid fa-signature text-primary mr-1"></i>${w.approvers}</strong>
         </td>
         <td>
           <small class="text-muted"><i class="fa-solid fa-clock-rotate-left mr-1"></i>${w.escalationRule}</small>
         </td>
         <td>
-          <span class="badge" style="background:#dcfce7; color:#166534; font-weight:700;">${w.status}</span>
+          <span class="badge" style="background:#FBF3DB; color:#8A6116; font-weight:700;">${w.status}</span>
         </td>
         <td class="text-end">
           <button class="btn btn-sm btn-outline-secondary" onclick="portalApp.showToast('Configuring SLA for ${w.name}', 'info')">
@@ -70044,24 +69637,24 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     }
 
     tbody.innerHTML = records.map(l => {
-      let resultBadge = `<span class="badge" style="background:#dcfce7; color:#166534; font-weight:700;">SUCCESS</span>`;
+      let resultBadge = `<span class="badge" style="background:#FBF3DB; color:#8A6116; font-weight:700;">SUCCESS</span>`;
       if (l.result === 'DENIED') {
-        resultBadge = `<span class="badge" style="background:#fee2e2; color:#991b1b; font-weight:700;"><i class="fa-solid fa-triangle-exclamation mr-1"></i>DENIED</span>`;
+        resultBadge = `<span class="badge" style="background:#FBF3DB; color:#8A6116; font-weight:700;"><i class="fa-solid fa-triangle-exclamation mr-1"></i>DENIED</span>`;
       } else if (l.result === 'REVERSED') {
-        resultBadge = `<span class="badge" style="background:#fef3c7; color:#b45309; font-weight:700;"><i class="fa-solid fa-rotate-left mr-1"></i>REVERSED</span>`;
+        resultBadge = `<span class="badge" style="background:#FBF3DB; color:#8A6116; font-weight:700;"><i class="fa-solid fa-rotate-left mr-1"></i>REVERSED</span>`;
       }
 
       return `
         <tr>
           <td>
-            <strong style="color: #0f172a; font-size: 0.88rem;">${l.user}</strong><br>
-            <span class="badge" style="background:#f1f5f9; color:#475569; font-size:0.7rem;">${l.role}</span>
+            <strong style="color: #13294B; font-size: 0.88rem;">${l.user}</strong><br>
+            <span class="badge" style="background:#F4EFE6; color:#4A5568; font-size:0.7rem;">${l.role}</span>
           </td>
           <td>
-            <code style="font-size: 0.76rem; color: #1e40af; font-weight: 700;">${l.action}</code>
+            <code style="font-size: 0.76rem; color: #0C1B33; font-weight: 700;">${l.action}</code>
           </td>
           <td>
-            <span style="font-size: 0.82rem; color: #1e293b; font-weight: 500;">${l.target}</span>
+            <span style="font-size: 0.82rem; color: #1A202C; font-weight: 500;">${l.target}</span>
           </td>
           <td>
             <span class="text-xs text-muted"><i class="fa-regular fa-clock mr-1"></i>${l.timestamp}</span>
@@ -70071,10 +69664,10 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           </td>
           <td>
             <small class="text-muted">${l.ip}</small><br>
-            <small style="font-size: 0.7rem; color: #64748b;">${l.device}</small>
+            <small style="font-size: 0.7rem; color: #4A5568;">${l.device}</small>
           </td>
           <td>
-            <div style="font-size: 0.78rem; color: #334155;">
+            <div style="font-size: 0.78rem; color: #4A5568;">
               <strong>${l.diff.field}:</strong> <span class="text-muted">${l.diff.afterValue.slice(0, 35)}...</span>
             </div>
           </td>
@@ -70133,7 +69726,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     const bodyEl = document.getElementById('auditLogDiffModalBody');
     if (bodyEl) {
       bodyEl.innerHTML = `
-        <div class="p-3 mb-3 rounded-2 border" style="background:#f8fafc;">
+        <div class="p-3 mb-3 rounded-2 border" style="background:#F4EFE6;">
           <div class="row g-2 text-xs">
             <div class="col-6"><strong>User / Executor:</strong> ${log.user} (${log.role})</div>
             <div class="col-6"><strong>Timestamp:</strong> ${log.timestamp}</div>
@@ -70144,21 +69737,21 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           </div>
         </div>
 
-        <h6 class="font-bold mb-2" style="color:#0f172a;"><i class="fa-solid fa-code-compare text-primary mr-1"></i> State Change History &bull; Field: ${log.diff.field}</h6>
+        <h6 class="font-bold mb-2" style="color:#13294B;"><i class="fa-solid fa-code-compare text-primary mr-1"></i> State Change History &bull; Field: ${log.diff.field}</h6>
         <div class="table-responsive mb-3">
           <table class="table table-bordered table-sm align-middle">
             <thead class="table-light text-xs">
               <tr>
-                <th style="width: 50%; color:#991b1b; background:#fef2f2;"><i class="fa-solid fa-minus mr-1"></i> Previous State (Before)</th>
-                <th style="width: 50%; color:#166534; background:#f0fdf4;"><i class="fa-solid fa-plus mr-1"></i> Updated State (After)</th>
+                <th style="width: 50%; color:#8A6116; background:#FBF3DB;"><i class="fa-solid fa-minus mr-1"></i> Previous State (Before)</th>
+                <th style="width: 50%; color:#8A6116; background:#FBF3DB;"><i class="fa-solid fa-plus mr-1"></i> Updated State (After)</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td style="background:#fff5f5; color:#991b1b; font-size:0.82rem; padding:10px;">
+                <td style="background:#FBF3DB; color:#8A6116; font-size:0.82rem; padding:10px;">
                   ${log.diff.beforeValue}
                 </td>
-                <td style="background:#f6fef9; color:#166534; font-size:0.82rem; padding:10px; font-weight:600;">
+                <td style="background:#FBF3DB; color:#8A6116; font-size:0.82rem; padding:10px; font-weight:600;">
                   ${log.diff.afterValue}
                 </td>
               </tr>
@@ -70166,10 +69759,10 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           </table>
         </div>
 
-        <div class="p-3 rounded-2 border" style="background:#eff6ff; border-color:#bfdbfe !important;">
-          <strong style="color:#1e40af; font-size:0.82rem;"><i class="fa-solid fa-signature mr-1"></i> Executive Authorization &amp; Justification Note:</strong>
+        <div class="p-3 rounded-2 border" style="background:#EAE2D3; border-color:#FBF3DB !important;">
+          <strong style="color:#0C1B33; font-size:0.82rem;"><i class="fa-solid fa-signature mr-1"></i> Executive Authorization &amp; Justification Note:</strong>
           <p class="text-xs text-muted mb-1 mt-1">${log.diff.reason}</p>
-          <div class="text-xs" style="color:#1d4ed8; font-weight:600;">Authorized By: ${log.diff.authorizedBy}</div>
+          <div class="text-xs" style="color:#13294B; font-weight:600;">Authorized By: ${log.diff.authorizedBy}</div>
         </div>
       `;
     }
@@ -70206,23 +69799,23 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     tbody.innerHTML = SETTINGS_BACKUPS_DATA.map(b => `
       <tr>
         <td>
-          <strong style="color: #0f172a; font-size: 0.88rem;"><i class="fa-solid fa-database text-primary mr-1"></i>${b.id}</strong><br>
+          <strong style="color: #13294B; font-size: 0.88rem;"><i class="fa-solid fa-database text-primary mr-1"></i>${b.id}</strong><br>
           <small class="text-muted">${b.retention}</small>
         </td>
         <td>
-          <span style="font-size:0.82rem; color:#1e293b; font-weight:500;">${b.timestamp}</span>
+          <span style="font-size:0.82rem; color:#1A202C; font-weight:500;">${b.timestamp}</span>
         </td>
         <td>
-          <span class="text-xs" style="color:#475569;">${b.scope}</span>
+          <span class="text-xs" style="color:#4A5568;">${b.scope}</span>
         </td>
         <td>
-          <span class="badge" style="background:#eff6ff; color:#1d4ed8; font-weight:700;">${b.size}</span>
+          <span class="badge" style="background:#EAE2D3; color:#13294B; font-weight:700;">${b.size}</span>
         </td>
         <td>
-          <code style="font-size: 0.72rem; color: #475569;">${b.checksum.slice(0, 16)}...</code>
+          <code style="font-size: 0.72rem; color: #4A5568;">${b.checksum.slice(0, 16)}...</code>
         </td>
         <td>
-          <span class="badge" style="background:#dcfce7; color:#166534; font-weight:700;"><i class="fa-solid fa-circle-check mr-1"></i>${b.status}</span>
+          <span class="badge" style="background:#FBF3DB; color:#8A6116; font-weight:700;"><i class="fa-solid fa-circle-check mr-1"></i>${b.status}</span>
         </td>
         <td class="text-end">
           <div class="d-inline-flex gap-1">
@@ -71433,9 +71026,9 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       if (reasonLabel) reasonLabel.innerHTML = 'Required Corrections &amp; Guidance for Requester <span class="text-danger">*</span>';
       if (submitBtn) {
         submitBtn.className = 'btn btn-warning';
-        submitBtn.style.background = '#d97706';
-        submitBtn.style.borderColor = '#b45309';
-        submitBtn.style.color = '#fff';
+        submitBtn.style.background = '#B48327';
+        submitBtn.style.borderColor = '#8A6116';
+        submitBtn.style.color = '#FFFFFF';
         submitBtn.innerHTML = '<i class="fa-solid fa-arrow-rotate-left mr-1"></i> Return for Correction';
       }
     }
@@ -71945,24 +71538,24 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           <title>Controlled Student Archival Docket - ${student.name || admNo}</title>
           <style>
             @page { size: A4; margin: 15mm; }
-            body { font-family: Arial, sans-serif; color: #0f172a; margin: 0; padding: 25px; line-height: 1.45; }
-            .cert-box { border: 3px double #1e3a8a; padding: 25px; }
-            .header { text-align: center; border-bottom: 2px solid #1e3a8a; padding-bottom: 12px; margin-bottom: 18px; }
-            .inst-name { font-size: 20px; font-weight: 800; color: #1e3a8a; text-transform: uppercase; }
+            body { font-family: Arial, sans-serif; color: #13294B; margin: 0; padding: 25px; line-height: 1.45; }
+            .cert-box { border: 3px double #13294B; padding: 25px; }
+            .header { text-align: center; border-bottom: 2px solid #13294B; padding-bottom: 12px; margin-bottom: 18px; }
+            .inst-name { font-size: 20px; font-weight: 800; color: #13294B; text-transform: uppercase; }
             .cert-title { font-size: 16px; font-weight: 800; text-decoration: underline; text-align: center; margin: 14px 0; }
             table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
-            th, td { padding: 6px 8px; border: 1px solid #cbd5e1; }
-            th { background: #f1f5f9; text-align: left; }
-            .guarantee-box { background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px; margin-top: 15px; font-size: 12px; }
+            th, td { padding: 6px 8px; border: 1px solid #EAE2D3; }
+            th { background: #F4EFE6; text-align: left; }
+            .guarantee-box { background: #EAE2D3; border: 1px solid #FBF3DB; padding: 10px; margin-top: 15px; font-size: 12px; }
             .signatures { display: flex; justify-content: space-between; margin-top: 40px; }
-            .sig-box { text-align: center; width: 220px; border-top: 1px solid #000; padding-top: 5px; font-size: 12px; font-weight: bold; }
+            .sig-box { text-align: center; width: 220px; border-top: 1px solid #0C1B33; padding-top: 5px; font-size: 12px; font-weight: bold; }
           </style>
         </head>
         <body>
           <div class="cert-box">
             <div class="header">
               <div class="inst-name">Sri Vidya English Medium High School</div>
-              <div style="font-size:12px; color:#475569;">Recognized by Govt. of Andhra Pradesh • Official Institutional Registry</div>
+              <div style="font-size:12px; color:#4A5568;">Recognized by Govt. of Andhra Pradesh • Official Institutional Registry</div>
               <div class="cert-title">CONTROLLED STUDENT ARCHIVAL &amp; ENROLMENT INACTIVATION SUMMARY</div>
               <div style="font-size:12px;">Archival Docket Reference: <strong>${currentArchivalRecord.archivalRequestId}</strong> • Academic Year: 2025-26</div>
             </div>
@@ -72266,11 +71859,11 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     if (currentAbsenteesList.length === 0) {
       tbody.innerHTML = `
         <tr>
-          <td colspan="6" class="text-center py-4" style="color: #64748b; font-size: 0.88rem;">
+          <td colspan="6" class="text-center py-4" style="color: #4A5568; font-size: 0.88rem;">
             <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0.5rem; padding: 1.25rem 0;">
               <i class="fa-solid fa-circle-check text-emerald" style="font-size: 2rem;"></i>
-              <div style="font-weight:700; color:#0f172a; font-size: 0.95rem;">Zero Reported Absentees Today</div>
-              <div style="font-size:0.8rem; color:#64748b; max-width: 480px;">All enrolled students are marked present or the active morning roll-call session has zero absences. Real-time database sync active.</div>
+              <div style="font-weight:700; color:#13294B; font-size: 0.95rem;">Zero Reported Absentees Today</div>
+              <div style="font-size:0.8rem; color:#4A5568; max-width: 480px;">All enrolled students are marked present or the active morning roll-call session has zero absences. Real-time database sync active.</div>
             </div>
           </td>
         </tr>
@@ -72278,7 +71871,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     } else if (filtered.length === 0) {
       tbody.innerHTML = `
         <tr>
-          <td colspan="6" class="text-center py-4" style="color: #64748b; font-size: 0.88rem;">
+          <td colspan="6" class="text-center py-4" style="color: #4A5568; font-size: 0.88rem;">
             <div style="padding: 1rem 0;">No absentees found under filter: <strong>${escapeHtml(currentAbsenteeFilter.toUpperCase())}</strong>. Total absentees: ${currentAbsenteesList.length}.</div>
           </td>
         </tr>
@@ -72308,7 +71901,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         if (isSmsDelivered) {
           smsPillHtml = `<span class="dash-pill green" id="smsStatusPill-${item.admissionNo}"><i class="fa-solid fa-check-double"></i> ${escapeHtml(item.smsStatus.statusText)}</span>`;
         } else {
-          smsPillHtml = `<span class="dash-pill" id="smsStatusPill-${item.admissionNo}" style="background:#f1f5f9; color:#64748b; border:1px solid #e2e8f0;"><i class="fa-solid fa-clock"></i> Not Dispatched</span>`;
+          smsPillHtml = `<span class="dash-pill" id="smsStatusPill-${item.admissionNo}" style="background:#F4EFE6; color:#4A5568; border:1px solid #EAE2D3;"><i class="fa-solid fa-clock"></i> Not Dispatched</span>`;
         }
 
         const parentPhoneClean = (item.parentPhone || '').replace(/[^0-9+]/g, '');
@@ -72530,16 +72123,16 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       rowsHtml += `
         <tr>
           <td style="text-align: center;">
-            <strong style="color: #1e40af; font-family: monospace; font-size: 0.88rem;">Desk #${deskNum}-A</strong>
+            <strong style="color: #0C1B33; font-family: monospace; font-size: 0.88rem;">Desk #${deskNum}-A</strong>
           </td>
           <td>
             <div style="display:flex; align-items:center; gap:6px;">
               <span class="portal-badge badge-neutral" style="font-family:monospace; font-size:0.75rem;">${candA.admNo || 'SV-02' + deskNum}</span>
-              <strong style="color:#2563eb; font-size:0.8rem;">${candA.rollNo || '#' + deskNum}</strong>
+              <strong style="color:#13294B; font-size:0.8rem;">${candA.rollNo || '#' + deskNum}</strong>
             </div>
           </td>
           <td>
-            <div style="font-weight:700; color:#0f172a;">${candA.name}</div>
+            <div style="font-weight:700; color:#13294B;">${candA.name}</div>
           </td>
           <td>
             <span class="portal-badge badge-primary">${candA.class || hall.primaryClass}</span>
@@ -72552,16 +72145,16 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         </tr>
         <tr>
           <td style="text-align: center;">
-            <strong style="color: #059669; font-family: monospace; font-size: 0.88rem;">Desk #${deskNum}-B</strong>
+            <strong style="color: #8A6116; font-family: monospace; font-size: 0.88rem;">Desk #${deskNum}-B</strong>
           </td>
           <td>
             <div style="display:flex; align-items:center; gap:6px;">
               <span class="portal-badge badge-neutral" style="font-family:monospace; font-size:0.75rem;">${candB.admNo || 'SV-04' + deskNum}</span>
-              <strong style="color:#059669; font-size:0.8rem;">${candB.rollNo || '#' + deskNum}</strong>
+              <strong style="color:#8A6116; font-size:0.8rem;">${candB.rollNo || '#' + deskNum}</strong>
             </div>
           </td>
           <td>
-            <div style="font-weight:700; color:#0f172a;">${candB.name}</div>
+            <div style="font-weight:700; color:#13294B;">${candB.name}</div>
           </td>
           <td>
             <span class="portal-badge badge-success">${candB.class || hall.secondaryClass}</span>
@@ -72643,14 +72236,14 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       <head>
         <title>Examination Hall Door Seating Chart - ${hall.name}</title>
         <style>
-          body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; margin: 20px; color: #0f172a; }
-          .header { text-align: center; border-bottom: 2.5px solid #1e3a8a; padding-bottom: 12px; margin-bottom: 16px; }
-          .school { font-size: 22px; font-weight: 800; color: #1e3a8a; }
-          .sub { font-size: 13px; color: #475569; margin-top: 4px; }
-          .hall-badge { display: inline-block; background: #0f172a; color: #fff; padding: 4px 14px; font-size: 12px; font-weight: 700; border-radius: 4px; margin-top: 8px; }
+          body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; margin: 20px; color: #13294B; }
+          .header { text-align: center; border-bottom: 2.5px solid #13294B; padding-bottom: 12px; margin-bottom: 16px; }
+          .school { font-size: 22px; font-weight: 800; color: #13294B; }
+          .sub { font-size: 13px; color: #4A5568; margin-top: 4px; }
+          .hall-badge { display: inline-block; background: #13294B; color: #FFFFFF; padding: 4px 14px; font-size: 12px; font-weight: 700; border-radius: 4px; margin-top: 8px; }
           table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 12px; }
-          th { background: #f1f5f9; border: 1.5px solid #cbd5e1; padding: 8px 10px; text-align: left; }
-          td { border: 1px solid #cbd5e1; padding: 6px 10px; }
+          th { background: #F4EFE6; border: 1.5px solid #EAE2D3; padding: 8px 10px; text-align: left; }
+          td { border: 1px solid #EAE2D3; padding: 6px 10px; }
           .footer-sig { display: flex; justify-content: space-between; margin-top: 40px; padding: 0 30px; font-size: 12px; }
         </style>
       </head>
@@ -72788,10 +72381,10 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         <tr>
           <td>
             <div style="display:flex; align-items:center; gap:8px;">
-              <div style="width:28px; height:28px; border-radius:50%; background:#e0e7ff; color:#3730a3; font-weight:700; font-size:0.75rem; display:flex; align-items:center; justify-content:center;">
+              <div style="width:28px; height:28px; border-radius:50%; background:#FBF3DB; color:#0C1B33; font-weight:700; font-size:0.75rem; display:flex; align-items:center; justify-content:center;">
                 ${m.student.charAt(0)}
               </div>
-              <strong style="color:#0f172a; font-size:0.86rem;">${m.student}</strong>
+              <strong style="color:#13294B; font-size:0.86rem;">${m.student}</strong>
             </div>
           </td>
           <td>
@@ -72801,10 +72394,10 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
             <span class="portal-badge badge-primary">${m.class}</span>
           </td>
           <td>
-            <span style="font-weight:600; color:#334155;">${m.subject}</span>
+            <span style="font-weight:600; color:#4A5568;">${m.subject}</span>
           </td>
           <td style="text-align: center;">
-            <span style="font-weight:700; color:#64748b;">${m.maxMarks}</span>
+            <span style="font-weight:700; color:#4A5568;">${m.maxMarks}</span>
           </td>
           <td style="text-align: center;">
             <input type="number" class="mark-input-inline ${m.marksObtained > m.maxMarks ? 'is-invalid' : ''}"
@@ -72895,7 +72488,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     const previewEl = document.getElementById('entryTotalGradePreview');
     if (previewEl) {
       previewEl.textContent = `Total: ${tot} / 100 • Grade: ${gInfo.grade} (${gInfo.gp})`;
-      previewEl.style.color = tot > 100 ? '#dc2626' : '#0f172a';
+      previewEl.style.color = tot > 100 ? '#8A6116' : '#13294B';
     }
   }
 
@@ -73494,22 +73087,22 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
 
       const descText = isRestrictedAndHidden 
         ? '<span class="badge-restricted-mask"><i class="fa-solid fa-lock"></i> Restricted Case — Leadership Clearance Required</span>'
-        : `<div style="font-size: 0.83rem; color: #334155; line-height: 1.4;">${inc.description}</div>`;
+        : `<div style="font-size: 0.83rem; color: #4A5568; line-height: 1.4;">${inc.description}</div>`;
 
       const immActionText = isRestrictedAndHidden
         ? '<span class="text-muted"><i class="fa-solid fa-user-shield"></i> Quarantined by VP</span>'
-        : `<div style="font-size: 0.82rem; font-weight: 600; color: #0f172a;">${inc.immediateAction}</div>`;
+        : `<div style="font-size: 0.82rem; font-weight: 600; color: #13294B;">${inc.immediateAction}</div>`;
 
       return `
         <tr>
           <td>
             <div style="display:flex; align-items:center; gap:5px;">
               <strong class="text-primary font-mono" style="font-size: 0.85rem;">${inc.id}</strong>
-              ${inc.isSensitive ? '<span title="Restricted Confidential Incident" style="color:#ef4444;"><i class="fa-solid fa-lock"></i></span>' : ''}
+              ${inc.isSensitive ? '<span title="Restricted Confidential Incident" style="color:#B48327;"><i class="fa-solid fa-lock"></i></span>' : ''}
             </div>
           </td>
           <td>
-            <div style="font-weight: 700; color: #1e293b; font-size:0.83rem;"><i class="fa-regular fa-calendar text-muted"></i> ${inc.date}</div>
+            <div style="font-weight: 700; color: #1A202C; font-size:0.83rem;"><i class="fa-regular fa-calendar text-muted"></i> ${inc.date}</div>
             <small class="text-muted"><i class="fa-regular fa-clock"></i> ${inc.time || '11:15 AM'}</small>
           </td>
           <td>
@@ -73517,22 +73110,22 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           </td>
           <td>
             <span class="portal-badge ${sevBadge}" style="display: inline-block; margin-bottom: 2px;">${inc.severity}</span>
-            <div style="font-size: 0.8rem; font-weight: 600; color: #334155;">${inc.category}</div>
+            <div style="font-size: 0.8rem; font-weight: 600; color: #4A5568;">${inc.category}</div>
           </td>
           <td>
-            <div style="font-weight: 700; color: #0f172a; font-size: 0.88rem;">${inc.student}</div>
+            <div style="font-weight: 700; color: #13294B; font-size: 0.88rem;">${inc.student}</div>
             <small class="text-muted"><span class="font-mono">${inc.admNo}</span> &bull; <span class="portal-badge badge-primary" style="font-size:0.7rem;">${inc.class}</span></small>
           </td>
           <td>
-            <div style="font-size: 0.82rem; font-weight: 600; color: #1e293b;">${inc.reportingStaff}</div>
+            <div style="font-size: 0.82rem; font-weight: 600; color: #1A202C;">${inc.reportingStaff}</div>
           </td>
           <td>${descText}</td>
           <td>${immActionText}</td>
           <td>
-            <div style="font-size: 0.82rem; font-weight: 700; color: #1e40af;"><i class="fa-solid fa-user-check"></i> ${inc.assignedReviewer}</div>
+            <div style="font-size: 0.82rem; font-weight: 700; color: #0C1B33;"><i class="fa-solid fa-user-check"></i> ${inc.assignedReviewer}</div>
           </td>
           <td>
-            <div style="font-size: 0.8rem; color: #475569;">${inc.followUp}</div>
+            <div style="font-size: 0.8rem; color: #4A5568;">${inc.followUp}</div>
           </td>
           <td>
             <span class="portal-badge ${badgeClass}" style="font-weight: 700;">${inc.status}</span>
@@ -73792,11 +73385,11 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
 
     const list = state.disciplineIncidents || [];
     container.innerHTML = list.map(inc => `
-      <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; background: #fff;">
+      <div style="border: 1px solid #EAE2D3; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; background: #FFFFFF;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem; flex-wrap:wrap; gap:0.5rem;">
           <div>
-            <strong style="color:#1e40af; font-family:monospace; font-size:0.95rem;">${inc.id}</strong>
-            <span style="font-weight:700; margin-left:8px; color:#0f172a;">${inc.student} (${inc.admNo} • ${inc.class})</span>
+            <strong style="color:#0C1B33; font-family:monospace; font-size:0.95rem;">${inc.id}</strong>
+            <span style="font-weight:700; margin-left:8px; color:#13294B;">${inc.student} (${inc.admNo} • ${inc.class})</span>
             ${inc.isSensitive ? '<span class="portal-badge badge-danger" style="margin-left:6px;"><i class="fa-solid fa-lock"></i> Sensitive</span>' : ''}
           </div>
           <div>
@@ -73804,19 +73397,19 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
             <span class="text-muted" style="font-size:0.8rem; margin-left:8px;"><i class="fa-regular fa-calendar"></i> ${inc.date}</span>
           </div>
         </div>
-        <div style="font-size:0.85rem; color:#334155; margin-bottom:0.5rem;">
+        <div style="font-size:0.85rem; color:#4A5568; margin-bottom:0.5rem;">
           <strong>Category:</strong> ${inc.category} &bull; <strong>Location:</strong> ${inc.location} &bull; <strong>Reporting Staff:</strong> ${inc.reportingStaff}
         </div>
-        <div style="font-size:0.85rem; color:#475569; background:#f8fafc; padding:8px 12px; border-radius:6px; margin-bottom:0.5rem;">
+        <div style="font-size:0.85rem; color:#4A5568; background:#F4EFE6; padding:8px 12px; border-radius:6px; margin-bottom:0.5rem;">
           <strong>Description:</strong> ${inc.description}<br>
           <strong>Immediate Action:</strong> ${inc.immediateAction}<br>
           <strong>Follow-Up:</strong> ${inc.followUp}
         </div>
         <div style="margin-top:0.75rem;">
-          <strong style="font-size:0.78rem; text-transform:uppercase; color:#64748b; letter-spacing:0.04em;">Audit Notes &amp; Decisions:</strong>
+          <strong style="font-size:0.78rem; text-transform:uppercase; color:#4A5568; letter-spacing:0.04em;">Audit Notes &amp; Decisions:</strong>
           <div style="margin-top:4px;">
             ${(inc.notes && inc.notes.length > 0) ? inc.notes.map(n => `
-              <div style="font-size:0.8rem; color:#1e293b; border-left:2px solid #2563eb; padding-left:8px; margin-bottom:4px;">
+              <div style="font-size:0.8rem; color:#1A202C; border-left:2px solid #13294B; padding-left:8px; margin-bottom:4px;">
                 <span class="text-muted">[${n.date} - ${n.author} (${n.type})]:</span> ${n.text}
               </div>
             `).join('') : '<span class="text-muted" style="font-size:0.8rem;">No formal notes appended yet.</span>'}
@@ -73862,21 +73455,21 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       return `
         <tr>
           <td>
-            <div style="font-weight: 700; color: #0f172a; font-size:0.88rem;">${r.student}</div>
+            <div style="font-weight: 700; color: #13294B; font-size:0.88rem;">${r.student}</div>
             <small class="text-muted"><span class="font-mono">${r.admNo}</span> &bull; <span class="portal-badge badge-primary" style="font-size:0.7rem;">${r.class}</span></small>
           </td>
           <td>
-            <span style="font-size:0.83rem; font-weight:600; color:#1e293b;"><i class="fa-regular fa-calendar text-muted"></i> ${r.date}</span>
+            <span style="font-size:0.83rem; font-weight:600; color:#1A202C;"><i class="fa-regular fa-calendar text-muted"></i> ${r.date}</span>
           </td>
           <td>
-            <div style="font-weight:700; color:#e11d48; font-size:0.88rem;"><i class="fa-regular fa-clock"></i> ${r.arrivalTime}</div>
+            <div style="font-weight:700; color:#8A6116; font-size:0.88rem;"><i class="fa-regular fa-clock"></i> ${r.arrivalTime}</div>
             <span class="late-delay-tag">${r.delay}</span>
           </td>
           <td>
-            <div style="font-size:0.82rem; color:#334155; font-weight:600;">${r.reason}</div>
+            <div style="font-size:0.82rem; color:#4A5568; font-weight:600;">${r.reason}</div>
           </td>
           <td>
-            <span style="font-size:0.8rem; color:#475569;"><i class="fa-solid fa-id-badge text-primary"></i> ${r.recordedBy}</span>
+            <span style="font-size:0.8rem; color:#4A5568;"><i class="fa-solid fa-id-badge text-primary"></i> ${r.recordedBy}</span>
           </td>
           <td>
             <span class="portal-badge ${commBadge}" style="font-size:0.74rem;">${r.parentCommStatus}</span>
@@ -73977,42 +73570,42 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
 
     const records = state.gateLateRecords || [];
     area.innerHTML = `
-      <div style="text-align:center; border-bottom:2px solid #0f172a; padding-bottom:1rem; margin-bottom:1.5rem;">
-        <h2 style="font-weight:900; color:#1e3a8a; margin:0; font-size:1.4rem;">SRI VIDYA E.M. HIGH SCHOOL</h2>
-        <div style="font-size:0.8rem; font-weight:700; color:#64748b; letter-spacing:0.06em; text-transform:uppercase;">Main Gate Security Punctuality &amp; Late-Coming Register</div>
-        <div style="font-size:0.85rem; color:#334155; margin-top:4px;">Date: ${new Date().toLocaleDateString('en-GB', { weekday:'long', day:'2-digit', month:'long', year:'numeric' })} &bull; Morning Cutoff: 08:30 AM IST</div>
+      <div style="text-align:center; border-bottom:2px solid #13294B; padding-bottom:1rem; margin-bottom:1.5rem;">
+        <h2 style="font-weight:900; color:#13294B; margin:0; font-size:1.4rem;">SRI VIDYA E.M. HIGH SCHOOL</h2>
+        <div style="font-size:0.8rem; font-weight:700; color:#4A5568; letter-spacing:0.06em; text-transform:uppercase;">Main Gate Security Punctuality &amp; Late-Coming Register</div>
+        <div style="font-size:0.85rem; color:#4A5568; margin-top:4px;">Date: ${new Date().toLocaleDateString('en-GB', { weekday:'long', day:'2-digit', month:'long', year:'numeric' })} &bull; Morning Cutoff: 08:30 AM IST</div>
       </div>
       <table class="data-table" style="width:100%; border-collapse:collapse; font-size:0.85rem;">
         <thead>
-          <tr style="background:#f1f5f9;">
-            <th style="padding:8px; border:1px solid #cbd5e1;">Sl.</th>
-            <th style="padding:8px; border:1px solid #cbd5e1;">Student</th>
-            <th style="padding:8px; border:1px solid #cbd5e1;">Class</th>
-            <th style="padding:8px; border:1px solid #cbd5e1;">Arrival Time</th>
-            <th style="padding:8px; border:1px solid #cbd5e1;">Reason</th>
-            <th style="padding:8px; border:1px solid #cbd5e1;">Recorded By</th>
-            <th style="padding:8px; border:1px solid #cbd5e1;">Repeat Status</th>
+          <tr style="background:#F4EFE6;">
+            <th style="padding:8px; border:1px solid #EAE2D3;">Sl.</th>
+            <th style="padding:8px; border:1px solid #EAE2D3;">Student</th>
+            <th style="padding:8px; border:1px solid #EAE2D3;">Class</th>
+            <th style="padding:8px; border:1px solid #EAE2D3;">Arrival Time</th>
+            <th style="padding:8px; border:1px solid #EAE2D3;">Reason</th>
+            <th style="padding:8px; border:1px solid #EAE2D3;">Recorded By</th>
+            <th style="padding:8px; border:1px solid #EAE2D3;">Repeat Status</th>
           </tr>
         </thead>
         <tbody>
           ${records.map((r, i) => `
             <tr>
-              <td style="padding:8px; border:1px solid #cbd5e1; text-align:center;">${i + 1}</td>
-              <td style="padding:8px; border:1px solid #cbd5e1; font-weight:700;">${r.student} (${r.admNo})</td>
-              <td style="padding:8px; border:1px solid #cbd5e1;">${r.class}</td>
-              <td style="padding:8px; border:1px solid #cbd5e1; color:#e11d48; font-weight:700;">${r.arrivalTime}</td>
-              <td style="padding:8px; border:1px solid #cbd5e1;">${r.reason}</td>
-              <td style="padding:8px; border:1px solid #cbd5e1;">${r.recordedBy}</td>
-              <td style="padding:8px; border:1px solid #cbd5e1;">${r.repeatOccurrences}</td>
+              <td style="padding:8px; border:1px solid #EAE2D3; text-align:center;">${i + 1}</td>
+              <td style="padding:8px; border:1px solid #EAE2D3; font-weight:700;">${r.student} (${r.admNo})</td>
+              <td style="padding:8px; border:1px solid #EAE2D3;">${r.class}</td>
+              <td style="padding:8px; border:1px solid #EAE2D3; color:#8A6116; font-weight:700;">${r.arrivalTime}</td>
+              <td style="padding:8px; border:1px solid #EAE2D3;">${r.reason}</td>
+              <td style="padding:8px; border:1px solid #EAE2D3;">${r.recordedBy}</td>
+              <td style="padding:8px; border:1px solid #EAE2D3;">${r.repeatOccurrences}</td>
             </tr>
           `).join('')}
         </tbody>
       </table>
       <div style="display:flex; justify-content:space-between; margin-top:2.5rem; padding:0 2rem;">
-        <div style="text-align:center; border-top:1.5px solid #64748b; padding-top:4px; min-width:180px; font-weight:700; font-size:0.82rem;">
+        <div style="text-align:center; border-top:1.5px solid #4A5568; padding-top:4px; min-width:180px; font-weight:700; font-size:0.82rem;">
           Main Gate Security Sentry
         </div>
-        <div style="text-align:center; border-top:1.5px solid #64748b; padding-top:4px; min-width:180px; font-weight:700; font-size:0.82rem;">
+        <div style="text-align:center; border-top:1.5px solid #4A5568; padding-top:4px; min-width:180px; font-weight:700; font-size:0.82rem;">
           Vice Principal / In-Charge
         </div>
       </div>
@@ -74057,23 +73650,23 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       return `
         <tr>
           <td>
-            <div style="font-weight: 700; color: #0f172a; font-size:0.88rem;">${m.student}</div>
+            <div style="font-weight: 700; color: #13294B; font-size:0.88rem;">${m.student}</div>
             <small class="text-muted"><span class="font-mono">${m.admNo}</span> &bull; <span class="portal-badge badge-primary" style="font-size:0.7rem;">${m.class}</span></small>
           </td>
           <td>
-            <div style="font-weight: 700; color: #1e3a8a; font-size:0.85rem;"><i class="fa-solid fa-award text-amber mr-1"></i> ${m.achievement}</div>
+            <div style="font-weight: 700; color: #13294B; font-size:0.85rem;"><i class="fa-solid fa-award text-amber mr-1"></i> ${m.achievement}</div>
           </td>
           <td>
             <span class="portal-badge badge-neutral" style="font-size:0.75rem;"><i class="fa-solid fa-tag text-primary"></i> ${m.category}</span>
           </td>
           <td>
-            <span style="font-size:0.83rem; font-weight:600; color:#334155;"><i class="fa-regular fa-calendar text-muted"></i> ${m.date}</span>
+            <span style="font-size:0.83rem; font-weight:600; color:#4A5568;"><i class="fa-regular fa-calendar text-muted"></i> ${m.date}</span>
           </td>
           <td>
-            <div style="font-weight:600; color:#0f172a; font-size:0.82rem;">${m.award}</div>
+            <div style="font-weight:600; color:#13294B; font-size:0.82rem;">${m.award}</div>
           </td>
           <td>
-            <div style="font-size:0.8rem; color:#475569;">${m.evidence}</div>
+            <div style="font-size:0.8rem; color:#4A5568;">${m.evidence}</div>
           </td>
           <td>
             <span class="portal-badge ${statBadge}" style="font-weight:700;">${m.approvalStatus}</span>
@@ -74165,32 +73758,32 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     area.innerHTML = `
       <div class="merit-certificate-paper">
         <div class="merit-cert-header">Sri Vidya English Medium High School</div>
-        <div style="font-size:0.8rem; letter-spacing:0.08em; color:#64748b; text-transform:uppercase;">Established 2017 &bull; Recognized by Government of Andhra Pradesh</div>
+        <div style="font-size:0.8rem; letter-spacing:0.08em; color:#4A5568; text-transform:uppercase;">Established 2017 &bull; Recognized by Government of Andhra Pradesh</div>
         <div class="merit-cert-title">Certificate of Merit</div>
         <div class="merit-cert-body">
           This is proudly presented to
           <div class="merit-cert-student-name">${m.student}</div>
-          <div style="font-size:0.95rem; font-weight:700; color:#475569; margin-top:2px;">
+          <div style="font-size:0.95rem; font-weight:700; color:#4A5568; margin-top:2px;">
             Admission No: <span style="font-family:monospace;">${m.admNo}</span> &bull; Class: ${m.class}
           </div>
           in official recognition of exemplary performance and outstanding accomplishment in
-          <div style="font-size:1.25rem; font-weight:800; color:#1e3a8a; margin:1rem 0;">${m.achievement}</div>
+          <div style="font-size:1.25rem; font-weight:800; color:#13294B; margin:1rem 0;">${m.achievement}</div>
           conferred under the category of <strong>${m.category}</strong> with the award of <strong>${m.award}</strong>.
         </div>
-        <div style="font-size:0.85rem; color:#64748b; margin-top:1.5rem;">
+        <div style="font-size:0.85rem; color:#4A5568; margin-top:1.5rem;">
           Given this day, ${m.date}, under the seal and authority of Sri Vidya E.M. High School.
         </div>
         <div class="merit-cert-signatures">
           <div class="merit-cert-sig-block">
             Sri Navva Anand<br>
-            <span style="font-size:0.75rem; font-weight:normal; color:#64748b;">Vice Principal</span>
+            <span style="font-size:0.75rem; font-weight:normal; color:#4A5568;">Vice Principal</span>
           </div>
           <div style="display:flex; flex-direction:column; align-items:center;">
-            <div style="width:55px; height:55px; border-radius:50%; border:2px dashed #d97706; display:flex; align-items:center; justify-content:center; color:#d97706; font-size:0.7rem; font-weight:800; text-transform:uppercase;">SEAL</div>
+            <div style="width:55px; height:55px; border-radius:50%; border:2px dashed #B48327; display:flex; align-items:center; justify-content:center; color:#B48327; font-size:0.7rem; font-weight:800; text-transform:uppercase;">SEAL</div>
           </div>
           <div class="merit-cert-sig-block">
             Smt. Gorle Varalakshmi<br>
-            <span style="font-size:0.75rem; font-weight:normal; color:#64748b;">Principal &amp; Correspondent</span>
+            <span style="font-size:0.75rem; font-weight:normal; color:#4A5568;">Principal &amp; Correspondent</span>
           </div>
         </div>
       </div>
@@ -74254,27 +73847,27 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       return `
         <tr>
           <td>
-            <div style="font-weight: 700; color: #0f172a; font-size:0.88rem;">${p.student}</div>
+            <div style="font-weight: 700; color: #13294B; font-size:0.88rem;">${p.student}</div>
             <small class="text-muted"><span class="font-mono">${p.admNo}</span> &bull; <span class="portal-badge badge-primary" style="font-size:0.7rem;">${p.class}</span></small>
           </td>
           <td>
-            <div style="font-weight: 600; color: #1e293b; font-size:0.84rem;">${p.guardian}</div>
+            <div style="font-weight: 600; color: #1A202C; font-size:0.84rem;">${p.guardian}</div>
             <small class="text-muted"><i class="fa-solid fa-phone"></i> ${p.phone}</small>
           </td>
           <td>
-            <div style="font-size: 0.82rem; font-weight: 600; color: #1e3a8a;">${p.purpose}</div>
+            <div style="font-size: 0.82rem; font-weight: 600; color: #13294B;">${p.purpose}</div>
           </td>
           <td>
-            <span style="font-size:0.82rem; font-weight:700; color:#0f172a;"><i class="fa-solid fa-user-tie text-primary mr-1"></i> ${p.assignedStaff}</span>
+            <span style="font-size:0.82rem; font-weight:700; color:#13294B;"><i class="fa-solid fa-user-tie text-primary mr-1"></i> ${p.assignedStaff}</span>
           </td>
           <td>
-            <div style="font-weight: 600; color: #1e293b; font-size:0.82rem;"><i class="fa-regular fa-calendar-check text-muted"></i> ${p.scheduledDate}</div>
+            <div style="font-weight: 600; color: #1A202C; font-size:0.82rem;"><i class="fa-regular fa-calendar-check text-muted"></i> ${p.scheduledDate}</div>
           </td>
           <td>
             <span class="portal-badge ${statBadge}" style="font-weight:700; font-size:0.75rem;">${p.meetingStatus}</span>
           </td>
           <td>
-            <div style="font-size:0.8rem; color:#475569;">${p.followUpTasks}</div>
+            <div style="font-size:0.8rem; color:#4A5568;">${p.followUpTasks}</div>
           </td>
           <td style="text-align: center; white-space: nowrap;">
             <div style="display:flex; gap:4px; justify-content:center;">
@@ -74442,25 +74035,25 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         <tr>
           <td>
             <div style="display:flex; align-items:center; gap:5px;">
-              <strong style="color: #92400e; font-family: monospace; font-size: 0.88rem;">${c.id}</strong>
-              <span title="Confidential Safeguarding File" style="color:#f59e0b;"><i class="fa-solid fa-shield-halved"></i></span>
+              <strong style="color: #8A6116; font-family: monospace; font-size: 0.88rem;">${c.id}</strong>
+              <span title="Confidential Safeguarding File" style="color:#B48327;"><i class="fa-solid fa-shield-halved"></i></span>
             </div>
           </td>
           <td>
-            <div style="font-weight: 700; color: #0f172a; font-size:0.88rem;">${c.student}</div>
+            <div style="font-weight: 700; color: #13294B; font-size:0.88rem;">${c.student}</div>
             <small class="text-muted"><span class="font-mono">${c.admNo}</span> &bull; <span class="portal-badge badge-primary" style="font-size:0.7rem;">${c.class}</span></small>
           </td>
           <td>
-            <span style="font-size:0.83rem; font-weight:600; color:#334155;"><i class="fa-regular fa-calendar text-muted"></i> ${c.referralDate}</span>
+            <span style="font-size:0.83rem; font-weight:600; color:#4A5568;"><i class="fa-regular fa-calendar text-muted"></i> ${c.referralDate}</span>
           </td>
           <td>
-            <div style="font-weight: 700; color: #1e40af; font-size:0.82rem;"><i class="fa-solid fa-user-doctor mr-1"></i> ${c.assignedProfessional}</div>
+            <div style="font-weight: 700; color: #0C1B33; font-size:0.82rem;"><i class="fa-solid fa-user-doctor mr-1"></i> ${c.assignedProfessional}</div>
           </td>
           <td>
             <span class="portal-badge badge-neutral" style="font-size:0.75rem; font-weight:700;">${c.appointmentStatus}</span>
           </td>
           <td>
-            <div style="font-size:0.82rem; font-weight:600; color:#0f172a;"><i class="fa-regular fa-clock text-muted"></i> ${c.followUpDate}</div>
+            <div style="font-size:0.82rem; font-weight:600; color:#13294B;"><i class="fa-regular fa-clock text-muted"></i> ${c.followUpDate}</div>
           </td>
           <td>
             <span class="portal-badge ${caseBadge}" style="font-weight:700; font-size:0.75rem;">${c.caseStatus}</span>
@@ -74543,37 +74136,37 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     if (!body) return;
 
     body.innerHTML = `
-      <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:1rem; margin-bottom:1rem;">
+      <div style="background:#FBF3DB; border:1px solid #FBF3DB; border-radius:8px; padding:1rem; margin-bottom:1rem;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
           <div>
-            <strong style="color:#92400e; font-size:1.1rem; font-family:monospace;">${c.id}</strong>
-            <span style="font-weight:700; color:#0f172a; margin-left:8px; font-size:1.05rem;">${c.student} (${c.admNo} &bull; ${c.class})</span>
+            <strong style="color:#8A6116; font-size:1.1rem; font-family:monospace;">${c.id}</strong>
+            <span style="font-weight:700; color:#13294B; margin-left:8px; font-size:1.05rem;">${c.student} (${c.admNo} &bull; ${c.class})</span>
           </div>
           <div>
             <span class="portal-badge badge-warning">${c.caseStatus}</span>
           </div>
         </div>
-        <div style="font-size:0.85rem; color:#78350f; margin-top:6px;">
+        <div style="font-size:0.85rem; color:#8A6116; margin-top:6px;">
           <strong>Authorized Specialist:</strong> ${c.assignedProfessional} &bull; <strong>Referral Date:</strong> ${c.referralDate}
         </div>
       </div>
 
       <div style="margin-bottom:1rem;">
-        <h5 style="font-weight:800; color:#0f172a; margin-bottom:4px;">Guidance Focus &amp; Pastoral Objective:</h5>
-        <div style="font-size:0.9rem; color:#334155; background:#f8fafc; padding:8px 12px; border-radius:6px; border:1px solid #e2e8f0;">
+        <h5 style="font-weight:800; color:#13294B; margin-bottom:4px;">Guidance Focus &amp; Pastoral Objective:</h5>
+        <div style="font-size:0.9rem; color:#4A5568; background:#F4EFE6; padding:8px 12px; border-radius:6px; border:1px solid #EAE2D3;">
           ${c.focusArea}
         </div>
       </div>
 
       <div style="margin-bottom:1.5rem;">
-        <h5 style="font-weight:800; color:#92400e; margin-bottom:4px;"><i class="fa-solid fa-lock text-amber mr-1"></i> Quarantined Clinical Notes (Legally Protected):</h5>
-        <div style="font-size:0.88rem; line-height:1.6; color:#451a03; background:#fefce8; border:1px solid #fef08a; padding:12px; border-radius:6px;">
+        <h5 style="font-weight:800; color:#8A6116; margin-bottom:4px;"><i class="fa-solid fa-lock text-amber mr-1"></i> Quarantined Clinical Notes (Legally Protected):</h5>
+        <div style="font-size:0.88rem; line-height:1.6; color:#8A6116; background:#FBF3DB; border:1px solid #FBF3DB; padding:12px; border-radius:6px;">
           ${c.confidentialNotes}
         </div>
       </div>
 
-      <div style="border-top:1px solid #e2e8f0; padding-top:1rem;">
-        <div style="font-size:0.83rem; color:#64748b;">
+      <div style="border-top:1px solid #EAE2D3; padding-top:1rem;">
+        <div style="font-size:0.83rem; color:#4A5568;">
           <strong>Next Scheduled Session:</strong> ${c.followUpDate} &bull; <strong>Status:</strong> ${c.appointmentStatus}
         </div>
       </div>
@@ -74994,17 +74587,17 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     const lvGrid = document.getElementById('dashStaffLeaveGrid');
     if (lvGrid) {
       if (leaves.length === 0) {
-        lvGrid.innerHTML = '<div style="grid-column: 1 / -1; text-align: center; padding: 2rem 1.25rem; background: var(--color-surface, #fff); border-radius: 12px; border: 1px dashed var(--color-border, #e2e8f0); color: #64748b;">' +
+        lvGrid.innerHTML = '<div style="grid-column: 1 / -1; text-align: center; padding: 2rem 1.25rem; background: var(--color-surface, #FFFFFF); border-radius: 12px; border: 1px dashed var(--color-border, #EAE2D3); color: #4A5568;">' +
           '<div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem;">' +
-          '<i class="fa-solid fa-user-check text-emerald" style="font-size: 2rem; color: #10b981;"></i>' +
-          '<div style="font-weight: 700; color: #0f172a; font-size: 0.95rem;">Full Staff on Duty Today</div>' +
-          '<div style="font-size: 0.82rem; color: #64748b; max-width: 480px;">All active teachers and administrative personnel are present on campus. Zero approved leaves recorded for today.</div>' +
+          '<i class="fa-solid fa-user-check text-emerald" style="font-size: 2rem; color: #B48327;"></i>' +
+          '<div style="font-weight: 700; color: #13294B; font-size: 0.95rem;">Full Staff on Duty Today</div>' +
+          '<div style="font-size: 0.82rem; color: #4A5568; max-width: 480px;">All active teachers and administrative personnel are present on campus. Zero approved leaves recorded for today.</div>' +
           '</div></div>';
       } else {
         lvGrid.innerHTML = leaves.map(lv => {
           const subText = lv.substitute
             ? '<div class="dash-leave-subst-box"><i class="fa-solid fa-person-chalkboard"></i> <span><strong>Substitute:</strong> ' + escapeHtml(lv.substitute) + ' assigned</span></div>'
-            : '<div class="dash-leave-subst-box" style="background: rgba(16, 185, 129, 0.08); color: #059669; border-color: rgba(16, 185, 129, 0.25);"><i class="fa-solid fa-shield-check"></i> <span>Periods Adjusted & Covered</span></div>';
+            : '<div class="dash-leave-subst-box" style="background: rgba(180, 131, 39, 0.08); color: #8A6116; border-color: rgba(180, 131, 39, 0.25);"><i class="fa-solid fa-shield-check"></i> <span>Periods Adjusted & Covered</span></div>';
 
           return '<div class="dash-leave-card">' +
             '<div>' +
@@ -75034,7 +74627,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     const admTbody = document.getElementById('dashAdmissionsTableBody');
     if (admTbody) {
       admTbody.innerHTML = pendingAdms.length === 0
-        ? '<tr><td colspan="6" style="text-align:center;padding:1.25rem;color:#64748b;">No pending admission applications awaiting review.</td></tr>'
+        ? '<tr><td colspan="6" style="text-align:center;padding:1.25rem;color:#4A5568;">No pending admission applications awaiting review.</td></tr>'
         : pendingAdms.map(a =>
           '<tr>' +
             '<td><strong>' + escapeHtml(a.applicationNumber || '--') + '</strong><div class="dash-entity-name" style="color:var(--color-primary);">' + escapeHtml(a.studentName) + '</div><div class="dash-entity-sub">Applied: ' + formatDateIST(a.createdAt) + '</div></td>' +
@@ -75054,7 +74647,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     const apptListEl = document.getElementById('dashAppointmentsList');
     if (apptListEl) {
       apptListEl.innerHTML = appts.length === 0
-        ? '<div style="text-align:center;padding:1.25rem;color:#64748b;">No appointments scheduled in database.</div>'
+        ? '<div style="text-align:center;padding:1.25rem;color:#4A5568;">No appointments scheduled in database.</div>'
         : appts.slice(0, 6).map(ap =>
           '<div class="dash-appt-item">' +
             '<div class="dash-appt-time">' + escapeHtml(ap.time || ap.timeSlot || formatDateIST(ap.date)) + '</div>' +
@@ -75070,7 +74663,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     const noticesEl = document.getElementById('dashNoticesList');
     if (noticesEl) {
       noticesEl.innerHTML = circulars.length === 0
-        ? '<div style="text-align:center;padding:1.25rem;color:#64748b;">No official circulars published yet.</div>'
+        ? '<div style="text-align:center;padding:1.25rem;color:#4A5568;">No official circulars published yet.</div>'
         : circulars.slice(0, 4).map(c =>
           '<div class="dash-notice-item"><div class="dash-notice-icon"><i class="fa-solid fa-file-lines"></i></div>' +
           '<div class="dash-notice-body"><div class="dash-notice-title">' + escapeHtml(c.title || 'Notice') + '</div>' +
@@ -75082,7 +74675,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     const eventsEl = document.getElementById('dashEventsList');
     if (eventsEl) {
       eventsEl.innerHTML = events.length === 0
-        ? '<div style="text-align:center;padding:1.25rem;color:#64748b;">No upcoming campus events scheduled.</div>'
+        ? '<div style="text-align:center;padding:1.25rem;color:#4A5568;">No upcoming campus events scheduled.</div>'
         : events.slice(0, 4).map(ev => {
           const dt = (ev.startDate || ev.date) ? new Date(ev.startDate || ev.date) : new Date();
           const mon = dt.toLocaleString('en-US', { month: 'short' }).toUpperCase();
@@ -75103,14 +74696,14 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     const dist = Array.isArray(acad.classDistribution) ? acad.classDistribution : [];
     if (subjGrid) {
       if (dist.length === 0) {
-        subjGrid.innerHTML = '<div style="text-align:center;padding:1.25rem;color:#64748b;">No class enrolment records available yet.</div>';
+        subjGrid.innerHTML = '<div style="text-align:center;padding:1.25rem;color:#4A5568;">No class enrolment records available yet.</div>';
       } else {
         const maxCount = Math.max(1, ...dist.map(c => Number(c.studentsCount) || 0));
         subjGrid.innerHTML = dist.map(c => {
           const cnt = Number(c.studentsCount) || 0;
           const pct = Math.round((cnt / maxCount) * 100);
           return '<div class="dash-benchmark-row"><div class="dash-bm-label">Class ' + escapeHtml(c.class || '-') + '</div>' +
-            '<div class="dash-bm-track"><div class="dash-bm-fill" style="width:' + pct + '%;background:#2563eb;"></div></div>' +
+            '<div class="dash-bm-track"><div class="dash-bm-fill" style="width:' + pct + '%;background:#13294B;"></div></div>' +
             '<div class="dash-bm-val">' + cnt + ' Students</div></div>';
         }).join('');
       }
@@ -75120,9 +74713,9 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     const feedEl = document.getElementById('dashAuditFeed');
     if (feedEl) {
       feedEl.innerHTML = acts.length === 0
-        ? '<div style="text-align:center;padding:1.25rem;color:#64748b;">No recent institutional activities recorded.</div>'
+        ? '<div style="text-align:center;padding:1.25rem;color:#4A5568;">No recent institutional activities recorded.</div>'
         : acts.map(a =>
-          '<div class="dash-audit-item"><span class="dash-audit-badge" style="background:rgba(37,99,235,0.12);color:#1d4ed8;">' + escapeHtml(a.type || 'EVENT') + '</span>' +
+          '<div class="dash-audit-item"><span class="dash-audit-badge" style="background:rgba(19, 41, 75, 0.12);color:#13294B;">' + escapeHtml(a.type || 'EVENT') + '</span>' +
           '<div style="flex:1;"><div class="dash-audit-text"><strong>' + escapeHtml(a.title || '') + '</strong> — ' + escapeHtml(a.description || '') + '</div>' +
           '<div class="dash-audit-time">' + formatDateIST(a.timestamp) + ' • ' + escapeHtml(a.status || '') + '</div></div></div>'
         ).join('');
@@ -75137,7 +74730,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     const appListEl = document.getElementById('approvalListContainer');
     if (appListEl) {
       appListEl.innerHTML = queue.length === 0
-        ? '<div style="text-align:center;padding:1.5rem;color:#64748b;">Zero pending approvals requiring Principal executive action.</div>'
+        ? '<div style="text-align:center;padding:1.5rem;color:#4A5568;">Zero pending approvals requiring Principal executive action.</div>'
         : queue.map(q =>
           '<div class="approval-card" id="approval-item-' + escapeHtml(q.id) + '">' +
             '<div class="approval-icon-col icon-leave"><i class="fa-solid fa-file-signature"></i></div>' +
@@ -75255,7 +74848,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           '<td>' + escapeHtml((r.student && r.student.class) || r.class || '-') + '</td>' +
           '<td>' + escapeHtml(r.feeHead || 'Tuition Fee') + '</td>' +
           '<td><span class="badge badge-success">' + escapeHtml(r.paymentMethod || 'CASH') + '</span></td>' +
-          '<td><strong style="color:#059669;">' + formatINR(r.amountPaid || r.amount) + '</strong></td>' +
+          '<td><strong style="color:#8A6116;">' + formatINR(r.amountPaid || r.amount) + '</strong></td>' +
           '<td><button class="btn btn-secondary btn-xs" onclick="portalApp.navigateTo(\'fees\')">View</button></td></tr>'
         ).join('');
     }

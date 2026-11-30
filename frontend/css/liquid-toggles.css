@@ -6,15 +6,15 @@
   --lq-knob-offset: 3px;
   --lq-travel: 22px;
 
-  --lq-track-off-bg: #e2e8f0;
-  --lq-track-off-border: #cbd5e1;
-  --lq-knob-off-bg: radial-gradient(circle at 35% 35%, #ffffff 0%, #f8fafc 70%, #e2e8f0 100%);
-  --lq-knob-off-border: rgba(0, 0, 0, 0.08);
-  --lq-knob-shadow: 0 2px 5px rgba(15, 23, 42, 0.16), 0 1px 2px rgba(15, 23, 42, 0.08);
+  --lq-track-off-bg: #EAE2D3;
+  --lq-track-off-border: #EAE2D3;
+  --lq-knob-off-bg: radial-gradient(circle at 35% 35%, #FFFFFF 0%, #F4EFE6 70%, #EAE2D3 100%);
+  --lq-knob-off-border: rgba(12, 27, 51, 0.08);
+  --lq-knob-shadow: 0 2px 5px rgba(12, 27, 51, 0.16), 0 1px 2px rgba(12, 27, 51, 0.08);
 
-  --lq-liquid-primary: linear-gradient(135deg, #1d4ed8 0%, #2563eb 45%, #06b6d4 100%);
-  --lq-liquid-border: #1d4ed8;
-  --lq-liquid-glow: 0 0 14px rgba(37, 99, 235, 0.38), inset 0 1px 2px rgba(255, 255, 255, 0.4);
+  --lq-liquid-primary: linear-gradient(135deg, #13294B 0%, #13294B 45%, #13294B 100%);
+  --lq-liquid-border: #13294B;
+  --lq-liquid-glow: 0 0 14px rgba(19, 41, 75, 0.38), inset 0 1px 2px rgba(255, 255, 255, 0.4);
 
   --lq-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --lq-ease-fluid: cubic-bezier(0.25, 1, 0.5, 1);
@@ -22,15 +22,15 @@
 }
 
 [data-theme="dark"] {
-  --lq-track-off-bg: #151f32;
-  --lq-track-off-border: #243048;
-  --lq-knob-off-bg: radial-gradient(circle at 35% 35%, #e2e8f0 0%, #cbd5e1 75%, #94a3b8 100%);
-  --lq-knob-off-border: rgba(255, 255, 255, 0.1);
-  --lq-knob-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+  --lq-track-off-bg: #0B1526;
+  --lq-track-off-border: #233654;
+  --lq-knob-off-bg: radial-gradient(circle at 35% 35%, #132238 0%, #132238 75%, #132238 100%);
+  --lq-knob-off-border: rgba(245, 242, 235, 0.1);
+  --lq-knob-shadow: 0 2px 6px rgba(11, 21, 38, 0.45);
 
-  --lq-liquid-primary: linear-gradient(135deg, #1e40af 0%, #3b82f6 50%, #38bdf8 100%);
-  --lq-liquid-border: #38bdf8;
-  --lq-liquid-glow: 0 0 16px rgba(56, 189, 248, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.2);
+  --lq-liquid-primary: linear-gradient(135deg, #0B1526 0%, #0B1526 50%, #D49B2A 100%);
+  --lq-liquid-border: #D49B2A;
+  --lq-liquid-glow: 0 0 16px rgba(11, 21, 38, 0.35), inset 0 1px 2px rgba(245, 242, 235, 0.2);
 }
 
 .form-check.form-switch,
@@ -64,7 +64,7 @@ input[type="checkbox"].liquid-switch {
   position: relative !important;
   cursor: pointer !important;
   outline: none !important;
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+  box-shadow: inset 0 2px 4px rgba(12, 27, 51, 0.1), 0 1px 2px rgba(12, 27, 51, 0.04) !important;
   transition: border-color 0.35s ease, background-color 0.35s ease, box-shadow 0.35s ease !important;
   overflow: hidden !important;
   vertical-align: middle !important;
@@ -125,9 +125,9 @@ input[type="checkbox"].liquid-switch::after {
 .liquid-toggle-wrap input[type="checkbox"]:checked::after,
 input[type="checkbox"].liquid-switch:checked::after {
   transform: translateX(var(--lq-travel)) scale(1) !important;
-  background: radial-gradient(circle at 35% 35%, #ffffff 0%, #f8fafc 80%, #eff6ff 100%) !important;
+  background: radial-gradient(circle at 35% 35%, #FFFFFF 0%, #F4EFE6 80%, #EAE2D3 100%) !important;
   border-color: rgba(255, 255, 255, 0.85) !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28), inset 0 1px 1px #ffffff !important;
+  box-shadow: 0 2px 8px rgba(12, 27, 51, 0.28), inset 0 1px 1px #FFFFFF !important;
 }
 
 .form-check.form-switch .form-check-input:active::after,
@@ -148,7 +148,7 @@ input[type="checkbox"].liquid-switch:active::after {
 .liquid-toggle-wrap input[type="checkbox"]:focus-visible,
 input[type="checkbox"].liquid-switch:focus-visible {
   outline: none !important;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.45), var(--lq-liquid-glow) !important;
+  box-shadow: 0 0 0 3px rgba(19, 41, 75, 0.45), var(--lq-liquid-glow) !important;
 }
 
 .form-check.form-switch .form-check-label,
@@ -157,20 +157,20 @@ input[type="checkbox"].liquid-switch:focus-visible {
   margin-bottom: 0;
   line-height: 1.4;
   font-weight: 600;
-  color: var(--color-text-dark, #1e293b);
+  color: var(--color-text-dark, #1A202C);
   transition: color 0.2s ease;
 }
 
 [data-theme="dark"] .form-check.form-switch .form-check-label,
 [data-theme="dark"] .liquid-toggle-wrap label {
-  color: var(--color-text-light, #e2e8f0);
+  color: var(--color-text-light, #132238);
 }
 
 .form-check.form-switch:hover .form-check-label {
-  color: #2563eb;
+  color: #13294B;
 }
 [data-theme="dark"] .form-check.form-switch:hover .form-check-label {
-  color: #38bdf8;
+  color: #D49B2A;
 }
 
 .form-check.form-switch .form-check-input:disabled,
@@ -248,32 +248,32 @@ input[type="checkbox"].liquid-switch-lg:checked::after {
 
 .form-switch-success .form-check-input::before,
 input[type="checkbox"].liquid-switch-success::before {
-  background: linear-gradient(135deg, #059669 0%, #10b981 50%, #34d399 100%) !important;
+  background: linear-gradient(135deg, #8A6116 0%, #B48327 50%, #B48327 100%) !important;
 }
 .form-switch-success .form-check-input:checked,
 input[type="checkbox"].liquid-switch-success:checked {
-  border-color: #10b981 !important;
-  box-shadow: 0 0 14px rgba(16, 185, 129, 0.4) !important;
+  border-color: #B48327 !important;
+  box-shadow: 0 0 14px rgba(180, 131, 39, 0.4) !important;
 }
 
 .form-switch-warning .form-check-input::before,
 input[type="checkbox"].liquid-switch-warning::before {
-  background: linear-gradient(135deg, #d97706 0%, #f59e0b 50%, #fbbf24 100%) !important;
+  background: linear-gradient(135deg, #B48327 0%, #B48327 50%, #B48327 100%) !important;
 }
 .form-switch-warning .form-check-input:checked,
 input[type="checkbox"].liquid-switch-warning:checked {
-  border-color: #f59e0b !important;
-  box-shadow: 0 0 14px rgba(245, 158, 11, 0.4) !important;
+  border-color: #B48327 !important;
+  box-shadow: 0 0 14px rgba(180, 131, 39, 0.4) !important;
 }
 
 .form-switch-danger .form-check-input::before,
 input[type="checkbox"].liquid-switch-danger::before {
-  background: linear-gradient(135deg, #b91c1c 0%, #dc2626 50%, #f87171 100%) !important;
+  background: linear-gradient(135deg, #8A6116 0%, #8A6116 50%, #B48327 100%) !important;
 }
 .form-switch-danger .form-check-input:checked,
 input[type="checkbox"].liquid-switch-danger:checked {
-  border-color: #dc2626 !important;
-  box-shadow: 0 0 14px rgba(220, 38, 38, 0.4) !important;
+  border-color: #8A6116 !important;
+  box-shadow: 0 0 14px rgba(180, 131, 39, 0.4) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

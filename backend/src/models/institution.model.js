@@ -74,9 +74,9 @@ const institutionSchema = new mongoose.Schema({
   branding: {
     logoUrl: { type: String, default: '/assets/images/logo.png' },
     faviconUrl: { type: String, default: '/assets/images/favicon.ico' },
-    primaryColor: { type: String, default: '#1e3a8a' },
-    secondaryColor: { type: String, default: '#059669' },
-    accentColor: { type: String, default: '#d97706' },
+    primaryColor: { type: String, default: '#13294B' },
+    secondaryColor: { type: String, default: '#8A6116' },
+    accentColor: { type: String, default: '#B48327' },
     documentHeader: { type: String, default: 'SRI VIDYA EDUCATIONAL TRUST • GOVT RECOGNIZED' }
   },
   domains: {

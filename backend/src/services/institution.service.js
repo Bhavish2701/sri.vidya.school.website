@@ -49,9 +49,9 @@ const defaultInstitutions = [
     branding: {
       logoUrl: '/assets/images/logo.png',
       faviconUrl: '/assets/images/favicon.ico',
-      primaryColor: '#1e3a8a',
-      secondaryColor: '#059669',
-      accentColor: '#d97706',
+      primaryColor: '#13294B',
+      secondaryColor: '#8A6116',
+      accentColor: '#B48327',
       documentHeader: 'SRI VIDYA EDUCATIONAL TRUST • GOVT OF ANDHRA PRADESH RECOGNIZED'
     },
     domains: {
@@ -153,9 +153,9 @@ const defaultInstitutions = [
     branding: {
       logoUrl: '/assets/images/logo.png',
       faviconUrl: '/assets/images/favicon.ico',
-      primaryColor: '#0284c7',
-      secondaryColor: '#0f766e',
-      accentColor: '#e11d48',
+      primaryColor: '#13294B',
+      secondaryColor: '#0C1B33',
+      accentColor: '#B48327',
       documentHeader: 'SRI VIDYA JUNIOR COLLEGE • AFFILIATED TO BIEAP HYD/VJA'
     },
     domains: {
@@ -247,9 +247,9 @@ const defaultInstitutions = [
     branding: {
       logoUrl: '/assets/images/logo.png',
       faviconUrl: '/assets/images/favicon.ico',
-      primaryColor: '#7c3aed',
-      secondaryColor: '#db2777',
-      accentColor: '#f59e0b',
+      primaryColor: '#13294B',
+      secondaryColor: '#B48327',
+      accentColor: '#B48327',
       documentHeader: 'SRI VIDYA KIDS ACADEMY • EARLY YEARS FOUNDATION'
     },
     domains: {
@@ -555,9 +555,9 @@ class InstitutionService {
       branding: {
         logoUrl: data.logoUrl || '/assets/images/logo.png',
         faviconUrl: data.faviconUrl || '/assets/images/favicon.ico',
-        primaryColor: data.primaryColor || '#1e3a8a',
-        secondaryColor: data.secondaryColor || '#059669',
-        accentColor: data.accentColor || '#d97706',
+        primaryColor: data.primaryColor || '#13294B',
+        secondaryColor: data.secondaryColor || '#8A6116',
+        accentColor: data.accentColor || '#B48327',
         documentHeader: data.documentHeader || 'SRI VIDYA EDUCATIONAL TRUST • GOVT RECOGNIZED'
       },
       domains: {
