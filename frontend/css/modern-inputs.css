@@ -278,6 +278,14 @@
   width: 100%;
 }
 
+.table-header-bar .sv-search-wrap,
+.filter-toolbar .sv-search-wrap,
+.filter-left-controls .sv-search-wrap {
+  width: auto !important;
+  flex: 0 1 auto;
+  max-width: 100%;
+}
+
 .sv-search-icon {
   position: absolute;
   left: 12px;

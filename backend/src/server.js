@@ -5,11 +5,15 @@ const seedUsers = require('./config/seed');
 const mongoose = require('mongoose');
 
 const startServer = async () => {
-  const conn = await connectDB();
-
-  if (conn && mongoose.connection.readyState === 1) {
-    await seedUsers();
-  }
+  let hasSeeded = false;
+  await connectDB({
+    onConnected: async () => {
+      if (!hasSeeded && mongoose.connection.readyState === 1) {
+        hasSeeded = true;
+        await seedUsers();
+      }
+    },
+  });
 
   const server = app.listen(config.port, () => {
     console.log('====================================================');

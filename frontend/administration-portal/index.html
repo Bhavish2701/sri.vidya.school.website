@@ -6474,23 +6474,23 @@
             <div class="attendance-summary-grid">
               <div class="summary-card">
                 <span class="sc-title">Total Enrolled</span>
-                <span class="sc-value" id="studentTotalEnrolled">855</span>
+                <span class="sc-value" id="studentTotalEnrolled">500</span>
                 <span class="sc-sub text-muted"><i class="fa-solid fa-building-columns"></i> Classes PP to X (Section A
                   Only)</span>
               </div>
               <div class="summary-card">
                 <span class="sc-title">Present Today</span>
-                <span class="sc-value text-emerald" id="studentPresentToday">822</span>
-                <span class="sc-sub text-emerald"><i class="fa-solid fa-circle-check"></i> 96.1% Campus Turnout</span>
+                <span class="sc-value text-emerald" id="studentPresentToday">481</span>
+                <span class="sc-sub text-emerald" id="studentTurnoutSubtext"><i class="fa-solid fa-circle-check"></i> 96.2% Campus Turnout</span>
               </div>
               <div class="summary-card">
                 <span class="sc-title">Absent Today</span>
-                <span class="sc-value text-red" id="studentAbsenteesToday">33</span>
+                <span class="sc-value text-red" id="studentAbsenteesToday">19</span>
                 <span class="sc-sub text-red"><i class="fa-solid fa-paper-plane"></i> Automated SMS Dispatched</span>
               </div>
               <div class="summary-card">
                 <span class="sc-title">Late Gate Arrivals</span>
-                <span class="sc-value text-amber" id="studentLateToday">8</span>
+                <span class="sc-value text-amber" id="studentLateToday">9</span>
                 <span class="sc-sub text-amber"><i class="fa-solid fa-clock"></i> Gate Punch &gt; 08:30 AM</span>
               </div>
             </div>
@@ -6502,9 +6502,9 @@
                       class="fa-solid fa-graduation-cap text-primary"></i> Daily Student Attendance Register</span>
                   <span class="portal-badge badge-primary">11 Classes • Section A</span>
                 </div>
-                <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
-                  <div style="display:flex; align-items:center; gap:0.35rem;">
-                    <label style="font-size:0.8rem; font-weight:600; margin:0;"><i class="fa-regular fa-calendar"></i>
+                <div class="table-header-controls" style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
+                  <div style="display:flex; align-items:center; gap:0.4rem;">
+                    <label for="studentAttendanceDateInput" style="font-size:0.8rem; font-weight:600; margin:0; white-space:nowrap;"><i class="fa-regular fa-calendar"></i>
                       Date:</label>
                     <input type="date" id="studentAttendanceDateInput" class="form-control"
                       style="width:auto; padding:0.35rem 0.65rem; font-size:0.875rem;" value="2026-10-28"
@@ -6520,7 +6520,7 @@
                   </select>
                   <input type="text" id="studentAttendanceSearchInput" class="form-control"
                     placeholder="Search class / section..."
-                    style="width:190px; padding:0.35rem 0.75rem; font-size:0.875rem;"
+                    style="width:240px; padding:0.35rem 0.75rem; font-size:0.875rem;"
                     oninput="portalApp.filterStudentAttendanceTable()">
                   <button type="button" class="btn btn-secondary btn-sm"
                     onclick="portalApp.exportTableToCSV('studentAttendanceTableBody', 'Student_Attendance_Register.csv')">
@@ -6556,24 +6556,24 @@
               <div class="summary-card">
                 <span class="sc-title">Total Staff Strength</span>
                 <span class="sc-value" id="teacherTotalCount">34</span>
-                <span class="sc-sub text-muted"><i class="fa-solid fa-id-badge"></i> 26 Teaching • 8 Non-Teaching</span>
+                <span class="sc-sub text-muted" id="teacherTotalSub"><i class="fa-solid fa-id-badge"></i> 26 Teaching • 8 Non-Teaching</span>
               </div>
               <div class="summary-card">
                 <span class="sc-title">Present Today</span>
                 <span class="sc-value text-emerald" id="teacherPresentCount">31</span>
-                <span class="sc-sub text-emerald"><i class="fa-solid fa-fingerprint"></i> 91.2% Biometric
+                <span class="sc-sub text-emerald" id="teacherPresentSub"><i class="fa-solid fa-fingerprint"></i> 91.2% Biometric
                   Verified</span>
               </div>
               <div class="summary-card">
                 <span class="sc-title">Approved Leave</span>
                 <span class="sc-value text-amber" id="teacherLeaveCount">2</span>
-                <span class="sc-sub text-amber"><i class="fa-solid fa-user-clock"></i> Sri K. Rajesh, Smt. K.
+                <span class="sc-sub text-amber" id="teacherLeaveSub"><i class="fa-solid fa-user-clock"></i> Sri K. Rajesh, Smt. K.
                   Anitha</span>
               </div>
               <div class="summary-card">
                 <span class="sc-title">Exceptions / Late</span>
                 <span class="sc-value text-red" id="teacherExceptionsCount">3</span>
-                <span class="sc-sub text-red"><i class="fa-solid fa-triangle-exclamation"></i> 2 Late Punch • 1
+                <span class="sc-sub text-red" id="teacherExceptionsSub"><i class="fa-solid fa-triangle-exclamation"></i> 2 Late Punch • 1
                   Uninformed</span>
               </div>
             </div>
@@ -6586,9 +6586,9 @@
                     Register</span>
                   <span class="portal-badge badge-primary" id="biometricPersonnelCountBadge">34 Personnel</span>
                 </div>
-                <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
-                  <div style="display:flex; align-items:center; gap:0.35rem;">
-                    <label style="font-size:0.8rem; font-weight:600; margin:0;"><i class="fa-regular fa-calendar"></i>
+                <div class="table-header-controls" style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
+                  <div style="display:flex; align-items:center; gap:0.4rem;">
+                    <label for="teacherAttendanceDateInput" style="font-size:0.8rem; font-weight:600; margin:0; white-space:nowrap;"><i class="fa-regular fa-calendar"></i>
                       Date:</label>
                     <input type="date" id="teacherAttendanceDateInput" class="form-control"
                       style="width:auto; padding:0.35rem 0.65rem; font-size:0.875rem;" value="2026-10-28"
@@ -6605,7 +6605,7 @@
                   </select>
                   <input type="text" id="teacherAttendanceSearchInput" class="form-control"
                     placeholder="Search employee / ID..."
-                    style="width:190px; padding:0.35rem 0.75rem; font-size:0.875rem;"
+                    style="width:240px; padding:0.35rem 0.75rem; font-size:0.875rem;"
                     oninput="portalApp.filterTeacherAttendanceTable()">
                   <button type="button" class="btn btn-secondary btn-sm" id="btnSyncBiometricMachine"
                     onclick="portalApp.syncBiometricData(this)" title="Sync Biometric Machine">
@@ -6650,8 +6650,8 @@
                     report across student body, teaching faculty &amp; administrative staff</p>
                 </div>
                 <div style="display:flex; gap:0.5rem; align-items:center;">
-                  <button class="btn btn-secondary btn-sm" onclick="portalApp.openSendAbsenteeSmsModal()">
-                    <i class="fa-solid fa-paper-plane"></i> Send Absentee SMS (33)
+                  <button class="btn btn-secondary btn-sm" id="sendAbsenteeSmsBtn" onclick="portalApp.openSendAbsenteeSmsModal()">
+                    <i class="fa-solid fa-paper-plane"></i> Send Absentee SMS (19)
                   </button>
                   <button class="btn btn-primary btn-sm" onclick="portalApp.downloadDailyAttendancePDF()">
                     <i class="fa-solid fa-print"></i> Print Daily Report
@@ -6662,8 +6662,8 @@
               <div class="attendance-summary-grid" style="margin-bottom: 1.25rem;">
                 <div class="summary-card">
                   <span class="sc-title">Overall Student Turnout</span>
-                  <span class="sc-value text-emerald">96.1%</span>
-                  <span class="sc-sub text-muted"><i class="fa-solid fa-users"></i> 822 Present / 855 Enrolled (33
+                  <span class="sc-value text-emerald">96.2%</span>
+                  <span class="sc-sub text-muted"><i class="fa-solid fa-users"></i> 481 Present / 500 Enrolled (19
                     Absent)</span>
                 </div>
                 <div class="summary-card">
@@ -6674,13 +6674,13 @@
                 </div>
                 <div class="summary-card">
                   <span class="sc-title">Gate Punctuality</span>
-                  <span class="sc-value text-blue">99.1%</span>
-                  <span class="sc-sub text-muted"><i class="fa-solid fa-clock"></i> 8 Students &amp; 2 Staff Late</span>
+                  <span class="sc-value text-blue">98.2%</span>
+                  <span class="sc-sub text-muted"><i class="fa-solid fa-clock"></i> 9 Students &amp; 2 Staff Late</span>
                 </div>
                 <div class="summary-card">
                   <span class="sc-title">Parent Notification Rate</span>
                   <span class="sc-value text-emerald">100%</span>
-                  <span class="sc-sub text-emerald"><i class="fa-solid fa-check-double"></i> 33 Dispatched via SMS
+                  <span class="sc-sub text-emerald"><i class="fa-solid fa-check-double"></i> 19 Dispatched via SMS
                     Gateway</span>
                 </div>
               </div>
@@ -6810,22 +6810,22 @@
               <div class="summary-card">
                 <span class="sc-title">Working Days</span>
                 <span class="sc-value" id="monthlyWorkingDaysVal">24 Days</span>
-                <span class="sc-sub text-muted"><i class="fa-regular fa-calendar"></i> Academic Term 1</span>
+                <span class="sc-sub text-muted" id="monthlyWorkingDaysSub"><i class="fa-regular fa-calendar"></i> Academic Term 1</span>
               </div>
               <div class="summary-card">
                 <span class="sc-title">Student Monthly Turnout</span>
                 <span class="sc-value text-emerald" id="monthlyStudentTurnoutVal">96.2%</span>
-                <span class="sc-sub text-emerald"><i class="fa-solid fa-arrow-trend-up"></i> +0.8% vs August 2026</span>
+                <span class="sc-sub text-emerald" id="monthlyStudentTurnoutSub"><i class="fa-solid fa-arrow-trend-up"></i> +0.8% vs August 2026</span>
               </div>
               <div class="summary-card">
                 <span class="sc-title">Staff Monthly Turnout</span>
                 <span class="sc-value text-emerald" id="monthlyStaffTurnoutVal">94.8%</span>
-                <span class="sc-sub text-emerald"><i class="fa-solid fa-arrow-trend-up"></i> +0.5% vs August 2026</span>
+                <span class="sc-sub text-emerald" id="monthlyStaffTurnoutSub"><i class="fa-solid fa-arrow-trend-up"></i> +0.5% vs August 2026</span>
               </div>
               <div class="summary-card">
                 <span class="sc-title">100% Attendance Achievers</span>
-                <span class="sc-value text-blue" id="monthlyFullAttVal">412</span>
-                <span class="sc-sub text-blue"><i class="fa-solid fa-award"></i> 22 Faculty • Merit Roll</span>
+                <span class="sc-value text-blue" id="monthlyFullAttVal">248</span>
+                <span class="sc-sub text-blue" id="monthlyFullAttSub"><i class="fa-solid fa-award"></i> 23 Faculty • Merit Roll</span>
               </div>
             </div>
 
@@ -6859,8 +6859,8 @@
                   <span class="portal-badge badge-primary" id="monthlyStudentDaysBadge">24 Working Days</span>
                 </div>
                 <button class="btn btn-secondary btn-sm"
-                  onclick="portalApp.showToast('Generating Condonation Warning Notices for 14 Students', 'info')">
-                  <i class="fa-solid fa-triangle-exclamation"></i> Condonation Warning Letters (14)
+                  onclick="portalApp.showToast('Generating Condonation Warning Notices for 3 Students', 'info')">
+                  <i class="fa-solid fa-triangle-exclamation"></i> Condonation Warning Letters (3)
                 </button>
               </div>
               <div class="table-responsive">
@@ -6942,7 +6942,7 @@
               </div>
               <div class="summary-card">
                 <span class="sc-title">Returned for Review</span>
-                <span class="sc-value text-blue">1</span>
+                <span class="sc-value text-blue" id="correctionsSummaryReturned">1</span>
                 <span class="sc-sub text-muted"><i class="fa-solid fa-paperclip"></i> Supporting Proof Needed</span>
               </div>
               <div class="summary-card">
@@ -6961,10 +6961,10 @@
                     Queue</span>
                   <span class="portal-badge badge-warning" id="correctionsCount">7 Requests</span>
                 </div>
-                <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
+                <div class="table-header-controls" style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
                   <input type="text" id="corSearchInput" class="form-control"
                     placeholder="Search ID, name, authorizer..."
-                    style="width:230px; padding:0.35rem 0.75rem; font-size:0.875rem;"
+                    style="width:265px; padding:0.35rem 0.75rem; font-size:0.875rem;"
                     oninput="portalApp.filterCorrections()">
                   <select id="corStatusFilter" class="form-control"
                     style="width:auto; padding:0.35rem 0.75rem; font-size:0.875rem;"
@@ -7064,7 +7064,7 @@
                     Ledger</span>
                   <span class="portal-badge badge-danger" id="attendanceAlertsBadgeCount">27 Active Alerts</span>
                 </div>
-                <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
+                <div class="table-header-controls" style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
                   <select id="attendanceAlertCategoryFilter" class="form-control"
                     style="width:auto; padding:0.35rem 0.75rem; font-size:0.875rem;"
                     onchange="portalApp.filterAttendanceAlerts()">
@@ -7086,7 +7086,7 @@
                   </select>
                   <input type="text" id="attendanceAlertSearchInput" class="form-control"
                     placeholder="Search student / adm..."
-                    style="width:190px; padding:0.35rem 0.75rem; font-size:0.875rem;"
+                    style="width:240px; padding:0.35rem 0.75rem; font-size:0.875rem;"
                     oninput="portalApp.filterAttendanceAlerts()">
                   <button type="button" class="btn btn-primary btn-sm"
                     onclick="portalApp.dispatchBulkAttendanceAlerts()">
@@ -7205,13 +7205,13 @@
 
             <div class="table-container mt-3">
               <div class="table-header-bar">
-                <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
+                <div class="table-header-controls" style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
                   <span style="font-weight:700; font-size:1rem; color:var(--color-text-dark);">
                     <i class="fa-solid fa-calendar-days text-primary"></i> Official Class Timetable Matrix
                   </span>
                   <span class="portal-badge badge-primary" id="ttHeaderBadge">Class X-A • Weekly View</span>
                 </div>
-                <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
+                <div class="table-header-controls" style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
                   <div style="display:flex; align-items:center; gap:0.35rem;">
                     <label style="font-size:0.8rem; font-weight:600; margin:0;"><i
                         class="fa-solid fa-graduation-cap"></i> Class:</label>
@@ -7376,7 +7376,7 @@
                       class="fa-solid fa-clipboard-user text-primary"></i> Daily Faculty Substitution Register</span>
                   <span class="portal-badge badge-warning" id="subBadgeCount">6 Roster Entries</span>
                 </div>
-                <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
+                <div class="table-header-controls" style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
                   <select id="subClassFilter" class="form-control"
                     style="width:auto; padding:0.4rem 0.85rem; font-size:0.875rem; font-weight:600;"
                     onchange="portalApp.filterSubstitutionPlanner()">
@@ -7450,7 +7450,7 @@
                       <i class="fa-solid fa-flask-vial text-primary"></i> Laboratories &amp; Specialized Halls
                       Allocation Ledger
                     </h4>
-                    <span class="portal-badge badge-primary">6 Campus Facilities</span>
+                    <span class="portal-badge badge-primary" id="labHeaderCampusBadge">6 Campus Facilities</span>
                   </div>
                   <p class="text-muted" style="margin:0.25rem 0 0; font-size:0.8125rem;">
                     Centralized facility reservation, equipment allocation, maintenance restriction governance, and
@@ -7458,7 +7458,11 @@
                   </p>
                 </div>
                 <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
-                  <button type="button" class="btn btn-primary btn-sm" onclick="portalApp.openCreateLabBookingModal()"
+                  <button type="button" class="btn btn-primary btn-sm" onclick="portalApp.openAddLabFacilityModal()"
+                    title="Register a new campus laboratory or specialized hall">
+                    <i class="fa-solid fa-plus"></i> Add Lab / Facility
+                  </button>
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="portalApp.openCreateLabBookingModal()"
                     title="Create new laboratory or specialized hall reservation">
                     <i class="fa-solid fa-calendar-plus"></i> Create Booking
                   </button>
@@ -7549,7 +7553,7 @@
                   </span>
                   <span class="portal-badge badge-primary" id="labLedgerBadge">6 Facilities Tracked</span>
                 </div>
-                <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
+                <div class="table-header-controls" style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
                   <select id="labFacilityFilter" class="form-control"
                     style="width:auto; padding:0.4rem 0.85rem; font-size:0.875rem; font-weight:600;"
                     onchange="portalApp.filterLabHallAllocations()">
@@ -7677,7 +7681,7 @@
                     Queue</span>
                   <span class="portal-badge badge-danger" id="ttConflictBadgeCount">4 Active Clashes</span>
                 </div>
-                <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
+                <div class="table-header-controls" style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
                   <select id="ttConflictCategoryFilter" class="form-control"
                     style="width:auto; padding:0.4rem 0.85rem; font-size:0.875rem; font-weight:600;"
                     onchange="portalApp.filterTimetableConflicts()">
@@ -7901,12 +7905,12 @@
               </div>
 
               <div class="table-header-bar"
-                style="background:#F4EFE6; border:1px solid #EAE2D3; border-radius:8px; padding:0.75rem 1rem; margin-bottom:1rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
-                <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+                style="background:#F4EFE6; border:1px solid #EAE2D3; border-radius:8px; padding:0.85rem 1.1rem; margin-bottom:1rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+                <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap; flex: 1 1 auto;">
                   <div style="display:flex; align-items:center; gap:0.4rem;">
-                    <label style="font-size:0.85rem; font-weight:700; margin:0; color:#4A5568;">Exam Series:</label>
+                    <label for="examScheduleTermFilter" style="font-size:0.82rem; font-weight:700; margin:0; color:#4A5568; white-space:nowrap;">Exam Series:</label>
                     <select id="examScheduleTermFilter" class="form-control"
-                      style="width:auto; padding:0.4rem 0.85rem; font-size:0.875rem; font-weight:600;"
+                      style="width:auto; height:38px; padding:0.35rem 0.75rem; font-size:0.85rem; font-weight:600;"
                       onchange="portalApp.filterExamsSchedule()">
                       <option value="all">All Examinations</option>
                       <option value="Summative Assessment 1 (SA-1)" selected>Summative Assessment 1 (SA-1)</option>
@@ -7917,9 +7921,9 @@
                     </select>
                   </div>
                   <div style="display:flex; align-items:center; gap:0.4rem;">
-                    <label style="font-size:0.85rem; font-weight:700; margin:0; color:#4A5568;">Class:</label>
+                    <label for="examScheduleClassFilter" style="font-size:0.82rem; font-weight:700; margin:0; color:#4A5568; white-space:nowrap;">Class:</label>
                     <select id="examScheduleClassFilter" class="form-control"
-                      style="width:auto; padding:0.4rem 0.85rem; font-size:0.875rem; font-weight:600;"
+                      style="width:auto; height:38px; padding:0.35rem 0.75rem; font-size:0.85rem; font-weight:600;"
                       onchange="portalApp.filterExamsSchedule()">
                       <option value="all">All Classes (PP to X)</option>
                       <option value="Class X-A" selected>Class X-A</option>
@@ -7935,9 +7939,9 @@
                     </select>
                   </div>
                   <div style="display:flex; align-items:center; gap:0.4rem;">
-                    <label style="font-size:0.85rem; font-weight:700; margin:0; color:#4A5568;">Status:</label>
+                    <label for="examScheduleStatusFilter" style="font-size:0.82rem; font-weight:700; margin:0; color:#4A5568; white-space:nowrap;">Status:</label>
                     <select id="examScheduleStatusFilter" class="form-control"
-                      style="width:auto; padding:0.4rem 0.85rem; font-size:0.875rem; font-weight:600;"
+                      style="width:auto; height:38px; padding:0.35rem 0.75rem; font-size:0.85rem; font-weight:600;"
                       onchange="portalApp.filterExamsSchedule()">
                       <option value="all">All Statuses</option>
                       <option value="Published">Published</option>
@@ -7946,23 +7950,19 @@
                       <option value="Completed">Completed</option>
                     </select>
                   </div>
-                  <div style="position:relative; display:inline-flex; align-items:center;">
-                    <i class="fa-solid fa-magnifying-glass"
-                      style="position:absolute; left:0.75rem; color:#4A5568; font-size:0.8rem; pointer-events:none;"></i>
-                    <input type="text" id="examScheduleSearchInput" class="form-control"
-                      placeholder="Search exam ID, subject, room, teacher..."
-                      style="width:260px; padding:0.4rem 0.85rem 0.4rem 2.1rem; font-size:0.875rem;"
-                      oninput="portalApp.filterExamsSchedule()">
-                  </div>
+                  <input type="text" id="examScheduleSearchInput" class="form-control"
+                    placeholder="Search exam ID, subject..."
+                    style="width:230px; height:38px; padding:0.35rem 0.75rem; font-size:0.85rem;"
+                    oninput="portalApp.filterExamsSchedule()">
                 </div>
-                <div style="display:flex; gap:0.5rem; align-items:center;">
-                  <button type="button" class="btn btn-secondary btn-sm" onclick="portalApp.resetExamScheduleFilters()">
+                <div class="table-header-controls" style="display:flex; gap:0.5rem; align-items:center; margin-left:auto; flex-wrap:wrap;">
+                  <button type="button" class="btn btn-secondary btn-sm" style="height:38px; white-space:nowrap;" onclick="portalApp.resetExamScheduleFilters()">
                     <i class="fa-solid fa-rotate-left"></i> Reset
                   </button>
-                  <button type="button" class="btn btn-secondary btn-sm" onclick="portalApp.exportExamScheduleCSV()">
+                  <button type="button" class="btn btn-secondary btn-sm" style="height:38px; white-space:nowrap;" onclick="portalApp.exportExamScheduleCSV()">
                     <i class="fa-solid fa-file-csv"></i> Export CSV
                   </button>
-                  <button type="button" class="btn btn-primary btn-sm" onclick="portalApp.openIssueHallTicketsModal()">
+                  <button type="button" class="btn btn-primary btn-sm" style="height:38px; white-space:nowrap;" onclick="portalApp.openIssueHallTicketsModal()">
                     <i class="fa-solid fa-id-card"></i> Issue Hall Tickets
                   </button>
                 </div>
@@ -8100,12 +8100,12 @@
               </div>
 
               <div class="table-header-bar"
-                style="background:#F4EFE6; border:1px solid #EAE2D3; border-radius:8px; padding:0.75rem 1rem; margin-bottom:1rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
-                <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+                style="background:#F4EFE6; border:1px solid #EAE2D3; border-radius:8px; padding:0.85rem 1.1rem; margin-bottom:1rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+                <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap; flex: 1 1 auto;">
                   <div style="display:flex; align-items:center; gap:0.4rem;">
-                    <label style="font-size:0.85rem; font-weight:700; margin:0; color:#4A5568;">Session:</label>
+                    <label for="invigilationSessionFilter" style="font-size:0.82rem; font-weight:700; margin:0; color:#4A5568; white-space:nowrap;">Session:</label>
                     <select id="invigilationSessionFilter" class="form-control"
-                      style="width:auto; padding:0.4rem 0.85rem; font-size:0.875rem; font-weight:600;"
+                      style="width:auto; height:38px; padding:0.35rem 0.75rem; font-size:0.85rem; font-weight:600;"
                       onchange="portalApp.filterInvigilationDuties()">
                       <option value="all">All Sessions (FN &amp; AN)</option>
                       <option value="FN">Forenoon (FN: 09:30 AM – 12:30 PM)</option>
@@ -8113,9 +8113,9 @@
                     </select>
                   </div>
                   <div style="display:flex; align-items:center; gap:0.4rem;">
-                    <label style="font-size:0.85rem; font-weight:700; margin:0; color:#4A5568;">Room / Hall:</label>
+                    <label for="invigilationHallFilter" style="font-size:0.82rem; font-weight:700; margin:0; color:#4A5568; white-space:nowrap;">Room / Hall:</label>
                     <select id="invigilationHallFilter" class="form-control"
-                      style="width:auto; padding:0.4rem 0.85rem; font-size:0.875rem; font-weight:600;"
+                      style="width:auto; height:38px; padding:0.35rem 0.75rem; font-size:0.85rem; font-weight:600;"
                       onchange="portalApp.filterInvigilationDuties()">
                       <option value="all">All Examination Halls</option>
                       <option value="Hall 1">Main Hall 1 (Rooms 101-102)</option>
@@ -8127,10 +8127,9 @@
                     </select>
                   </div>
                   <div style="display:flex; align-items:center; gap:0.4rem;">
-                    <label style="font-size:0.85rem; font-weight:700; margin:0; color:#4A5568;">Confirmation
-                      Status:</label>
+                    <label for="invigilationStatusFilter" style="font-size:0.82rem; font-weight:700; margin:0; color:#4A5568; white-space:nowrap;">Status:</label>
                     <select id="invigilationStatusFilter" class="form-control"
-                      style="width:auto; padding:0.4rem 0.85rem; font-size:0.875rem; font-weight:600;"
+                      style="width:auto; height:38px; padding:0.35rem 0.75rem; font-size:0.85rem; font-weight:600;"
                       onchange="portalApp.filterInvigilationDuties()">
                       <option value="all">All Confirmation Statuses</option>
                       <option value="Confirmed">Confirmed &amp; Acknowledged</option>
@@ -8141,24 +8140,20 @@
                       <option value="Reassigned">Reassigned</option>
                     </select>
                   </div>
-                  <div style="position:relative; display:inline-flex; align-items:center;">
-                    <i class="fa-solid fa-magnifying-glass"
-                      style="position:absolute; left:0.75rem; color:#4A5568; font-size:0.8rem; pointer-events:none;"></i>
-                    <input type="text" id="invigilationSearchInput" class="form-control"
-                      placeholder="Search teacher, room, emp code..."
-                      style="width:240px; padding:0.4rem 0.85rem 0.4rem 2.1rem; font-size:0.875rem;"
-                      oninput="portalApp.filterInvigilationDuties()">
-                  </div>
+                  <input type="text" id="invigilationSearchInput" class="form-control"
+                    placeholder="Search teacher, room, ID..."
+                    style="width:245px; height:38px; padding:0.35rem 0.75rem; font-size:0.85rem;"
+                    oninput="portalApp.filterInvigilationDuties()">
                 </div>
-                <div style="display:flex; gap:0.5rem; align-items:center;">
-                  <button type="button" class="btn btn-secondary btn-sm" onclick="portalApp.resetInvigilationFilters()">
+                <div class="table-header-controls" style="display:flex; gap:0.5rem; align-items:center; margin-left:auto; flex-wrap:wrap;">
+                  <button type="button" class="btn btn-secondary btn-sm" style="height:38px; white-space:nowrap;" onclick="portalApp.resetInvigilationFilters()">
                     <i class="fa-solid fa-rotate-left"></i> Reset
                   </button>
-                  <button type="button" class="btn btn-secondary btn-sm"
+                  <button type="button" class="btn btn-secondary btn-sm" style="height:38px; white-space:nowrap;"
                     onclick="portalApp.printInvigilationDutyRegister()">
                     <i class="fa-solid fa-print"></i> Print Register
                   </button>
-                  <button type="button" class="btn btn-primary btn-sm"
+                  <button type="button" class="btn btn-primary btn-sm" style="height:38px; white-space:nowrap;"
                     onclick="portalApp.openAssignInvigilationModal()">
                     <i class="fa-solid fa-user-plus"></i> Assign Duty
                   </button>
@@ -18166,6 +18161,75 @@
           <button type="button" class="btn btn-secondary"
             onclick="portalApp.closeModal('assignSubstitutionModal')">Cancel</button>
           <button type="submit" class="btn btn-primary">Confirm & Notify Teacher</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="addLabFacilityModal">
+    <div class="portal-modal" style="max-width: 660px;">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-flask-vial text-primary"></i> Add New Laboratory / Specialized Hall</h3>
+        <button class="modal-close-x" onclick="portalApp.closeModal('addLabFacilityModal')" title="Close"
+          aria-label="Close">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form id="addLabFacilityForm" onsubmit="portalApp.handleAddLabFacilitySubmit(event)">
+        <div class="modal-body">
+          <div class="form-row mb-3" style="display:grid; grid-template-columns: 1fr 1fr; gap:1rem;">
+            <div class="form-group">
+              <label style="font-weight:700;">Lab / Facility Name *</label>
+              <input type="text" class="form-control" id="newLabName" required
+                placeholder="e.g. Robotics & AI Innovation Lab">
+            </div>
+            <div class="form-group">
+              <label style="font-weight:700;">Category / Wing *</label>
+              <select class="form-control" id="newLabCategory" required>
+                <option value="Physics">Physics</option>
+                <option value="Chemistry">Chemistry</option>
+                <option value="Biology">Biology</option>
+                <option value="Computer Science">Computer Science / IT</option>
+                <option value="Mathematics">Mathematics</option>
+                <option value="Language">Language Lab</option>
+                <option value="Audio-Visual">Audio-Visual</option>
+                <option value="Auditorium">Auditorium / Hall</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row mb-3" style="display:grid; grid-template-columns: 1fr 1fr; gap:1rem;">
+            <div class="form-group">
+              <label style="font-weight:700;">Block &amp; Room Number *</label>
+              <input type="text" class="form-control" id="newLabRoom" required
+                placeholder="e.g. Science Block • Room 109">
+            </div>
+            <div class="form-group">
+              <label style="font-weight:700;">Workstation / Seat Capacity *</label>
+              <input type="number" class="form-control" id="newLabSeats" required min="5" max="1000" value="40">
+            </div>
+          </div>
+          <div class="form-row mb-3" style="display:grid; grid-template-columns: 1fr 1fr; gap:1rem;">
+            <div class="form-group">
+              <label style="font-weight:700;">Faculty In-Charge *</label>
+              <input type="text" class="form-control" id="newLabInCharge" required
+                placeholder="e.g. Sri D. Srinivas (MCA)">
+            </div>
+            <div class="form-group">
+              <label style="font-weight:700;">Maintenance Window (Optional)</label>
+              <input type="text" class="form-control" id="newLabMaintenance"
+                placeholder="e.g. Saturday Calibration (03:00 – 04:30 PM)">
+            </div>
+          </div>
+          <div class="form-group">
+            <label style="font-weight:700;">Equipment &amp; Safety Inventory *</label>
+            <textarea class="form-control" id="newLabEquipment" rows="2" required
+              placeholder="e.g. 40 Workstations, Microcontroller Kits, 3D Printer, Fire Extinguisher"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer" style="display:flex; justify-content:flex-end; gap:0.5rem;">
+          <button type="button" class="btn btn-secondary"
+            onclick="portalApp.closeModal('addLabFacilityModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Register Lab / Facility</button>
         </div>
       </form>
     </div>

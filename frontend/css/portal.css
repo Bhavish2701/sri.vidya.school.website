@@ -4448,7 +4448,30 @@ input[type="radio"]:checked+.radio-chip {
   border-bottom: 1px solid #EAE2D3 !important;
   background: #FFFFFF !important;
   flex-wrap: wrap !important;
-  gap: 0.85rem !important;
+  gap: 0.85rem 1.25rem !important;
+}
+
+#view-attendance .table-header-bar .table-header-controls {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 0.65rem !important;
+  flex-wrap: wrap !important;
+  margin-left: auto !important;
+}
+
+#view-attendance .table-header-bar .form-control,
+#view-attendance .table-header-bar .btn {
+  height: 38px !important;
+  min-height: 38px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  box-sizing: border-box !important;
+}
+
+#view-attendance .table-header-bar .btn {
+  white-space: nowrap !important;
+  padding: 0 0.9rem !important;
 }
 
 .table-responsive {

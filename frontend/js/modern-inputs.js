@@ -203,8 +203,14 @@
 
       let wrap = input.closest('.header-search, .search-group, .pa-search-wrap, .sv-search-wrap, .search-input-wrap, .portal-search-box');
       if (!wrap) {
+        const parentDisplay = input.parentNode ? window.getComputedStyle(input.parentNode).display : '';
+        const hasExplicitWidth = Boolean(input.style.width && input.style.width !== '100%');
         wrap = document.createElement('div');
         wrap.className = 'sv-search-wrap';
+        if (hasExplicitWidth || parentDisplay === 'flex' || parentDisplay === 'inline-flex') {
+          wrap.style.width = 'auto';
+          wrap.style.flex = '0 1 auto';
+        }
         input.parentNode.insertBefore(wrap, input);
         wrap.appendChild(input);
       } else {

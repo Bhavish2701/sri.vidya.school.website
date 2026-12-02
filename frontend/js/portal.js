@@ -1273,16 +1273,17 @@ const portalApp = (function () {
   ];
 
   const ATTENDANCE_MONTHLY_DATA = [
-    { class: 'Class X-A', strength: 85, days: 24, studentDays: 2040, avgRate: '98.5%', fullAttCount: '48 Students', riskCount: '0 (None)', status: 'Register Locked & Verified' },
-    { class: 'Class IX-A', strength: 88, days: 24, studentDays: 2112, avgRate: '96.8%', fullAttCount: '41 Students', riskCount: '1 (Under Observation)', status: 'Register Locked & Verified' },
-    { class: 'Class VIII-A', strength: 90, days: 24, studentDays: 2160, avgRate: '97.2%', fullAttCount: '44 Students', riskCount: '0 (None)', status: 'Register Locked & Verified' },
-    { class: 'Class VII-A', strength: 92, days: 24, studentDays: 2208, avgRate: '96.5%', fullAttCount: '39 Students', riskCount: '0 (None)', status: 'Register Locked & Verified' },
-    { class: 'Class VI-A', strength: 95, days: 24, studentDays: 2280, avgRate: '95.9%', fullAttCount: '36 Students', riskCount: '2 (Condonation Notice)', status: 'Register Locked & Verified' },
-    { class: 'Class V-A', strength: 86, days: 24, studentDays: 2064, avgRate: '98.0%', fullAttCount: '47 Students', riskCount: '0 (None)', status: 'Register Locked & Verified' },
-    { class: 'Class IV-A', strength: 84, days: 24, studentDays: 2016, avgRate: '97.6%', fullAttCount: '42 Students', riskCount: '0 (None)', status: 'Register Locked & Verified' },
-    { class: 'Class III-A', strength: 82, days: 24, studentDays: 1968, avgRate: '98.8%', fullAttCount: '52 Students', riskCount: '0 (None)', status: 'Register Locked & Verified' },
-    { class: 'Class II-A', strength: 78, days: 24, studentDays: 1872, avgRate: '97.1%', fullAttCount: '38 Students', riskCount: '0 (None)', status: 'Register Locked & Verified' },
-    { class: 'Class I-A', strength: 75, days: 24, studentDays: 1800, avgRate: '98.4%', fullAttCount: '49 Students', riskCount: '0 (None)', status: 'Register Locked & Verified' }
+    { class: 'Class X-A', strength: 44, days: 24, studentDays: 1056, avgRate: '96.8%', fullAttCount: '24 Students', riskCount: '0 (None)', status: 'Register Locked & Verified' },
+    { class: 'Class IX-A', strength: 44, days: 24, studentDays: 1056, avgRate: '95.9%', fullAttCount: '21 Students', riskCount: '1 (Under Observation)', status: 'Register Locked & Verified' },
+    { class: 'Class VIII-A', strength: 44, days: 24, studentDays: 1056, avgRate: '97.2%', fullAttCount: '23 Students', riskCount: '0 (None)', status: 'Register Locked & Verified' },
+    { class: 'Class VII-A', strength: 46, days: 24, studentDays: 1104, avgRate: '96.1%', fullAttCount: '22 Students', riskCount: '0 (None)', status: 'Register Locked & Verified' },
+    { class: 'Class VI-A', strength: 46, days: 24, studentDays: 1104, avgRate: '95.5%', fullAttCount: '19 Students', riskCount: '2 (Condonation Notice)', status: 'Register Locked & Verified' },
+    { class: 'Class V-A', strength: 44, days: 24, studentDays: 1056, avgRate: '97.5%', fullAttCount: '24 Students', riskCount: '0 (None)', status: 'Register Locked & Verified' },
+    { class: 'Class IV-A', strength: 44, days: 24, studentDays: 1056, avgRate: '96.0%', fullAttCount: '21 Students', riskCount: '0 (None)', status: 'Register Locked & Verified' },
+    { class: 'Class III-A', strength: 44, days: 24, studentDays: 1056, avgRate: '97.8%', fullAttCount: '25 Students', riskCount: '0 (None)', status: 'Register Locked & Verified' },
+    { class: 'Class II-A', strength: 46, days: 24, studentDays: 1104, avgRate: '95.7%', fullAttCount: '22 Students', riskCount: '0 (None)', status: 'Register Locked & Verified' },
+    { class: 'Class I-A', strength: 48, days: 24, studentDays: 1152, avgRate: '96.0%', fullAttCount: '23 Students', riskCount: '0 (None)', status: 'Register Locked & Verified' },
+    { class: 'Pre-Primary-A', strength: 50, days: 24, studentDays: 1200, avgRate: '96.0%', fullAttCount: '24 Students', riskCount: '0 (None)', status: 'Register Locked & Verified' }
   ];
 
   const SCIENCE_LABS_DATA = [
@@ -3545,12 +3546,16 @@ const FEE_CATEGORY_AUDIT_DATA = [
       }
     }
 
-    const attModAbsent = document.getElementById('studentAbsenteesToday');
-    if (attModAbsent) attModAbsent.textContent = absent;
-    const attModPresent = document.getElementById('studentPresentToday');
-    if (attModPresent) attModPresent.textContent = present;
-    const attModTotal = document.getElementById('studentTotalEnrolled');
-    if (attModTotal && data.studentCount) attModTotal.textContent = data.studentCount.active || expected;
+    if (isMarked) {
+      const attModAbsent = document.getElementById('studentAbsenteesToday');
+      if (attModAbsent) attModAbsent.textContent = absent;
+      const attModPresent = document.getElementById('studentPresentToday');
+      if (attModPresent) attModPresent.textContent = present;
+      const attModTotal = document.getElementById('studentTotalEnrolled');
+      if (attModTotal && data.studentCount) attModTotal.textContent = data.studentCount.active || expected;
+      const attModTurnout = document.getElementById('studentTurnoutSubtext');
+      if (attModTurnout) attModTurnout.innerHTML = `<i class="fa-solid fa-circle-check"></i> ${pct.toFixed(1)}% Campus Turnout`;
+    }
 
     if (data.approvals) {
       const pendingTotal = Number(data.approvals.totalPending) || 0;
@@ -3744,6 +3749,11 @@ const FEE_CATEGORY_AUDIT_DATA = [
           if (typeof filterStudentProfiles === 'function') filterStudentProfiles();
           if (typeof updateStudentSummaryKPIs === 'function') updateStudentSummaryKPIs(state.students);
           if (typeof updateStudentTabBadges === 'function') updateStudentTabBadges();
+          try {
+            const curHall = document.getElementById('examHallSelector')?.value || 'Hall 1';
+            if (typeof renderRoomSeatingArrangement === 'function') renderRoomSeatingArrangement(curHall);
+            if (typeof renderAllocatedStudentsTable === 'function') renderAllocatedStudentsTable(curHall);
+          } catch (seatErr) { }
         }
       }
 
@@ -24244,10 +24254,38 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     showToast(`Exam Hall Seating Plan loaded for ${hallName}`, 'info');
   }
 
+  function getStudentsForExamClass(targetClass) {
+    const normTarget = String(targetClass || '').trim().toLowerCase();
+    const list = Array.isArray(state.students) ? state.students : [];
+    return list
+      .filter(s => {
+        const rawClass = String(s.class || '').trim();
+        const rawSec = String(s.section || 'A').trim();
+        const combined = rawClass.includes('-') ? rawClass : `${rawClass}-${rawSec}`;
+        return rawClass.toLowerCase() === normTarget || combined.toLowerCase() === normTarget;
+      })
+      .sort((a, b) => String(a.rollNo || a.admNo || '').localeCompare(String(b.rollNo || b.admNo || ''), undefined, { numeric: true }));
+  }
+
   function renderRoomSeatingArrangement(hallKey) {
     const hall = EXAM_HALLS_DATA[hallKey] || EXAM_HALLS_DATA['Hall 1'];
     const metricsRow = document.getElementById('examHallMetricsRow');
     const desksContainer = document.getElementById('seatingHallDesksContainer');
+
+    const primStudents = getStudentsForExamClass(hall.primaryClass);
+    const secStudents = getStudentsForExamClass(hall.secondaryClass);
+    const hasRealStudents = primStudents.length > 0 || secStudents.length > 0;
+    const effectiveDesks = hasRealStudents ? Math.max(primStudents.length, secStudents.length) : hall.desksCount;
+    const effectiveCapacity = hasRealStudents ? (primStudents.length + secStudents.length) : hall.capacityTotal;
+
+    const primLabel = document.getElementById('seatingPrimaryClassLabel');
+    if (primLabel) primLabel.textContent = `${hall.primaryClass} (${primStudents.length || hall.desksCount})`;
+    const secLabel = document.getElementById('seatingSecondaryClassLabel');
+    if (secLabel) secLabel.textContent = `${hall.secondaryClass} (${secStudents.length || hall.desksCount})`;
+    const legA = document.getElementById('legendSeatAClass');
+    if (legA) legA.textContent = hall.primaryClass;
+    const legB = document.getElementById('legendSeatBClass');
+    if (legB) legB.textContent = hall.secondaryClass;
 
     if (metricsRow) {
       metricsRow.innerHTML = `
@@ -24258,13 +24296,13 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         </div>
         <div class="stat-card">
           <div class="stat-label">TOTAL CAPACITY</div>
-          <div class="stat-value text-emerald" style="font-size: 1.15rem; font-weight: 700; margin-top: 0.25rem;">${hall.capacityTotal} Candidates</div>
-          <div class="stat-sub"><i class="fa-solid fa-arrows-left-right"></i> ${hall.desksCount} Desks Dual Seating (1.2m Compliant)</div>
+          <div class="stat-value text-emerald" style="font-size: 1.15rem; font-weight: 700; margin-top: 0.25rem;">${effectiveCapacity} Candidates</div>
+          <div class="stat-sub"><i class="fa-solid fa-arrows-left-right"></i> ${effectiveDesks} Desks Dual Seating (1.2m Compliant)</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">SEATING STRATEGY</div>
           <div class="stat-value text-amber" style="font-size: 1.15rem; font-weight: 700; margin-top: 0.25rem;">${hall.strategy}</div>
-          <div class="stat-sub">${hall.primaryClass} + ${hall.secondaryClass}</div>
+          <div class="stat-sub">${hall.primaryClass} (${primStudents.length || hall.desksCount}) + ${hall.secondaryClass} (${secStudents.length || hall.desksCount})</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">SUPERVISING INVIGILATORS</div>
@@ -24276,26 +24314,34 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
 
     if (desksContainer) {
       let desksHtml = '';
-      const primStudents = (state.students && state.students.filter(s => s.class === hall.primaryClass)) || [];
-      const secStudents = (state.students && state.students.filter(s => s.class === hall.secondaryClass)) || [];
 
-      for (let i = 1; i <= hall.desksCount; i++) {
+      for (let i = 1; i <= effectiveDesks; i++) {
         const deskNum = String(i).padStart(2, '0');
-        const candA = primStudents[i - 1] || { rollNo: `#10${String(i).padStart(2, '0')}`, name: `Candidate ${i}A` };
-        const candB = secStudents[i - 1] || { rollNo: `#9${String(i).padStart(2, '0')}`, name: `Candidate ${i}B` };
+        const candA = primStudents[i - 1] || (hasRealStudents ? null : { rollNo: `#10${deskNum}`, name: `Candidate ${i}A` });
+        const candB = secStudents[i - 1] || (hasRealStudents ? null : { rollNo: `#9${deskNum}`, name: `Candidate ${i}B` });
+
+        const seatAHtml = candA
+          ? `<strong style="color: #0C1B33;">${escapeHtml(candA.rollNo || candA.admNo || '#' + deskNum)}</strong>
+             <div class="cand-name" title="${escapeHtml(candA.name)}">${escapeHtml(candA.name)}</div>`
+          : `<strong style="color: #94A3B8;">—</strong>
+             <div class="cand-name text-muted">Vacant Seat</div>`;
+
+        const seatBHtml = candB
+          ? `<strong style="color: #8A6116;">${escapeHtml(candB.rollNo || candB.admNo || '#' + deskNum)}</strong>
+             <div class="cand-name" title="${escapeHtml(candB.name)}">${escapeHtml(candB.name)}</div>`
+          : `<strong style="color: #94A3B8;">—</strong>
+             <div class="cand-name text-muted">Vacant Seat</div>`;
 
         desksHtml += `
           <div class="seating-desk-card">
             <div class="desk-badge">Desk #${deskNum}</div>
             <div class="desk-seat">
               <span class="seat-badge seat-a">A</span>
-              <strong style="color: #0C1B33;">${candA.rollNo}</strong>
-              <div class="cand-name" title="${candA.name}">${candA.name}</div>
+              ${seatAHtml}
             </div>
             <div class="desk-seat">
               <span class="seat-badge seat-b">B</span>
-              <strong style="color: #8A6116;">${candB.rollNo}</strong>
-              <div class="cand-name" title="${candB.name}">${candB.name}</div>
+              ${seatBHtml}
             </div>
           </div>
         `;
@@ -36555,6 +36601,23 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     const tbody = document.getElementById('studentAttendanceTableBody') || document.getElementById('attendanceClassTableBody');
     if (!tbody) return;
 
+    const totalEnrolled = ATTENDANCE_CLASS_DATA.reduce((sum, r) => sum + r.total, 0);
+    const totalPresent = ATTENDANCE_CLASS_DATA.reduce((sum, r) => sum + r.present, 0);
+    const totalAbsent = ATTENDANCE_CLASS_DATA.reduce((sum, r) => sum + r.absent, 0);
+    const totalLate = ATTENDANCE_CLASS_DATA.reduce((sum, r) => sum + r.late, 0);
+    const turnoutPct = totalEnrolled > 0 ? ((totalPresent / totalEnrolled) * 100).toFixed(1) : '0.0';
+
+    const elTotal = document.getElementById('studentTotalEnrolled');
+    if (elTotal) elTotal.textContent = totalEnrolled;
+    const elPresent = document.getElementById('studentPresentToday');
+    if (elPresent) elPresent.textContent = totalPresent;
+    const elTurnout = document.getElementById('studentTurnoutSubtext');
+    if (elTurnout) elTurnout.innerHTML = `<i class="fa-solid fa-circle-check"></i> ${turnoutPct}% Campus Turnout`;
+    const elAbsent = document.getElementById('studentAbsenteesToday');
+    if (elAbsent) elAbsent.textContent = totalAbsent;
+    const elLate = document.getElementById('studentLateToday');
+    if (elLate) elLate.textContent = totalLate;
+
     const dateVal = customDate || document.getElementById('studentAttendanceDateInput')?.value || getTodayISTDateISO();
     const filterWing = document.getElementById('studentAttendanceClassFilter')?.value || 'all';
     const searchVal = (document.getElementById('studentAttendanceSearchInput')?.value || '').toLowerCase().trim();
@@ -36686,6 +36749,50 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       };
     });
 
+    const totalStaff = teacherRecords.length;
+    const teachingCount = teacherRecords.filter(r => r.category === 'Teaching').length;
+    const nonTeachingCount = teacherRecords.filter(r => r.category === 'Non-Teaching').length;
+    const presentCount = teacherRecords.filter(r => r.status === 'Present' || r.status === 'On-Duty (OD)').length;
+    const leaveRecords = teacherRecords.filter(r => r.status === 'Approved Leave');
+    const lateCount = teacherRecords.filter(r => r.status === 'Late Arrival').length;
+    const absentCount = teacherRecords.filter(r => r.status === 'Uninformed Absent').length;
+    const exceptionsTotal = lateCount + absentCount;
+    const bioPct = totalStaff > 0 ? ((presentCount / totalStaff) * 100).toFixed(1) : '0.0';
+    const leaveNames = leaveRecords.map(r => r.name).join(', ') || 'No Staff on Leave';
+
+    const elT = document.getElementById('teacherTotalCount');
+    if (elT) elT.textContent = totalStaff;
+    const elTS = document.getElementById('teacherTotalSub');
+    if (elTS) elTS.innerHTML = `<i class="fa-solid fa-id-badge"></i> ${teachingCount} Teaching • ${nonTeachingCount} Non-Teaching`;
+    const elP = document.getElementById('teacherPresentCount');
+    if (elP) elP.textContent = presentCount;
+    const elPS = document.getElementById('teacherPresentSub');
+    if (elPS) elPS.innerHTML = `<i class="fa-solid fa-fingerprint"></i> ${bioPct}% Biometric Verified`;
+    const elL = document.getElementById('teacherLeaveCount');
+    if (elL) elL.textContent = leaveRecords.length;
+    const elLS = document.getElementById('teacherLeaveSub');
+    if (elLS) elLS.innerHTML = `<i class="fa-solid fa-user-clock"></i> ${escapeHtml(leaveNames)}`;
+    const elE = document.getElementById('teacherExceptionsCount');
+    if (elE) elE.textContent = exceptionsTotal;
+    const elES = document.getElementById('teacherExceptionsSub');
+    if (elES) elES.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> ${lateCount} Late Punch • ${absentCount} Uninformed`;
+    const elBioBadge = document.getElementById('biometricPersonnelCountBadge');
+    if (elBioBadge) elBioBadge.textContent = `${totalStaff} Personnel`;
+
+    const catSelect = document.getElementById('teacherAttendanceCategoryFilter');
+    if (catSelect) {
+      const optMap = {
+        all: `All Personnel (${totalStaff})`,
+        Teaching: `Teaching Faculty (${teachingCount})`,
+        'Non-Teaching': `Non-Teaching Staff (${nonTeachingCount})`,
+        Present: `Present Only (${presentCount})`,
+        Exceptions: `Exceptions & Leaves (${exceptionsTotal + leaveRecords.length})`
+      };
+      Array.from(catSelect.options).forEach(opt => {
+        if (optMap[opt.value]) opt.textContent = optMap[opt.value];
+      });
+    }
+
     const filtered = teacherRecords.filter(item => {
       let matchCat = true;
       if (filterCat === 'Teaching') matchCat = item.category === 'Teaching';
@@ -36793,6 +36900,33 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
 
   function renderMonthlyAttendanceSummary(monthKey) {
     const selMonth = monthKey || document.getElementById('monthlyAttendanceSelector')?.value || '2026-09';
+
+    const monthMetaMap = {
+      '2026-10': { days: 21, term: 'Academic Term 2', studentTurnout: '96.5%', studentDelta: '+0.3% vs September 2026', staffTurnout: '95.5%', staffDelta: '+0.7% vs September 2026', fullStudents: 262, fullStaff: 24 },
+      '2026-09': { days: 24, term: 'Academic Term 1', studentTurnout: '96.2%', studentDelta: '+0.8% vs August 2026', staffTurnout: '94.8%', staffDelta: '+0.5% vs August 2026', fullStudents: 248, fullStaff: 23 },
+      '2026-08': { days: 23, term: 'Academic Term 1', studentTurnout: '95.4%', studentDelta: '-0.4% vs July 2026', staffTurnout: '93.8%', staffDelta: '-1.2% vs July 2026', fullStudents: 231, fullStaff: 21 },
+      '2026-07': { days: 25, term: 'Academic Term 1', studentTurnout: '95.8%', studentDelta: '+0.7% vs June 2026', staffTurnout: '95.0%', staffDelta: '+0.8% vs June 2026', fullStudents: 240, fullStaff: 22 }
+    };
+    const meta = monthMetaMap[selMonth] || monthMetaMap['2026-09'];
+
+    const elDays = document.getElementById('monthlyWorkingDaysVal');
+    if (elDays) elDays.textContent = `${meta.days} Days`;
+    const elDaysSub = document.getElementById('monthlyWorkingDaysSub');
+    if (elDaysSub) elDaysSub.innerHTML = `<i class="fa-regular fa-calendar"></i> ${meta.term}`;
+    const elStudTurn = document.getElementById('monthlyStudentTurnoutVal');
+    if (elStudTurn) elStudTurn.textContent = meta.studentTurnout;
+    const elStudSub = document.getElementById('monthlyStudentTurnoutSub');
+    if (elStudSub) elStudSub.innerHTML = `<i class="fa-solid fa-arrow-trend-up"></i> ${meta.studentDelta}`;
+    const elStaffTurn = document.getElementById('monthlyStaffTurnoutVal');
+    if (elStaffTurn) elStaffTurn.textContent = meta.staffTurnout;
+    const elStaffSub = document.getElementById('monthlyStaffTurnoutSub');
+    if (elStaffSub) elStaffSub.innerHTML = `<i class="fa-solid fa-arrow-trend-up"></i> ${meta.staffDelta}`;
+    const elFullAtt = document.getElementById('monthlyFullAttVal');
+    if (elFullAtt) elFullAtt.textContent = meta.fullStudents;
+    const elFullSub = document.getElementById('monthlyFullAttSub');
+    if (elFullSub) elFullSub.innerHTML = `<i class="fa-solid fa-award"></i> ${meta.fullStaff} Faculty • Merit Roll`;
+    const elDaysBadge = document.getElementById('monthlyStudentDaysBadge');
+    if (elDaysBadge) elDaysBadge.textContent = `${meta.days} Working Days`;
     
     const trendsContainer = document.getElementById('attendanceMonthlyTrendsComparison');
     if (trendsContainer) {
@@ -36900,6 +37034,18 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     const statusVal = document.getElementById('corStatusFilter')?.value || '';
 
     const list = state.attendanceCorrections || [];
+    const pendingCount = list.filter(i => (i.status || '').includes('Pending')).length;
+    const approvedCount = list.filter(i => (i.status || '').includes('Approved')).length;
+    const returnedCount = list.filter(i => (i.status || '').includes('Returned')).length;
+
+    const elCorPending = document.getElementById('correctionsSummaryPending');
+    if (elCorPending) elCorPending.textContent = pendingCount;
+    const elCorApproved = document.getElementById('correctionsSummaryApproved');
+    if (elCorApproved) elCorApproved.textContent = approvedCount;
+    const elCorReturned = document.getElementById('correctionsSummaryReturned');
+    if (elCorReturned) elCorReturned.textContent = returnedCount;
+    const elCorBadge = document.getElementById('correctionsCount');
+    if (elCorBadge) elCorBadge.textContent = `${list.length} Records`;
     const filtered = list.filter(item => {
       const matchStatus = !statusVal || item.status.includes(statusVal);
       const matchSearch = !searchVal ||
@@ -37089,7 +37235,27 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     const tbody = document.getElementById('attendanceAlertsTableBody');
     if (!tbody) return;
 
-    const catFilter = document.getElementById('attendanceAlertCategoryFilter')?.value || 'all';
+    const consecutiveCount = ATTENDANCE_ALERTS_DATA.filter(a => a.catType === 'consecutive').length;
+    const repeatedCount = ATTENDANCE_ALERTS_DATA.filter(a => a.catType === 'repeated').length;
+    const thresholdCount = ATTENDANCE_ALERTS_DATA.filter(a => a.catType === 'threshold').length;
+    const totalAlertsCount = ATTENDANCE_ALERTS_DATA.length;
+
+    const elCon = document.getElementById('alertsConsecutiveCount');
+    if (elCon) elCon.textContent = `${consecutiveCount} Students`;
+    const elRep = document.getElementById('alertsRepeatedCount');
+    if (elRep) elRep.textContent = `${repeatedCount} Students`;
+    const elThr = document.getElementById('alertsThresholdCount');
+    if (elThr) elThr.textContent = `${thresholdCount} Students`;
+    const elInt = document.getElementById('alertsActiveInterventions');
+    if (elInt) elInt.textContent = `${totalAlertsCount} Dispatched`;
+
+    const catSelect = document.getElementById('attendanceAlertCategoryFilter');
+    if (catSelect) {
+      const optAll = catSelect.querySelector('option[value="all"]');
+      if (optAll) optAll.textContent = `All Alert Categories (${totalAlertsCount})`;
+    }
+
+    const catFilter = catSelect?.value || 'all';
     const classFilter = document.getElementById('attendanceAlertClassFilter')?.value || 'all';
     const searchVal = (document.getElementById('attendanceAlertSearchInput')?.value || '').toLowerCase().trim();
 
@@ -37103,6 +37269,9 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         item.class.toLowerCase().includes(searchVal);
       return matchCat && matchClass && matchSearch;
     });
+
+    const countBadge = document.getElementById('attendanceAlertsBadgeCount');
+    if (countBadge) countBadge.textContent = `${filtered.length} Active Alerts`;
 
     if (filtered.length === 0) {
       tbody.innerHTML = '<tr><td colspan="8" class="text-center py-4 text-muted">No attendance alerts match your filter criteria.</td></tr>';
@@ -37158,9 +37327,6 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         </tr>
       `;
     }).join('');
-
-    const countBadge = document.getElementById('attendanceAlertsBadgeCount');
-    if (countBadge) countBadge.textContent = `${filtered.length} Active Alerts`;
   }
 
   function filterAttendanceAlerts() {
@@ -46288,107 +46454,180 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     }
   }
 
+  function getTimetableSubjectBadge(type) {
+    const map = {
+      maths: 'badge-primary',
+      science: 'badge-success',
+      english: 'badge-amber',
+      social: 'badge-warning',
+      language: 'badge-neutral',
+      computer: 'badge-primary',
+      sports: 'badge-success',
+      activity: 'badge-warning'
+    };
+    return map[type] || 'badge-primary';
+  }
+
   function renderTimetableWeeklyView() {
-    const container = document.getElementById('ttCalendarContent');
-    if (!container) return;
+    const tbody = document.getElementById('timetableWeeklyTableBody');
+    if (!tbody) return;
 
     const classData = TIMETABLE_CLASS_DATA[currentTimetableClass] || TIMETABLE_CLASS_DATA['Class X-A'];
     const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
-    let html = `
-      <div class="table-responsive">
-        <table class="data-table" style="width:100%; border-collapse:collapse;">
-          <thead>
-            <tr style="background:#F4EFE6; border-bottom:2px solid #EAE2D3;">
-              <th style="width:14%; text-align:center; padding:0.75rem;"><i class="fa-regular fa-clock"></i> Day &amp; Period</th>
-              ${days.map(d => `<th style="width:14.3%; text-align:center; padding:0.75rem;">${d}</th>`).join('')}
-            </tr>
-          </thead>
-          <tbody>
-    `;
-
-    classData.periods.forEach((p, pIdx) => {
+    tbody.innerHTML = classData.periods.map((p, pIdx) => {
       if (p.isBreak) {
-        html += `
-          <tr style="background:#FBF3DB; border-top:1px solid #FBF3DB; border-bottom:1px solid #FBF3DB;">
-            <td style="text-align:center; font-weight:700; color:#8A6116; padding:0.6rem; font-size:0.8125rem;">
-              ${p.period}<br><small style="color:#8A6116;">${p.time}</small>
+        return `
+          <tr style="background:#FBF3DB; border-top:1px solid #EAE2D3; border-bottom:1px solid #EAE2D3;">
+            <td style="text-align:center; font-weight:700; color:#8A6116; padding:0.65rem; font-size:0.8rem;">
+              ${escapeHtml(p.period)}<br><small style="color:#8A6116;">${escapeHtml(p.time)}</small>
             </td>
-            <td colspan="6" style="text-align:center; font-weight:700; color:#8A6116; letter-spacing:0.04em; padding:0.6rem; font-size:0.85rem;">
-              <i class="${p.icon || 'fa-solid fa-bell'} mr-1"></i> ${p.title} (${p.time})
+            <td colspan="6" style="text-align:center; font-weight:700; color:#8A6116; letter-spacing:0.03em; padding:0.65rem; font-size:0.85rem;">
+              ${escapeHtml(p.title || p.period)} (${escapeHtml(p.time)})
             </td>
           </tr>
         `;
-      } else {
-        html += `
-          <tr style="border-bottom:1px solid #EAE2D3;">
-            <td style="text-align:center; font-weight:700; background:#F4EFE6; padding:0.6rem; vertical-align:middle;">
-              <div style="font-size:0.875rem; color:#13294B;">${p.period}</div>
-              <div style="font-size:0.75rem; color:#4A5568; margin-top:0.15rem;"><i class="fa-regular fa-clock"></i> ${p.time}</div>
-            </td>
-        `;
-
-        days.forEach(day => {
-          const slot = p[day] || { subject: 'Study Hour', teacher: 'Class Teacher', room: classData.room };
-          const badgeClass = slot.badgeClass || 'badge-primary';
-
-          html += `
-            <td style="padding:0.5rem; vertical-align:top;">
-              <div class="tt-slot-card" style="background:#FFFFFF; border:1px solid #EAE2D3; border-radius:6px; padding:0.5rem; transition:all 0.2s ease;">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.35rem;">
-                  <span class="portal-badge ${badgeClass}" style="font-size:0.75rem; font-weight:700; padding:0.15rem 0.55rem; border-radius:4px;">
-                    ${slot.subject}
-                  </span>
-                  ${ttIsDraftMode ? `
-                    <button type="button" class="btn btn-xs btn-link text-primary" style="padding:0; font-size:0.75rem;" onclick="portalApp.openEditScheduleSlotModal('${day}', ${pIdx}, '${currentTimetableClass}')" title="Edit Period Slot">
-                      <i class="fa-solid fa-pen-to-square"></i>
-                    </button>
-                  ` : ''}
-                </div>
-                <div style="font-size:0.8rem; font-weight:600; color:#1A202C; display:flex; align-items:center; gap:0.3rem;">
-                  <i class="fa-solid fa-chalkboard-user text-muted" style="font-size:0.75rem;"></i> ${slot.teacher}
-                </div>
-                <div style="font-size:0.72rem; color:#4A5568; margin-top:0.25rem; display:flex; align-items:center; gap:0.25rem;">
-                  <span class="tt-room-pill" style="font-size:0.7rem; background:#F4EFE6; padding:0.1rem 0.4rem; border-radius:3px;">
-                    <i class="fa-solid fa-door-open text-primary"></i> ${slot.room || classData.room}
-                  </span>
-                </div>
-              </div>
-            </td>
-          `;
-        });
-
-        html += '</tr>';
       }
-    });
 
-    html += `
-          </tbody>
-        </table>
-      </div>
-    `;
+      const dayCells = days.map((day, dIdx) => {
+        const slot = (Array.isArray(p.slots) && p.slots[dIdx]) || p[day] || { subject: 'Study Hour', teacher: classData.classTeacher, room: classData.room, type: 'activity' };
+        const badgeClass = slot.badgeClass || getTimetableSubjectBadge(slot.type);
+        return `
+          <td style="padding:0.5rem; vertical-align:top;">
+            <div class="tt-slot-card" style="background:#FFFFFF; border:1px solid #EAE2D3; border-radius:8px; padding:0.55rem; min-height:76px; display:flex; flex-direction:column; justify-content:space-between;">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.25rem; margin-bottom:0.35rem;">
+                <span class="portal-badge ${badgeClass}" style="font-size:0.72rem; font-weight:700; padding:0.15rem 0.45rem; border-radius:4px; line-height:1.25;">
+                  ${escapeHtml(slot.subject)}
+                </span>
+                ${ttIsDraftMode ? `
+                  <button type="button" class="btn btn-xs btn-link text-primary" style="padding:0; font-size:0.75rem;" onclick="portalApp.openEditScheduleSlotModal('${day}', ${pIdx}, '${currentTimetableClass}')" title="Edit Period Slot">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                  </button>
+                ` : ''}
+              </div>
+              <div style="font-size:0.78rem; font-weight:600; color:#1A202C; display:flex; align-items:center; gap:0.3rem;">
+                <i class="fa-solid fa-chalkboard-user text-muted" style="font-size:0.72rem;"></i>
+                <span>${escapeHtml(slot.teacher)}</span>
+              </div>
+              <div style="font-size:0.7rem; color:#4A5568; margin-top:0.25rem;">
+                <span class="tt-room-pill" style="font-size:0.68rem; background:#F4EFE6; padding:0.1rem 0.4rem; border-radius:4px; display:inline-block;">
+                  <i class="fa-solid fa-door-open text-primary"></i> ${escapeHtml(slot.room || classData.room)}
+                </span>
+              </div>
+            </div>
+          </td>
+        `;
+      }).join('');
 
-    container.innerHTML = html;
+      return `
+        <tr style="border-bottom:1px solid #EAE2D3;">
+          <td style="text-align:center; font-weight:700; background:#F4EFE6; padding:0.65rem; vertical-align:middle;">
+            <div style="font-size:0.875rem; color:#13294B;">${escapeHtml(p.period)}</div>
+            <div style="font-size:0.74rem; color:#4A5568; margin-top:0.15rem; white-space:nowrap;"><i class="fa-regular fa-clock"></i> ${escapeHtml(p.time)}</div>
+          </td>
+          ${dayCells}
+        </tr>
+      `;
+    }).join('');
   }
 
   function renderTimetableDailyView() {
-    renderTimetableWeeklyView();
+    const container = document.getElementById('timetableDailyTimeline');
+    if (!container) return;
+
+    const classData = TIMETABLE_CLASS_DATA[currentTimetableClass] || TIMETABLE_CLASS_DATA['Class X-A'];
+    const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const dayIdx = Math.max(0, days.indexOf(currentTimetableDay));
+    const badgeEl = document.getElementById('ttHeaderBadge');
+    if (badgeEl) badgeEl.textContent = `${currentTimetableClass} • ${currentTimetableDay} Schedule`;
+
+    container.innerHTML = classData.periods.map(p => {
+      if (p.isBreak) {
+        return `
+          <div style="background:#FBF3DB; border:1px solid #EAE2D3; border-radius:8px; padding:0.65rem 1rem; margin-bottom:0.65rem; display:flex; justify-content:space-between; align-items:center;">
+            <strong style="color:#8A6116; font-size:0.85rem;">${escapeHtml(p.title || p.period)}</strong>
+            <span style="font-size:0.8rem; font-weight:600; color:#8A6116;">${escapeHtml(p.time)}</span>
+          </div>
+        `;
+      }
+      const slot = (Array.isArray(p.slots) && p.slots[dayIdx]) || p[currentTimetableDay] || { subject: 'Study Hour', teacher: classData.classTeacher, room: classData.room, type: 'activity' };
+      const badgeClass = slot.badgeClass || getTimetableSubjectBadge(slot.type);
+      return `
+        <div style="background:#FFFFFF; border:1px solid #EAE2D3; border-radius:10px; padding:0.85rem 1.15rem; margin-bottom:0.65rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+          <div style="display:flex; align-items:center; gap:1rem;">
+            <div style="min-width:125px;">
+              <div style="font-weight:700; color:#13294B; font-size:0.9rem;">${escapeHtml(p.period)}</div>
+              <div style="font-size:0.75rem; color:#4A5568;"><i class="fa-regular fa-clock"></i> ${escapeHtml(p.time)}</div>
+            </div>
+            <div>
+              <span class="portal-badge ${badgeClass}" style="font-weight:700;">${escapeHtml(slot.subject)}</span>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:1rem; font-size:0.85rem;">
+            <span style="font-weight:600; color:#1A202C;"><i class="fa-solid fa-chalkboard-user text-primary"></i> ${escapeHtml(slot.teacher)}</span>
+            <span class="portal-badge badge-neutral"><i class="fa-solid fa-door-open"></i> ${escapeHtml(slot.room || classData.room)}</span>
+          </div>
+        </div>
+      `;
+    }).join('');
   }
 
   function renderTimetableClassWiseView() {
-    renderTimetableWeeklyView();
+    const tbody = document.getElementById('timetableClassWiseTableBody');
+    if (!tbody) return;
+
+    const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const dayIdx = Math.max(0, days.indexOf(currentTimetableDay));
+    const badgeEl = document.getElementById('ttHeaderBadge');
+    if (badgeEl) badgeEl.textContent = `All ${Object.keys(TIMETABLE_CLASS_DATA).length} Classes • ${currentTimetableDay} (0 Clashes)`;
+
+    tbody.innerHTML = Object.entries(TIMETABLE_CLASS_DATA).map(([clsName, cData]) => {
+      const teachingPeriods = cData.periods.filter(p => !p.isBreak);
+      const periodCells = teachingPeriods.map(p => {
+        const slot = (Array.isArray(p.slots) && p.slots[dayIdx]) || { subject: '—', teacher: '—', type: 'activity' };
+        const badgeClass = getTimetableSubjectBadge(slot.type);
+        return `
+          <td style="padding:0.45rem; vertical-align:top; text-align:center;">
+            <div style="background:#FFFFFF; border:1px solid #EAE2D3; border-radius:6px; padding:0.4rem;">
+              <div class="portal-badge ${badgeClass}" style="font-size:0.68rem; font-weight:700; display:inline-block; margin-bottom:0.25rem;">${escapeHtml(slot.subject)}</div>
+              <div style="font-size:0.72rem; font-weight:600; color:#1A202C;">${escapeHtml(slot.teacher)}</div>
+            </div>
+          </td>
+        `;
+      }).join('');
+
+      return `
+        <tr style="border-bottom:1px solid #EAE2D3;">
+          <td style="padding:0.65rem; background:#F4EFE6; vertical-align:middle;">
+            <strong style="color:#13294B; font-size:0.875rem;">${escapeHtml(clsName)}</strong><br>
+            <small class="text-muted">${escapeHtml(cData.room)}</small>
+          </td>
+          ${periodCells}
+        </tr>
+      `;
+    }).join('');
   }
 
   function switchTimetableCalendarView(viewName) {
     currentTimetableCalendarView = viewName || 'weekly';
-    const tabs = document.querySelectorAll('#ttCalendarNavTabs button');
-    tabs.forEach(t => {
-      if (t.getAttribute('data-calview') === currentTimetableCalendarView) {
-        t.classList.add('active');
-      } else {
-        t.classList.remove('active');
-      }
-    });
+
+    const btnWeekly = document.getElementById('btnViewWeekly');
+    const btnDaily = document.getElementById('btnViewDaily');
+    const btnClassWise = document.getElementById('btnViewClassWise');
+    if (btnWeekly) btnWeekly.classList.toggle('active', currentTimetableCalendarView === 'weekly');
+    if (btnDaily) btnDaily.classList.toggle('active', currentTimetableCalendarView === 'daily');
+    if (btnClassWise) btnClassWise.classList.toggle('active', currentTimetableCalendarView === 'class-wise');
+
+    const weeklyEl = document.getElementById('timetableWeeklyContainer');
+    const dailyEl = document.getElementById('timetableDailyContainer');
+    const classWiseEl = document.getElementById('timetableClassWiseContainer');
+    const daySelect = document.getElementById('ttDaySelect');
+
+    if (weeklyEl) weeklyEl.style.display = currentTimetableCalendarView === 'weekly' ? '' : 'none';
+    if (dailyEl) dailyEl.style.display = currentTimetableCalendarView === 'daily' ? '' : 'none';
+    if (classWiseEl) classWiseEl.style.display = currentTimetableCalendarView === 'class-wise' ? '' : 'none';
+    if (daySelect) daySelect.style.display = currentTimetableCalendarView === 'weekly' ? 'none' : '';
+
     renderTimetableClassSchedules();
   }
 
@@ -47606,7 +47845,126 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     return { freePeriods, bookedPeriods, blackoutPeriods: blackout };
   }
 
+  function syncCustomLabFacilities() {
+    try {
+      const saved = JSON.parse(localStorage.getItem('sv_custom_lab_facilities') || '[]');
+      if (Array.isArray(saved)) {
+        saved.forEach(item => {
+          if (item && item.id && !LAB_HALL_FACILITIES.some(f => f.id === item.id)) {
+            LAB_HALL_FACILITIES.push(item);
+          }
+        });
+      }
+    } catch (e) { }
+  }
+
+  function updateFacilityRegistryUI() {
+    const totalCount = LAB_HALL_FACILITIES.length;
+    const totalSeats = LAB_HALL_FACILITIES.reduce((sum, f) => sum + (Number(f.seatsCount) || 0), 0);
+
+    const headerBadge = document.getElementById('labHeaderCampusBadge');
+    if (headerBadge) headerBadge.textContent = `${totalCount} Campus Facilities`;
+    const ledgerBadge = document.getElementById('labLedgerBadge');
+    if (ledgerBadge) ledgerBadge.textContent = `${totalCount} Facilities Tracked`;
+    const kpiCount = document.getElementById('kpiFacilityTotalCount');
+    if (kpiCount) kpiCount.textContent = `${totalCount} Facilities`;
+    const kpiCap = document.getElementById('kpiFacilityCapacityCount');
+    if (kpiCap) kpiCap.textContent = `${totalSeats} Seats`;
+
+    const facFilter = document.getElementById('labFacilityFilter');
+    if (facFilter) {
+      const optAll = facFilter.querySelector('option[value="all"]');
+      if (optAll) optAll.textContent = `All Facilities (${totalCount})`;
+      LAB_HALL_FACILITIES.forEach(f => {
+        if (!Array.from(facFilter.options).some(o => o.value === f.category || o.value === f.name)) {
+          const opt = document.createElement('option');
+          opt.value = f.category;
+          opt.textContent = f.name;
+          facFilter.appendChild(opt);
+        }
+      });
+    }
+
+    const reserveSelect = document.getElementById('reserveLabFacility');
+    if (reserveSelect) {
+      LAB_HALL_FACILITIES.forEach(f => {
+        if (!Array.from(reserveSelect.options).some(o => o.value === f.id)) {
+          const opt = document.createElement('option');
+          opt.value = f.id;
+          opt.textContent = `${f.name} (${f.room} - ${f.capacity})`;
+          reserveSelect.appendChild(opt);
+        }
+      });
+    }
+  }
+
+  function openAddLabFacilityModal() {
+    const form = document.getElementById('addLabFacilityForm');
+    if (form) form.reset();
+    openModal('addLabFacilityModal');
+  }
+
+  function handleAddLabFacilitySubmit(event) {
+    if (event) event.preventDefault();
+    const name = (document.getElementById('newLabName')?.value || '').trim();
+    const category = document.getElementById('newLabCategory')?.value || 'Physics';
+    const room = (document.getElementById('newLabRoom')?.value || '').trim();
+    const seatsCount = parseInt(document.getElementById('newLabSeats')?.value || '40', 10) || 40;
+    const inCharge = (document.getElementById('newLabInCharge')?.value || '').trim();
+    const maintenance = (document.getElementById('newLabMaintenance')?.value || '').trim();
+    const equipment = (document.getElementById('newLabEquipment')?.value || '').trim();
+
+    if (!name || !room || !inCharge || !equipment) {
+      showToast('Please fill in all required lab/facility details.', 'warning');
+      return;
+    }
+
+    const iconMap = {
+      Physics: 'fa-atom',
+      Chemistry: 'fa-flask-vial',
+      Biology: 'fa-dna',
+      'Computer Science': 'fa-laptop-code',
+      Mathematics: 'fa-square-root-variable',
+      Language: 'fa-headphones',
+      'Audio-Visual': 'fa-tv',
+      Auditorium: 'fa-masks-theater'
+    };
+
+    const newId = `FAC-${String(LAB_HALL_FACILITIES.length + 1).padStart(2, '0')}`;
+    const newFacility = {
+      id: newId,
+      name,
+      shortName: name.length > 18 ? name.slice(0, 18) + '...' : name,
+      room,
+      category,
+      capacity: `${seatsCount} Workstations`,
+      capacityFull: `${seatsCount} Student Workstations • Safety Certified`,
+      seatsCount,
+      inCharge,
+      inChargeShort: inCharge.split('(')[0].trim(),
+      equipmentInventory: equipment,
+      maintenanceRestriction: maintenance || 'No Active Blackout Window',
+      maintenanceStatus: maintenance ? 'Scheduled' : 'All Clear',
+      maintenanceBlackoutPeriods: [],
+      icon: iconMap[category] || 'fa-flask',
+      color: '#13294B'
+    };
+
+    LAB_HALL_FACILITIES.push(newFacility);
+    try {
+      const existing = JSON.parse(localStorage.getItem('sv_custom_lab_facilities') || '[]');
+      existing.push(newFacility);
+      localStorage.setItem('sv_custom_lab_facilities', JSON.stringify(existing));
+    } catch (e) { }
+
+    closeModal('addLabFacilityModal');
+    renderLabHallAllocations();
+    showToast(`Added "${name}" (${newId}) to Laboratories & Specialized Halls!`, 'success');
+  }
+
   function renderLabHallAllocations() {
+    syncCustomLabFacilities();
+    updateFacilityRegistryUI();
     const tbody = document.getElementById('labHallAllocationsTableBody');
     if (!tbody) return;
 
@@ -49740,6 +50098,18 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
   function openAttendanceCorrectionsModal() {
     ensureStaffAttendanceState();
     const list = state.attendanceCorrections || [];
+    const pendingCount = list.filter(i => (i.status || '').includes('Pending')).length;
+    const approvedCount = list.filter(i => (i.status || '').includes('Approved')).length;
+    const returnedCount = list.filter(i => (i.status || '').includes('Returned')).length;
+
+    const elCorPending = document.getElementById('correctionsSummaryPending');
+    if (elCorPending) elCorPending.textContent = pendingCount;
+    const elCorApproved = document.getElementById('correctionsSummaryApproved');
+    if (elCorApproved) elCorApproved.textContent = approvedCount;
+    const elCorReturned = document.getElementById('correctionsSummaryReturned');
+    if (elCorReturned) elCorReturned.textContent = returnedCount;
+    const elCorBadge = document.getElementById('correctionsCount');
+    if (elCorBadge) elCorBadge.textContent = `${list.length} Records`;
     const container = document.getElementById('attendanceCorrectionsList');
     if (!container) return;
 
@@ -72111,61 +72481,68 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       secondaryClass: 'Class IX-A'
     };
 
-    const primStudents = (state.students && state.students.filter(s => s.class === hall.primaryClass)) || [];
-    const secStudents = (state.students && state.students.filter(s => s.class === hall.secondaryClass)) || [];
+    const primStudents = getStudentsForExamClass(hall.primaryClass);
+    const secStudents = getStudentsForExamClass(hall.secondaryClass);
+    const hasRealStudents = primStudents.length > 0 || secStudents.length > 0;
+    const effectiveDesks = hasRealStudents ? Math.max(primStudents.length, secStudents.length) : hall.desksCount;
+    const effectiveCapacity = hasRealStudents ? (primStudents.length + secStudents.length) : hall.capacityTotal;
 
     let rowsHtml = '';
-    for (let i = 1; i <= hall.desksCount; i++) {
+    for (let i = 1; i <= effectiveDesks; i++) {
       const deskNum = String(i).padStart(2, '0');
-      const candA = primStudents[i - 1] || { admNo: 'SV-0' + (200 + i), rollNo: '#10' + deskNum, name: 'Candidate ' + i + 'A', class: hall.primaryClass };
-      const candB = secStudents[i - 1] || { admNo: 'SV-0' + (400 + i), rollNo: '#9' + deskNum, name: 'Candidate ' + i + 'B', class: hall.secondaryClass };
+      const candA = primStudents[i - 1] || (hasRealStudents ? null : { admNo: 'SV-0' + (200 + i), rollNo: '#10' + deskNum, name: 'Candidate ' + i + 'A', class: hall.primaryClass });
+      const candB = secStudents[i - 1] || (hasRealStudents ? null : { admNo: 'SV-0' + (400 + i), rollNo: '#9' + deskNum, name: 'Candidate ' + i + 'B', class: hall.secondaryClass });
 
-      rowsHtml += `
+      if (candA) {
+        rowsHtml += `
         <tr>
           <td style="text-align: center;">
             <strong style="color: #0C1B33; font-family: monospace; font-size: 0.88rem;">Desk #${deskNum}-A</strong>
           </td>
           <td>
             <div style="display:flex; align-items:center; gap:6px;">
-              <span class="portal-badge badge-neutral" style="font-family:monospace; font-size:0.75rem;">${candA.admNo || 'SV-02' + deskNum}</span>
-              <strong style="color:#13294B; font-size:0.8rem;">${candA.rollNo || '#' + deskNum}</strong>
+              <span class="portal-badge badge-neutral" style="font-family:monospace; font-size:0.75rem;">${escapeHtml(candA.admNo || '—')}</span>
+              <strong style="color:#13294B; font-size:0.8rem;">${escapeHtml(candA.rollNo || '#' + deskNum)}</strong>
             </div>
           </td>
           <td>
-            <div style="font-weight:700; color:#13294B;">${candA.name}</div>
+            <div style="font-weight:700; color:#13294B;">${escapeHtml(candA.name)}</div>
           </td>
           <td>
-            <span class="portal-badge badge-primary">${candA.class || hall.primaryClass}</span>
+            <span class="portal-badge badge-primary">${escapeHtml(hall.primaryClass)}</span>
           </td>
-          <td>${hall.name || hallKey}</td>
-          <td style="text-align: center;"><span class="text-muted">${hall.capacityTotal} Candidates</span></td>
+          <td>${escapeHtml(hall.name || hallKey)}</td>
+          <td style="text-align: center;"><span class="text-muted">${effectiveCapacity} Candidates</span></td>
           <td style="text-align: center;">
             <span class="portal-badge badge-success"><i class="fa-solid fa-circle-check"></i> Clean</span>
           </td>
-        </tr>
+        </tr>`;
+      }
+      if (candB) {
+        rowsHtml += `
         <tr>
           <td style="text-align: center;">
             <strong style="color: #8A6116; font-family: monospace; font-size: 0.88rem;">Desk #${deskNum}-B</strong>
           </td>
           <td>
             <div style="display:flex; align-items:center; gap:6px;">
-              <span class="portal-badge badge-neutral" style="font-family:monospace; font-size:0.75rem;">${candB.admNo || 'SV-04' + deskNum}</span>
-              <strong style="color:#8A6116; font-size:0.8rem;">${candB.rollNo || '#' + deskNum}</strong>
+              <span class="portal-badge badge-neutral" style="font-family:monospace; font-size:0.75rem;">${escapeHtml(candB.admNo || '—')}</span>
+              <strong style="color:#8A6116; font-size:0.8rem;">${escapeHtml(candB.rollNo || '#' + deskNum)}</strong>
             </div>
           </td>
           <td>
-            <div style="font-weight:700; color:#13294B;">${candB.name}</div>
+            <div style="font-weight:700; color:#13294B;">${escapeHtml(candB.name)}</div>
           </td>
           <td>
-            <span class="portal-badge badge-success">${candB.class || hall.secondaryClass}</span>
+            <span class="portal-badge badge-success">${escapeHtml(hall.secondaryClass)}</span>
           </td>
-          <td>${hall.name || hallKey}</td>
-          <td style="text-align: center;"><span class="text-muted">${hall.capacityTotal} Candidates</span></td>
+          <td>${escapeHtml(hall.name || hallKey)}</td>
+          <td style="text-align: center;"><span class="text-muted">${effectiveCapacity} Candidates</span></td>
           <td style="text-align: center;">
             <span class="portal-badge badge-success"><i class="fa-solid fa-circle-check"></i> Clean</span>
           </td>
-        </tr>
-      `;
+        </tr>`;
+      }
     }
 
     tbody.innerHTML = rowsHtml;
@@ -74550,16 +74927,21 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       feeEnrSub.innerHTML = '<i class="fa-solid fa-users mr-1"></i> ' + (data.studentCount.active || 0) + ' Active Students (' + escapeHtml((data.academic && data.academic.academicYear) || '') + ')';
     }
     const tc = data.teacherCount || {};
+    const totalStaffLive = tc.totalStaff || tc.total || 0;
+    const activeStaffLive = tc.active || 0;
+    const liveBioPct = totalStaffLive > 0 ? ((activeStaffLive / totalStaffLive) * 100).toFixed(1) : '0.0';
     const elT = document.getElementById('teacherTotalCount');
-    if (elT) elT.textContent = tc.totalStaff || tc.total || 0;
+    if (elT) elT.textContent = totalStaffLive;
     const elTS = document.getElementById('teacherTotalSub');
     if (elTS) elTS.innerHTML = '<i class="fa-solid fa-id-badge"></i> ' + (tc.total || 0) + ' Teaching • ' + (tc.employees || 0) + ' Non-Teaching';
     const elP = document.getElementById('teacherPresentCount');
-    if (elP) elP.textContent = tc.active || 0;
+    if (elP) elP.textContent = activeStaffLive;
+    const elPS = document.getElementById('teacherPresentSub');
+    if (elPS) elPS.innerHTML = '<i class="fa-solid fa-fingerprint"></i> ' + liveBioPct + '% Biometric Verified';
     const elL = document.getElementById('teacherLeaveCount');
     if (elL) elL.textContent = tc.onLeave || 0;
     const elBioBadge = document.getElementById('biometricPersonnelCountBadge');
-    if (elBioBadge) elBioBadge.textContent = (tc.totalStaff || tc.total || 0) + ' Personnel';
+    if (elBioBadge) elBioBadge.textContent = totalStaffLive + ' Personnel';
 
     const rawLeaves = Array.isArray(data.staffLeaves) ? data.staffLeaves : [];
     const seenStaffIds = new Set();
@@ -75153,6 +75535,8 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     printSubstitutionSheet: printSubstitutionSheet,
     exportDailySubstitutionCSV: exportDailySubstitutionCSV,
     renderLabHallAllocations: renderLabHallAllocations,
+    openAddLabFacilityModal: openAddLabFacilityModal,
+    handleAddLabFacilitySubmit: handleAddLabFacilitySubmit,
     filterLabHallAllocations: filterLabHallAllocations,
     resetLabHallFilters: resetLabHallFilters,
     openCreateLabBookingModal: openCreateLabBookingModal,
