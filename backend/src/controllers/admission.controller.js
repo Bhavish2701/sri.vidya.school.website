@@ -42,10 +42,10 @@ const getApplicationById = asyncHandler(async (req, res) => {
 });
 
 const updateStatus = asyncHandler(async (req, res) => {
-  const application = await admissionService.updateApplicationStatus(req.params.id, req.body, req.user);
+  const { application, student } = await admissionService.updateApplicationStatus(req.params.id, req.body, req.user);
   return sendSuccess(
     res,
-    { application },
+    { application, student },
     `Application ${application.applicationNumber} updated to '${application.status}'`,
     200
   );
@@ -61,6 +61,31 @@ const enrollStudent = asyncHandler(async (req, res) => {
   return sendSuccess(res, result, result.message, 201);
 });
 
+const scheduleAssessment = asyncHandler(async (req, res) => {
+  const result = await admissionService.scheduleAssessment(req.params.id, req.body, req.user);
+  return sendSuccess(
+    res,
+    result,
+    `Assessment scheduled for ${result.admission.studentName}. Notifications dispatched to student/parent and assigned evaluator.`,
+    200
+  );
+});
+
+const getAssignedAssessments = asyncHandler(async (req, res) => {
+  const assessments = await admissionService.getAssignedAssessments(req.user);
+  return sendSuccess(res, { assessments }, 'Assigned admission assessments retrieved successfully', 200);
+});
+
+const submitAssessmentMarks = asyncHandler(async (req, res) => {
+  const admission = await admissionService.submitAssessmentMarks(req.params.id, req.body, req.user);
+  return sendSuccess(
+    res,
+    { admission },
+    `Assessment marks (${admission.assessment.marksObtained}/${admission.assessment.maxMarks}) saved for ${admission.studentName}`,
+    200
+  );
+});
+
 module.exports = {
   submitApplication,
   checkStatus,
@@ -70,4 +95,7 @@ module.exports = {
   updateStatus,
   getStatsOverview,
   enrollStudent,
+  scheduleAssessment,
+  getAssignedAssessments,
+  submitAssessmentMarks,
 };

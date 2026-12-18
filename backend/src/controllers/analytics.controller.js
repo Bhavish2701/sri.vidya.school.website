@@ -1,5 +1,6 @@
 const asyncHandler = require('../utils/asyncHandler');
 const { formatSuccess } = require('../utils/apiResponse');
+const { withSecondaryRead } = require('../utils/dbReadRouting');
 const AnalyticsEvent = require('../models/analyticsEvent.model');
 
 const trackEvent = asyncHandler(async (req, res) => {
@@ -34,22 +35,28 @@ const trackEvent = asyncHandler(async (req, res) => {
 });
 
 const getAnalyticsSummary = asyncHandler(async (req, res) => {
-  const totalEvents = await AnalyticsEvent.countDocuments();
-  const moduleBreakdown = await AnalyticsEvent.aggregate([
-    { $group: { _id: '$module', count: { $sum: 1 } } },
-    { $sort: { count: -1 } },
-    { $limit: 10 },
-  ]);
+  const totalEvents = await withSecondaryRead(AnalyticsEvent.countDocuments());
+  const moduleBreakdown = await withSecondaryRead(
+    AnalyticsEvent.aggregate([
+      { $group: { _id: '$module', count: { $sum: 1 } } },
+      { $sort: { count: -1 } },
+      { $limit: 10 },
+    ])
+  );
 
-  const roleBreakdown = await AnalyticsEvent.aggregate([
-    { $group: { _id: '$userRole', count: { $sum: 1 } } },
-    { $sort: { count: -1 } },
-  ]);
+  const roleBreakdown = await withSecondaryRead(
+    AnalyticsEvent.aggregate([
+      { $group: { _id: '$userRole', count: { $sum: 1 } } },
+      { $sort: { count: -1 } },
+    ])
+  );
 
-  const recentEvents = await AnalyticsEvent.find()
-    .sort({ createdAt: -1 })
-    .limit(20)
-    .select('-anonymizedIp');
+  const recentEvents = await withSecondaryRead(
+    AnalyticsEvent.find()
+      .sort({ createdAt: -1 })
+      .limit(20)
+      .select('-anonymizedIp')
+  );
 
   res.status(200).json(
     formatSuccess(

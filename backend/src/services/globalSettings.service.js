@@ -2,6 +2,7 @@
 const mongoose = require('mongoose');
 const { GlobalSettings, FeatureControl } = require('../models/globalSettings.model');
 const { PlatformAudit } = require('../models/platformAudit.model');
+const PlatformAuditService = require('./platformAudit.service');
 const liveSyncBus = require('../utils/liveSyncBus');
 const { invalidateMaintenanceCache } = require('../middleware/maintenance.middleware');
 
@@ -176,13 +177,8 @@ class GlobalSettingsService {
   static async _logAudit(action, recordRef, actor, details) {
     invalidateMaintenanceCache();
     liveSyncBus.emitSync('PLATFORM', action, { category: 'GLOBAL_SETTINGS', recordRef });
-    if (!this.isMongoReady()) return;
     try {
-      const now = Date.now();
-      await PlatformAudit.create({
-        eventId: `AUD-SET-${now}-${Math.floor(Math.random() * 1000)}`,
-        correlationId: `CORR-SET-${now}`,
-        timestamp: new Date(),
+      await PlatformAuditService.logEvent({
         category: action.includes('AUTH') ? 'AUTH_ACCOUNTS' : 'SCHOOL_CONFIG',
         action,
         actor: {
@@ -193,6 +189,7 @@ class GlobalSettingsService {
           scope: 'Platform',
         },
         institutionId: 'TRUST-ALL',
+        institutionName: 'Sri Vidya Educational Trust',
         targetEntity: {
           entityType: 'GlobalSettings',
           entityId: String(recordRef || 'PLATFORM_GLOBAL_SETTINGS'),
@@ -203,6 +200,7 @@ class GlobalSettingsService {
         reason: details || `Global settings updated (${action})`,
       });
     } catch (e) {
+      console.warn('[GlobalSettingsService] Audit log warning:', e.message);
     }
   }
 

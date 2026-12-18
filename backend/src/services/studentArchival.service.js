@@ -192,6 +192,13 @@ class StudentArchivalService {
     if (student) {
       student.status = 'ARCHIVED';
       await student.save();
+      const studentService = require('./student.service');
+      await studentService.recalculateSectionRollNumbers({
+        academicYear: student.academicYear,
+        className: student.class,
+        section: student.section,
+        schoolId: student.schoolId,
+      });
     }
 
     record.status = 'Completed';

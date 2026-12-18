@@ -6,6 +6,14 @@ const REGISTER_STATUS = ['SUBMITTED', 'DRAFT', 'REOPENED'];
 
 const attendanceRecordSchema = new mongoose.Schema(
   {
+    schoolId: {
+      type: String,
+      required: true,
+      default: () => process.env.DEFAULT_SCHOOL_ID || 'SCH-SRIVIDYA-001',
+      trim: true,
+      uppercase: true,
+      index: true,
+    },
     student: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'Student',
@@ -101,13 +109,25 @@ const attendanceRecordSchema = new mongoose.Schema(
   }
 );
 
-attendanceRecordSchema.index({ student: 1, date: 1, session: 1 }, { unique: true });
-
-attendanceRecordSchema.index({ class: 1, section: 1, date: 1 });
-attendanceRecordSchema.index({ student: 1, date: -1 });
+// Shard Key: { schoolId: 1, academicYear: 1, student: 1 }
+attendanceRecordSchema.index(
+  { schoolId: 1, academicYear: 1, student: 1, date: 1, session: 1 },
+  { unique: true }
+);
+attendanceRecordSchema.index({ schoolId: 1, academicYear: 1, class: 1, section: 1, date: 1 });
+attendanceRecordSchema.index({ schoolId: 1, student: 1, date: -1 });
+attendanceRecordSchema.index({ schoolId: 1, date: 1, status: 1 });
 
 const attendanceRegisterSchema = new mongoose.Schema(
   {
+    schoolId: {
+      type: String,
+      required: true,
+      default: () => process.env.DEFAULT_SCHOOL_ID || 'SCH-SRIVIDYA-001',
+      trim: true,
+      uppercase: true,
+      index: true,
+    },
     class: {
       type: String,
       required: [true, 'Class is required'],
@@ -207,7 +227,12 @@ const attendanceRegisterSchema = new mongoose.Schema(
   }
 );
 
-attendanceRegisterSchema.index({ class: 1, section: 1, date: 1, session: 1 }, { unique: true });
+// Shard Key: { schoolId: 1, academicYear: 1, class: 1 }
+attendanceRegisterSchema.index(
+  { schoolId: 1, academicYear: 1, class: 1, section: 1, date: 1, session: 1 },
+  { unique: true }
+);
+attendanceRegisterSchema.index({ schoolId: 1, academicYear: 1, date: -1, status: 1 });
 
 const AttendanceRecord = mongoose.model('AttendanceRecord', attendanceRecordSchema);
 const AttendanceRegister = mongoose.model('AttendanceRegister', attendanceRegisterSchema);

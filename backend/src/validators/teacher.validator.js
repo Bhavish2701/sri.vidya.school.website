@@ -3,9 +3,9 @@ const { TEACHER_STATUS } = require('../models/teacher.model');
 const { LEAVE_TYPES, LEAVE_STATUS } = require('../models/leave.model');
 
 const validateCreateTeacher = validate({
-  employeeId: { required: true, minLength: 3, label: 'Employee ID' },
+  employeeId: { minLength: 3, label: 'Employee ID' },
   fullName: { required: true, minLength: 2, label: 'Teacher Full Name' },
-  gender: { required: true, enum: ['male', 'female', 'other'], label: 'Gender' },
+  gender: { enum: ['male', 'female', 'other'], label: 'Gender' },
   email: { required: true, isEmail: true, label: 'Email' },
   phone: { required: true, minLength: 10, label: 'Phone Number' },
   specialization: { label: 'Specialization' },

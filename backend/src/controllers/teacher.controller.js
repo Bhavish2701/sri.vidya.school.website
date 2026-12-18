@@ -7,6 +7,11 @@ const getTeachers = asyncHandler(async (req, res) => {
   sendSuccess(res, { teachers: result.records, pagination: result.pagination }, 'Teachers retrieved successfully', 200);
 });
 
+const getNonTeachingStaff = asyncHandler(async (req, res) => {
+  const staff = await teacherService.getNonTeachingStaff();
+  sendSuccess(res, { staff, count: staff.length }, 'Non-teaching staff retrieved successfully', 200);
+});
+
 const getTeacherById = asyncHandler(async (req, res) => {
   const teacher = await teacherService.getTeacherById(req.params.id, req.user);
   sendSuccess(res, { teacher }, 'Teacher details retrieved successfully', 200);
@@ -79,6 +84,7 @@ const createNotification = asyncHandler(async (req, res) => {
 
 module.exports = {
   getTeachers,
+  getNonTeachingStaff,
   getTeacherById,
   getMyProfile,
   createTeacher,

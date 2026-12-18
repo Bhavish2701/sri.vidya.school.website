@@ -9,11 +9,13 @@ router.use((req, res, next) => {
         const seg = (req.path || '/').split('/').filter(Boolean)[0] || 'GENERAL';
         const domainMap = {
           students: 'STUDENTS',
+          documents: 'DOCUMENTS',
           teachers: 'TEACHERS',
           academic: 'ACADEMICS',
           attendance: 'ATTENDANCE',
           timetable: 'TIMETABLE',
           exams: 'EXAMS',
+          marks: 'EXAMS',
           'report-cards': 'EXAMS',
           fees: 'FEES',
           payments: 'FEES',
@@ -52,6 +54,12 @@ router.use('/management', managementRoutes);
 
 const studentRoutes = require('./student.routes');
 router.use('/students', studentRoutes);
+
+const documentRoutes = require('./document.routes');
+router.use('/documents', documentRoutes);
+
+const marksRoutes = require('./marks.routes');
+router.use('/marks', marksRoutes);
 
 const studentExitRoutes = require('./studentExit.routes');
 router.use('/transfers', studentExitRoutes);

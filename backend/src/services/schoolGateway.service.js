@@ -62,7 +62,7 @@ async function probeDecoupledHealth() {
 async function getGatewayStatus(institutionId = 'INST-001') {
   let configuredDomain = 'srividya.edu.in';
   let sslStatus = 'VALID';
-  let publicUrl = 'http://localhost:5000/';
+  let publicUrl = process.env.PUBLIC_BASE_URL || process.env.APP_URL || '/';
 
   try {
     if (mongoose.connection && mongoose.connection.readyState === 1) {

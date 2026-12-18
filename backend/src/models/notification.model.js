@@ -1,12 +1,20 @@
 const mongoose = require('mongoose');
 
 const NOTIFICATION_TYPES = [
+  'CIRCULAR',
+  'NOTICE',
   'ANNOUNCEMENT',
+  'GENERAL',
+  'EVENT',
   'ALERT',
+  'WARNING',
   'LEAVE_STATUS',
   'CLASS_UPDATE',
   'PARENT_MESSAGE',
+  'ADMISSION_UPDATE',
 ];
+
+const NOTIFICATION_SCOPES = ['INSTITUTIONAL', 'PRIVATE'];
 
 const notificationSchema = new mongoose.Schema(
   {
@@ -25,7 +33,18 @@ const notificationSchema = new mongoose.Schema(
       enum: NOTIFICATION_TYPES,
       default: 'ANNOUNCEMENT',
     },
+    scope: {
+      type: String,
+      enum: NOTIFICATION_SCOPES,
+      default: 'INSTITUTIONAL',
+      index: true,
+    },
     recipientUser: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+      index: true,
+    },
+    recipientId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'User',
       index: true,
@@ -33,6 +52,21 @@ const notificationSchema = new mongoose.Schema(
     recipientRole: {
       type: String,
       default: 'TEACHER',
+      index: true,
+    },
+    recipientPhone: {
+      type: String,
+      trim: true,
+    },
+    recipientEmail: {
+      type: String,
+      trim: true,
+      lowercase: true,
+    },
+    applicationNumber: {
+      type: String,
+      trim: true,
+      uppercase: true,
       index: true,
     },
     isRead: {
@@ -59,4 +93,5 @@ const Notification = mongoose.model('Notification', notificationSchema);
 module.exports = {
   Notification,
   NOTIFICATION_TYPES,
+  NOTIFICATION_SCOPES,
 };

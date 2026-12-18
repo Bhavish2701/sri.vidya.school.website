@@ -1,6 +1,7 @@
 
 const mongoose = require('mongoose');
 const { PlatformAudit } = require('../models/platformAudit.model');
+const PlatformAuditService = require('./platformAudit.service');
 const { Institution } = require('../models/institution.model');
 const { UserAccount } = require('../models/userAccount.model');
 const { RoleTemplate } = require('../models/roleTemplate.model');
@@ -438,41 +439,33 @@ async function confirmHighImpactAction(actionType, payload = {}, actor = 'Platfo
     };
   }
 
-  const now = Date.now();
-  const auditId = `AUD-${now}-${Math.random().toString(36).substring(2, 6).toUpperCase()}`;
   const rawSeverity = String(HIGH_IMPACT_ACTIONS[actionType]?.severity || 'INFO').toUpperCase();
   const mappedSeverity = ['INFO', 'LOW', 'MEDIUM', 'HIGH', 'CRITICAL'].includes(rawSeverity) ? rawSeverity : 'INFO';
+  let auditId = `AUD-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
   try {
-    if (mongoose.connection && mongoose.connection.readyState === 1) {
-      await PlatformAudit.create({
-        eventId: auditId,
-        timestamp: new Date(),
-        correlationId: `CORR-${now}`,
-        category: 'ADMIN_SUPPORT',
-        action: actionType,
-        actor: {
-          userId: 'ACT-OPERATOR',
-          name: actor || 'Platform Super Administrator',
-          email: 'admin@srividya.edu.in',
-          role: 'SUPER_ADMIN',
-          scope: 'Platform'
-        },
-        institutionId: payload.institutionId || 'TRUST-ALL',
-        institutionName: 'Sri Vidya Educational Trust',
-        targetEntity: {
-          entityType: 'GlobalActionPattern',
-          entityId: String(payload.institutionId || payload.userId || payload.roleId || actionType),
-          displayName: String(HIGH_IMPACT_ACTIONS[actionType]?.name || actionType),
-        },
-        result: 'SUCCESS',
-        severity: mappedSeverity,
-        reason: payload.reason || `Confirmed high-impact action: ${HIGH_IMPACT_ACTIONS[actionType]?.name || actionType}`,
-        details: {
-          action: actionType,
-          requiredBehavior: HIGH_IMPACT_ACTIONS[actionType]?.requiredBehavior,
-          payloadSummary: payload
-        }
-      });
+    const auditRes = await PlatformAuditService.logEvent({
+      category: 'ADMIN_SUPPORT',
+      action: actionType,
+      actor: {
+        userId: 'ACT-OPERATOR',
+        name: actor || 'Platform Super Administrator',
+        email: 'admin@srividya.edu.in',
+        role: 'SUPER_ADMIN',
+        scope: 'Platform'
+      },
+      institutionId: payload.institutionId || 'TRUST-ALL',
+      institutionName: 'Sri Vidya Educational Trust',
+      targetEntity: {
+        entityType: 'GlobalActionPattern',
+        entityId: String(payload.institutionId || payload.userId || payload.roleId || actionType),
+        displayName: String(HIGH_IMPACT_ACTIONS[actionType]?.name || actionType),
+      },
+      result: 'SUCCESS',
+      severity: mappedSeverity,
+      reason: payload.reason || `Confirmed high-impact action: ${HIGH_IMPACT_ACTIONS[actionType]?.name || actionType}`,
+    });
+    if (auditRes?.data?.eventId) {
+      auditId = auditRes.data.eventId;
     }
   } catch (err) {
     console.warn('[GlobalActionPatternService] Audit logging warning:', err.message);

@@ -26,6 +26,13 @@ router.post(
   feeController.assignFee
 );
 
+router.post(
+  '/record-payment',
+  authenticateUser,
+  authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE'),
+  feeController.recordStaffPayment
+);
+
 router.get(
   '/pending',
   authenticateUser,

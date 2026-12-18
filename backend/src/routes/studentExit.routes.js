@@ -6,13 +6,13 @@ const { authenticateUser, authorizeRoles } = require('../middleware/rbac.middlew
 router.get(
   '/',
   authenticateUser,
-  authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE'),
+  authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'PARENT'),
   studentExitController.getExitRequests
 );
 router.post(
   '/',
   authenticateUser,
-  authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE'),
+  authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'PARENT'),
   studentExitController.createExitRequest
 );
 

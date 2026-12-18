@@ -3,7 +3,7 @@ const { sendSuccess } = require('../utils/apiResponse');
 const asyncHandler = require('../utils/asyncHandler');
 
 const getExitRequests = asyncHandler(async (req, res) => {
-  const records = await studentExitService.getExitRequests(req.query);
+  const records = await studentExitService.getExitRequests(req.query, req.user);
   sendSuccess(res, { records, count: records.length }, 'Exit records retrieved successfully', 200);
 });
 

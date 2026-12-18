@@ -137,6 +137,22 @@ const getTodayAbsentees = asyncHandler(async (req, res) => {
   return sendSuccess(res, result, 'Today reported absentees retrieved successfully', 200);
 });
 
+const getManagementMonthlySummary = asyncHandler(async (req, res) => {
+  const { month } = req.query;
+  const result = await attendanceService.getManagementMonthlySummary(month);
+  return sendSuccess(res, result, 'Monthly attendance summary retrieved successfully', 200);
+});
+
+const getManagementCorrections = asyncHandler(async (req, res) => {
+  const result = await attendanceService.getManagementCorrections();
+  return sendSuccess(res, result, 'Attendance correction requests retrieved successfully', 200);
+});
+
+const getManagementAlerts = asyncHandler(async (req, res) => {
+  const result = await attendanceService.getManagementAttendanceAlerts();
+  return sendSuccess(res, result, 'Attendance risk alerts retrieved successfully', 200);
+});
+
 const dispatchAbsenteeNotifications = asyncHandler(async (req, res) => {
   const { templateId = 'standard', channels = ['SMS', 'WhatsApp'], date } = req.body;
   const absenteesOverview = await attendanceService.getTodayAbsenteesList(date);
@@ -241,6 +257,9 @@ module.exports = {
   getManagementClassAttendance,
   getManagementReports,
   getTodayAbsentees,
+  getManagementMonthlySummary,
+  getManagementCorrections,
+  getManagementAlerts,
   dispatchAbsenteeNotifications,
   resendAbsenteeNotification,
 };

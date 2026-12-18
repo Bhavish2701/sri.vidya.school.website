@@ -14,7 +14,28 @@ router.get(
   '/circulars',
   asyncHandler(async (req, res) => {
     const circulars = await Notification.find({
-      type: { $in: ['NOTICE', 'ANNOUNCEMENT', 'GENERAL', 'EVENT'] },
+      $and: [
+        { type: { $in: ['CIRCULAR', 'NOTICE', 'ANNOUNCEMENT', 'GENERAL', 'EVENT'] } },
+        { scope: { $ne: 'PRIVATE' } },
+        {
+          'metadata.event': {
+            $nin: [
+              'ADMISSION_APPROVED',
+              'APPLICATION_SUBMITTED',
+              'DOCUMENT_REJECTED',
+              'FEE_PAYMENT_VERIFIED',
+              'RESULT_PUBLISHED',
+            ],
+          },
+        },
+        { 'metadata.applicationId': { $exists: false } },
+        { applicationNumber: { $exists: false } },
+        {
+          title: {
+            $not: /^(Admission Offer Issued|Application Submitted|Document Resubmission Required|Payment Receipt Issued|New Student Enrolled):/i,
+          },
+        },
+      ],
     })
       .sort({ createdAt: -1 })
       .limit(50)
@@ -37,9 +58,10 @@ router.post(
     const doc = await Notification.create({
       title,
       message,
-      type: req.body.type || 'NOTICE',
+      type: req.body.type || 'CIRCULAR',
+      scope: 'INSTITUTIONAL',
       recipientRole,
-      createdBy: req.user._id,
+      senderUser: req.user._id,
     });
     const estimatedRecipients =
       recipientRole === 'TEACHER'

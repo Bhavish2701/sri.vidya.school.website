@@ -1,23 +1,39 @@
 const mongoose = require('mongoose');
 const crypto = require('crypto');
 const { Admission } = require('../models/admission.model');
+const Counter = require('../models/counter.model');
 const { Student } = require('../models/student.model');
 const { User } = require('../models/user.model');
 const Fee = require('../models/fee.model');
 const { Notification } = require('../models/notification.model');
+const { Teacher } = require('../models/teacher.model');
 const ApiError = require('../utils/apiError');
 
-const generateApplicationNumber = async (year = new Date().getFullYear().toString()) => {
+const generateApplicationNumber = async (
+  year = new Date().getFullYear().toString(),
+  schoolId = process.env.DEFAULT_SCHOOL_ID || 'SCH-SRIVIDYA-001'
+) => {
   const prefix = `SV${year}`;
-  const regex = new RegExp(`^${prefix}\\d{5}$`);
-  const last = await Admission.findOne({ applicationNumber: regex }).sort({ applicationNumber: -1 });
-  let nextSeq = 1;
-  if (last && last.applicationNumber) {
+  const counterKey = `admission:${schoolId}:${year}`;
+
+  const getSeedFloor = async () => {
+    const regex = new RegExp(`^${prefix}\\d+$`);
+    const last = await Admission.findOne({ schoolId, applicationNumber: regex })
+      .sort({ applicationNumber: -1 })
+      .select('applicationNumber')
+      .lean();
+    if (!last || !last.applicationNumber) return 0;
     const numPart = parseInt(last.applicationNumber.slice(prefix.length), 10);
-    if (!Number.isNaN(numPart) && numPart >= nextSeq) nextSeq = numPart + 1;
+    return Number.isNaN(numPart) ? 0 : numPart;
+  };
+
+  let nextSeq = await Counter.getNextSequence(counterKey, getSeedFloor);
+  let candidate = `${prefix}${String(nextSeq).padStart(5, '0')}`;
+  while (await Admission.exists({ applicationNumber: candidate })) {
+    nextSeq = await Counter.getNextSequence(counterKey, getSeedFloor);
+    candidate = `${prefix}${String(nextSeq).padStart(5, '0')}`;
   }
-  const padded = String(nextSeq).padStart(5, '0');
-  return `${prefix}${padded}`;
+  return candidate;
 };
 
 const submitApplication = async (applicationData) => {
@@ -36,10 +52,15 @@ const submitApplication = async (applicationData) => {
     documents = [],
   } = applicationData;
 
-  const appYear = academicYear.split('-')[0] || '2025';
-  const applicationNumber = await generateApplicationNumber(appYear);
+  const schoolId = (applicationData.schoolId || process.env.DEFAULT_SCHOOL_ID || 'SCH-SRIVIDYA-001')
+    .toString()
+    .trim()
+    .toUpperCase();
+  const appYear = academicYear.split('-')[0] || String(new Date().getFullYear());
+  const applicationNumber = await generateApplicationNumber(appYear, schoolId);
 
   const application = await Admission.create({
+    schoolId,
     applicationNumber,
     studentName,
     dob: new Date(dob),
@@ -233,8 +254,18 @@ const updateApplicationStatus = async (applicationId, updateData, user) => {
 
   application.reviewedBy = user._id;
   application.reviewedAt = new Date();
+  if (status === 'APPROVED') {
+    application.approvedBy = user._id;
+    application.approvedAt = new Date();
+  }
 
   await application.save();
+
+  let enrolledStudent = null;
+  if (status === 'APPROVED') {
+    const enrollResult = await convertToStudent(application._id, updateData, user);
+    enrolledStudent = enrollResult.student || null;
+  }
 
   try {
     const { dispatchAdmissionApproved, dispatchDocumentRejected } = require('./notificationDispatcher.service');
@@ -271,7 +302,8 @@ const updateApplicationStatus = async (applicationId, updateData, user) => {
   } catch (e) {
   }
 
-  return application;
+  const freshApplication = await Admission.findById(application._id);
+  return { application: freshApplication || application, student: enrolledStudent };
 };
 
 const getAdmissionStatsOverview = async () => {
@@ -320,6 +352,36 @@ const getAdmissionStatsOverview = async () => {
   };
 };
 
+const generateNextAdmissionNo = async (
+  schoolId = process.env.DEFAULT_SCHOOL_ID || 'SCH-SRIVIDYA-001'
+) => {
+  const counterKey = `student_admno:${schoolId}`;
+  const getSeedFloor = async () => {
+    const students = await Student.find({ admissionNo: /^SV-\d+$/i })
+      .select('admissionNo')
+      .lean();
+    let maxNum = 0;
+    for (const s of students) {
+      const m = /^SV-(\d+)$/i.exec(s.admissionNo || '');
+      if (m) {
+        const n = parseInt(m[1], 10);
+        if (!Number.isNaN(n) && n > maxNum) maxNum = n;
+      }
+    }
+    return maxNum;
+  };
+
+  let nextSeq = await Counter.getNextSequence(counterKey, getSeedFloor);
+  let candidate = `SV-${String(nextSeq).padStart(4, '0')}`;
+  while (await Student.exists({ admissionNo: candidate })) {
+    nextSeq = await Counter.getNextSequence(counterKey, getSeedFloor);
+    candidate = `SV-${String(nextSeq).padStart(4, '0')}`;
+  }
+  return candidate;
+};
+
+const VALID_BLOOD_GROUPS = new Set(['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-']);
+
 const convertToStudent = async (applicationId, enrollmentData = {}, user) => {
   const application = await Admission.findById(applicationId);
   if (!application) {
@@ -334,17 +396,32 @@ const convertToStudent = async (applicationId, enrollmentData = {}, user) => {
 
   if (application.enrolledStudent) {
     const existingStudent = await Student.findById(application.enrolledStudent);
+    if (existingStudent) {
+      return {
+        alreadyEnrolled: true,
+        application,
+        student: existingStudent,
+        message: 'Student was already enrolled for this application',
+      };
+    }
+  }
+
+  const existingByAppNo = await Student.findOne({
+    applicationNumber: application.applicationNumber,
+  });
+  if (existingByAppNo) {
+    application.enrolledStudent = existingByAppNo._id;
+    await application.save();
     return {
       alreadyEnrolled: true,
       application,
-      student: existingStudent,
+      student: existingByAppNo,
       message: 'Student was already enrolled for this application',
     };
   }
 
   const year = new Date().getFullYear();
-  const randNum = Math.floor(100 + Math.random() * 900);
-  const admissionNo = enrollmentData.admissionNo || `SV-${year}-${randNum}`;
+  const admissionNo = enrollmentData.admissionNo || (await generateNextAdmissionNo(application.schoolId));
 
   const studentActivationCode = 'ACT-STU-' + Math.floor(100000 + Math.random() * 900000);
   const parentActivationCode = 'ACT-PAR-' + Math.floor(100000 + Math.random() * 900000);
@@ -357,20 +434,42 @@ const convertToStudent = async (applicationId, enrollmentData = {}, user) => {
     parentUser = await User.findOne({ $or: queries, role: 'PARENT' });
   }
 
+  const targetClass = enrollmentData.class || enrollmentData.allocatedClass || application.applyingClass;
+  const targetSection = enrollmentData.section || enrollmentData.allocatedSection || 'A';
+  const normalizedBloodGroup = VALID_BLOOD_GROUPS.has((application.bloodGroup || '').trim().toUpperCase())
+    ? application.bloodGroup.trim().toUpperCase()
+    : undefined;
+
   const student = await Student.create({
+    schoolId: application.schoolId || process.env.DEFAULT_SCHOOL_ID || 'SCH-SRIVIDYA-001',
     admissionNo,
+    studentId: `STU-${admissionNo}`,
+    applicationNumber: application.applicationNumber,
     fullName: application.studentName,
-    gender: application.gender.toLowerCase(),
-    class: enrollmentData.class || application.applyingClass,
-    section: enrollmentData.section || 'A',
-    rollNo: enrollmentData.rollNo || String(Math.floor(1 + Math.random() * 45)),
-    dob: application.dob.toISOString().split('T')[0],
-    bloodGroup: application.bloodGroup || undefined,
+    gender: (application.gender || 'male').toLowerCase(),
+    class: targetClass,
+    section: targetSection,
+    rollNo: enrollmentData.rollNo || '',
+    dob: application.dob ? new Date(application.dob).toISOString().split('T')[0] : '',
+    bloodGroup: normalizedBloodGroup,
     parentName: application.parentName,
     parentPhone: application.phone,
+    phone: application.phone,
     email: application.email,
-    address: application.address,
-    academicYear: application.academicYear || `${year}-${year + 1}`,
+    address: application.address || 'Visakhapatnam, Andhra Pradesh',
+    academicYear: enrollmentData.academicYear || application.academicYear || `${year}-${year + 1}`,
+    admissionAcademicYear: enrollmentData.academicYear || application.academicYear || `${year}-${year + 1}`,
+    admissionClass: targetClass,
+    enrolmentHistory: [
+      {
+        academicYear: enrollmentData.academicYear || application.academicYear || `${year}-${year + 1}`,
+        class: targetClass,
+        section: targetSection,
+        finalStanding: 'Current Active',
+        clearance: 'Pending',
+        isCurrent: true,
+      },
+    ],
     status: 'ACTIVE',
     parentUser: parentUser ? parentUser._id : undefined,
     guardianDetails: {
@@ -402,6 +501,20 @@ const convertToStudent = async (applicationId, enrollmentData = {}, user) => {
       parentUser.children.push(student._id);
       await parentUser.save({ validateBeforeSave: false });
     }
+  }
+
+  try {
+    const studentService = require('./student.service');
+    await studentService.recalculateSectionRollNumbers({
+      academicYear: student.academicYear,
+      className: student.class,
+      section: student.section,
+      schoolId: student.schoolId,
+    });
+    const refreshedStudent = await Student.findById(student._id).select('rollNo').lean();
+    if (refreshedStudent) student.rollNo = refreshedStudent.rollNo;
+  } catch (rollErr) {
+    console.warn('[Admission RollNo Recalc Note]:', rollErr);
   }
 
   const FeeStructure = require('../models/feeStructure.model');
@@ -466,8 +579,10 @@ const convertToStudent = async (applicationId, enrollmentData = {}, user) => {
     await Notification.create({
       title: `New Student Enrolled: ${student.fullName} (${student.admissionNo})`,
       message: `Student enrolled in Class ${student.class}-${student.section}. Guardian: ${application.parentName} (${application.phone}). Records are now accessible in teacher rosters.`,
-      type: 'ANNOUNCEMENT',
+      type: 'CLASS_UPDATE',
+      scope: 'PRIVATE',
       recipientRole: 'TEACHER',
+      applicationNumber: application.applicationNumber,
       metadata: {
         studentId: student._id.toString(),
         admissionNo: student.admissionNo,
@@ -513,6 +628,238 @@ const convertToStudent = async (applicationId, enrollmentData = {}, user) => {
   };
 };
 
+const scheduleAssessment = async (applicationId, payload = {}, currentUser) => {
+  const {
+    assessmentType,
+    scheduledDate,
+    scheduledTime,
+    venue,
+    assignedEvaluatorName,
+    assignedEvaluatorTeacherId,
+    instructions = '',
+  } = payload;
+
+  if (!assessmentType || !scheduledDate || !scheduledTime || !venue || !assignedEvaluatorName) {
+    throw ApiError.badRequest('Assessment type, date, time, venue, and assigned evaluator are required.');
+  }
+
+  const query = mongoose.Types.ObjectId.isValid(applicationId)
+    ? { _id: applicationId }
+    : { applicationNumber: String(applicationId).trim().toUpperCase() };
+
+  const admission = await Admission.findOne(query);
+  if (!admission) {
+    throw ApiError.notFound('Admission application not found', 'APPLICATION_NOT_FOUND');
+  }
+
+  let teacherDoc = null;
+  if (assignedEvaluatorTeacherId && mongoose.Types.ObjectId.isValid(assignedEvaluatorTeacherId)) {
+    teacherDoc = await Teacher.findById(assignedEvaluatorTeacherId).lean();
+  }
+  if (!teacherDoc && assignedEvaluatorName) {
+    const cleanName = String(assignedEvaluatorName).split('(')[0].trim();
+    if (cleanName) {
+      teacherDoc = await Teacher.findOne({
+        fullName: { $regex: new RegExp(cleanName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i') },
+      }).lean();
+    }
+  }
+
+  let evaluatorUserId = teacherDoc && teacherDoc.user ? teacherDoc.user : null;
+  if (!evaluatorUserId && assignedEvaluatorName) {
+    const cleanName = String(assignedEvaluatorName).split('(')[0].trim();
+    const userMatch = await User.findOne({
+      fullName: { $regex: new RegExp(cleanName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i') },
+      role: { $in: ['TEACHER', 'VICE_PRINCIPAL', 'PRINCIPAL'] },
+    }).select('_id').lean();
+    if (userMatch) evaluatorUserId = userMatch._id;
+  }
+
+  const nextAttempt = ((admission.assessment && admission.assessment.attemptCount) || 0) + 1;
+  const history = Array.isArray(admission.assessment && admission.assessment.history)
+    ? [...admission.assessment.history]
+    : [];
+
+  history.unshift({
+    attempt: nextAttempt,
+    assessmentType,
+    scheduledDate,
+    scheduledTime,
+    venue,
+    assignedEvaluatorName,
+    status: 'SCHEDULED',
+    updatedAt: new Date(),
+  });
+
+  admission.assessment = {
+    assessmentType,
+    scheduledDate,
+    scheduledTime,
+    venue,
+    assignedEvaluatorName,
+    assignedEvaluatorTeacherId: teacherDoc ? teacherDoc._id : undefined,
+    assignedEvaluatorUserId: evaluatorUserId || undefined,
+    instructions,
+    status: 'SCHEDULED',
+    marksObtained: undefined,
+    maxMarks: 100,
+    percentage: undefined,
+    gradeOrResult: '',
+    evaluatorRemarks: '',
+    attemptCount: nextAttempt,
+    scheduledAt: new Date(),
+    scheduledBy: currentUser ? currentUser._id : undefined,
+    history,
+  };
+
+  if (admission.status === 'SUBMITTED' || admission.status === 'REJECTED') {
+    admission.status = 'UNDER_REVIEW';
+  }
+  admission.eligibilityReview = {
+    ...(admission.eligibilityReview || {}),
+    decision: 'PENDING',
+    notes: `Assessment #${nextAttempt} (${assessmentType}) scheduled for ${scheduledDate} at ${scheduledTime} (${venue}).`,
+  };
+  admission.decisionRecord = {
+    ...(admission.decisionRecord || {}),
+    communicationSent: {
+      channel: 'SMS & Email',
+      sentAt: new Date(),
+      status: 'DELIVERED',
+    },
+  };
+
+  await admission.save();
+
+  const notifBatch = [];
+  if (evaluatorUserId) {
+    notifBatch.push({
+      title: `Admission Assessment Assigned: ${admission.studentName}`,
+      message: `You have been assigned to conduct ${assessmentType} for ${admission.studentName} (${admission.applicationNumber}, Class ${admission.applyingClass}) on ${scheduledDate} at ${scheduledTime} in ${venue}.`,
+      type: 'ADMISSION_UPDATE',
+      scope: 'PRIVATE',
+      recipientUser: evaluatorUserId,
+      recipientRole: 'TEACHER',
+      senderUser: currentUser ? currentUser._id : undefined,
+    });
+  }
+  notifBatch.push({
+    title: `Admission Assessment Scheduled - ${admission.applicationNumber}`,
+    message: `Dear ${admission.parentName}, ${assessmentType} for ${admission.studentName} (Class ${admission.applyingClass}) is scheduled on ${scheduledDate} at ${scheduledTime} at ${venue}. Evaluator: ${assignedEvaluatorName}.${instructions ? ' Note: ' + instructions : ''}`,
+    type: 'ADMISSION_UPDATE',
+    scope: 'PRIVATE',
+    recipientRole: 'PARENT',
+    recipientPhone: admission.phone,
+    senderUser: currentUser ? currentUser._id : undefined,
+  });
+
+  await Notification.insertMany(notifBatch);
+
+  return {
+    admission,
+    notificationsSent: {
+      teacher: Boolean(evaluatorUserId),
+      studentParent: true,
+    },
+  };
+};
+
+const getAssignedAssessments = async (currentUser) => {
+  const filter = {
+    'assessment.status': { $in: ['SCHEDULED', 'COMPLETED'] },
+  };
+
+  if (currentUser && currentUser.role === 'TEACHER') {
+    const teacher = await Teacher.findOne({ user: currentUser._id }).lean();
+    const orConds = [{ 'assessment.assignedEvaluatorUserId': currentUser._id }];
+    if (teacher) {
+      orConds.push({ 'assessment.assignedEvaluatorTeacherId': teacher._id });
+      if (teacher.fullName) {
+        orConds.push({
+          'assessment.assignedEvaluatorName': {
+            $regex: new RegExp(teacher.fullName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'),
+          },
+        });
+      }
+    } else if (currentUser.fullName) {
+      orConds.push({
+        'assessment.assignedEvaluatorName': {
+          $regex: new RegExp(currentUser.fullName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'),
+        },
+      });
+    }
+    filter.$or = orConds;
+  }
+
+  const assessments = await Admission.find(filter)
+    .sort({ 'assessment.scheduledAt': -1, updatedAt: -1 })
+    .select('applicationNumber studentName applyingClass academicYear parentName phone status assessment eligibilityReview createdAt updatedAt')
+    .lean();
+
+  return assessments;
+};
+
+const submitAssessmentMarks = async (applicationId, payload = {}, currentUser) => {
+  const marksObtained = Number(payload.marksObtained);
+  const maxMarks = Number(payload.maxMarks) || 100;
+  const evaluatorRemarks = String(payload.evaluatorRemarks || payload.remarks || '').trim();
+
+  if (Number.isNaN(marksObtained) || marksObtained < 0 || maxMarks <= 0 || marksObtained > maxMarks) {
+    throw ApiError.badRequest(`Marks obtained must be between 0 and ${maxMarks}.`);
+  }
+
+  const query = mongoose.Types.ObjectId.isValid(applicationId)
+    ? { _id: applicationId }
+    : { applicationNumber: String(applicationId).trim().toUpperCase() };
+
+  const admission = await Admission.findOne(query);
+  if (!admission) {
+    throw ApiError.notFound('Admission application not found', 'APPLICATION_NOT_FOUND');
+  }
+
+  const percentage = Math.round((marksObtained / maxMarks) * 1000) / 10;
+  const gradeOrResult = percentage >= 75 ? 'Distinction' : (percentage >= 40 ? 'Qualified' : 'Needs Re-Exam');
+
+  admission.assessment = {
+    ...(admission.assessment || {}),
+    status: 'COMPLETED',
+    marksObtained,
+    maxMarks,
+    percentage,
+    gradeOrResult,
+    evaluatorRemarks,
+    evaluatedAt: new Date(),
+    evaluatedBy: currentUser ? currentUser._id : undefined,
+  };
+
+  if (Array.isArray(admission.assessment.history) && admission.assessment.history.length > 0) {
+    admission.assessment.history[0].marksObtained = marksObtained;
+    admission.assessment.history[0].maxMarks = maxMarks;
+    admission.assessment.history[0].evaluatorRemarks = evaluatorRemarks;
+    admission.assessment.history[0].status = 'COMPLETED';
+    admission.assessment.history[0].updatedAt = new Date();
+  }
+
+  admission.eligibilityReview = {
+    reviewedBy: currentUser ? currentUser._id : undefined,
+    decision: percentage >= 40 ? 'ELIGIBLE' : 'INELIGIBLE',
+    reviewedAt: new Date(),
+    notes: `Assessment Score: ${marksObtained}/${maxMarks} (${percentage}% - ${gradeOrResult}). ${evaluatorRemarks}`.trim(),
+  };
+
+  await admission.save();
+
+  await Notification.create({
+    title: `Assessment Marks Submitted - ${admission.studentName}`,
+    message: `${(currentUser && currentUser.fullName) || 'Evaluator'} submitted assessment marks (${marksObtained}/${maxMarks} • ${percentage}%) for ${admission.studentName} (${admission.applicationNumber}, Class ${admission.applyingClass}). Ready for Principal approval or re-exam decision.`,
+    type: 'ADMISSION_UPDATE',
+    recipientRole: 'MANAGEMENT',
+    senderUser: currentUser ? currentUser._id : undefined,
+  });
+
+  return admission;
+};
+
 module.exports = {
   submitApplication,
   checkApplicationStatus,
@@ -522,4 +869,7 @@ module.exports = {
   updateApplicationStatus,
   getAdmissionStatsOverview,
   convertToStudent,
+  scheduleAssessment,
+  getAssignedAssessments,
+  submitAssessmentMarks,
 };

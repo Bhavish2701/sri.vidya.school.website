@@ -4,6 +4,7 @@ const crypto = require('crypto');
 const { Institution } = require('../models/institution.model');
 const { UserAccount } = require('../models/userAccount.model');
 const { PlatformAudit } = require('../models/platformAudit.model');
+const PlatformAuditService = require('./platformAudit.service');
 const { DeploymentHistory, AppLog } = require('../models/systemHealth.model');
 const { SupportTicket } = require('../models/supportTicket.model');
 const { SecurityEvent } = require('../models/securityMonitoring.model');
@@ -24,41 +25,41 @@ class PlatformWorkflowService {
   }
 
   static async logAudit(category, action, details = {}, actor = 'Platform Administrator', institution = 'Sri Vidya Educational Trust') {
-    const now = Date.now();
-    const auditId = `AUD-${now}-${Math.random().toString(36).substring(2, 6).toUpperCase()}`;
+    const categoryMap = {
+      INSTITUTION_MANAGEMENT: 'INSTITUTIONS',
+      ACCESS_CONTROL: 'AUTH_ACCOUNTS',
+      SYSTEM_HEALTH: 'DEPLOYMENT_OPS',
+      SECURITY_MONITORING: 'SECURITY_ALERTS'
+    };
     const validCategories = ['AUTH_ACCOUNTS','INSTITUTIONS','RBAC_PERMISSIONS','SCHOOL_CONFIG','INTEGRATIONS','DATA_IMPORT_EXPORT','BACKUP_RECOVERY','ADMIN_SUPPORT','SECURITY_ALERTS','DEPLOYMENT_OPS'];
+    const mappedCategory = categoryMap[category] || (validCategories.includes(category) ? category : 'ADMIN_SUPPORT');
     try {
-      if (this.isMongoReady()) {
-        await PlatformAudit.create({
-          eventId: auditId,
-          timestamp: new Date(),
-          correlationId: `CORR-WF-${now}`,
-          category: validCategories.includes(category) ? category : 'ADMIN_SUPPORT',
-          action,
-          actor: {
-            userId: 'ACT-WORKFLOW-OPERATOR',
-            name: actor || 'Platform Super Administrator',
-            email: 'admin@srividya.edu.in',
-            role: 'SUPER_ADMIN',
-            scope: 'Platform'
-          },
-          institutionId: details.institutionId || 'TRUST-ALL',
-          institutionName: institution,
-          targetEntity: {
-            entityType: 'PlatformWorkflow',
-            entityId: String(details.referenceId || action),
-            displayName: String(details.referenceId || action)
-          },
-          result: 'SUCCESS',
-          severity: 'INFO',
-          reason: details.reason || `Platform workflow step executed: ${action}`,
-          details
-        });
-      }
+      const res = await PlatformAuditService.logEvent({
+        category: mappedCategory,
+        action,
+        actor: {
+          userId: 'ACT-WORKFLOW-OPERATOR',
+          name: actor || 'Platform Super Administrator',
+          email: 'admin@srividya.edu.in',
+          role: 'SUPER_ADMIN',
+          scope: 'Platform'
+        },
+        institutionId: details.institutionId || 'TRUST-ALL',
+        institutionName: institution,
+        targetEntity: {
+          entityType: 'PlatformWorkflow',
+          entityId: String(details.referenceId || details.institutionId || details.deploymentId || details.incidentId || details.userId || details.jobId || action),
+          displayName: String(details.name || details.title || details.referenceId || action)
+        },
+        result: 'SUCCESS',
+        severity: 'INFO',
+        reason: details.reason || `Platform workflow step executed: ${action}`
+      });
+      return res?.data?.eventId || `AUD-${Date.now()}`;
     } catch (err) {
       console.warn('[WorkflowAudit] Logging fallback:', err.message);
+      return `AUD-${Date.now()}`;
     }
-    return auditId;
   }
 
   static async registerSchoolWorkflow(data, operator = 'Platform Super Administrator') {
@@ -194,7 +195,7 @@ class PlatformWorkflowService {
         email: initialAdmin.email,
         role: initialAdmin.role,
         inviteToken,
-        inviteLink: `http://localhost:5000/management?activate=${inviteToken}`
+        inviteLink: `${(process.env.PUBLIC_BASE_URL || process.env.APP_URL || '').replace(/\/$/, '')}/management?activate=${inviteToken}`
       },
       validationChecklist,
       zeroDataGuarantee: {
@@ -266,7 +267,7 @@ class PlatformWorkflowService {
       message: `Secure activation invitation issued for ${invitationRecord.email} as ${role}.`,
       institutionId,
       inviteToken,
-      inviteLink: `http://localhost:5000/management?activate=${inviteToken}`,
+      inviteLink: `${(process.env.PUBLIC_BASE_URL || process.env.APP_URL || '').replace(/\/$/, '')}/management?activate=${inviteToken}`,
       expiresAt,
       auditId
     };

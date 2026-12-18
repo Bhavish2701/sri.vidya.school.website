@@ -613,19 +613,50 @@
       justify-content: center;
       gap: 0.5rem;
       margin-top: 0.75rem;
-      font-size: 0.72rem;
-      color: #4A5568;
+      font-size: 0.74rem;
+      color: #CBD5E1;
       text-align: center;
       flex-wrap: wrap;
     }
 
     .login-subfooter strong {
-      color: #EAE2D3;
+      color: #FFFFFF;
       font-weight: 600;
     }
 
     .subfooter-sep {
-      opacity: 0.6;
+      color: rgba(203, 213, 225, 0.65);
+    }
+
+    .login-subfooter-links {
+      width: 100%;
+      margin-top: 4px;
+      font-size: 0.74rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .login-subfooter-links a {
+      color: #CBD5E1;
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .login-subfooter-links a:hover {
+      color: #FFFFFF;
+      text-decoration: underline;
+    }
+
+    .login-subfooter-links a.cookie-pref-link {
+      color: #F3C85D;
+      font-weight: 600;
+    }
+
+    .login-subfooter-links a.cookie-pref-link:hover {
+      color: #FDE68A;
     }
 
     .otp-verification-header {
@@ -1253,6 +1284,11 @@
   </style>
   <link rel="stylesheet" href="/css/modern-inputs.css?v=20261122-v13">
   <link rel="stylesheet" href="/css/modern-popovers.css?v=20261122-v13">
+  <meta name="theme-color" content="#13294B">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/assets/icons/icon-192.png">
 </head>
 
 <body>
@@ -1288,11 +1324,11 @@
 
         <form class="unified-form" id="unifiedLoginForm" action="javascript:void(0);" onsubmit="PortalAuth.handleUnifiedLogin(event)">
           <div class="form-group">
-            <label class="form-label" for="unifiedLoginUser">Username, School ID or Official Email</label>
+            <label class="form-label" for="unifiedLoginUser">Employee ID / Username</label>
             <div class="input-container">
               <i class="fa-solid fa-user-circle input-icon"></i>
               <input type="text" class="form-control" id="unifiedLoginUser" required
-                placeholder="Enter your username, School ID, or email" autocomplete="username" autofocus>
+                placeholder="Enter your Employee ID (e.g. SV-EXEC-001, SV-TEA-001)" autocomplete="username" autofocus>
             </div>
           </div>
 
@@ -1446,11 +1482,11 @@
         <span>Official Sri Vidya ERP &bull; Authorized Personnel Only</span>
         <span class="subfooter-sep">&bull;</span>
         <span>Campus IT Support: <strong>+91 93985 78584</strong></span>
-        <div style="margin-top: 6px; font-size: 0.74rem;">
-          <a href="/privacy" style="color: #4A5568; text-decoration: none; margin-right: 12px;">Data Privacy (DPDP)</a>
-          <a href="/terms" style="color: #4A5568; text-decoration: none; margin-right: 12px;">Terms of Service</a>
-          <a href="/cookie-policy" style="color: #4A5568; text-decoration: none; margin-right: 12px;">Cookie Policy</a>
-          <a href="#" onclick="if(window.CookieConsent) CookieConsent.openModal(); return false;" style="color: #B48327; text-decoration: none;">Cookie Preferences</a>
+        <div class="login-subfooter-links">
+          <a href="/privacy">Data Privacy (DPDP)</a>
+          <a href="/terms">Terms of Service</a>
+          <a href="/cookie-policy">Cookie Policy</a>
+          <a href="#" class="cookie-pref-link" onclick="if(window.CookieConsent) CookieConsent.openModal(); return false;">Cookie Preferences</a>
         </div>
       </div>
 
@@ -1459,7 +1495,7 @@
 
   <script src="/js/api-client.js?v=20261122-v13"></script>
   <script src="/js/portal-auth.js?v=20261122-v13"></script>
-  <script src="/js/cookie-consent.js?v=20261125-v1"></script>
+  <script src="/js/cookie-consent.js?v=20261208-v2"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       PortalAuth.initUnifiedLoginPage();
@@ -1467,6 +1503,7 @@
   </script>
   <script src="/js/modern-inputs.js?v=20261122-v13"></script>
   <script src="/js/modern-popovers.js?v=20261122-v13"></script>
+  <script src="/js/pwa-init.js" defer></script>
 </body>
 
 </html>

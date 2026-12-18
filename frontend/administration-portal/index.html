@@ -35,6 +35,11 @@
       } catch (e) { }
     })();
   </script>
+  <meta name="theme-color" content="#13294B">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/assets/icons/icon-192.png">
 </head>
 
 <body>
@@ -64,7 +69,32 @@
         <span class="role-status-dot" title="Active & Authorized"></span>
       </div>
 
+      <div class="sidebar-search-wrap" id="sidebarSearchWrap">
+        <div class="sidebar-search-box">
+          <i class="fa-solid fa-magnifying-glass sidebar-search-icon"></i>
+          <input type="text" id="sidebarSearchInput" class="sidebar-search-input"
+            placeholder="Search menu &amp; pages..." aria-label="Search sidebar navigation"
+            oninput="portalApp.filterSidebarMenu(this.value)"
+            onkeydown="if(event.key==='Escape'){portalApp.clearSidebarSearch();}">
+          <button type="button" id="sidebarSearchClear" class="sidebar-search-clear" title="Clear search"
+            style="display:none;" onclick="portalApp.clearSidebarSearch()">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
       <nav class="sidebar-menu" id="sidebarMenu">
+        <div class="sidebar-drill-header" id="sidebarDrillHeader" style="display:none;">
+          <button type="button" class="sidebar-drill-back" onclick="portalApp.drillUpSidebar()">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>All Modules</span>
+          </button>
+          <span class="sidebar-drill-title" id="sidebarDrillTitle">Module</span>
+        </div>
+        <div class="sidebar-search-empty" id="sidebarSearchEmpty" style="display:none;">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <span>No matching pages found</span>
+        </div>
         <div class="nav-section-title">ACADEMIC &amp; STUDENT SUPERVISION</div>
 
         <div class="nav-item active" data-module="dashboard">
@@ -456,6 +486,8 @@
             <span class="nav-arrow"><i class="fa-solid fa-chevron-right"></i></span>
           </a>
           <div class="nav-sub">
+            <a href="#settings-my-profile" class="nav-sub-link" data-sub="my-profile"
+              onclick="portalApp.switchSubTab('settings', 'my-profile');">My Profile</a>
             <a href="#settings-profile" class="nav-sub-link active" data-sub="profile"
               onclick="portalApp.switchSubTab('settings', 'profile');">School Profile</a>
             <a href="#settings-year" class="nav-sub-link" data-sub="year"
@@ -480,7 +512,10 @@
         </div>
         <div class="user-meta">
           <span class="user-name" id="sidebarUserName">Gorle Varalakshmi</span>
-          <span class="user-badge" id="sidebarUserDesignation">Principal</span>
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+            <span class="user-badge" id="sidebarUserDesignation">Principal</span>
+            <span class="role-executive-pill sidebar-role-pill" id="sidebarRoleTierBadge">Executive</span>
+          </div>
         </div>
         <button type="button" class="btn-logout" data-action="portal-logout" onclick="PortalAuth.logout('management')"
           title="Fast Logout from Management Portal">
@@ -520,6 +555,11 @@
             <span class="role-indicator-text" id="headerRoleLabel">Principal</span>
             <span class="role-executive-pill" id="headerRoleTierBadge">Executive</span>
           </div>
+
+          <button type="button" class="header-action-btn mobile-search-btn" id="mobileSearchBtn" title="Search"
+            aria-label="Open Search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
 
           <button class="theme-toggle-btn" id="themeToggleBtn" title="Toggle Dark / Light Mode"
             aria-label="Toggle Theme">
@@ -749,16 +789,16 @@
                 </div>
                 <div class="metric-details">
                   <span class="metric-label">Students</span>
-                  <div class="metric-value" id="dashStudentsTotal">7</div>
+                  <div class="metric-value" id="dashStudentsTotal"><span class="skeuo-skeleton skeuo-skeleton-kpi" aria-label="Loading"></span></div>
                   <div class="metric-trend trend-up">
                     <i class="fa-solid fa-arrow-trend-up"></i>
-                    <span id="dashStudentsTrendText">7 Enrolled • 7 Active</span>
+                    <span id="dashStudentsTrendText"><span class="skeuo-skeleton skeuo-skeleton-line"></span></span>
                   </div>
                 </div>
                 <div class="metric-progress-wrap">
-                  <div class="metric-subtext" id="dashStudentsSubtext">10-A (1 Class) • 100.0% Active</div>
+                  <div class="metric-subtext" id="dashStudentsSubtext"><span class="skeuo-skeleton skeuo-skeleton-line-lg"></span></div>
                   <div class="progress-bar-bg">
-                    <div class="progress-bar-fill fill-blue" id="dashStudentsBar" style="width: 100%;"></div>
+                    <div class="progress-bar-fill fill-blue" id="dashStudentsBar" style="width: 0%;"></div>
                   </div>
                 </div>
               </div>
@@ -770,16 +810,16 @@
                 </div>
                 <div class="metric-details">
                   <span class="metric-label">Staff</span>
-                  <div class="metric-value" id="dashStaffTotal">4</div>
+                  <div class="metric-value" id="dashStaffTotal"><span class="skeuo-skeleton skeuo-skeleton-kpi" aria-label="Loading"></span></div>
                   <div class="metric-trend trend-steady">
                     <i class="fa-solid fa-check"></i>
-                    <span id="dashStaffTrendText">2 Teachers • 2 Employees</span>
+                    <span id="dashStaffTrendText"><span class="skeuo-skeleton skeuo-skeleton-line"></span></span>
                   </div>
                 </div>
                 <div class="metric-progress-wrap">
-                  <div class="metric-subtext" id="dashStaffSubtext">2 Teaching Faculty • 2 Non-Teaching Staff (100% Active)</div>
+                  <div class="metric-subtext" id="dashStaffSubtext"><span class="skeuo-skeleton skeuo-skeleton-line-lg"></span></div>
                   <div class="progress-bar-bg">
-                    <div class="progress-bar-fill fill-emerald" id="dashStaffBar" style="width: 100%;"></div>
+                    <div class="progress-bar-fill fill-emerald" id="dashStaffBar" style="width: 0%;"></div>
                   </div>
                 </div>
               </div>
@@ -791,14 +831,14 @@
                 </div>
                 <div class="metric-details">
                   <span class="metric-label">Attendance</span>
-                  <div class="metric-value" id="dashAttendanceVal">Unmarked</div>
+                  <div class="metric-value" id="dashAttendanceVal"><span class="skeuo-skeleton skeuo-skeleton-kpi" aria-label="Loading"></span></div>
                   <div class="metric-trend trend-up">
                     <i class="fa-solid fa-arrow-trend-up"></i>
-                    <span id="dashAttendanceTrendText">0 of 7 Marked Today</span>
+                    <span id="dashAttendanceTrendText"><span class="skeuo-skeleton skeuo-skeleton-line"></span></span>
                   </div>
                 </div>
                 <div class="metric-progress-wrap">
-                  <div class="metric-subtext" id="dashAttendanceSubtext">Daily Register Awaiting Submission</div>
+                  <div class="metric-subtext" id="dashAttendanceSubtext"><span class="skeuo-skeleton skeuo-skeleton-line-lg"></span></div>
                   <div class="progress-bar-bg">
                     <div class="progress-bar-fill fill-indigo" id="dashAttendanceBar" style="width: 0%;"></div>
                   </div>
@@ -812,16 +852,16 @@
                 </div>
                 <div class="metric-details">
                   <span class="metric-label">Approvals</span>
-                  <div class="metric-value" id="dashApprovalsVal">4 Pending</div>
+                  <div class="metric-value" id="dashApprovalsVal"><span class="skeuo-skeleton skeuo-skeleton-kpi" aria-label="Loading"></span></div>
                   <div class="metric-trend trend-steady" style="color: #B48327;">
                     <i class="fa-solid fa-clock"></i>
-                    <span id="dashApprovalsTrendText">4 Admissions Awaiting Sign-off</span>
+                    <span id="dashApprovalsTrendText"><span class="skeuo-skeleton skeuo-skeleton-line"></span></span>
                   </div>
                 </div>
                 <div class="metric-progress-wrap">
-                  <div class="metric-subtext" id="dashApprovalsSubtext">Requires Principal Executive Decision</div>
+                  <div class="metric-subtext" id="dashApprovalsSubtext"><span class="skeuo-skeleton skeuo-skeleton-line-lg"></span></div>
                   <div class="progress-bar-bg">
-                    <div class="progress-bar-fill fill-amber" id="dashApprovalsBar" style="width: 100%;"></div>
+                    <div class="progress-bar-fill fill-amber" id="dashApprovalsBar" style="width: 0%;"></div>
                   </div>
                 </div>
               </div>
@@ -831,7 +871,7 @@
             <div class="dash-nav-ribbon">
               <a href="#dashSectionTimetableExams" class="dash-nav-chip"
                 onclick="portalApp.scrollToSection('dashSectionTimetableExams'); return false;">
-                <i class="fa-solid fa-calendar-days"></i> Timetable &amp; Exams
+                <i class="fa-solid fa-calendar-days"></i> Upcoming Exams
               </a>
               <a href="#dashSectionAbsentees" class="dash-nav-chip"
                 onclick="portalApp.scrollToSection('dashSectionAbsentees'); return false;">
@@ -844,11 +884,11 @@
               <a href="#dashSectionAdmissionsDocs" class="dash-nav-chip"
                 onclick="portalApp.scrollToSection('dashSectionAdmissionsDocs'); return false;">
                 <i class="fa-solid fa-user-plus"></i> Admissions &amp; Docs <span
-                  class="dash-nav-badge success" id="dashRibbonAdmissionsBadge">14</span>
+                  class="dash-nav-badge success" id="dashRibbonAdmissionsBadge">0</span>
               </a>
 <a href="#dashSectionAppointments" class="dash-nav-chip"
                 onclick="portalApp.scrollToSection('dashSectionAppointments'); return false;">
-                <i class="fa-solid fa-calendar-check"></i> Principal Schedule <span class="dash-nav-badge">5</span>
+                <i class="fa-solid fa-calendar-check"></i> Principal Schedule <span class="dash-nav-badge" id="dashRibbonApptBadge">0</span>
               </a>
               <a href="#dashSectionEventsAnnouncements" class="dash-nav-chip"
                 onclick="portalApp.scrollToSection('dashSectionEventsAnnouncements'); return false;">
@@ -856,7 +896,7 @@
               </a>
 <a href="#dashSectionApprovals" class="dash-nav-chip"
                 onclick="portalApp.scrollToSection('dashSectionApprovals'); return false;">
-                <i class="fa-solid fa-signature"></i> Pending Approvals <span class="dash-nav-badge warning" id="dashRibbonApprovalsBadge">14</span>
+                <i class="fa-solid fa-signature"></i> Pending Approvals <span class="dash-nav-badge warning" id="dashRibbonApprovalsBadge">0</span>
               </a>
             </div>
 
@@ -864,74 +904,17 @@
               <div class="dash-section-header">
                 <div class="dash-header-title">
                   <div class="dash-header-icon">
-                    <i class="fa-solid fa-calendar-days"></i>
+                    <i class="fa-solid fa-clipboard-list"></i>
                   </div>
                   <div class="dash-header-text">
-                    <h3>Today's Timetable &amp; Upcoming Examinations</h3>
-                    <p>Real-time class schedules, active period allocations, teacher substitutions, and official exam
-                      calendar.</p>
+                    <h3>Upcoming Examinations</h3>
+                    <p>Official examination schedule, eligible classes, hall ticket readiness, and results oversight.</p>
                   </div>
                 </div>
                 <div class="dash-header-actions">
-                  <span class="dash-pill blue" id="activePeriodPill"><i class="fa-solid fa-circle-play"></i> Period
-                    Schedule Initializing...</span>
-                  <button class="btn btn-secondary btn-sm" onclick="portalApp.navigateTo('timetable')">
-                    <i class="fa-solid fa-calendar-week"></i> Full Timetable
-                  </button>
                   <button class="btn btn-secondary btn-sm" onclick="portalApp.navigateTo('examinations')">
                     <i class="fa-solid fa-file-pen"></i> Exam Portal
                   </button>
-                </div>
-              </div>
-
-              <div class="dash-periods-rail" id="dashPeriodsRail">
-                <div class="dash-period-card">
-                  <div class="dash-period-num">Period 1</div>
-                  <div class="dash-period-time">09:00 – 09:45 AM</div>
-                  <div class="dash-period-subj">Mathematics</div>
-                  <div class="dash-period-teacher">Smt. P. Sunitha (SV-TEA-001)</div>
-                </div>
-                <div class="dash-period-card">
-                  <div class="dash-period-num">Period 2</div>
-                  <div class="dash-period-time">09:45 – 10:30 AM</div>
-                  <div class="dash-period-subj">Physical Science</div>
-                  <div class="dash-period-teacher">Sri K. Ramesh (SV-TEA-002)</div>
-                </div>
-                <div class="dash-period-card">
-                  <div class="dash-period-num">Period 3</div>
-                  <div class="dash-period-time">10:30 – 11:15 AM</div>
-                  <div class="dash-period-subj">Mathematics Tutorial</div>
-                  <div class="dash-period-teacher">Smt. P. Sunitha (SV-TEA-001)</div>
-                </div>
-                <div class="dash-period-card active">
-                  <div class="dash-period-num">Period 4 • LIVE</div>
-                  <div class="dash-period-time">11:15 AM – 12:00 PM</div>
-                  <div class="dash-period-subj">Science Lab &amp; Practicals</div>
-                  <div class="dash-period-teacher">Sri K. Ramesh (SV-TEA-002)</div>
-                </div>
-                <div class="dash-period-card">
-                  <div class="dash-period-num">Period 5</div>
-                  <div class="dash-period-time">12:45 – 01:30 PM</div>
-                  <div class="dash-period-subj">Institutional Governance</div>
-                  <div class="dash-period-teacher">Sri Navva Anand (VP)</div>
-                </div>
-                <div class="dash-period-card">
-                  <div class="dash-period-num">Period 6</div>
-                  <div class="dash-period-time">01:30 – 02:15 PM</div>
-                  <div class="dash-period-subj">Mathematics Olympiad</div>
-                  <div class="dash-period-teacher">Smt. P. Sunitha (SV-TEA-001)</div>
-                </div>
-                <div class="dash-period-card">
-                  <div class="dash-period-num">Period 7</div>
-                  <div class="dash-period-time">02:15 – 03:00 PM</div>
-                  <div class="dash-period-subj">Physical Science Seminar</div>
-                  <div class="dash-period-teacher">Sri K. Ramesh (SV-TEA-002)</div>
-                </div>
-                <div class="dash-period-card">
-                  <div class="dash-period-num">Period 8</div>
-                  <div class="dash-period-time">03:00 – 03:45 PM</div>
-                  <div class="dash-period-subj">Guided Library &amp; Study</div>
-                  <div class="dash-period-teacher">Sri Navva Anand (VP)</div>
                 </div>
               </div>
 
@@ -940,7 +923,7 @@
                 <button class="btn btn-secondary btn-xs" id="dashSubstActionBtn" onclick="portalApp.navigateTo('leaves')" style="display: none;">Review Substitution</button>
               </div>
 
-              <div style="margin-top: 1.25rem;">
+              <div style="margin-top: 0.5rem;">
                 <h4
                   style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--color-text-dark, #13294B);">
                   <i class="fa-solid fa-clipboard-list text-primary" style="margin-right: 0.35rem;"></i> Upcoming
@@ -958,63 +941,10 @@
                         <th>Action</th>
                       </tr>
                     </thead>
-                    <tbody>
+                    <tbody id="dashUpcomingExamsTableBody">
                       <tr>
-                        <td>
-                          <strong>Quarterly Summative Assessment (SA-1)</strong>
-                          <div class="dash-entity-sub">State Board Prescribed Mid-Term</div>
-                        </td>
-                        <td><span class="dash-pill blue">Classes I to X</span></td>
-                        <td><strong>Sept 24 – Sept 30, 2026</strong> (09:30 AM – 12:30 PM)</td>
-                        <td>All Core Subjects (Telugu, Hindi, English, Maths, Science, Social)</td>
-                        <td><span class="dash-pill green"><i class="fa-solid fa-check"></i> Hall Tickets
-                            Generated</span></td>
-                        <td>
-                          <button class="btn btn-secondary btn-xs"
-                            onclick="portalApp.navigateTo('examinations', 'schedule')">View Datesheet</button>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td>
-                          <strong>Science Olympiad &amp; National Talent Search</strong>
-                          <div class="dash-entity-sub">Inter-School Competitive Benchmark</div>
-                        </td>
-                        <td><span class="dash-pill purple">Classes VI to X</span></td>
-                        <td><strong>Oct 15 – Oct 17, 2026</strong> (02:00 PM – 04:00 PM)</td>
-                        <td>Physics, Chemistry, Biology &amp; Logical Reasoning</td>
-                        <td><span class="dash-pill amber"><i class="fa-solid fa-clock"></i> Nominations Finalized (68
-                            Students)</span></td>
-                        <td>
-                          <button class="btn btn-secondary btn-xs"
-                            onclick="portalApp.navigateTo('examinations')">Student List</button>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td>
-                          <strong>Half-Yearly Examinations &amp; Practicals</strong>
-                          <div class="dash-entity-sub">Board Assessment &amp; Lab Practical Marks</div>
-                        </td>
-                        <td><span class="dash-pill blue">Classes I to X</span></td>
-                        <td><strong>Nov 10 – Nov 18, 2026</strong> (09:30 AM – 12:30 PM)</td>
-                        <td>Theory + Science &amp; Computer Practical Viva</td>
-                        <td><span class="dash-pill blue">Syllabus 60% Target Met</span></td>
-                        <td>
-                          <button class="btn btn-secondary btn-xs"
-                            onclick="portalApp.navigateTo('examinations')">Blueprints</button>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td>
-                          <strong>Class X SSC Board Pre-Final Exam 1</strong>
-                          <div class="dash-entity-sub">Simulated AP Board Pattern Examination</div>
-                        </td>
-                        <td><span class="dash-pill red">Class X-A (45 Students)</span></td>
-                        <td><strong>Dec 08 – Dec 14, 2026</strong> (09:30 AM – 12:45 PM)</td>
-                        <td>Complete 100% SSC Board Syllabus</td>
-                        <td><span class="dash-pill amber">Question Papers in Moderation</span></td>
-                        <td>
-                          <button class="btn btn-secondary btn-xs"
-                            onclick="portalApp.navigateTo('examinations')">Seating Plan</button>
+                        <td colspan="6" style="text-align:center; padding: 1.5rem; color: #4A5568;">
+                          <i class="fa-solid fa-circle-notch fa-spin"></i> Synchronizing upcoming examinations...
                         </td>
                       </tr>
                     </tbody>
@@ -1373,55 +1303,18 @@
               </div>
 
               <div class="approval-list" id="approvalListContainer">
-                <div class="approval-card" id="approval-item-6aeb6090c3355129aa7afcdb">
-                  <div class="approval-icon-col icon-leave"><i class="fa-solid fa-file-signature"></i></div>
-                  <div class="approval-info">
-                    <div class="approval-title">Admission Review: mohit</div>
-                    <div class="approval-meta"><span>Ref: <strong>SV202600016</strong></span> • <span>ADMISSION</span> • <span>SUBMITTED</span></div>
-                    <div class="approval-reason">Applying for Class 6 • Parent: mahesh (+91 93939 84143)</div>
-                  </div>
-                  <div class="approval-actions">
-                    <button class="btn-approve" onclick="portalApp.handleApproval('6aeb6090c3355129aa7afcdb', true, 'Approved: Admission Review: mohit', 'ADMISSION')"><i class="fa-solid fa-check"></i> Approve</button>
-                    <button class="btn-reject" onclick="portalApp.handleApproval('6aeb6090c3355129aa7afcdb', false, 'Rejected: Admission Review: mohit', 'ADMISSION')"><i class="fa-solid fa-xmark"></i></button>
+                <div class="skeuo-skeleton-row">
+                  <div class="skeuo-skeleton skeuo-skeleton-avatar"></div>
+                  <div style="flex:1;">
+                    <div class="skeuo-skeleton skeuo-skeleton-title" style="width:45%;"></div>
+                    <div class="skeuo-skeleton skeuo-skeleton-text" style="width:75%; margin-bottom:0;"></div>
                   </div>
                 </div>
-
-                <div class="approval-card" id="approval-item-6ae80d63fb05c26760786954">
-                  <div class="approval-icon-col icon-leave"><i class="fa-solid fa-file-signature"></i></div>
-                  <div class="approval-info">
-                    <div class="approval-title">Admission Review: Bhavish Yandrapu</div>
-                    <div class="approval-meta"><span>Ref: <strong>SV202600015</strong></span> • <span>ADMISSION</span> • <span>SUBMITTED</span></div>
-                    <div class="approval-reason">Applying for Class 1 • Parent: raju (+91 93985 78584)</div>
-                  </div>
-                  <div class="approval-actions">
-                    <button class="btn-approve" onclick="portalApp.handleApproval('6ae80d63fb05c26760786954', true, 'Approved: Admission Review: Bhavish Yandrapu', 'ADMISSION')"><i class="fa-solid fa-check"></i> Approve</button>
-                    <button class="btn-reject" onclick="portalApp.handleApproval('6ae80d63fb05c26760786954', false, 'Rejected: Admission Review: Bhavish Yandrapu', 'ADMISSION')"><i class="fa-solid fa-xmark"></i></button>
-                  </div>
-                </div>
-
-                <div class="approval-card" id="approval-item-6adb4a27a5b9453bc124e07e">
-                  <div class="approval-icon-col icon-leave"><i class="fa-solid fa-file-signature"></i></div>
-                  <div class="approval-info">
-                    <div class="approval-title">Admission Review: G Teerdha</div>
-                    <div class="approval-meta"><span>Ref: <strong>SV202600014</strong></span> • <span>ADMISSION</span> • <span>SUBMITTED</span></div>
-                    <div class="approval-reason">Applying for Class 4 • Parent: G Ramu (+91 83319 13397)</div>
-                  </div>
-                  <div class="approval-actions">
-                    <button class="btn-approve" onclick="portalApp.handleApproval('6adb4a27a5b9453bc124e07e', true, 'Approved: Admission Review: G Teerdha', 'ADMISSION')"><i class="fa-solid fa-check"></i> Approve</button>
-                    <button class="btn-reject" onclick="portalApp.handleApproval('6adb4a27a5b9453bc124e07e', false, 'Rejected: Admission Review: G Teerdha', 'ADMISSION')"><i class="fa-solid fa-xmark"></i></button>
-                  </div>
-                </div>
-
-                <div class="approval-card" id="approval-item-6adb46f7a5b9453bc124e072">
-                  <div class="approval-icon-col icon-leave"><i class="fa-solid fa-file-signature"></i></div>
-                  <div class="approval-info">
-                    <div class="approval-title">Admission Review: M Mouni</div>
-                    <div class="approval-meta"><span>Ref: <strong>SV202600010</strong></span> • <span>ADMISSION</span> • <span>SUBMITTED</span></div>
-                    <div class="approval-reason">Applying for Class 1 • Parent: Kankaraju (+91 85426 51231)</div>
-                  </div>
-                  <div class="approval-actions">
-                    <button class="btn-approve" onclick="portalApp.handleApproval('6adb46f7a5b9453bc124e072', true, 'Approved: Admission Review: M Mouni', 'ADMISSION')"><i class="fa-solid fa-check"></i> Approve</button>
-                    <button class="btn-reject" onclick="portalApp.handleApproval('6adb46f7a5b9453bc124e072', false, 'Rejected: Admission Review: M Mouni', 'ADMISSION')"><i class="fa-solid fa-xmark"></i></button>
+                <div class="skeuo-skeleton-row" style="border-bottom:none;">
+                  <div class="skeuo-skeleton skeuo-skeleton-avatar"></div>
+                  <div style="flex:1;">
+                    <div class="skeuo-skeleton skeuo-skeleton-title" style="width:55%;"></div>
+                    <div class="skeuo-skeleton skeuo-skeleton-text" style="width:65%; margin-bottom:0;"></div>
                   </div>
                 </div>
               </div>
@@ -2123,6 +2016,9 @@
                 performance, and parent records.</p>
             </div>
             <div class="module-header-actions">
+              <button type="button" class="btn btn-primary" onclick="portalApp.openAddStudentWizard()">
+                <i class="fa-solid fa-user-plus"></i> Add New Student
+              </button>
               <button type="button" class="btn btn-secondary" onclick="portalApp.openImportModal()">
                 <i class="fa-solid fa-file-import"></i> Import Students
               </button>
@@ -3730,18 +3626,18 @@
               <div class="adm-stat-card card-blue">
                 <div class="adm-stat-icon icon-blue"><i class="fa-solid fa-users"></i></div>
                 <div class="adm-stat-info">
-                  <div class="adm-count" id="attTotalStaffCadre">42</div>
+                  <div class="adm-count" id="attTotalStaffCadre">0</div>
                   <div class="adm-label">Total Cadre</div>
-                  <div class="text-xs text-muted mt-1" style="font-size: 0.72rem; color: #4A5568;">30 Faculty + 12 Staff</div>
+                  <div class="text-xs text-muted mt-1" id="attCadreBreakdownLabel" style="font-size: 0.72rem; color: #4A5568;">0 Faculty + 0 Staff</div>
                 </div>
               </div>
 
               <div class="adm-stat-card card-green">
                 <div class="adm-stat-icon icon-green"><i class="fa-solid fa-user-check"></i></div>
                 <div class="adm-stat-info">
-                  <div class="adm-count" id="attPresentTodayCount">41</div>
+                  <div class="adm-count" id="attPresentTodayCount">0</div>
                   <div class="adm-label">Present Today</div>
-                  <div class="text-xs text-success mt-1" style="font-size: 0.72rem; color: #8A6116; font-weight: 600;"><i class="fa-solid fa-fingerprint mr-1"></i>90.5% Biometric</div>
+                  <div class="text-xs text-success mt-1" id="attPresentRateLabel" style="font-size: 0.72rem; color: #8A6116; font-weight: 600;"><i class="fa-solid fa-fingerprint mr-1"></i>0% Present</div>
                 </div>
               </div>
 
@@ -3821,6 +3717,7 @@
                     onchange="portalApp.filterStaffAttendanceTable()"
                     title="Filter by Status">
                     <option value="all">All Statuses</option>
+                    <option value="Not Recorded">Not Recorded</option>
                     <option value="Present">Present (Verified)</option>
                     <option value="Late Arrival">Late Arrival</option>
                     <option value="Half Day">Half Day</option>
@@ -4666,7 +4563,7 @@
                 <i class="fa-solid fa-graduation-cap"></i>
               </div>
               <div class="timing-details">
-                <h5>High School (Classes VI to X)</h5>
+                <h5>High School (Classes 6 to 10)</h5>
                 <div class="timing-meta-row">
                   <span class="timing-pill-time"><i class="fa-regular fa-clock"></i> 08:30 AM – 05:00 PM</span>
                   <span class="timing-pill-badge"><i class="fa-solid fa-list-ol"></i> 9 Periods</span>
@@ -4680,9 +4577,9 @@
                 <i class="fa-solid fa-children"></i>
               </div>
               <div class="timing-details">
-                <h5>Primary &amp; Pre-Primary Wing (Till Class V)</h5>
+                <h5>Primary &amp; Pre-Primary Wing (Nursery to Class 5)</h5>
                 <div class="timing-meta-row">
-                  <span class="timing-pill-time"><i class="fa-regular fa-clock"></i> 08:30 AM – 04:30 PM</span>
+                  <span class="timing-pill-time"><i class="fa-regular fa-clock"></i> 08:30 AM – 04:00 PM</span>
                   <span class="timing-pill-badge"><i class="fa-solid fa-list-ol"></i> 8 Periods</span>
                   <span class="timing-pill-badge activity"><i class="fa-solid fa-book-reader"></i> Activity &amp;
                     Reading Hour</span>
@@ -5635,35 +5532,34 @@
             </div>
 
             <div class="card border-0 shadow-sm rounded-3 mb-3">
-              <div class="card-body p-2 d-flex flex-wrap justify-content-between align-items-center gap-2">
-                <div class="timetable-view-nav btn-group" role="group">
-                  <button type="button" class="btn btn-outline-primary timetable-view-btn active" id="btnTtClassView"
+              <div class="card-body tt-top-bar">
+                <div class="timetable-view-nav" role="group">
+                  <button type="button" class="btn timetable-view-btn active" id="btnTtClassView"
                     onclick="portalApp.switchTimetableMasterView('class')">
-                    <i class="bi bi-person-workspace me-1"></i> Class-wise Timetable
+                    <i class="bi bi-person-workspace"></i><span>Class-wise Timetable</span>
                   </button>
-                  <button type="button" class="btn btn-outline-primary timetable-view-btn" id="btnTtTeacherView"
+                  <button type="button" class="btn timetable-view-btn" id="btnTtTeacherView"
                     onclick="portalApp.switchTimetableMasterView('teacher')">
-                    <i class="bi bi-person-badge me-1"></i> Teacher-wise Timetable
+                    <i class="bi bi-person-badge"></i><span>Teacher-wise Timetable</span>
                   </button>
-                  <button type="button" class="btn btn-outline-primary timetable-view-btn" id="btnTtRoomView"
+                  <button type="button" class="btn timetable-view-btn" id="btnTtRoomView"
                     onclick="portalApp.switchTimetableMasterView('room')">
-                    <i class="bi bi-door-open me-1"></i> Room-wise Timetable
+                    <i class="bi bi-door-open"></i><span>Room-wise Timetable</span>
                   </button>
-                  <button type="button" class="btn btn-outline-primary timetable-view-btn" id="btnTtWeeklyView"
+                  <button type="button" class="btn timetable-view-btn" id="btnTtWeeklyView"
                     onclick="portalApp.switchTimetableMasterView('weekly')">
-                    <i class="bi bi-calendar-week me-1"></i> Weekly View (Matrix)
+                    <i class="bi bi-calendar-week"></i><span>Weekly View (Matrix)</span>
                   </button>
-                  <button type="button" class="btn btn-outline-primary timetable-view-btn position-relative"
+                  <button type="button" class="btn timetable-view-btn"
                     id="btnTtChangesView" onclick="portalApp.switchTimetableMasterView('changes')">
-                    <i class="bi bi-arrow-left-right me-1"></i> Change Requests
-                    <span class="badge bg-danger rounded-pill ms-1" id="ttPendingChangesBadge">1</span>
+                    <i class="bi bi-arrow-left-right"></i><span>Change Requests</span>
+                    <span class="tt-badge-count" id="ttPendingChangesBadge">1</span>
                   </button>
                 </div>
-                <div class="d-flex align-items-center gap-2">
-                  <span class="text-muted small d-none d-md-inline"><i class="bi bi-clock me-1"></i>Schedule
-                    Framework:</span>
-                  <span class="badge bg-light text-dark border fw-medium px-2 py-1">8 Periods &bull; 8:45 AM – 4:00
-                    PM</span>
+                <div class="tt-framework-pill">
+                  <i class="bi bi-clock text-primary"></i>
+                  <span class="text-muted">Schedule Framework:</span>
+                  <strong>8 Periods &bull; 8:45 AM – 4:00 PM</strong>
                 </div>
               </div>
             </div>
@@ -5673,22 +5569,17 @@
                 <div class="card-header bg-white border-bottom py-3">
                   <div class="tt-filter-toolbar">
                     <div class="tt-filter-controls">
-                      <div class="d-flex align-items-center gap-2">
+                      <div class="d-flex align-items-center gap-2" style="display:flex; align-items:center; gap:0.5rem;">
                         <label class="small fw-bold text-muted mb-0" style="white-space:nowrap;">Select Class:</label>
-                        <select id="ttClassFilterSelect" class="form-select form-select-sm" style="min-width: 170px;"
+                        <select id="ttClassFilterSelect" class="form-select form-select-sm" style="min-width: 185px;"
                           onchange="portalApp.switchTimetableClass(this.value)">
-                          <option value="Class X-A" selected>Class X-A (High School Senior)</option>
-                          <option value="Class IX-A">Class IX-A</option>
-                          <option value="Class VIII-A">Class VIII-A</option>
-                          <option value="Class VII-A">Class VII-A</option>
-                          <option value="Class VI-A">Class VI-A</option>
-                          <option value="Class V-A">Class V-A (Primary Wing)</option>
+                          <option value="Class 10-A" selected>Class 10-A</option>
                         </select>
                       </div>
 
-                      <div class="d-flex align-items-center gap-2">
+                      <div class="d-flex align-items-center gap-2" style="display:flex; align-items:center; gap:0.5rem;">
                         <label class="small fw-bold text-muted mb-0" style="white-space:nowrap;">Select Day:</label>
-                        <select id="ttDayFilterSelect" class="form-select form-select-sm" style="min-width: 130px;"
+                        <select id="ttDayFilterSelect" class="form-select form-select-sm" style="min-width: 135px;"
                           onchange="portalApp.switchTimetableDay(this.value)">
                           <option value="Monday" selected>Monday</option>
                           <option value="Tuesday">Tuesday</option>
@@ -5717,16 +5608,16 @@
                 </div>
 
                 <div class="table-responsive">
-                  <table class="table table-hover align-middle mb-0" id="ttClassPeriodsTable">
+                  <table class="table table-hover align-middle mb-0 tt-aligned-table" id="ttClassPeriodsTable">
                     <thead class="table-light text-uppercase small text-muted">
                       <tr>
-                        <th style="min-width: 130px;">Period &amp; Time</th>
-                        <th style="min-width: 180px;">Subject</th>
-                        <th style="min-width: 200px;">Assigned Teacher</th>
-                        <th style="min-width: 150px;">Room / Facility</th>
-                        <th style="min-width: 140px;">Workload Impact</th>
-                        <th style="min-width: 140px;">Conflict Guard</th>
-                        <th class="text-end" style="min-width: 110px;">Actions</th>
+                        <th style="min-width: 155px; text-align: left;">Period &amp; Time</th>
+                        <th style="min-width: 165px; text-align: left;">Subject</th>
+                        <th style="min-width: 195px; text-align: left;">Assigned Teacher</th>
+                        <th style="min-width: 150px; text-align: left;">Room / Facility</th>
+                        <th style="min-width: 145px; text-align: left;">Workload Impact</th>
+                        <th style="min-width: 140px; text-align: left;">Conflict Guard</th>
+                        <th class="text-end" style="min-width: 105px; text-align: right;">Actions</th>
                       </tr>
                     </thead>
                     <tbody id="ttClassPeriodsTableBody">
@@ -6474,23 +6365,22 @@
             <div class="attendance-summary-grid">
               <div class="summary-card">
                 <span class="sc-title">Total Enrolled</span>
-                <span class="sc-value" id="studentTotalEnrolled">500</span>
-                <span class="sc-sub text-muted"><i class="fa-solid fa-building-columns"></i> Classes PP to X (Section A
-                  Only)</span>
+                <span class="sc-value" id="studentTotalEnrolled">--</span>
+                <span class="sc-sub text-muted" id="studentEnrolledSubtext"><i class="fa-solid fa-building-columns"></i> Synchronizing active roster...</span>
               </div>
               <div class="summary-card">
                 <span class="sc-title">Present Today</span>
-                <span class="sc-value text-emerald" id="studentPresentToday">481</span>
-                <span class="sc-sub text-emerald" id="studentTurnoutSubtext"><i class="fa-solid fa-circle-check"></i> 96.2% Campus Turnout</span>
+                <span class="sc-value text-emerald" id="studentPresentToday">--</span>
+                <span class="sc-sub text-emerald" id="studentTurnoutSubtext"><i class="fa-solid fa-circle-check"></i> Synchronizing turnout...</span>
               </div>
               <div class="summary-card">
                 <span class="sc-title">Absent Today</span>
-                <span class="sc-value text-red" id="studentAbsenteesToday">19</span>
-                <span class="sc-sub text-red"><i class="fa-solid fa-paper-plane"></i> Automated SMS Dispatched</span>
+                <span class="sc-value text-red" id="studentAbsenteesToday">--</span>
+                <span class="sc-sub text-red" id="studentAbsentSubtext"><i class="fa-solid fa-paper-plane"></i> Automated SMS Dispatched</span>
               </div>
               <div class="summary-card">
                 <span class="sc-title">Late Gate Arrivals</span>
-                <span class="sc-value text-amber" id="studentLateToday">9</span>
+                <span class="sc-value text-amber" id="studentLateToday">--</span>
                 <span class="sc-sub text-amber"><i class="fa-solid fa-clock"></i> Gate Punch &gt; 08:30 AM</span>
               </div>
             </div>
@@ -6500,23 +6390,23 @@
                 <div style="display:flex; align-items:center; gap:0.65rem;">
                   <span style="font-weight:700; font-size:1rem; color:var(--color-text-dark);"><i
                       class="fa-solid fa-graduation-cap text-primary"></i> Daily Student Attendance Register</span>
-                  <span class="portal-badge badge-primary">11 Classes • Section A</span>
+                  <span class="portal-badge badge-primary" id="studentRegClassCountBadge">-- Classes</span>
                 </div>
                 <div class="table-header-controls" style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
                   <div style="display:flex; align-items:center; gap:0.4rem;">
                     <label for="studentAttendanceDateInput" style="font-size:0.8rem; font-weight:600; margin:0; white-space:nowrap;"><i class="fa-regular fa-calendar"></i>
                       Date:</label>
                     <input type="date" id="studentAttendanceDateInput" class="form-control"
-                      style="width:auto; padding:0.35rem 0.65rem; font-size:0.875rem;" value="2026-10-28"
+                      style="width:auto; padding:0.35rem 0.65rem; font-size:0.875rem;"
                       onchange="portalApp.filterStudentAttendanceByDate(this.value)">
                   </div>
                   <select id="studentAttendanceClassFilter" class="form-control"
                     style="width:auto; padding:0.35rem 0.75rem; font-size:0.875rem;"
                     onchange="portalApp.filterStudentAttendanceTable()">
-                    <option value="all">All Classes (PP to X)</option>
-                    <option value="High School">High School (Classes VI-X)</option>
-                    <option value="Primary">Primary Wing (Classes I-V)</option>
-                    <option value="Pre-Primary">Pre-Primary</option>
+                    <option value="all">All Classes (Nursery to 10)</option>
+                    <option value="High School">High School (Classes 6–10)</option>
+                    <option value="Primary">Primary Wing (Classes 1–5)</option>
+                    <option value="Pre-Primary">Pre-Primary (Nursery–UKG)</option>
                   </select>
                   <input type="text" id="studentAttendanceSearchInput" class="form-control"
                     placeholder="Search class / section..."
@@ -6651,7 +6541,7 @@
                 </div>
                 <div style="display:flex; gap:0.5rem; align-items:center;">
                   <button class="btn btn-secondary btn-sm" id="sendAbsenteeSmsBtn" onclick="portalApp.openSendAbsenteeSmsModal()">
-                    <i class="fa-solid fa-paper-plane"></i> Send Absentee SMS (19)
+                    <i class="fa-solid fa-paper-plane"></i> Send Absentee SMS (0)
                   </button>
                   <button class="btn btn-primary btn-sm" onclick="portalApp.downloadDailyAttendancePDF()">
                     <i class="fa-solid fa-print"></i> Print Daily Report
@@ -6662,26 +6552,23 @@
               <div class="attendance-summary-grid" style="margin-bottom: 1.25rem;">
                 <div class="summary-card">
                   <span class="sc-title">Overall Student Turnout</span>
-                  <span class="sc-value text-emerald">96.2%</span>
-                  <span class="sc-sub text-muted"><i class="fa-solid fa-users"></i> 481 Present / 500 Enrolled (19
-                    Absent)</span>
+                  <span class="sc-value text-emerald" id="dailyRepStudentTurnoutVal">--</span>
+                  <span class="sc-sub text-muted" id="dailyRepStudentTurnoutSub"><i class="fa-solid fa-users"></i> Synchronizing student turnout...</span>
                 </div>
                 <div class="summary-card">
                   <span class="sc-title">Overall Staff Turnout</span>
-                  <span class="sc-value text-emerald">91.2%</span>
-                  <span class="sc-sub text-muted"><i class="fa-solid fa-user-tie"></i> 31 Present / 34 Staff (2 Leave, 1
-                    Absent)</span>
+                  <span class="sc-value text-emerald" id="dailyRepStaffTurnoutVal">--</span>
+                  <span class="sc-sub text-muted" id="dailyRepStaffTurnoutSub"><i class="fa-solid fa-user-tie"></i> Synchronizing staff turnout...</span>
                 </div>
                 <div class="summary-card">
                   <span class="sc-title">Gate Punctuality</span>
-                  <span class="sc-value text-blue">98.2%</span>
-                  <span class="sc-sub text-muted"><i class="fa-solid fa-clock"></i> 9 Students &amp; 2 Staff Late</span>
+                  <span class="sc-value text-blue" id="dailyRepGatePunctualityVal">--</span>
+                  <span class="sc-sub text-muted" id="dailyRepGatePunctualitySub"><i class="fa-solid fa-clock"></i> Synchronizing gate arrivals...</span>
                 </div>
                 <div class="summary-card">
                   <span class="sc-title">Parent Notification Rate</span>
-                  <span class="sc-value text-emerald">100%</span>
-                  <span class="sc-sub text-emerald"><i class="fa-solid fa-check-double"></i> 19 Dispatched via SMS
-                    Gateway</span>
+                  <span class="sc-value text-emerald" id="dailyRepParentNotifVal">--</span>
+                  <span class="sc-sub text-emerald" id="dailyRepParentNotifSub"><i class="fa-solid fa-check-double"></i> Synchronizing SMS dispatches...</span>
                 </div>
               </div>
 
@@ -6690,30 +6577,30 @@
                 <div class="card p-3" style="background:#FFFFFF; border:1px solid #EAE2D3; border-radius:10px;">
                   <div style="display:flex; justify-content:space-between; align-items:center;">
                     <span style="font-weight:700; font-size:0.9rem;"><i
-                        class="fa-solid fa-building-columns text-primary"></i> High School (Classes VI–X)</span>
-                    <span class="portal-badge badge-success">96.0% Turnout</span>
+                        class="fa-solid fa-building-columns text-primary"></i> High School (Classes 6–10)</span>
+                    <span class="portal-badge badge-secondary" id="dailyRepWingHighBadge">N/A</span>
                   </div>
-                  <div style="margin-top:0.5rem; font-size:0.825rem; color:#4A5568;">
-                    Strength: <strong>224 Students</strong> • Present: <strong class="text-emerald">215</strong> •
-                    Absent: <strong class="text-red">9</strong>
+                  <div id="dailyRepWingHighStats" style="margin-top:0.5rem; font-size:0.825rem; color:#4A5568;">
+                    Strength: <strong>0 Students</strong> • Present: <strong class="text-emerald">0</strong> •
+                    Absent: <strong class="text-red">0</strong>
                   </div>
                   <div class="att-progress-track" style="margin-top:0.5rem;">
-                    <div class="att-progress-bar bg-blue" style="width: 96.0%"></div>
+                    <div class="att-progress-bar bg-blue" id="dailyRepWingHighBar" style="width: 0%"></div>
                   </div>
                 </div>
 
                 <div class="card p-3" style="background:#FFFFFF; border:1px solid #EAE2D3; border-radius:10px;">
                   <div style="display:flex; justify-content:space-between; align-items:center;">
                     <span style="font-weight:700; font-size:0.9rem;"><i class="fa-solid fa-shapes text-primary"></i>
-                      Primary Wing (Classes I–V)</span>
-                    <span class="portal-badge badge-success">96.5% Turnout</span>
+                      Primary Wing (Classes 1–5)</span>
+                    <span class="portal-badge badge-secondary" id="dailyRepWingPrimaryBadge">N/A</span>
                   </div>
-                  <div style="margin-top:0.5rem; font-size:0.825rem; color:#4A5568;">
-                    Strength: <strong>226 Students</strong> • Present: <strong class="text-emerald">218</strong> •
-                    Absent: <strong class="text-red">8</strong>
+                  <div id="dailyRepWingPrimaryStats" style="margin-top:0.5rem; font-size:0.825rem; color:#4A5568;">
+                    Strength: <strong>0 Students</strong> • Present: <strong class="text-emerald">0</strong> •
+                    Absent: <strong class="text-red">0</strong>
                   </div>
                   <div class="att-progress-track" style="margin-top:0.5rem;">
-                    <div class="att-progress-bar bg-emerald" style="width: 96.5%"></div>
+                    <div class="att-progress-bar bg-emerald" id="dailyRepWingPrimaryBar" style="width: 0%"></div>
                   </div>
                 </div>
 
@@ -6721,14 +6608,14 @@
                   <div style="display:flex; justify-content:space-between; align-items:center;">
                     <span style="font-weight:700; font-size:0.9rem;"><i
                         class="fa-solid fa-child-reaching text-primary"></i> Pre-Primary &amp; Foundation</span>
-                    <span class="portal-badge badge-success">96.0% Turnout</span>
+                    <span class="portal-badge badge-secondary" id="dailyRepWingPreBadge">N/A</span>
                   </div>
-                  <div style="margin-top:0.5rem; font-size:0.825rem; color:#4A5568;">
-                    Strength: <strong>50 Students</strong> • Present: <strong class="text-emerald">48</strong> • Absent:
-                    <strong class="text-red">2</strong>
+                  <div id="dailyRepWingPreStats" style="margin-top:0.5rem; font-size:0.825rem; color:#4A5568;">
+                    Strength: <strong>0 Students</strong> • Present: <strong class="text-emerald">0</strong> • Absent:
+                    <strong class="text-red">0</strong>
                   </div>
                   <div class="att-progress-track" style="margin-top:0.5rem;">
-                    <div class="att-progress-bar bg-amber" style="width: 96.0%"></div>
+                    <div class="att-progress-bar bg-amber" id="dailyRepWingPreBar" style="width: 0%"></div>
                   </div>
                 </div>
               </div>
@@ -6740,7 +6627,7 @@
                   <span style="font-weight:700; font-size:1rem; color:var(--color-text-dark);"><i
                       class="fa-solid fa-table-list text-primary"></i> Class-Wise Turnout Breakdown &amp; Performance
                     Ledger</span>
-                  <span class="portal-badge badge-primary">11 Classes Enrolled</span>
+                  <span class="portal-badge badge-primary" id="dailyRepClassesBadge">-- Classes Enrolled</span>
                 </div>
                 <div style="display:flex; align-items:center; gap:0.65rem;">
                   <button type="button" class="btn btn-secondary btn-sm"
@@ -6791,10 +6678,7 @@
                 <select id="monthlyAttendanceSelector" class="form-control"
                   style="width:auto; padding:0.35rem 0.75rem; font-size:0.875rem;"
                   onchange="portalApp.renderMonthlyAttendanceSummary(this.value)">
-                  <option value="2026-10">October 2026 (Current)</option>
-                  <option value="2026-09" selected>September 2026 (Completed)</option>
-                  <option value="2026-08">August 2026 (Term 1)</option>
-                  <option value="2026-07">July 2026 (Term 1)</option>
+                  <option value="">Loading months...</option>
                 </select>
                 <button class="btn btn-secondary btn-sm"
                   onclick="portalApp.exportTableToCSV('monthlyStudentSummaryTableBody', 'Monthly_Attendance_Summary.csv')">
@@ -6809,23 +6693,23 @@
             <div class="attendance-summary-grid">
               <div class="summary-card">
                 <span class="sc-title">Working Days</span>
-                <span class="sc-value" id="monthlyWorkingDaysVal">24 Days</span>
-                <span class="sc-sub text-muted" id="monthlyWorkingDaysSub"><i class="fa-regular fa-calendar"></i> Academic Term 1</span>
+                <span class="sc-value" id="monthlyWorkingDaysVal">--</span>
+                <span class="sc-sub text-muted" id="monthlyWorkingDaysSub"><i class="fa-regular fa-calendar"></i> Synchronizing...</span>
               </div>
               <div class="summary-card">
                 <span class="sc-title">Student Monthly Turnout</span>
-                <span class="sc-value text-emerald" id="monthlyStudentTurnoutVal">96.2%</span>
-                <span class="sc-sub text-emerald" id="monthlyStudentTurnoutSub"><i class="fa-solid fa-arrow-trend-up"></i> +0.8% vs August 2026</span>
+                <span class="sc-value text-emerald" id="monthlyStudentTurnoutVal">--</span>
+                <span class="sc-sub text-emerald" id="monthlyStudentTurnoutSub"><i class="fa-solid fa-chart-line"></i> Synchronizing...</span>
               </div>
               <div class="summary-card">
                 <span class="sc-title">Staff Monthly Turnout</span>
-                <span class="sc-value text-emerald" id="monthlyStaffTurnoutVal">94.8%</span>
-                <span class="sc-sub text-emerald" id="monthlyStaffTurnoutSub"><i class="fa-solid fa-arrow-trend-up"></i> +0.5% vs August 2026</span>
+                <span class="sc-value text-emerald" id="monthlyStaffTurnoutVal">--</span>
+                <span class="sc-sub text-emerald" id="monthlyStaffTurnoutSub"><i class="fa-solid fa-user-tie"></i> Synchronizing...</span>
               </div>
               <div class="summary-card">
                 <span class="sc-title">100% Attendance Achievers</span>
-                <span class="sc-value text-blue" id="monthlyFullAttVal">248</span>
-                <span class="sc-sub text-blue" id="monthlyFullAttSub"><i class="fa-solid fa-award"></i> 23 Faculty • Merit Roll</span>
+                <span class="sc-value text-blue" id="monthlyFullAttVal">--</span>
+                <span class="sc-sub text-blue" id="monthlyFullAttSub"><i class="fa-solid fa-award"></i> Synchronizing...</span>
               </div>
             </div>
 
@@ -6856,11 +6740,11 @@
                   <span style="font-weight:700; font-size:1rem; color:var(--color-text-dark);"><i
                       class="fa-solid fa-graduation-cap text-primary"></i> Cumulative Student Class Attendance
                     Register</span>
-                  <span class="portal-badge badge-primary" id="monthlyStudentDaysBadge">24 Working Days</span>
+                  <span class="portal-badge badge-primary" id="monthlyStudentDaysBadge">0 Working Days</span>
                 </div>
-                <button class="btn btn-secondary btn-sm"
-                  onclick="portalApp.showToast('Generating Condonation Warning Notices for 3 Students', 'info')">
-                  <i class="fa-solid fa-triangle-exclamation"></i> Condonation Warning Letters (3)
+                <button class="btn btn-secondary btn-sm" id="monthlyCondonationBtn"
+                  onclick="portalApp.showToast('No students currently require condonation warning letters.', 'info')">
+                  <i class="fa-solid fa-triangle-exclamation"></i> Condonation Warning Letters (0)
                 </button>
               </div>
               <div class="table-responsive">
@@ -6930,19 +6814,19 @@
             <div class="attendance-summary-grid">
               <div class="summary-card">
                 <span class="sc-title">Pending Requests</span>
-                <span class="sc-value text-amber" id="correctionsSummaryPending">2</span>
+                <span class="sc-value text-amber" id="correctionsSummaryPending">0</span>
                 <span class="sc-sub text-amber"><i class="fa-solid fa-hourglass-half"></i> Awaiting Principal
                   Sign-off</span>
               </div>
               <div class="summary-card">
                 <span class="sc-title">Reconciled This Month</span>
-                <span class="sc-value text-emerald" id="correctionsSummaryApproved">4</span>
+                <span class="sc-value text-emerald" id="correctionsSummaryApproved">0</span>
                 <span class="sc-sub text-emerald"><i class="fa-solid fa-check-double"></i> Registers Successfully
                   Updated</span>
               </div>
               <div class="summary-card">
                 <span class="sc-title">Returned for Review</span>
-                <span class="sc-value text-blue" id="correctionsSummaryReturned">1</span>
+                <span class="sc-value text-blue" id="correctionsSummaryReturned">0</span>
                 <span class="sc-sub text-muted"><i class="fa-solid fa-paperclip"></i> Supporting Proof Needed</span>
               </div>
               <div class="summary-card">
@@ -6959,7 +6843,7 @@
                   <span style="font-weight:700; font-size:1rem; color:var(--color-text-dark);"><i
                       class="fa-solid fa-file-pen text-primary"></i> Attendance Correction Requests &amp; Reconciliation
                     Queue</span>
-                  <span class="portal-badge badge-warning" id="correctionsCount">7 Requests</span>
+                  <span class="portal-badge badge-warning" id="correctionsCount">0 Records</span>
                 </div>
                 <div class="table-header-controls" style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
                   <input type="text" id="corSearchInput" class="form-control"
@@ -7034,25 +6918,24 @@
             <div class="attendance-summary-grid">
               <div class="summary-card">
                 <span class="sc-title">Consecutive Absences (&ge;3 Days)</span>
-                <span class="sc-value text-red" id="alertsConsecutiveCount">5 Students</span>
+                <span class="sc-value text-red" id="alertsConsecutiveCount">0 Students</span>
                 <span class="sc-sub text-red"><i class="fa-solid fa-triangle-exclamation"></i> Immediate VP
                   Escalation</span>
               </div>
               <div class="summary-card">
                 <span class="sc-title">Repeated Absences</span>
-                <span class="sc-value text-amber" id="alertsRepeatedCount">8 Students</span>
+                <span class="sc-value text-amber" id="alertsRepeatedCount">0 Students</span>
                 <span class="sc-sub text-amber"><i class="fa-solid fa-repeat"></i> &ge;4 Times in Current Month</span>
               </div>
               <div class="summary-card">
                 <span class="sc-title">Critical Threshold (&lt;75%)</span>
-                <span class="sc-value text-red" id="alertsThresholdCount">14 Students</span>
+                <span class="sc-value text-red" id="alertsThresholdCount">0 Students</span>
                 <span class="sc-sub text-red"><i class="fa-solid fa-ban"></i> Board Condonation Risk</span>
               </div>
               <div class="summary-card">
                 <span class="sc-title">Active Parent Summons</span>
-                <span class="sc-value text-emerald" id="alertsActiveInterventions">27 Dispatched</span>
-                <span class="sc-sub text-emerald"><i class="fa-solid fa-envelope"></i> 18 Contacted • 9 Awaiting
-                  Meeting</span>
+                <span class="sc-value text-emerald" id="alertsActiveInterventions">0 Dispatched</span>
+                <span class="sc-sub text-emerald" id="alertsInterventionsSubtext"><i class="fa-solid fa-envelope"></i> 0 Contacted • 0 Awaiting Meeting</span>
               </div>
             </div>
 
@@ -7062,13 +6945,13 @@
                   <span style="font-weight:700; font-size:1rem; color:var(--color-text-dark);"><i
                       class="fa-solid fa-triangle-exclamation text-red"></i> Attendance Risk &amp; Early Warning
                     Ledger</span>
-                  <span class="portal-badge badge-danger" id="attendanceAlertsBadgeCount">27 Active Alerts</span>
+                  <span class="portal-badge badge-danger" id="attendanceAlertsBadgeCount">0 Active Alerts</span>
                 </div>
                 <div class="table-header-controls" style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
                   <select id="attendanceAlertCategoryFilter" class="form-control"
                     style="width:auto; padding:0.35rem 0.75rem; font-size:0.875rem;"
                     onchange="portalApp.filterAttendanceAlerts()">
-                    <option value="all">All Alert Categories (27)</option>
+                    <option value="all">All Alert Categories (0)</option>
                     <option value="consecutive">Consecutive Absences (&ge;3 Days)</option>
                     <option value="repeated">Repeated Absences (&ge;4 Times)</option>
                     <option value="threshold">Critical Threshold (&lt;75%)</option>
@@ -7077,12 +6960,6 @@
                     style="width:auto; padding:0.35rem 0.75rem; font-size:0.875rem;"
                     onchange="portalApp.filterAttendanceAlerts()">
                     <option value="all">All Classes</option>
-                    <option value="Class X-A">Class X-A</option>
-                    <option value="Class IX-A">Class IX-A</option>
-                    <option value="Class VIII-A">Class VIII-A</option>
-                    <option value="Class VII-A">Class VII-A</option>
-                    <option value="Class VI-A">Class VI-A</option>
-                    <option value="Class V-A">Class V-A</option>
                   </select>
                   <input type="text" id="attendanceAlertSearchInput" class="form-control"
                     placeholder="Search student / adm..."
@@ -7157,20 +7034,18 @@
             <div class="attendance-summary-grid">
               <div class="summary-card">
                 <span class="sc-title">Daily Period Structure</span>
-                <span class="sc-value text-primary">8 Periods</span>
-                <span class="sc-sub text-muted"><i class="fa-regular fa-clock"></i> 08:30 AM – 04:30 PM (Mon–Sat)</span>
+                <span class="sc-value text-primary" id="ttSummaryPeriodCount">9 Periods</span>
+                <span class="sc-sub text-muted" id="ttSummaryTimingSub"><i class="fa-regular fa-clock"></i> 08:30 AM – 05:00 PM (Mon–Sat)</span>
               </div>
               <div class="summary-card">
                 <span class="sc-title">Active Class Timetable</span>
-                <span class="sc-value text-emerald" id="ttSummaryClassName">Class X-A</span>
-                <span class="sc-sub text-emerald"><i class="fa-solid fa-door-open"></i> <span id="ttSummaryRoom">Room
-                    204 (Maths Wing)</span></span>
+                <span class="sc-value text-emerald" id="ttSummaryClassName">Class 10-A</span>
+                <span class="sc-sub text-emerald"><i class="fa-solid fa-door-open"></i> <span id="ttSummaryRoom">Room 101</span></span>
               </div>
               <div class="summary-card">
                 <span class="sc-title">Class Teacher In-Charge</span>
-                <span class="sc-value text-dark" style="font-size: 1.45rem !important;" id="ttSummaryTeacher">Sri Navva
-                  Anand</span>
-                <span class="sc-sub text-muted"><i class="fa-solid fa-user-tie"></i> M.Sc, B.Ed • Vice Principal</span>
+                <span class="sc-value text-dark" style="font-size: 1.45rem !important;" id="ttSummaryTeacher">Synchronizing...</span>
+                <span class="sc-sub text-muted"><i class="fa-solid fa-user-tie"></i> Designated Class Mentor</span>
               </div>
               <div class="summary-card">
                 <span class="sc-title">Curriculum Alignment</span>
@@ -7199,7 +7074,7 @@
               </div>
               <div class="tt-timing-item">
                 <i class="fa-solid fa-flag-checkered text-primary"></i>
-                <span>Dispersal: <strong>04:30 PM</strong></span>
+                <span>Dispersal: <strong id="ttSummaryDispersal">05:00 PM</strong></span>
               </div>
             </div>
 
@@ -7209,7 +7084,7 @@
                   <span style="font-weight:700; font-size:1rem; color:var(--color-text-dark);">
                     <i class="fa-solid fa-calendar-days text-primary"></i> Official Class Timetable Matrix
                   </span>
-                  <span class="portal-badge badge-primary" id="ttHeaderBadge">Class X-A • Weekly View</span>
+                  <span class="portal-badge badge-primary" id="ttHeaderBadge">Class 10-A • Weekly View</span>
                 </div>
                 <div class="table-header-controls" style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
                   <div style="display:flex; align-items:center; gap:0.35rem;">
@@ -7218,18 +7093,7 @@
                     <select id="ttClassSelect" class="form-control"
                       style="width:auto; padding:0.35rem 0.75rem; font-size:0.875rem; font-weight:700;"
                       onchange="portalApp.switchTimetableClass(this.value)">
-                      <option value="Class X-A" selected>Class X-A (High School)</option>
-                      <option value="Class IX-A">Class IX-A (High School)</option>
-                      <option value="Class VIII-A">Class VIII-A (High School)</option>
-                      <option value="Class VII-A">Class VII-A (High School)</option>
-                      <option value="Class VI-A">Class VI-A (High School)</option>
-                      <option value="Class V-A">Class V-A (Primary)</option>
-                      <option value="Class IV-A">Class IV-A (Primary)</option>
-                      <option value="Class III-A">Class III-A (Primary)</option>
-                      <option value="Class II-A">Class II-A (Primary)</option>
-                      <option value="Class I-A">Class I-A (Primary)</option>
-                      <option value="UKG">UKG (Pre-Primary)</option>
-                      <option value="LKG">LKG (Pre-Primary)</option>
+                      <option value="">Loading classes...</option>
                     </select>
                   </div>
 
@@ -7587,28 +7451,28 @@
                 </div>
               </div>
               <div class="table-responsive">
-                <table class="data-table">
+                <table class="data-table" style="table-layout: auto; min-width: 1080px;">
                   <thead>
                     <tr>
-                      <th style="width: 18%; text-align: left;">
+                      <th style="min-width: 190px; text-align: left;">
                         <i class="fa-solid fa-building text-primary"></i> Room or Facility
                       </th>
-                      <th style="width: 11%; text-align: center;">
+                      <th style="min-width: 120px; text-align: center;">
                         <i class="fa-solid fa-users text-blue"></i> Capacity
                       </th>
-                      <th style="width: 15%; text-align: left;">
+                      <th style="min-width: 145px; text-align: left;">
                         <i class="fa-regular fa-clock text-emerald"></i> Available Periods
                       </th>
-                      <th style="width: 20%; text-align: left;">
+                      <th style="min-width: 190px; text-align: left;">
                         <i class="fa-solid fa-calendar-check text-primary"></i> Existing Bookings
                       </th>
-                      <th style="width: 16%; text-align: left;">
+                      <th style="min-width: 170px; text-align: left;">
                         <i class="fa-solid fa-microchip text-teal"></i> Equipment Requirements
                       </th>
-                      <th style="width: 12%; text-align: left;">
+                      <th style="min-width: 155px; text-align: left; white-space: normal;">
                         <i class="fa-solid fa-triangle-exclamation text-amber"></i> Maintenance Restrictions
                       </th>
-                      <th style="width: 8%; text-align: center;">
+                      <th style="min-width: 135px; text-align: center; white-space: nowrap;">
                         <i class="fa-solid fa-ellipsis"></i> Actions
                       </th>
                     </tr>
@@ -13730,6 +13594,9 @@
           </div>
 
           <div class="tab-strip mb-4" id="settingsTabStrip">
+            <button type="button" class="tab-btn" data-sub="my-profile" onclick="portalApp.switchSubTab('settings', 'my-profile')">
+              <i class="fa-solid fa-user-pen me-1"></i> My Profile
+            </button>
             <button type="button" class="tab-btn active" data-sub="profile" onclick="portalApp.switchSubTab('settings', 'profile')">
               <i class="fa-solid fa-school me-1"></i> School Profile
             </button>
@@ -13751,6 +13618,104 @@
             <button type="button" class="tab-btn" data-sub="backup" onclick="portalApp.switchSubTab('settings', 'backup')">
               <i class="fa-solid fa-database me-1"></i> Data &amp; Backup
             </button>
+          </div>
+
+          <div class="setting-subview" id="subview-settings-my-profile" style="display: none;">
+            <div class="card p-4 border rounded-3 bg-white shadow-sm mb-4">
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 pb-3 mb-3 border-bottom">
+                <div class="d-flex align-items-center gap-3">
+                  <div style="width:56px;height:56px;border-radius:14px;background:#13294B;color:#FBF3DB;display:flex;align-items:center;justify-content:center;font-size:1.5rem;">
+                    <i id="myProfileAvatarIcon" class="fa-solid fa-user-tie"></i>
+                  </div>
+                  <div>
+                    <h4 id="myProfileDisplayTitle" class="mb-0" style="color:#13294B;font-weight:800;">Executive Profile</h4>
+                    <div class="d-flex align-items-center gap-2 mt-1 flex-wrap">
+                      <span id="myProfileDisplayRole" class="badge" style="background:#EAE2D3;color:#13294B;font-weight:700;">Principal</span>
+                      <span id="myProfileDisplayEmpId" class="badge" style="background:#FBF3DB;color:#8A6116;font-weight:700;"><i class="fa-solid fa-id-badge mr-1"></i> SV-EXEC-001</span>
+                    </div>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" onclick="portalApp.saveMyProfile()">
+                  <i class="fa-solid fa-floppy-disk me-1"></i> Save My Profile
+                </button>
+              </div>
+
+              <div class="row g-3">
+                <div class="col-md-4">
+                  <label class="form-label fw-bold small">Official School Email</label>
+                  <input type="email" id="myProfileSchoolEmail" class="form-control bg-light" readonly>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label fw-bold small">Employee ID</label>
+                  <input type="text" id="myProfileEmpId" class="form-control bg-light" readonly>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label fw-bold small">Designation / Role</label>
+                  <input type="text" id="myProfileRole" class="form-control bg-light" readonly>
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label fw-bold small">Full Legal Name *</label>
+                  <input type="text" id="myProfileFullName" class="form-control" placeholder="Enter your full name" required>
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label fw-bold small">Contact Phone *</label>
+                  <input type="text" id="myProfilePhone" class="form-control" placeholder="Enter mobile number" required>
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label fw-bold small">Blood Group</label>
+                  <select id="myProfileBloodGroup" class="form-control">
+                    <option value="A+">A+</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B-">B-</option>
+                    <option value="O+">O+</option>
+                    <option value="O-">O-</option>
+                    <option value="AB+">AB+</option>
+                    <option value="AB-">AB-</option>
+                  </select>
+                </div>
+
+                <div class="col-md-4">
+                  <label class="form-label fw-bold small">Personal Email</label>
+                  <input type="email" id="myProfilePersonalEmail" class="form-control" placeholder="Enter personal email">
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label fw-bold small">Emergency Contact Name</label>
+                  <input type="text" id="myProfileEmergencyName" class="form-control" placeholder="Enter emergency contact name">
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label fw-bold small">Emergency Contact Phone</label>
+                  <input type="text" id="myProfileEmergencyPhone" class="form-control" placeholder="Enter emergency contact phone">
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label fw-bold small">Residential Address</label>
+                  <input type="text" id="myProfileAddress" class="form-control" placeholder="Enter residential address">
+                </div>
+                <div class="col-md-2">
+                  <label class="form-label fw-bold small">City</label>
+                  <input type="text" id="myProfileCity" class="form-control" placeholder="City">
+                </div>
+                <div class="col-md-2">
+                  <label class="form-label fw-bold small">State</label>
+                  <input type="text" id="myProfileState" class="form-control" placeholder="State">
+                </div>
+                <div class="col-md-2">
+                  <label class="form-label fw-bold small">Pincode</label>
+                  <input type="text" id="myProfilePincode" class="form-control" placeholder="Pincode">
+                </div>
+
+                <div class="col-12">
+                  <label class="form-label fw-bold small">Academic Qualifications &amp; Professional Upgrades</label>
+                  <input type="text" id="myProfileQualification" class="form-control" placeholder="e.g. M.A., M.Ed., Ph.D.">
+                </div>
+                <div class="col-12">
+                  <label class="form-label fw-bold small">Executive Bio / Professional Summary</label>
+                  <textarea id="myProfileBio" class="form-control" rows="3" placeholder="Enter professional summary..."></textarea>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div class="setting-subview active" id="subview-settings-profile">
@@ -13787,9 +13752,9 @@
               </div>
             </div>
 
-            <div class="row g-4 mb-4">
+            <div class="row g-4 mb-4 align-items-stretch">
               <div class="col-lg-4 col-md-5">
-                <div class="card p-3 border rounded-3 bg-white text-center shadow-sm mb-4 settings-branding-card">
+                <div class="card p-3 border rounded-3 bg-white text-center shadow-sm h-100 d-flex flex-column justify-content-center settings-branding-card">
                   <div class="settings-logo-frame mb-3">
                     <img src="assets/images/school-logo.jpg" alt="Official School Logo Emblem"
                       id="profileLogoPreview">
@@ -13804,43 +13769,6 @@
                     onclick="portalApp.showToast('Select replacement high-resolution emblem (PNG/JPEG under 2MB).', 'info')">
                     <i class="fa-solid fa-camera me-1 text-primary"></i> Update Logo Emblem
                   </button>
-                </div>
-
-                <div class="card p-3 border rounded-3 bg-white shadow-sm">
-                  <h6 class="font-bold mb-3" style="color:#13294B; font-size:0.92rem;"><i
-                      class="fa-solid fa-palette text-primary me-2"></i> School Branding &amp; Visual Identity</h6>
-                  
-                  <div class="row g-2 mb-3">
-                    <div class="col-6">
-                      <label class="form-label text-xs font-bold text-muted mb-1">Primary Color</label>
-                      <div class="d-flex align-items-center gap-1">
-                        <input type="color" id="profilePrimaryBrandColor" value="#13294B"
-                          style="width:36px; height:36px; border:1px solid #EAE2D3; border-radius:6px; cursor:pointer; padding:2px; flex-shrink:0;">
-                        <input type="text" class="form-control form-control-sm font-monospace font-bold text-center px-1" value="#13294B" readonly
-                          style="height:36px; font-size:0.78rem;">
-                      </div>
-                    </div>
-                    <div class="col-6">
-                      <label class="form-label text-xs font-bold text-muted mb-1">Accent Color</label>
-                      <div class="d-flex align-items-center gap-1">
-                        <input type="color" id="profileSecondaryBrandColor" value="#B48327"
-                          style="width:36px; height:36px; border:1px solid #EAE2D3; border-radius:6px; cursor:pointer; padding:2px; flex-shrink:0;">
-                        <input type="text" class="form-control form-control-sm font-monospace font-bold text-center px-1" value="#B48327" readonly
-                          style="height:36px; font-size:0.78rem;">
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="mb-3">
-                    <label class="form-label text-xs font-bold text-muted mb-1">Official Institutional Motto</label>
-                    <input type="text" class="form-control form-control-sm" id="profileSchoolMotto"
-                      value="Vidyathe Vijayam — Knowledge Brings Victory" style="height:36px; font-size:0.82rem;">
-                  </div>
-                  <div class="form-check form-switch pt-2 border-top d-flex align-items-center gap-2">
-                    <input class="form-check-input" type="checkbox" id="profileBrandingWatermarkToggle" checked style="margin-top:0;">
-                    <label class="form-check-label text-xs font-bold text-muted"
-                      for="profileBrandingWatermarkToggle">Watermark Emblem on Transcripts &amp; TCs</label>
-                  </div>
                 </div>
               </div>
 
@@ -13898,6 +13826,43 @@
                       </div>
                     </div>
                   </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card p-4 border rounded-3 bg-white shadow-sm mb-4">
+              <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                <h6 class="font-bold mb-0" style="color:#13294B; font-size:0.95rem;"><i
+                    class="fa-solid fa-palette text-primary me-2"></i> School Branding &amp; Visual Identity</h6>
+                <div class="form-check form-switch d-flex align-items-center gap-2 mb-0">
+                  <input class="form-check-input" type="checkbox" id="profileBrandingWatermarkToggle" checked style="margin-top:0;">
+                  <label class="form-check-label text-xs font-bold text-muted"
+                    for="profileBrandingWatermarkToggle">Watermark Emblem on Transcripts &amp; TCs</label>
+                </div>
+              </div>
+              <div class="row g-3 align-items-end">
+                <div class="col-lg-3 col-md-4">
+                  <label class="form-label text-xs font-bold text-muted mb-1">Primary Color</label>
+                  <div class="d-flex align-items-center gap-2">
+                    <input type="color" id="profilePrimaryBrandColor" value="#13294B"
+                      style="width:36px; height:36px; border:1px solid #EAE2D3; border-radius:6px; cursor:pointer; padding:2px; flex-shrink:0;">
+                    <input type="text" class="form-control form-control-sm font-monospace font-bold text-center px-1" value="#13294B" readonly
+                      style="height:36px; font-size:0.78rem;">
+                  </div>
+                </div>
+                <div class="col-lg-3 col-md-4">
+                  <label class="form-label text-xs font-bold text-muted mb-1">Accent Color</label>
+                  <div class="d-flex align-items-center gap-2">
+                    <input type="color" id="profileSecondaryBrandColor" value="#B48327"
+                      style="width:36px; height:36px; border:1px solid #EAE2D3; border-radius:6px; cursor:pointer; padding:2px; flex-shrink:0;">
+                    <input type="text" class="form-control form-control-sm font-monospace font-bold text-center px-1" value="#B48327" readonly
+                      style="height:36px; font-size:0.78rem;">
+                  </div>
+                </div>
+                <div class="col-lg-6 col-md-4">
+                  <label class="form-label text-xs font-bold text-muted mb-1">Official Institutional Motto</label>
+                  <input type="text" class="form-control form-control-sm" id="profileSchoolMotto"
+                    value="Vidyathe Vijayam — Knowledge Brings Victory" style="height:36px; font-size:0.82rem;">
                 </div>
               </div>
             </div>
@@ -16266,30 +16231,30 @@
 
       <div class="wizard-stepper-container" style="background: linear-gradient(180deg, #F4EFE6 0%, #F4EFE6 100%); border-bottom: 1px solid #EAE2D3; padding: 0.9rem 1.25rem;">
         <div class="wizard-stepper-wrap mb-0">
-          <div class="wizard-step-node active" id="wizNode1" onclick="portalApp.goToWizardStep(1)">
+          <button type="button" class="wizard-step-node active" id="wizNode1" onclick="portalApp.goToWizardStep(1)">
             <div class="wizard-step-bubble"><i class="fa-solid fa-user"></i></div>
             <span class="wizard-step-label">1. Personal</span>
-          </div>
-          <div class="wizard-step-node" id="wizNode2" onclick="portalApp.goToWizardStep(2)">
+          </button>
+          <button type="button" class="wizard-step-node disabled" id="wizNode2" disabled aria-disabled="true" onclick="portalApp.goToWizardStep(2)">
             <div class="wizard-step-bubble"><i class="fa-solid fa-users"></i></div>
             <span class="wizard-step-label">2. Guardians</span>
-          </div>
-          <div class="wizard-step-node" id="wizNode3" onclick="portalApp.goToWizardStep(3)">
+          </button>
+          <button type="button" class="wizard-step-node disabled" id="wizNode3" disabled aria-disabled="true" onclick="portalApp.goToWizardStep(3)">
             <div class="wizard-step-bubble"><i class="fa-solid fa-school"></i></div>
             <span class="wizard-step-label">3. Prior School</span>
-          </div>
-          <div class="wizard-step-node" id="wizNode4" onclick="portalApp.goToWizardStep(4)">
+          </button>
+          <button type="button" class="wizard-step-node disabled" id="wizNode4" disabled aria-disabled="true" onclick="portalApp.goToWizardStep(4)">
             <div class="wizard-step-bubble"><i class="fa-solid fa-id-card"></i></div>
             <span class="wizard-step-label">4. Enrolment</span>
-          </div>
-          <div class="wizard-step-node" id="wizNode5" onclick="portalApp.goToWizardStep(5)">
+          </button>
+          <button type="button" class="wizard-step-node disabled" id="wizNode5" disabled aria-disabled="true" onclick="portalApp.goToWizardStep(5)">
             <div class="wizard-step-bubble"><i class="fa-solid fa-folder-open"></i></div>
             <span class="wizard-step-label">5. Documents</span>
-          </div>
-          <div class="wizard-step-node" id="wizNode6" onclick="portalApp.goToWizardStep(6)">
+          </button>
+          <button type="button" class="wizard-step-node disabled" id="wizNode6" disabled aria-disabled="true" onclick="portalApp.goToWizardStep(6)">
             <div class="wizard-step-bubble"><i class="fa-solid fa-clipboard-check"></i></div>
             <span class="wizard-step-label">6. Review &amp; Enrol</span>
-          </div>
+          </button>
         </div>
       </div>
 
@@ -16482,26 +16447,31 @@
               <label class="form-label text-xs font-bold text-muted">Class Applied For *</label>
               <select class="form-select" id="wizClassApplied" required
                 onchange="document.getElementById('wizApprovedClass').value = this.value">
-                <option value="X">Class X</option>
-                <option value="IX">Class IX</option>
-                <option value="VIII" selected>Class VIII</option>
-                <option value="VII">Class VII</option>
-                <option value="VI">Class VI</option>
-                <option value="V">Class V</option>
-                <option value="IV">Class IV</option>
-                <option value="III">Class III</option>
-                <option value="II">Class II</option>
-                <option value="I">Class I</option>
-                <option value="PP">Pre-Primary</option>
+                <option value="Nursery">Nursery</option>
+                <option value="LKG">LKG</option>
+                <option value="UKG">UKG</option>
+                <option value="1">Class 1</option>
+                <option value="2">Class 2</option>
+                <option value="3">Class 3</option>
+                <option value="4">Class 4</option>
+                <option value="5">Class 5</option>
+                <option value="6">Class 6</option>
+                <option value="7">Class 7</option>
+                <option value="8" selected>Class 8</option>
+                <option value="9">Class 9</option>
+                <option value="10">Class 10</option>
               </select>
             </div>
             <div class="col-md-4">
               <label class="form-label text-xs font-bold text-muted">Approved Class &amp; Section *</label>
               <div class="input-group">
-                <input type="text" class="form-control" id="wizApprovedClass" value="VIII" readonly
+                <input type="text" class="form-control" id="wizApprovedClass" value="8" readonly
                   style="max-width: 80px;">
                 <select class="form-select" id="wizApprovedSection">
                   <option value="A" selected>Section A</option>
+                  <option value="B">Section B</option>
+                  <option value="C">Section C</option>
+                  <option value="D">Section D</option>
                 </select>
               </div>
             </div>
@@ -16602,7 +16572,7 @@
                 Required</span>
             </div>
             <div class="input-group input-group-sm">
-              <input type="text" class="form-control" id="wizDocPhoto" value="4 Copies Received"
+              <input type="text" class="form-control" id="wizDocPhoto"
                 placeholder="Photograph physical status">
               <button class="btn btn-outline-secondary" type="button"><i class="fa-solid fa-upload mr-1"></i>
                 Upload</button>
@@ -17101,22 +17071,25 @@
               </label>
               <div class="class-section-group">
                 <select class="form-select" id="editStudentClass" required>
-                  <option value="X">Class X</option>
-                  <option value="IX">Class IX</option>
-                  <option value="VIII">Class VIII</option>
-                  <option value="VII">Class VII</option>
-                  <option value="VI">Class VI</option>
-                  <option value="V">Class V</option>
-                  <option value="IV">Class IV</option>
-                  <option value="III">Class III</option>
-                  <option value="II">Class II</option>
-                  <option value="I">Class I</option>
-                  <option value="PP">Pre-Primary</option>
+                  <option value="Nursery">Nursery</option>
+                  <option value="LKG">LKG</option>
+                  <option value="UKG">UKG</option>
+                  <option value="1">Class 1</option>
+                  <option value="2">Class 2</option>
+                  <option value="3">Class 3</option>
+                  <option value="4">Class 4</option>
+                  <option value="5">Class 5</option>
+                  <option value="6">Class 6</option>
+                  <option value="7">Class 7</option>
+                  <option value="8">Class 8</option>
+                  <option value="9">Class 9</option>
+                  <option value="10">Class 10</option>
                 </select>
                 <select class="form-select" id="editStudentSection" required>
                   <option value="A">Sec A</option>
                   <option value="B">Sec B</option>
                   <option value="C">Sec C</option>
+                  <option value="D">Sec D</option>
                 </select>
               </div>
             </div>
@@ -17562,7 +17535,7 @@
               </div>
               <div class="form-group" style="flex: 1;">
                 <label>Time In *</label>
-                <input type="text" class="form-control" id="gateTimeIn" value="08:52 AM" required>
+                <input type="text" class="form-control" id="gateTimeIn" required placeholder="e.g. 08:52 AM">
               </div>
             </div>
             <div class="form-row">
@@ -17735,12 +17708,12 @@
           <div class="form-row">
             <div class="form-group" style="flex: 1.2;">
               <label>Conference Date &amp; Time *</label>
-              <input type="text" class="form-control" id="summonsDateTime" value="Monday, Oct 05, 2026 • 10:00 AM"
-                required>
+              <input type="text" class="form-control" id="summonsDateTime"
+                required placeholder="e.g. Monday, Oct 05, 2026 • 10:00 AM">
             </div>
             <div class="form-group" style="flex: 1;">
               <label>Parent Phone *</label>
-              <input type="text" class="form-control" id="summonsParentPhone" value="9848123490" required>
+              <input type="text" class="form-control" id="summonsParentPhone" required placeholder="e.g. 9848123490">
             </div>
           </div>
           <div class="form-group">
@@ -18949,6 +18922,34 @@
     </div>
   </div>
 
+  <div class="portal-modal-backdrop modal-backdrop" id="teacherIdCardModal" style="display:none;">
+    <div class="portal-modal portal-modal-dialog" style="max-width: 440px; width: 95%;">
+      <div class="portal-modal-header modal-header">
+        <div class="modal-title-wrap">
+          <div class="modal-title-icon"><i class="fa-solid fa-id-card-clip"></i></div>
+          <div>
+            <h3 class="mb-0">Official Faculty Identity Card</h3>
+            <p class="mb-0">Institutional PVC Smart Badge &bull; Verified Staff Credential</p>
+          </div>
+        </div>
+        <button type="button" class="portal-modal-close modal-close-x" onclick="portalApp.closeModal('teacherIdCardModal')" title="Close"
+          aria-label="Close">&times;</button>
+      </div>
+      <div class="portal-modal-body modal-body" style="padding: 1.25rem 0.75rem; background: #F4EFE6;">
+        <div class="id-card-stage" id="teacherIdCardRenderArea">
+        </div>
+      </div>
+      <div class="portal-modal-footer modal-footer id-card-actions-row" style="display:flex; justify-content:space-between; align-items:center; padding: 1rem 1.25rem;">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="portalApp.closeModal('teacherIdCardModal')">
+          <i class="fa-solid fa-xmark mr-1"></i> Close
+        </button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="portalApp.printTeacherIdCard()">
+          <i class="fa-solid fa-print mr-1"></i> Print ID Card
+        </button>
+      </div>
+    </div>
+  </div>
+
   <div class="modal-backdrop" id="importStudentsModal">
     <div class="portal-modal" style="max-width: 780px;">
       <div class="modal-header">
@@ -19235,7 +19236,7 @@
         <div class="modal-title-wrap">
           <i class="fa-solid fa-user-plus text-primary"></i>
           <div>
-            <h3>+ Add Teaching Faculty Member</h3>
+            <h3>Add Teaching Faculty Member</h3>
             <p>Establish authoritative faculty record with class allocations, credentials, and scoped permissions</p>
           </div>
         </div>
@@ -19386,25 +19387,79 @@
             <label
               style="display:block; font-size:0.75rem; font-weight:700; color:#4A5568; margin-bottom:0.4rem;">Select
               Assigned Classes (Access strictly bounded to these classes) *</label>
-            <div
-              style="display:flex; flex-wrap:wrap; gap:0.5rem; background:#F4EFE6; border:1px solid #EAE2D3; border-radius:8px; padding:0.85rem;">
+            <div id="tfClassCheckContainer"
+              style="display:grid; grid-template-columns:repeat(auto-fill, minmax(125px, 1fr)); gap:0.55rem; background:#F4EFE6; border:1px solid #EAE2D3; border-radius:8px; padding:0.85rem;">
               <label style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.8rem; cursor:pointer;">
-                <input type="checkbox" name="tfClassCheck" value="Class X-A" checked> <span>Class X-A</span>
+                <input type="checkbox" name="tfClassCheck" value="Nursery"> <span>Nursery</span>
               </label>
               <label style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.8rem; cursor:pointer;">
-                <input type="checkbox" name="tfClassCheck" value="Class X-B" checked> <span>Class X-B</span>
+                <input type="checkbox" name="tfClassCheck" value="LKG"> <span>LKG</span>
               </label>
               <label style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.8rem; cursor:pointer;">
-                <input type="checkbox" name="tfClassCheck" value="Class IX-A" checked> <span>Class IX-A</span>
+                <input type="checkbox" name="tfClassCheck" value="UKG"> <span>UKG</span>
               </label>
               <label style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.8rem; cursor:pointer;">
-                <input type="checkbox" name="tfClassCheck" value="Class IX-B"> <span>Class IX-B</span>
+                <input type="checkbox" name="tfClassCheck" value="Class I-A"> <span>Class I-A</span>
+              </label>
+              <label style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.8rem; cursor:pointer;">
+                <input type="checkbox" name="tfClassCheck" value="Class I-B"> <span>Class I-B</span>
+              </label>
+              <label style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.8rem; cursor:pointer;">
+                <input type="checkbox" name="tfClassCheck" value="Class II-A"> <span>Class II-A</span>
+              </label>
+              <label style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.8rem; cursor:pointer;">
+                <input type="checkbox" name="tfClassCheck" value="Class II-B"> <span>Class II-B</span>
+              </label>
+              <label style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.8rem; cursor:pointer;">
+                <input type="checkbox" name="tfClassCheck" value="Class III-A"> <span>Class III-A</span>
+              </label>
+              <label style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.8rem; cursor:pointer;">
+                <input type="checkbox" name="tfClassCheck" value="Class III-B"> <span>Class III-B</span>
+              </label>
+              <label style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.8rem; cursor:pointer;">
+                <input type="checkbox" name="tfClassCheck" value="Class IV-A"> <span>Class IV-A</span>
+              </label>
+              <label style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.8rem; cursor:pointer;">
+                <input type="checkbox" name="tfClassCheck" value="Class IV-B"> <span>Class IV-B</span>
+              </label>
+              <label style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.8rem; cursor:pointer;">
+                <input type="checkbox" name="tfClassCheck" value="Class V-A"> <span>Class V-A</span>
+              </label>
+              <label style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.8rem; cursor:pointer;">
+                <input type="checkbox" name="tfClassCheck" value="Class V-B"> <span>Class V-B</span>
+              </label>
+              <label style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.8rem; cursor:pointer;">
+                <input type="checkbox" name="tfClassCheck" value="Class VI-A"> <span>Class VI-A</span>
+              </label>
+              <label style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.8rem; cursor:pointer;">
+                <input type="checkbox" name="tfClassCheck" value="Class VI-B"> <span>Class VI-B</span>
+              </label>
+              <label style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.8rem; cursor:pointer;">
+                <input type="checkbox" name="tfClassCheck" value="Class VII-A"> <span>Class VII-A</span>
+              </label>
+              <label style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.8rem; cursor:pointer;">
+                <input type="checkbox" name="tfClassCheck" value="Class VII-B"> <span>Class VII-B</span>
               </label>
               <label style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.8rem; cursor:pointer;">
                 <input type="checkbox" name="tfClassCheck" value="Class VIII-A"> <span>Class VIII-A</span>
               </label>
               <label style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.8rem; cursor:pointer;">
-                <input type="checkbox" name="tfClassCheck" value="Class VII-A"> <span>Class VII-A</span>
+                <input type="checkbox" name="tfClassCheck" value="Class VIII-B"> <span>Class VIII-B</span>
+              </label>
+              <label style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.8rem; cursor:pointer;">
+                <input type="checkbox" name="tfClassCheck" value="Class VIII-C"> <span>Class VIII-C</span>
+              </label>
+              <label style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.8rem; cursor:pointer;">
+                <input type="checkbox" name="tfClassCheck" value="Class IX-A"> <span>Class IX-A</span>
+              </label>
+              <label style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.8rem; cursor:pointer;">
+                <input type="checkbox" name="tfClassCheck" value="Class IX-B"> <span>Class IX-B</span>
+              </label>
+              <label style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.8rem; cursor:pointer;">
+                <input type="checkbox" name="tfClassCheck" value="Class X-A"> <span>Class X-A</span>
+              </label>
+              <label style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.8rem; cursor:pointer;">
+                <input type="checkbox" name="tfClassCheck" value="Class X-B"> <span>Class X-B</span>
               </label>
             </div>
           </div>
@@ -19461,15 +19516,19 @@
 
   <div class="portal-modal-backdrop" id="teacherDetailModal" style="display:none;">
     <div class="portal-modal-dialog teacher-modal-dialog">
-      <div class="portal-modal-header" style="flex-wrap: wrap; gap: 0.75rem;">
-        <div class="modal-title-wrap">
+      <div class="portal-modal-header dossier-modal-header">
+        <div class="modal-title-wrap dossier-modal-title">
           <i class="fa-solid fa-chalkboard-user text-primary"></i>
           <div>
             <h3 id="tdDossierName">Teacher Dossier</h3>
             <p id="tdDossierMeta">Employee Record · Department · Academic Workload &amp; Allocations</p>
           </div>
         </div>
-        <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+        <div class="dossier-header-actions">
+          <button type="button" class="btn btn-primary btn-sm" onclick="portalApp.openTeacherIdCard()"
+            style="font-size:0.76rem;">
+            <i class="fa-solid fa-id-card-clip mr-1"></i> ID Card
+          </button>
           <button type="button" class="btn btn-outline-primary btn-sm" onclick="portalApp.openAssignClassesModal()"
             style="font-size:0.76rem;">
             <i class="fa-solid fa-chalkboard mr-1"></i> Assign Classes
@@ -19658,20 +19717,23 @@
             style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:1rem; margin-bottom:1rem;">
             <div
               style="background:#F4EFE6; border:1px solid #EAE2D3; border-radius:8px; padding:1rem; text-align:center;">
-              <div style="font-size:1.4rem; font-weight:800; color:#8A6116;" id="tdAttPresentDays">24 / 26</div>
-              <div style="font-size:0.75rem; color:#4A5568;">Days Present This Month</div>
+              <div style="font-size:1.4rem; font-weight:800; color:#8A6116;" id="tdAttPresentDays">0 / 0</div>
+              <div style="font-size:0.75rem; color:#4A5568;">Present / Recorded Days This Month</div>
             </div>
             <div
               style="background:#F4EFE6; border:1px solid #EAE2D3; border-radius:8px; padding:1rem; text-align:center;">
-              <div style="font-size:1.4rem; font-weight:800; color:#13294B;" id="tdAttPercentage">92.3%</div>
-              <div style="font-size:0.75rem; color:#4A5568;">Monthly Punctuality Rating</div>
+              <div style="font-size:1.4rem; font-weight:800; color:#13294B;" id="tdAttPercentage">—</div>
+              <div style="font-size:0.75rem; color:#4A5568;">Attendance Rate</div>
             </div>
             <div
               style="background:#F4EFE6; border:1px solid #EAE2D3; border-radius:8px; padding:1rem; text-align:center;">
-              <div style="font-size:1.4rem; font-weight:800; color:#13294B;" id="tdAttBiometric">Active</div>
-              <div style="font-size:0.75rem; color:#4A5568;">Biometric Terminal Link</div>
+              <div style="font-size:1.4rem; font-weight:800; color:#13294B;" id="tdAttBiometric">No punches</div>
+              <div style="font-size:0.75rem; color:#4A5568;">Latest Punch This Month</div>
             </div>
           </div>
+          <p id="tdAttendanceDataNote" style="font-size:0.78rem; color:#4A5568; margin:0;">
+            Attendance is calculated only from saved daily records. Days without a recorded attendance entry are not counted.
+          </p>
         </div>
 
         <div class="teacher-detail-pane" id="teacherPane-leave">
@@ -19679,19 +19741,22 @@
             <div
               style="background:#F4EFE6; border:1px solid #EAE2D3; border-radius:8px; padding:0.85rem; text-align:center;">
               <span style="font-size:0.75rem; color:#4A5568; font-weight:700;">Casual Leave (CL)</span>
-              <div style="font-size:1.3rem; font-weight:800; color:#13294B;">8 Bal / 12</div>
+              <div id="tdCasualLeaveBalance" style="font-size:1.3rem; font-weight:800; color:#13294B;">12 / 12</div>
             </div>
             <div
               style="background:#F4EFE6; border:1px solid #EAE2D3; border-radius:8px; padding:0.85rem; text-align:center;">
               <span style="font-size:0.75rem; color:#4A5568; font-weight:700;">Medical Leave (ML)</span>
-              <div style="font-size:1.3rem; font-weight:800; color:#13294B;">10 Bal / 10</div>
+              <div id="tdMedicalLeaveBalance" style="font-size:1.3rem; font-weight:800; color:#13294B;">10 / 10</div>
             </div>
             <div
               style="background:#F4EFE6; border:1px solid #EAE2D3; border-radius:8px; padding:0.85rem; text-align:center;">
               <span style="font-size:0.75rem; color:#4A5568; font-weight:700;">Earned Leave (EL)</span>
-              <div style="font-size:1.3rem; font-weight:800; color:#13294B;">15 Bal</div>
+              <div id="tdEarnedLeaveBalance" style="font-size:1.3rem; font-weight:800; color:#13294B;">15 / 15</div>
             </div>
           </div>
+          <p style="font-size:0.78rem; color:#4A5568; margin:0 0 1rem;">
+            Balances are reduced only by approved leave applications. Values show available days / annual entitlement.
+          </p>
           <h5 style="font-size:0.85rem; font-weight:700; color:#13294B; margin-bottom:0.5rem;">Recent Leave Approvals
           </h5>
           <div id="tdRecentLeavesList">
@@ -20832,7 +20897,7 @@
             <div>
               <h5 class="import-step-title">Download Timetable Template</h5>
               <p class="import-step-desc">Use this standardized CSV template with the official school bell timing format
-                (08:30 AM – 05:00 PM for High School &amp; 08:30 AM – 04:30 PM for Primary).</p>
+                (08:30 AM – 05:00 PM for Classes 6–10 &amp; 08:30 AM – 04:00 PM for Nursery–Class 5).</p>
             </div>
           </div>
           <div class="import-template-actions">
@@ -21982,7 +22047,7 @@ Class X-A,Monday,2,09:35 AM - 10:20 AM,Physical Science,Sri Navva Anand,Room 201
             </div>
             <div class="form-group">
               <label>Originating Meeting Ref</label>
-              <input type="text" class="form-control" id="fupMeetingRef" value="MTG-2026-105"
+              <input type="text" class="form-control" id="fupMeetingRef"
                 placeholder="e.g. MTG-2026-105">
             </div>
           </div>
@@ -23140,8 +23205,8 @@ Class X-A,Monday,2,09:35 AM - 10:20 AM,Physical Science,Sri Navva Anand,Room 201
               <label
                 style="font-weight: 700; font-size: 0.82rem; color: #1A202C; margin-bottom: 4px; display: block;">Reviewing
                 Authority *</label>
-              <input type="text" id="uploadDocReviewer" class="form-control" value="Sri Ch. Ramesh (Vice Principal)"
-                required style="width:100%; padding:0.5rem 0.75rem; border:1px solid #EAE2D3; border-radius:6px;">
+              <input type="text" id="uploadDocReviewer" class="form-control"
+                required style="width:100%; padding:0.5rem 0.75rem; border:1px solid #EAE2D3; border-radius:6px;" placeholder="e.g. Sri Ch. Ramesh (Vice Principal)">
             </div>
             <div class="form-group" style="flex: 1;">
               <label
@@ -23925,8 +23990,8 @@ Class X-A,Monday,2,09:35 AM - 10:20 AM,Physical Science,Sri Navva Anand,Room 201
               <label
                 style="font-weight: 700; font-size: 0.82rem; color: #1A202C; margin-bottom: 3px; display: block;">Verifying
                 Officer *</label>
-              <input type="text" id="clearanceOfficer" class="form-control" required value="Sri P. Srinivas (Bursar)"
-                style="width:100%; padding:0.45rem 0.65rem; border:1px solid #EAE2D3; border-radius:6px; font-size:0.85rem;">
+              <input type="text" id="clearanceOfficer" class="form-control" required
+                style="width:100%; padding:0.45rem 0.65rem; border:1px solid #EAE2D3; border-radius:6px; font-size:0.85rem;" placeholder="e.g. Sri P. Srinivas (Bursar)">
             </div>
           </div>
 
@@ -23956,7 +24021,7 @@ Class X-A,Monday,2,09:35 AM - 10:20 AM,Physical Science,Sri Navva Anand,Room 201
               Notes / Specific Remarks *</label>
             <textarea id="clearanceRemarks" class="form-control" required rows="2"
               placeholder="Record verification observations, book titles returned, or fee receipt..."
-              style="width:100%; padding:0.45rem 0.65rem; border:1px solid #EAE2D3; border-radius:6px; font-size:0.85rem;">All institutional dues fully cleared. Student eligible for issuance of formal Transfer Certificate.</textarea>
+              style="width:100%; padding:0.45rem 0.65rem; border:1px solid #EAE2D3; border-radius:6px; font-size:0.85rem;"></textarea>
           </div>
 
         </div>
@@ -24695,7 +24760,7 @@ Class X-A,Monday,2,09:35 AM - 10:20 AM,Physical Science,Sri Navva Anand,Room 201
               </button>
             </div>
             <div style="display:flex; align-items:center; gap:0.5rem; margin-top:0.5rem;">
-              <input type="text" placeholder="Enter 6-digit verification code" value="742190"
+              <input type="text" placeholder="Enter 6-digit verification code"
                 style="height:34px; padding:0 0.5rem; border:1px solid #EAE2D3; border-radius:6px; font-size:0.82rem; flex:1;">
               <span class="verify-status-badge verified"><i class="fa-solid fa-check"></i> Code Valid</span>
             </div>
@@ -24718,18 +24783,17 @@ Class X-A,Monday,2,09:35 AM - 10:20 AM,Physical Science,Sri Navva Anand,Room 201
             <label
               style="display:block; font-size:0.75rem; font-weight:700; color:#4A5568; margin-bottom:0.25rem;">Verifier
               Staff Officer *</label>
-            <input type="text" id="verifyOfficerInput" required value="Smt. K. Hymavathi (Admin Desk)"
+            <input type="text" id="verifyOfficerInput" required
               class="tc-filter-select"
-              style="width:100%; height:36px; padding:0 0.65rem; border:1px solid #EAE2D3; border-radius:6px; font-size:0.83rem;">
+              style="width:100%; height:36px; padding:0 0.65rem; border:1px solid #EAE2D3; border-radius:6px; font-size:0.83rem;" placeholder="e.g. Smt. K. Hymavathi (Admin Desk)">
           </div>
 
           <div>
             <label
               style="display:block; font-size:0.75rem; font-weight:700; color:#4A5568; margin-bottom:0.25rem;">Verification
               Notes / Reference</label>
-            <input type="text" id="verifyNotesInput"
-              value="Physical Aadhaar verified and mobile number confirmed active" class="tc-filter-select"
-              style="width:100%; height:36px; padding:0 0.65rem; border:1px solid #EAE2D3; border-radius:6px; font-size:0.83rem;">
+            <input type="text" id="verifyNotesInput" class="tc-filter-select"
+              style="width:100%; height:36px; padding:0 0.65rem; border:1px solid #EAE2D3; border-radius:6px; font-size:0.83rem;" placeholder="e.g. Physical Aadhaar verified and mobile number confirmed active">
           </div>
 
         </div>
@@ -24746,8 +24810,8 @@ Class X-A,Monday,2,09:35 AM - 10:20 AM,Physical Science,Sri Navva Anand,Room 201
 
   <div class="portal-modal-backdrop" id="guardianDetailModal" style="display:none;">
     <div class="portal-modal portal-modal-dialog guardian-modal-dialog">
-      <div class="portal-modal-header" style="flex-wrap: wrap; gap: 0.75rem;">
-        <div class="modal-title-wrap">
+      <div class="portal-modal-header dossier-modal-header">
+        <div class="modal-title-wrap dossier-modal-title">
           <div class="modal-title-icon"><i class="fa-solid fa-id-card"></i></div>
           <div>
             <h3 id="dossierGuardianName">Guardian Dossier</h3>
@@ -24763,8 +24827,8 @@ Class X-A,Monday,2,09:35 AM - 10:20 AM,Physical Science,Sri Navva Anand,Room 201
             style="font-size:0.78rem; font-weight:600;">
             <i class="fa-solid fa-link mr-1"></i> Link Student
           </button>
-          <button type="button" class="btn btn-outline-amber btn-sm" onclick="portalApp.openParentCorrectionModal()"
-            style="font-size:0.78rem; font-weight:600; border-color:#B48327; color:#8A6116;">
+          <button type="button" id="btnGuardianRequestCorrection" class="btn btn-outline-amber btn-sm" onclick="portalApp.openParentCorrectionModal()"
+            style="display:none; font-size:0.78rem; font-weight:600; border-color:#B48327; color:#8A6116;">
             <i class="fa-solid fa-pen-to-square mr-1"></i> Request Correction
           </button>
           <button type="button" class="portal-modal-close"
@@ -25181,7 +25245,7 @@ Class X-A,Monday,2,09:35 AM - 10:20 AM,Physical Science,Sri Navva Anand,Room 201
         <div class="modal-title-wrap">
           <i class="fa-solid fa-user-plus text-primary"></i>
           <div>
-            <h3>+ Add Non-Teaching Staff Member</h3>
+            <h3>Add Non-Teaching Staff Member</h3>
             <p>Establish authoritative operational staff record with department, reporting manager, and duties</p>
           </div>
         </div>
@@ -25196,7 +25260,7 @@ Class X-A,Monday,2,09:35 AM - 10:20 AM,Physical Science,Sri Navva Anand,Room 201
             style="background: #EAE2D3; border: 1px solid #FBF3DB; border-radius: 8px; padding: 0.85rem 1rem; margin-bottom: 1.25rem; font-size: 0.82rem; color: #0C1B33;">
             <i class="fa-solid fa-shield-halved mr-1"></i>
             <strong>Operational Cadre Registration:</strong> Employee ID is generated in sequence
-            (<code>SV-STF-02XX</code>). System authorization will follow the designated operational department and
+            (<code>SV-STF-00XX</code>). System authorization will follow the designated operational department and
             reporting hierarchy.
           </div>
 
@@ -25219,18 +25283,18 @@ Class X-A,Monday,2,09:35 AM - 10:20 AM,Physical Science,Sri Navva Anand,Room 201
               <label
                 style="display:block; font-size:0.75rem; font-weight:700; color:#4A5568; margin-bottom:0.25rem;">Employee
                 ID (Policy Generated)</label>
-              <input type="text" id="ntEmployeeId" readonly value="SV-STF-0209" class="tc-filter-select"
+              <input type="text" id="ntEmployeeId" readonly value="SV-STF-0001" class="tc-filter-select"
                 style="width:100%; height:36px; padding:0 0.65rem; background:#F4EFE6; border:1px solid #EAE2D3; border-radius:6px; font-size:0.83rem; font-weight:700; color:#13294B;">
             </div>
             <div>
               <label
                 style="display:block; font-size:0.75rem; font-weight:700; color:#4A5568; margin-bottom:0.25rem;">Staff
                 Category *</label>
-              <select id="tfCategory" required class="tc-filter-select"
-                onchange="portalApp.handleStaffCategoryChange && portalApp.handleStaffCategoryChange()"
+              <select id="ntCategory" required class="tc-filter-select"
+                onchange="portalApp.handleNonTeachingCategoryChange && portalApp.handleNonTeachingCategoryChange()"
                 style="width:100%; height:36px; padding:0 0.65rem; border:1px solid #EAE2D3; border-radius:6px; font-size:0.83rem;">
-                <option value="Teaching" selected>Teaching Faculty</option>
-                <option value="Non-Teaching">Non-Teaching Staff</option>
+                <option value="Teaching">Teaching Faculty</option>
+                <option value="Non-Teaching" selected>Non-Teaching Staff</option>
               </select>
             </div>
             <div>
@@ -25379,15 +25443,15 @@ Class X-A,Monday,2,09:35 AM - 10:20 AM,Physical Science,Sri Navva Anand,Room 201
 
   <div class="portal-modal-backdrop" id="staffDetailModal" style="display:none;">
     <div class="portal-modal-dialog staff-modal-dialog">
-      <div class="portal-modal-header" style="flex-wrap: wrap; gap: 0.75rem;">
-        <div class="modal-title-wrap">
+      <div class="portal-modal-header dossier-modal-header">
+        <div class="modal-title-wrap dossier-modal-title">
           <i class="fa-solid fa-id-card-clip text-primary"></i>
           <div>
             <h3 id="sdDossierName">Staff Member Dossier</h3>
             <p id="sdDossierMeta">Operational Personnel · Department · Assigned Responsibilities</p>
           </div>
         </div>
-        <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+        <div class="dossier-header-actions">
           <button type="button" class="btn btn-outline-primary btn-sm"
             onclick="portalApp.openAssignStaffDepartmentModal()" style="font-size:0.76rem;">
             <i class="fa-solid fa-building-columns mr-1"></i> Assign Dept
@@ -26621,7 +26685,7 @@ Class X-A,Monday,2,09:35 AM - 10:20 AM,Physical Science,Sri Navva Anand,Room 201
             <label style="font-weight:600; font-size:0.85rem; color:#4A5568;">Key Performance Objectives (Target
               Milestones) <span class="text-danger">*</span></label>
             <textarea class="form-control form-control-sm" id="startReviewObjectives" rows="2" required
-              placeholder="e.g. CBSE Class X Board pass rate > 95%, ICT smart classroom integration, zero safety incidents..."></textarea>
+              placeholder="e.g. CBSE Class X Board pass rate ></textarea>
           </div>
 
           <div class="mb-3">
@@ -27090,7 +27154,7 @@ Class X-A,Monday,2,09:35 AM - 10:20 AM,Physical Science,Sri Navva Anand,Room 201
                 <div class="col-md-6 mb-2"><strong>Allocated Classroom:</strong> <span id="detailParamRoom">Room 204
                     (First Floor, Academic Block B)</span></div>
                 <div class="col-md-6 mb-2"><strong>Daily Operational Shift:</strong> <span id="detailParamShift">Morning
-                    Session (08:30 AM – 03:45 PM)</span></div>
+                    Session (08:30 AM – 04:00 PM for Nursery–5 / 05:00 PM for Classes 6–10)</span></div>
                 <div class="col-md-6 mb-2"><strong>Syllabus Board:</strong> <span>Board of Secondary Education, Andhra
                     Pradesh (AP SSC)</span></div>
                 <div class="col-md-6 mb-2"><strong>Language Medium:</strong> <span>English Medium with Telugu First
@@ -27363,7 +27427,7 @@ Class X-A,Monday,2,09:35 AM - 10:20 AM,Physical Science,Sri Navva Anand,Room 201
               </div>
               <div class="col-md-6 mb-3">
                 <label class="form-label font-weight-bold" for="newClassName">Class / Grade Standard *</label>
-                <input type="text" id="newClassName" class="form-control" placeholder="e.g. Class X or Class VI"
+                <input type="text" id="newClassName" class="form-control" placeholder="e.g. Class 10 or Class 6"
                   required>
               </div>
               <div class="col-md-6 mb-3">
@@ -27665,7 +27729,7 @@ Class X-A,Monday,2,09:35 AM - 10:20 AM,Physical Science,Sri Navva Anand,Room 201
                   <label class="form-label font-weight-bold" for="promoRemarks">Approval Endorsement &amp; Academic
                     Minutes</label>
                   <textarea id="promoRemarks" class="form-control"
-                    rows="2">Approved under AP SCERT Annual Promotion Regulations. All candidate records verified against Tabulation Registers and consolidated marksheets.</textarea>
+                    rows="2" placeholder="e.g. Approved under AP SCERT Annual Promotion Regulations. All candidate records verified against Tabulation Registers and consolidated marksheets."></textarea>
                 </div>
               </div>
 
@@ -28195,14 +28259,14 @@ Class X-A,Monday,2,09:35 AM - 10:20 AM,Physical Science,Sri Navva Anand,Room 201
             <div class="mb-3">
               <label class="form-label font-weight-bold" for="uploadSyllabusVersion">Syllabus Version Identifier
                 *</label>
-              <input type="text" id="uploadSyllabusVersion" class="form-control" value="v4.3 (Mid-Term Revised)"
-                required>
+              <input type="text" id="uploadSyllabusVersion" class="form-control"
+                required placeholder="e.g. v4.3 (Mid-Term Revised)">
             </div>
             <div class="mb-3">
               <label class="form-label font-weight-bold" for="uploadSyllabusGazette">Board Gazette / Directive Ref
                 *</label>
-              <input type="text" id="uploadSyllabusGazette" class="form-control" value="AP SCERT/CURR/2026/088"
-                required>
+              <input type="text" id="uploadSyllabusGazette" class="form-control"
+                required placeholder="e.g. AP SCERT/CURR/2026/088">
             </div>
             <div class="mb-3">
               <label class="form-label font-weight-bold" for="uploadSyllabusFile">Select File (PDF / DOCX) *</label>
@@ -29334,7 +29398,21 @@ Class X-A,Monday,2,09:35 AM - 10:20 AM,Physical Science,Sri Navva Anand,Room 201
                 </option>
                 <option value="Oral Interaction &amp; General Readiness">Oral Interaction &amp; General Readiness (Early
                   Primary)</option>
+                <option value="Baseline Literacy &amp; Numeracy Screening">Baseline Literacy &amp; Numeracy Screening
+                  (LKG – Class V)</option>
+                <option value="English Reading, Comprehension &amp; Writing">English Reading, Comprehension &amp;
+                  Writing Assessment</option>
+                <option value="Mathematics &amp; Logical Reasoning Diagnostic">Mathematics &amp; Logical Reasoning
+                  Diagnostic Test</option>
+                <option value="Science &amp; General Awareness Placement">Science &amp; General Awareness Placement Test
+                  (Class VI – X)</option>
+                <option value="Language Proficiency &amp; Second Language Placement">Language Proficiency &amp; Second
+                  Language Placement (Telugu / Hindi)</option>
+                <option value="Transfer &amp; Grade Equivalence Evaluation">Transfer &amp; Grade Equivalence Evaluation
+                </option>
                 <option value="Principal Interview">Principal &amp; Senior Committee Interaction</option>
+                <option value="Document Verification &amp; Parent Orientation">Document Verification &amp; Parent
+                  Orientation Interaction</option>
                 <option value="Special Aptitude &amp; Talent Track">Special Aptitude &amp; Talent Evaluation
                   (Co-curricular)</option>
               </select>
@@ -29349,7 +29427,7 @@ Class X-A,Monday,2,09:35 AM - 10:20 AM,Physical Science,Sri Navva Anand,Room 201
               </label>
               <div class="school-input-wrap">
                 <i class="fa-solid fa-calendar-day school-input-icon"></i>
-                <input type="date" id="schedDate" class="school-control" required>
+                <input type="date" id="schedDate" class="school-control" required onchange="if(window.portalApp && portalApp.populatePresentEvaluators) portalApp.populatePresentEvaluators(this.value)">
               </div>
             </div>
 
@@ -29373,8 +29451,20 @@ Class X-A,Monday,2,09:35 AM - 10:20 AM,Physical Science,Sri Navva Anand,Room 201
               </label>
               <div class="school-input-wrap">
                 <i class="fa-solid fa-location-dot school-input-icon"></i>
-                <input type="text" id="schedVenue" class="school-control" value="Academic Assessment Cell (Room 102)"
-                  required placeholder="e.g. Academic Assessment Cell (Room 102)">
+                <select id="schedVenue" class="school-control school-select" required>
+                  <option value="Academic Assessment Cell (Room 102)" selected>Academic Assessment Cell (Room 102)</option>
+                  <option value="Principal Chamber">Principal Chamber</option>
+                  <option value="Vice Principal Chamber (Room 102)">Vice Principal Chamber (Room 102)</option>
+                  <option value="Main Auditorium (Hall 1)">Main Auditorium (Hall 1)</option>
+                  <option value="Administrative Hall 2 (Room 103)">Administrative Hall 2 (Room 103)</option>
+                  <option value="High-Tech Computer Science Lab (Room 108)">High-Tech Computer Science Lab (Room 108)</option>
+                  <option value="STEM Science Laboratory">STEM Science Laboratory</option>
+                  <option value="School Library &amp; Reading Hall">School Library &amp; Reading Hall</option>
+                  <option value="Admissions &amp; Counseling Desk">Admissions &amp; Counseling Desk</option>
+                  <option value="Room 101 (Primary / Class X-A)">Room 101 (Primary / Class X-A)</option>
+                  <option value="Room 104 (Class VII-A / VIII-A)">Room 104 (Class VII-A / VIII-A)</option>
+                  <option value="Room 105 (Class VII-A)">Room 105 (Class VII-A)</option>
+                </select>
               </div>
             </div>
 
@@ -29385,8 +29475,9 @@ Class X-A,Monday,2,09:35 AM - 10:20 AM,Physical Science,Sri Navva Anand,Room 201
               </label>
               <div class="school-input-wrap">
                 <i class="fa-solid fa-user-tie school-input-icon"></i>
-                <input type="text" id="schedAssessor" class="school-control" value="Sri Ch. Ramesh (Academic Dean)"
-                  required placeholder="e.g. Sri Ch. Ramesh (Academic Dean)">
+                <select id="schedAssessor" class="school-control school-select" required>
+                  <option value="">Loading present faculty...</option>
+                </select>
               </div>
             </div>
           </div>
@@ -29399,7 +29490,7 @@ Class X-A,Monday,2,09:35 AM - 10:20 AM,Physical Science,Sri Navva Anand,Room 201
             <div class="school-input-wrap">
               <i class="fa-solid fa-file-pen school-textarea-icon"></i>
               <textarea id="schedInstructions" class="school-textarea" rows="2"
-                placeholder="Enter instructions for student and parents on assessment day...">Please bring the applicant with writing materials and previous academic report card 15 minutes before the scheduled time.</textarea>
+                placeholder="Enter instructions for student and parents on assessment day..."></textarea>
             </div>
           </div>
 
@@ -29561,7 +29652,7 @@ Class X-A,Monday,2,09:35 AM - 10:20 AM,Physical Science,Sri Navva Anand,Room 201
           <div class="school-grid-2col" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
             <div class="school-form-group">
               <label class="school-form-label">
-                <span>Approved Class Offered <span class="req">*</span></span>
+                <span style="white-space: nowrap;">Approved Class Offered <span class="req">*</span></span>
                 <span class="hint">Sanctioned Intake</span>
               </label>
               <div class="school-input-wrap">
@@ -29586,11 +29677,11 @@ Class X-A,Monday,2,09:35 AM - 10:20 AM,Physical Science,Sri Navva Anand,Room 201
             <div class="school-form-group">
               <label class="school-form-label">
                 <span>Admission Fee Due (INR) <span class="req">*</span></span>
-                <span class="hint">Term I Base</span>
+                <span class="hint" id="offerFeeRoleHint">Principal / VP Only</span>
               </label>
               <div class="school-input-wrap">
                 <i class="fa-solid fa-indian-rupee-sign school-input-icon"></i>
-                <input type="text" id="offerFeeAmount" class="school-control" value="₹12,500" required>
+                <input type="text" id="offerFeeAmount" class="school-control" placeholder="e.g. ₹12,500" required>
               </div>
             </div>
 
@@ -29601,7 +29692,7 @@ Class X-A,Monday,2,09:35 AM - 10:20 AM,Physical Science,Sri Navva Anand,Room 201
               </label>
               <div class="school-input-wrap">
                 <i class="fa-solid fa-tags school-input-icon"></i>
-                <input type="text" id="offerConcession" class="school-control" value="None (Standard Board Fee)">
+                <input type="text" id="offerConcession" class="school-control" placeholder="e.g. None (Standard Board Fee)">
               </div>
             </div>
           </div>
@@ -29614,7 +29705,7 @@ Class X-A,Monday,2,09:35 AM - 10:20 AM,Physical Science,Sri Navva Anand,Room 201
             <div class="school-input-wrap">
               <i class="fa-solid fa-file-contract school-textarea-icon"></i>
               <textarea id="offerTerms" class="school-textarea" rows="2"
-                placeholder="Enter conditions of admission offer...">Admission is subject to payment of admission fee and submission of original Transfer Certificate before commencement of classes.</textarea>
+                placeholder="Enter conditions of admission offer..."></textarea>
             </div>
           </div>
 
@@ -29773,7 +29864,7 @@ Class X-A,Monday,2,09:35 AM - 10:20 AM,Physical Science,Sri Navva Anand,Room 201
             <div class="school-input-wrap">
               <i class="fa-solid fa-pen-nib school-textarea-icon"></i>
               <textarea id="enrolRemarks" class="school-textarea" rows="2"
-                placeholder="Enter enrolment remarks for statutory general register...">Enrolment completed in compliance with AP Education Code statutory register regulations.</textarea>
+                placeholder="Enter enrolment remarks for statutory general register..."></textarea>
             </div>
           </div>
 
@@ -29934,7 +30025,7 @@ Class X-A,Monday,2,09:35 AM - 10:20 AM,Physical Science,Sri Navva Anand,Room 201
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
   <script src="/js/api-client.js"></script>
   <script src="/js/student-roster.js"></script>
-  <script src="/js/portal.js"></script>
+  <script src="/js/portal.js?v=20261208-v2"></script>
   <script src="/js/portal-auth.js"></script>
   <script>
     function bootPortal() {
@@ -30541,7 +30632,7 @@ Class X-A,Monday,2,09:35 AM - 10:20 AM,Physical Science,Sri Navva Anand,Room 201
               Corrections &amp; Clarification Directives <span class="text-danger">*</span></label>
             <textarea id="returnCorrectionTextarea" class="form-control" rows="3" required
               placeholder="Itemize exact amendments required from requester before reconsideration..."
-              style="width: 100%; border-radius: 8px; font-size: 0.85rem; min-height: 85px;">Please provide verified counter-signed vouchers and submit Mandal Revenue Officer certificate.</textarea>
+              style="width: 100%; border-radius: 8px; font-size: 0.85rem; min-height: 85px;"></textarea>
           </div>
         </div>
         <div class="modal-footer"
@@ -30603,7 +30694,7 @@ Class X-A,Monday,2,09:35 AM - 10:20 AM,Physical Science,Sri Navva Anand,Room 201
               for Delegation / Reassignment <span class="text-danger">*</span></label>
             <textarea id="reassignReasonTextarea" class="form-control" rows="2" required
               placeholder="Explain why decision is being delegated to another officer..."
-              style="width: 100%; border-radius: 8px; font-size: 0.85rem; min-height: 70px;">Delegated for subject-matter domain review and field verification.</textarea>
+              style="width: 100%; border-radius: 8px; font-size: 0.85rem; min-height: 70px;"></textarea>
           </div>
         </div>
         <div class="modal-footer"
@@ -31939,7 +32030,7 @@ Class X-A,Monday,2,09:35 AM - 10:20 AM,Physical Science,Sri Navva Anand,Room 201
               <div class="col-12">
                 <label class="form-label small fw-bold">Emergency Weather & Compensatory Policy</label>
                 <textarea class="form-control form-control-sm" id="compensatoryPolicy"
-                  rows="2">Any unplanned weather or cyclone closures designated by District Collector, Anakapalli shall be compensated on designated 2nd Saturdays or term-end buffer days.</textarea>
+                  rows="2" placeholder="e.g. Any unplanned weather or cyclone closures designated by District Collector, Anakapalli shall be compensated on designated 2nd Saturdays or term-end buffer days."></textarea>
               </div>
               <div class="col-12">
                 <div class="form-check bg-light p-2 rounded border">
@@ -32117,50 +32208,56 @@ Class X-A,Monday,2,09:35 AM - 10:20 AM,Physical Science,Sri Navva Anand,Room 201
     aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content shadow-lg border-0">
-        <div class="modal-header bg-danger text-white py-3">
-          <h5 class="modal-title fw-bold" id="cancelEventModalLabel"><i
-              class="bi bi-exclamation-triangle-fill me-2"></i>Cancel Event & Notify Community</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" onclick="portalApp.hideCalendarModal('addCalendarEventModal')"></button>
+        <div class="modal-header bg-danger text-white py-3" style="display:flex; align-items:center; justify-content:space-between;">
+          <h5 class="modal-title fw-bold" id="cancelEventModalLabel" style="margin:0; display:flex; align-items:center; gap:0.5rem;">
+            <i class="bi bi-exclamation-triangle-fill"></i>
+            <span>Cancel Event &amp; Notify Community</span>
+          </h5>
+          <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close"
+            onclick="portalApp.hideCalendarModal('cancelEventModal')"><i class="fa-solid fa-xmark"></i></button>
         </div>
         <form id="formCancelEvent" onsubmit="portalApp.handleCancelEventSubmit(event)">
           <input type="hidden" id="cancelEventId" value="">
-          <div class="modal-body p-4">
-            <div class="alert alert-warning-subtle border small mb-3">
-              <i class="bi bi-exclamation-circle-fill text-warning me-1"></i> Cancelling this published event triggers
-              an emergency change notice to all affected faculty, staff, and parents.
+          <div class="modal-body p-4" style="display:flex; flex-direction:column; gap:1rem;">
+            <div class="small" style="display:flex; align-items:flex-start; gap:0.65rem; background:#FFF8E6; border:1px solid #F3D999; border-radius:8px; padding:0.75rem 1rem; color:#7C5808; line-height:1.45;">
+              <i class="bi bi-exclamation-circle-fill text-warning" style="font-size:1rem; margin-top:0.1rem; flex-shrink:0;"></i>
+              <span>Cancelling this published event triggers an emergency change notice to all affected faculty, staff, and parents.</span>
             </div>
 
-            <div class="mb-3">
-              <label class="form-label small fw-bold text-muted">Target Event</label>
+            <div style="background:#FAF7F0; border:1px solid #EAE2D3; border-radius:8px; padding:0.75rem 1rem;">
+              <label class="form-label small fw-bold text-muted" style="display:block; margin-bottom:0.2rem;">Target Event</label>
               <div class="fw-bold fs-6 text-dark" id="cancelEventTitleDisplay">Event Name</div>
               <div class="small text-muted" id="cancelEventDatesDisplay">Oct 15, 2026 – Oct 16, 2026</div>
             </div>
 
-            <div class="mb-3">
-              <label class="form-label small fw-bold">Reason for Cancellation / Postponement <span
+            <div>
+              <label class="form-label small fw-bold" for="cancelEventReason" style="display:block; margin-bottom:0.35rem;">Reason for Cancellation / Postponement <span
                   class="text-danger">*</span></label>
               <textarea class="form-control form-control-sm" id="cancelEventReason" rows="3"
                 placeholder="State official reason (e.g., Heavy rain alert by DEO / Administrative reschedule)..."
                 required></textarea>
             </div>
 
-            <div class="mb-3">
-              <label class="form-label small fw-bold">Proposed Reschedule Date (Optional)</label>
+            <div>
+              <label class="form-label small fw-bold" for="cancelEventRescheduleDate" style="display:block; margin-bottom:0.35rem;">Proposed Reschedule Date (Optional)</label>
               <input type="text" class="form-control form-control-sm" id="cancelEventRescheduleDate"
                 placeholder="e.g., Postponed to November 14, 2026">
             </div>
 
-            <div class="form-check bg-light p-2 rounded border">
-              <input class="form-check-input ms-0 me-2" type="checkbox" id="cancelEventNotifyCheck" checked>
-              <label class="form-check-label small fw-bold text-danger" for="cancelEventNotifyCheck">
-                Send Urgent Cancellation Notification Broadcast to Affected Staff & Parents
-              </label>
-            </div>
+            <label for="cancelEventNotifyCheck" style="display:flex; align-items:flex-start; gap:0.65rem; background:#FFF5F5; border:1px solid #F5C2C7; border-radius:8px; padding:0.75rem 1rem; margin:0; cursor:pointer;">
+              <input type="checkbox" id="cancelEventNotifyCheck" checked style="margin-top:0.2rem; flex-shrink:0; width:16px; height:16px; accent-color:#B42318; cursor:pointer;">
+              <span class="small fw-bold text-danger" style="line-height:1.45;">
+                Send Urgent Cancellation Notification Broadcast to Affected Staff &amp; Parents
+              </span>
+            </label>
           </div>
-          <div class="modal-footer bg-light py-2">
-            <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal" onclick="portalApp.hideCalendarModal('addCalendarEventModal')">Close</button>
-            <button type="submit" class="btn btn-danger btn-sm px-4 shadow-sm"><i class="bi bi-x-circle me-1"></i>
-              Confirm Cancellation</button>
+          <div class="modal-footer bg-light py-2" style="display:flex; justify-content:flex-end; align-items:center; gap:0.65rem;">
+            <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal"
+              onclick="portalApp.hideCalendarModal('cancelEventModal')">Close</button>
+            <button type="submit" class="btn btn-danger btn-sm px-4 shadow-sm" style="display:inline-flex; align-items:center; gap:0.4rem;">
+              <i class="bi bi-x-circle"></i>
+              <span>Confirm Cancellation</span>
+            </button>
           </div>
         </form>
       </div>
@@ -33070,13 +33167,13 @@ Class X-A,Monday,2,09:35 AM - 10:20 AM,Physical Science,Sri Navva Anand,Room 201
             </div>
             <div class="form-group">
               <label style="font-weight:700;">Internal (Max 20)</label>
-              <input type="number" class="form-control" id="entryInternalMarks" min="0" max="20" value="19" required
-                oninput="portalApp.calcEntryTotalLive()">
+              <input type="number" class="form-control" id="entryInternalMarks" min="0" max="20" required
+                oninput="portalApp.calcEntryTotalLive()" placeholder="e.g. 19">
             </div>
             <div class="form-group">
               <label style="font-weight:700;">Theory (Max 80)</label>
-              <input type="number" class="form-control" id="entryTheoryMarks" min="0" max="80" value="78" required
-                oninput="portalApp.calcEntryTotalLive()">
+              <input type="number" class="form-control" id="entryTheoryMarks" min="0" max="80" required
+                oninput="portalApp.calcEntryTotalLive()" placeholder="e.g. 78">
             </div>
           </div>
           <div class="form-row mb-3" style="display:grid; grid-template-columns: 1fr 1fr; gap:1rem;">
@@ -33135,7 +33232,7 @@ Class X-A,Monday,2,09:35 AM - 10:20 AM,Physical Science,Sri Navva Anand,Room 201
           <div class="form-group mb-3">
             <label style="font-weight:700;">Mandatory Correction Feedback *</label>
             <textarea class="form-control" id="returnCorrectionReason" rows="3" required
-              placeholder="Specify discrepancies (e.g. check theory score for Roll #14; attach medical leave certificate)...">Verify absent entry for Roll #14 (SV-0288); verify medical sanction note before sign-off.</textarea>
+              placeholder="Specify discrepancies (e.g. check theory score for Roll #14; attach medical leave certificate)..."></textarea>
           </div>
         </div>
         <div class="modal-footer" style="display:flex; justify-content:flex-end; gap:0.5rem;">
@@ -33279,7 +33376,7 @@ Class X-A,Monday,2,09:35 AM - 10:20 AM,Physical Science,Sri Navva Anand,Room 201
             </div>
             <div class="form-group">
               <label style="font-weight:700;">Corrected Marks *</label>
-              <input type="number" class="form-control" id="corrNewMarks" min="0" max="100" value="99" required>
+              <input type="number" class="form-control" id="corrNewMarks" min="0" max="100" required placeholder="e.g. 99">
             </div>
           </div>
           <div class="form-group mb-3">
@@ -33290,7 +33387,7 @@ Class X-A,Monday,2,09:35 AM - 10:20 AM,Physical Science,Sri Navva Anand,Room 201
           <div class="form-group mb-3">
             <label style="font-weight:700;">Reason &amp; Physical Answer Script Verification Note *</label>
             <textarea class="form-control" id="corrAuditReason" rows="2" required
-              placeholder="Mandatory explanation for post-submission score adjustment...">Re-counting of Section C theorem proof: +1 mark awarded upon physical script verification.</textarea>
+              placeholder="Mandatory explanation for post-submission score adjustment..."></textarea>
           </div>
         </div>
         <div class="modal-footer" style="display:flex; justify-content:flex-end; gap:0.5rem;">
@@ -33485,8 +33582,8 @@ Class X-A,Monday,2,09:35 AM - 10:20 AM,Physical Science,Sri Navva Anand,Room 201
           </div>
           <div class="form-group mb-3">
             <label style="font-weight:700;">Authorizing Authority</label>
-            <input type="text" class="form-control" id="addNoteAuthorizer" value="Sri Navva Anand (Vice Principal)"
-              readonly>
+            <input type="text" class="form-control" id="addNoteAuthorizer"
+              readonly placeholder="e.g. Sri Navva Anand (Vice Principal)">
           </div>
         </div>
         <div class="modal-footer" style="display:flex; justify-content:flex-end; gap:0.5rem;">
@@ -33777,8 +33874,8 @@ Class X-A,Monday,2,09:35 AM - 10:20 AM,Physical Science,Sri Navva Anand,Room 201
             </div>
             <div class="form-group">
               <label style="font-weight:700;">Guardian Name &amp; Contact *</label>
-              <input type="text" class="form-control" id="meetGuardian" value="B. Appa Rao (Father) • 9848123490"
-                required>
+              <input type="text" class="form-control" id="meetGuardian"
+                required placeholder="e.g. B. Appa Rao (Father) • 9848123490">
             </div>
           </div>
           <div class="form-group mb-3">
@@ -34498,16 +34595,16 @@ Class X-A,Monday,2,09:35 AM - 10:20 AM,Physical Science,Sri Navva Anand,Room 201
           </div>
           <div class="form-group mb-2">
             <label style="font-weight:700;">Sanctioned Concession Amount (₹) *</label>
-            <input type="number" class="form-control" id="appConcAmount" required min="500" value="4000">
+            <input type="number" class="form-control" id="appConcAmount" required min="500" placeholder="e.g. 4000">
           </div>
           <div class="form-group mb-2">
             <label style="font-weight:700;">Authorizing Authority *</label>
-            <input type="text" class="form-control" id="appConcAuthority" value="Principal Smt. Gorle Varalakshmi"
-              readonly>
+            <input type="text" class="form-control" id="appConcAuthority"
+              readonly placeholder="e.g. Principal Smt. Gorle Varalakshmi">
           </div>
           <div class="form-group mb-2">
             <label style="font-weight:700;">Sanction Order Reference *</label>
-            <input type="text" class="form-control" id="appConcRef" value="SVS-SCHOLARSHIP-2026-089" required>
+            <input type="text" class="form-control" id="appConcRef" required placeholder="e.g. SVS-SCHOLARSHIP-2026-089">
           </div>
         </div>
         <div class="modal-footer" style="display:flex; justify-content:flex-end; gap:0.5rem;">
@@ -34637,7 +34734,7 @@ Class X-A,Monday,2,09:35 AM - 10:20 AM,Physical Science,Sri Navva Anand,Room 201
             </div>
             <div class="form-group">
               <label style="font-weight:700;">Proposed Relief Amount (₹) *</label>
-              <input type="number" class="form-control" id="concProposedAmount" required min="500" value="8000">
+              <input type="number" class="form-control" id="concProposedAmount" required min="500" placeholder="e.g. 8000">
             </div>
             <div class="form-group" style="grid-column: span 2;">
               <label style="font-weight:700;">Supporting Evidence / Certification *</label>
@@ -35530,7 +35627,7 @@ Class X-A,Monday,2,09:35 AM - 10:20 AM,Physical Science,Sri Navva Anand,Room 201
           </p>
           <div class="form-group">
             <label style="font-weight:700;">Test Recipient Email Address *</label>
-            <input type="email" class="form-control" id="testEmailAddress" value="principal@srividya.edu.in" required>
+            <input type="email" class="form-control" id="testEmailAddress" required placeholder="e.g. principal@srividya.edu.in">
           </div>
         </div>
         <div class="modal-footer" style="display:flex; justify-content:flex-end; gap:0.5rem;">
@@ -38160,6 +38257,7 @@ Class X-A,Monday,2,09:35 AM - 10:20 AM,Physical Science,Sri Navva Anand,Room 201
   <script src="/js/modern-inputs.js?v=20261122-v13"></script>
   <script src="/js/modern-popovers.js?v=20261122-v13"></script>
   <script src="/js/liquid-toggles.js?v=20261122-v18"></script>
+  <script src="/js/pwa-init.js" defer></script>
 </body>
 
 </html>

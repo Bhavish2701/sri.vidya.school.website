@@ -14,10 +14,20 @@ const paymentRecordSchema = new mongoose.Schema({
   method: { type: String, default: 'UPI' },
   receiptNumber: { type: String, required: true, trim: true },
   verifiedBy: { type: String, default: 'Gateway Server' },
+  reconciledBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
+  reconciledByName: { type: String, trim: true, default: '' },
 });
 
 const feeSchema = new mongoose.Schema(
   {
+    schoolId: {
+      type: String,
+      required: true,
+      default: () => process.env.DEFAULT_SCHOOL_ID || 'SCH-SRIVIDYA-001',
+      trim: true,
+      uppercase: true,
+      index: true,
+    },
     student: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'Student',
@@ -38,6 +48,21 @@ const feeSchema = new mongoose.Schema(
       type: String,
       default: 'Term 1',
       trim: true,
+    },
+    previousYearDues: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
+    currentYearFee: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
+    carriedForwardTo: {
+      type: String,
+      trim: true,
+      default: '',
     },
     totalAmount: {
       type: Number,
@@ -87,7 +112,10 @@ const feeSchema = new mongoose.Schema(
   }
 );
 
-feeSchema.index({ student: 1, academicYear: 1, term: 1 });
+// Shard Key: { schoolId: 1, academicYear: 1, student: 1 }
+feeSchema.index({ schoolId: 1, academicYear: 1, student: 1, term: 1 });
+feeSchema.index({ schoolId: 1, academicYear: 1, status: 1, dueDate: 1 });
+feeSchema.index({ schoolId: 1, feeStructure: 1 });
 
 const Fee = mongoose.model('Fee', feeSchema);
 

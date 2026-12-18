@@ -1,5 +1,9 @@
 const Timetable = require('../models/timetable.model');
 const Substitution = require('../models/substitution.model');
+const { Student } = require('../models/student.model');
+const { ClassSection } = require('../models/classSection.model');
+const { SchoolClass, DEFAULT_SCHOOL_GRADES } = require('../models/schoolClass.model');
+const { Teacher } = require('../models/teacher.model');
 const { ApiError } = require('../utils/apiError');
 
 function parseTimeToMinutes(timeStr) {
@@ -184,6 +188,96 @@ async function getSubstitutions(dateInput) {
   }).sort({ periodNumber: 1 }).lean();
 }
 
+async function getManagementTimetableOverview() {
+  const [activeStudentGroups, classSections, schoolClasses, teachers, dbPeriods] = await Promise.all([
+    Student.aggregate([
+      { $match: { status: 'ACTIVE' } },
+      { $group: { _id: { class: '$class', section: '$section' }, count: { $sum: 1 } } },
+    ]),
+    ClassSection.find({}).populate('classTeacher', 'fullName').lean(),
+    SchoolClass.find({ isActive: true }).sort({ displayOrder: 1 }).lean(),
+    Teacher.find({ status: 'ACTIVE' }).select('fullName qualification specialization assignedClasses').lean(),
+    Timetable.find({ status: 'ACTIVE' }).sort({ periodNumber: 1 }).lean(),
+  ]);
+
+  const studentCountMap = new Map();
+  activeStudentGroups.forEach((g) => {
+    const cls = g._id?.class ? String(g._id.class).trim() : '';
+    const sec = g._id?.section ? String(g._id.section).trim().toUpperCase() : 'A';
+    if (cls) {
+      const k = `${cls}-${sec}`;
+      studentCountMap.set(k, (studentCountMap.get(k) || 0) + g.count);
+    }
+  });
+
+  const csMap = new Map();
+  classSections.forEach((cs) => {
+    csMap.set(`${cs.className}-${cs.section}`, cs);
+  });
+
+  const allKeys = new Set([...studentCountMap.keys(), ...csMap.keys()]);
+
+  // Ensure every active Principal-configured grade (Nursery to 10) is represented
+  const configuredGrades = schoolClasses.length > 0 ? schoolClasses : DEFAULT_SCHOOL_GRADES;
+  configuredGrades.forEach((gc) => {
+    const gName = String(gc.name || '').trim();
+    if (!gName) return;
+    const hasAnyForGrade = Array.from(allKeys).some((k) => k.startsWith(`${gName}-`));
+    if (!hasAnyForGrade) {
+      const defaultSec = (Array.isArray(gc.sections) && gc.sections[0]) ? String(gc.sections[0]).trim().toUpperCase() : 'A';
+      allKeys.add(`${gName}-${defaultSec}`);
+    }
+  });
+
+  const getWing = (cls) => {
+    const u = String(cls || '').trim().toUpperCase();
+    if (['NURSERY', 'LKG', 'UKG', 'PP', 'PRE-PRIMARY'].includes(u)) return 'Pre-Primary';
+    const n = parseInt(u, 10);
+    if (!isNaN(n) && n >= 6) return 'High School';
+    return 'Primary';
+  };
+
+  const getSortWeight = (cls) => {
+    const u = String(cls || '').trim().toUpperCase();
+    if (u === 'NURSERY') return -3;
+    if (u === 'LKG') return -2;
+    if (u === 'UKG' || u === 'PP' || u === 'PRE-PRIMARY') return -1;
+    const n = parseInt(u, 10);
+    return isNaN(n) ? 0 : n;
+  };
+
+  const classes = Array.from(allKeys).map((k) => {
+    const [cls, sec] = k.split('-');
+    const cs = csMap.get(k);
+    const strength = studentCountMap.get(k) || 0;
+    const key = /^(nursery|lkg|ukg)$/i.test(cls) ? `${cls}-${sec}` : `Class ${cls}-${sec}`;
+    const savedSlots = dbPeriods.filter((p) => p.className === key || p.className === `${cls}-${sec}`);
+    return {
+      key,
+      class: cls,
+      section: sec,
+      wing: getWing(cls),
+      strength,
+      room: cs?.roomNumber || 'Room TBD',
+      classTeacher: cs?.classTeacher?.fullName || 'Unassigned',
+      dbSlots: savedSlots,
+    };
+  }).sort((a, b) => {
+    const diff = getSortWeight(b.class) - getSortWeight(a.class);
+    return diff !== 0 ? diff : String(a.section).localeCompare(String(b.section));
+  });
+
+  return {
+    classes,
+    teachers: teachers.map((t) => ({
+      fullName: t.fullName,
+      qualification: t.qualification || '',
+      specialization: t.specialization || '',
+      assignedClasses: Array.isArray(t.assignedClasses) ? t.assignedClasses : [],
+    })),
+  };
+}
+
 module.exports = {
   checkConflict,
   getClassTimetable,
@@ -192,4 +286,5 @@ module.exports = {
   getTodayTimetable,
   createSubstitution,
   getSubstitutions,
+  getManagementTimetableOverview,
 };

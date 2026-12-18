@@ -4,7 +4,10 @@ const { AttendanceRecord, AttendanceRegister } = require('../models/attendance.m
 const { Student } = require('../models/student.model');
 const { Teacher } = require('../models/teacher.model');
 const { ClassSection } = require('../models/classSection.model');
+const { CorrectionRequest } = require('../models/correctionRequest.model');
 const ApiError = require('../utils/apiError');
+const { withSecondaryRead } = require('../utils/dbReadRouting');
+const { calculateAttendancePercentage, buildMonthlyAttendanceBreakdown } = require('../utils/attendanceCalculator');
 
 const normalizeDate = (dateInput) => {
   const d = dateInput ? new Date(dateInput) : new Date();
@@ -16,19 +19,17 @@ const normalizeDate = (dateInput) => {
 
 const recalculateStudentAttendance = async (studentId) => {
   const totalDays = await AttendanceRecord.countDocuments({ student: studentId });
-  if (totalDays === 0) return 100;
+  if (totalDays === 0) {
+    await Student.findByIdAndUpdate(studentId, { attendancePercentage: null });
+    return null;
+  }
 
   const presentDays = await AttendanceRecord.countDocuments({
     student: studentId,
-    status: { $in: ['PRESENT', 'LATE', 'EXCUSED'] },
-  });
-  const halfDays = await AttendanceRecord.countDocuments({
-    student: studentId,
-    status: 'HALF_DAY',
+    status: { $in: ['PRESENT', 'LATE', 'HALF_DAY'] },
   });
 
-  const weightedPresent = presentDays + halfDays * 0.5;
-  const percentage = Math.round((weightedPresent / totalDays) * 100);
+  const { percentage } = calculateAttendancePercentage(presentDays, totalDays);
 
   await Student.findByIdAndUpdate(studentId, { attendancePercentage: percentage });
   return percentage;
@@ -184,11 +185,11 @@ const markClassAttendance = async (className, section, dateInput, records, remar
     if (!teacher) {
       throw ApiError.forbidden('Teacher profile not found');
     }
-    const isAssigned = (teacher.assignedClasses || []).some(
-      (ac) => ac.class === className && ac.section === section
+    const isClassTeacherForSection = (teacher.assignedClasses || []).some(
+      (ac) => ac.class === className && ac.section === section && Boolean(ac.isClassTeacher)
     );
-    if (!isAssigned) {
-      throw ApiError.forbidden(`Unauthorized: You are not assigned to Class ${className}-${section}`);
+    if (!isClassTeacherForSection) {
+      throw ApiError.forbidden(`Unauthorized: Only the assigned Class Teacher can mark attendance for Class ${className}-${section}`);
     }
   }
 
@@ -305,11 +306,11 @@ const updatePermittedAttendance = async (recordId, updateData, user) => {
     if (!teacher) {
       throw ApiError.forbidden('Teacher profile not found');
     }
-    const isAssigned = (teacher.assignedClasses || []).some(
-      (ac) => ac.class === record.class && ac.section === record.section
+    const isClassTeacherForSection = (teacher.assignedClasses || []).some(
+      (ac) => ac.class === record.class && ac.section === record.section && Boolean(ac.isClassTeacher)
     );
-    if (!isAssigned) {
-      throw ApiError.forbidden(`Unauthorized to modify records for Class ${record.class}-${record.section}`);
+    if (!isClassTeacherForSection) {
+      throw ApiError.forbidden(`Unauthorized: Only the assigned Class Teacher can modify attendance for Class ${record.class}-${record.section}`);
     }
   }
 
@@ -403,16 +404,24 @@ const getStudentAttendanceSummary = async (studentId) => {
   }
 
   const [totalDays, presentDays, absentDays, lateDays, halfDays, excusedDays] = await Promise.all([
-    AttendanceRecord.countDocuments({ student: studentId }),
-    AttendanceRecord.countDocuments({ student: studentId, status: 'PRESENT' }),
-    AttendanceRecord.countDocuments({ student: studentId, status: 'ABSENT' }),
-    AttendanceRecord.countDocuments({ student: studentId, status: 'LATE' }),
-    AttendanceRecord.countDocuments({ student: studentId, status: 'HALF_DAY' }),
-    AttendanceRecord.countDocuments({ student: studentId, status: 'EXCUSED' }),
+    withSecondaryRead(AttendanceRecord.countDocuments({ student: studentId })),
+    withSecondaryRead(AttendanceRecord.countDocuments({ student: studentId, status: 'PRESENT' })),
+    withSecondaryRead(AttendanceRecord.countDocuments({ student: studentId, status: 'ABSENT' })),
+    withSecondaryRead(AttendanceRecord.countDocuments({ student: studentId, status: 'LATE' })),
+    withSecondaryRead(AttendanceRecord.countDocuments({ student: studentId, status: 'HALF_DAY' })),
+    withSecondaryRead(AttendanceRecord.countDocuments({ student: studentId, status: 'EXCUSED' })),
   ]);
 
-  const weightedPresent = presentDays + lateDays + excusedDays + halfDays * 0.5;
-  const rate = totalDays > 0 ? Math.round((weightedPresent / totalDays) * 1000) / 10 : 100;
+  const allRecords = await withSecondaryRead(
+    AttendanceRecord.find({ student: studentId }).select('status date').sort({ date: 1 }).lean()
+  );
+  const monthlyAtt = buildMonthlyAttendanceBreakdown(allRecords, {
+    academicYear: student.academicYear,
+    enrolmentDate: student.createdAt,
+  });
+
+  const attendedCount = presentDays + lateDays + halfDays;
+  const calc = calculateAttendancePercentage(attendedCount, totalDays);
 
   return {
     studentId: student._id,
@@ -421,15 +430,21 @@ const getStudentAttendanceSummary = async (studentId) => {
     class: student.class,
     section: student.section,
     rollNo: student.rollNo,
-    totalWorkingDays: totalDays,
-    attendedDays: presentDays + lateDays + excusedDays,
+    academicYear: monthlyAtt.academicYear,
+    academicYearLabel: monthlyAtt.academicYearLabel,
+    monthlyBreakdown: monthlyAtt.monthlyBreakdown,
+    attended: calc.attended,
+    total: calc.total,
+    percentage: calc.percentage,
+    totalWorkingDays: calc.total,
+    attendedDays: calc.attended,
     presentDays,
     absentDays,
     lateDays,
     halfDays,
     excusedDays,
-    attendanceRate: rate,
-    isLowAttendance: rate < 75,
+    attendanceRate: calc.percentage,
+    isLowAttendance: calc.percentage !== null && calc.percentage < 75,
   };
 };
 
@@ -447,8 +462,8 @@ const getStudentDailyAttendance = async (studentId, query = {}) => {
   const parsedLimit = Math.max(1, parseInt(limit, 10));
 
   const [records, total] = await Promise.all([
-    AttendanceRecord.find(filter).sort({ date: -1 }).skip(skip).limit(parsedLimit),
-    AttendanceRecord.countDocuments(filter),
+    withSecondaryRead(AttendanceRecord.find(filter).sort({ date: -1 }).skip(skip).limit(parsedLimit)),
+    withSecondaryRead(AttendanceRecord.countDocuments(filter)),
   ]);
 
   return {
@@ -517,13 +532,60 @@ const getStudentMonthlyAttendance = async (studentId, month, year) => {
 const getManagementSchoolOverview = async (dateInput) => {
   const targetDate = normalizeDate(dateInput);
 
-  const classSections = await ClassSection.find({}).sort({ className: 1, section: 1 });
-  const registers = await AttendanceRegister.find({ date: targetDate }).populate('takenBy', 'fullName employeeId');
+  const [classSections, registers, activeStudentGroups] = await Promise.all([
+    ClassSection.find({}).populate('classTeacher', 'fullName employeeId').lean(),
+    AttendanceRegister.find({ date: targetDate }).populate('takenBy', 'fullName employeeId').lean(),
+    Student.aggregate([
+      { $match: { status: 'ACTIVE' } },
+      { $group: { _id: { class: '$class', section: '$section' }, count: { $sum: 1 } } },
+    ]),
+  ]);
 
   const registerMap = new Map();
   registers.forEach((reg) => {
     registerMap.set(`${reg.class}-${reg.section}`, reg);
   });
+
+  const classSectionMap = new Map();
+  classSections.forEach((cs) => {
+    classSectionMap.set(`${cs.className}-${cs.section}`, cs);
+  });
+
+  const studentCountMap = new Map();
+  activeStudentGroups.forEach((g) => {
+    const cls = g._id?.class ? String(g._id.class).trim() : '';
+    const sec = g._id?.section ? String(g._id.section).trim().toUpperCase() : 'A';
+    if (cls) {
+      const key = `${cls}-${sec}`;
+      studentCountMap.set(key, (studentCountMap.get(key) || 0) + g.count);
+    }
+  });
+
+  const allKeys = new Set([
+    ...classSectionMap.keys(),
+    ...studentCountMap.keys(),
+    ...registerMap.keys(),
+  ]);
+
+  const getWingForClass = (cls) => {
+    const upper = String(cls || '').trim().toUpperCase();
+    if (['NURSERY', 'LKG', 'UKG', 'PP', 'PRE-PRIMARY'].includes(upper)) return 'Pre-Primary';
+    const num = parseInt(upper, 10);
+    if (!isNaN(num)) {
+      if (num >= 1 && num <= 5) return 'Primary';
+      if (num >= 6) return 'High School';
+    }
+    return 'Primary';
+  };
+
+  const getClassSortWeight = (cls) => {
+    const upper = String(cls || '').trim().toUpperCase();
+    if (upper === 'NURSERY') return -3;
+    if (upper === 'LKG') return -2;
+    if (upper === 'UKG' || upper === 'PP' || upper === 'PRE-PRIMARY') return -1;
+    const num = parseInt(upper, 10);
+    return isNaN(num) ? 0 : num;
+  };
 
   let totalSchoolStudents = 0;
   let totalPresent = 0;
@@ -534,57 +596,76 @@ const getManagementSchoolOverview = async (dateInput) => {
 
   const classBreakdown = [];
 
-  for (const cs of classSections) {
-    const key = `${cs.className}-${cs.section}`;
+  for (const key of allKeys) {
+    const [clsName, secName] = key.split('-');
+    const cs = classSectionMap.get(key);
     const reg = registerMap.get(key);
-
-    const studentCount = await Student.countDocuments({
-      class: cs.className,
-      section: cs.section,
-      status: 'ACTIVE',
-    });
+    const studentCount = studentCountMap.get(key) || 0;
 
     totalSchoolStudents += studentCount;
 
     if (reg) {
-      totalPresent += reg.presentCount;
-      totalAbsent += reg.absentCount;
-      totalLate += reg.lateCount;
-      totalHalfDay += reg.halfDayCount;
-      totalExcused += reg.excusedCount;
+      const presentCount = reg.presentCount || 0;
+      const absentCount = reg.absentCount || 0;
+      const lateCount = reg.lateCount || 0;
+      const halfDayCount = reg.halfDayCount || 0;
+      const excusedCount = reg.excusedCount || 0;
+      totalPresent += presentCount;
+      totalAbsent += absentCount;
+      totalLate += lateCount;
+      totalHalfDay += halfDayCount;
+      totalExcused += excusedCount;
+
+      const totalDenom = studentCount > 0 ? studentCount : (reg.totalStudents || 0);
+      const rate = totalDenom > 0
+        ? Math.round((presentCount / totalDenom) * 1000) / 10
+        : reg.attendanceRate;
 
       classBreakdown.push({
-        class: cs.className,
-        section: cs.section,
-        roomNumber: cs.roomNumber,
+        class: clsName,
+        section: secName,
+        wing: getWingForClass(clsName),
+        roomNumber: cs?.roomNumber || '—',
+        classTeacher: reg.takenBy?.fullName || cs?.classTeacher?.fullName || 'Unassigned',
         isMarked: true,
-        totalStudents: reg.totalStudents,
-        presentCount: reg.presentCount,
-        absentCount: reg.absentCount,
-        attendanceRate: reg.attendanceRate,
+        totalStudents: totalDenom,
+        presentCount,
+        absentCount,
+        lateCount,
+        attendanceRate: rate,
         takenBy: reg.takenBy ? reg.takenBy.fullName : 'Admin',
       });
     } else {
       classBreakdown.push({
-        class: cs.className,
-        section: cs.section,
-        roomNumber: cs.roomNumber,
+        class: clsName,
+        section: secName,
+        wing: getWingForClass(clsName),
+        roomNumber: cs?.roomNumber || '—',
+        classTeacher: cs?.classTeacher?.fullName || 'Unassigned',
         isMarked: false,
         totalStudents: studentCount,
         presentCount: 0,
         absentCount: 0,
-        attendanceRate: 0,
+        lateCount: 0,
+        attendanceRate: null,
         takenBy: null,
       });
     }
   }
 
+  classBreakdown.sort((a, b) => {
+    const diff = getClassSortWeight(b.class) - getClassSortWeight(a.class);
+    if (diff !== 0) return diff;
+    return String(a.section).localeCompare(String(b.section));
+  });
+
   const markedRegisters = registers.length;
-  const totalClasses = classSections.length;
+  const totalClasses = classBreakdown.length;
+  const markedDenom = totalPresent + totalAbsent + totalLate + totalHalfDay + totalExcused;
   const overallRate =
-    totalPresent + totalAbsent > 0
-      ? Math.round(((totalPresent + totalLate + totalExcused + totalHalfDay * 0.5) / (totalPresent + totalAbsent + totalLate + totalHalfDay + totalExcused)) * 1000) / 10
-      : 0;
+    markedDenom > 0
+      ? Math.round(((totalPresent + totalLate + totalExcused + totalHalfDay * 0.5) / markedDenom) * 1000) / 10
+      : null;
 
   return {
     date: targetDate,
@@ -870,6 +951,428 @@ const getTodayAbsenteesList = async (dateInput) => {
   };
 };
 
+const getManagementMonthlySummary = async (monthInput) => {
+  const now = new Date();
+  const istNow = new Date(now.getTime() + 5.5 * 60 * 60 * 1000);
+  const defaultMonthKey = `${istNow.getUTCFullYear()}-${String(istNow.getUTCMonth() + 1).padStart(2, '0')}`;
+  const rawKey = (monthInput && /^\d{4}-\d{2}$/.test(String(monthInput).trim()))
+    ? String(monthInput).trim()
+    : defaultMonthKey;
+
+  const [yearStr, monthStr] = rawKey.split('-');
+  const selYear = parseInt(yearStr, 10);
+  const selMonth = parseInt(monthStr, 10); // 1-12
+  const monthStart = new Date(Date.UTC(selYear, selMonth - 1, 1, 0, 0, 0, 0));
+  const monthEnd = new Date(Date.UTC(selYear, selMonth, 1, 0, 0, 0, 0));
+
+  // June-May academic year window containing selYear/selMonth
+  const acadStartYear = selMonth >= 6 ? selYear : selYear - 1;
+  const acadStart = new Date(Date.UTC(acadStartYear, 5, 1, 0, 0, 0, 0));
+  const acadEnd = new Date(Date.UTC(acadStartYear + 1, 5, 1, 0, 0, 0, 0));
+
+  const [registers, records, activeStudentGroups, classSections, teachers, acadRegisters] = await Promise.all([
+    AttendanceRegister.find({ date: { $gte: monthStart, $lt: monthEnd } }).lean(),
+    AttendanceRecord.find({ date: { $gte: monthStart, $lt: monthEnd } }).lean(),
+    Student.aggregate([
+      { $match: { status: 'ACTIVE' } },
+      { $group: { _id: { class: '$class', section: '$section' }, count: { $sum: 1 } } },
+    ]),
+    ClassSection.find({}).lean(),
+    Teacher.find({}).select('fullName department designation status').lean(),
+    AttendanceRegister.find({ date: { $gte: acadStart, $lt: acadEnd } }).lean(),
+  ]);
+
+  // Distinct working days in selected month
+  const workingDaySet = new Set();
+  registers.forEach((r) => {
+    if (r.date) workingDaySet.add(new Date(r.date).toISOString().split('T')[0]);
+  });
+  const workingDays = workingDaySet.size;
+
+  // Per-student attendance aggregation for selected month
+  const studentStats = new Map();
+  records.forEach((rec) => {
+    const sid = String(rec.student);
+    if (!studentStats.has(sid)) {
+      studentStats.set(sid, { class: rec.class, section: rec.section, total: 0, present: 0 });
+    }
+    const st = studentStats.get(sid);
+    st.total += 1;
+    if (['PRESENT', 'LATE', 'HALF_DAY', 'EXCUSED'].includes(rec.status)) {
+      st.present += 1;
+    }
+  });
+
+  let fullAttendanceStudents = 0;
+  let condonationRiskCount = 0;
+  const classFullMap = new Map();
+  const classRiskMap = new Map();
+
+  studentStats.forEach((st) => {
+    const key = `${st.class}-${st.section}`;
+    if (st.total > 0 && st.present === st.total) {
+      fullAttendanceStudents += 1;
+      classFullMap.set(key, (classFullMap.get(key) || 0) + 1);
+    }
+    const attRes = calculateAttendancePercentage(st.present, st.total);
+    if (attRes && attRes.percentage !== null && attRes.percentage < 75) {
+      condonationRiskCount += 1;
+      classRiskMap.set(key, (classRiskMap.get(key) || 0) + 1);
+    }
+  });
+
+  // Per-class aggregation for selected month
+  const classRegMap = new Map();
+  let totalStudentPresent = 0;
+  let totalStudentEntries = 0;
+
+  registers.forEach((r) => {
+    const key = `${r.class}-${r.section}`;
+    if (!classRegMap.has(key)) {
+      classRegMap.set(key, { days: new Set(), studentDays: 0, presentDays: 0 });
+    }
+    const cr = classRegMap.get(key);
+    cr.days.add(new Date(r.date).toISOString().split('T')[0]);
+    const dayTotal = (r.presentCount || 0) + (r.absentCount || 0) + (r.lateCount || 0) + (r.halfDayCount || 0) + (r.excusedCount || 0);
+    const dayPresent = (r.presentCount || 0) + (r.lateCount || 0) + (r.excusedCount || 0) + (r.halfDayCount || 0) * 0.5;
+    cr.studentDays += dayTotal;
+    cr.presentDays += dayPresent;
+    totalStudentEntries += dayTotal;
+    totalStudentPresent += dayPresent;
+  });
+
+  const studentMonthlyTurnout = calculateAttendancePercentage(totalStudentPresent, totalStudentEntries).percentage;
+
+  const studentCountMap = new Map();
+  activeStudentGroups.forEach((g) => {
+    const cls = g._id?.class ? String(g._id.class).trim() : '';
+    const sec = g._id?.section ? String(g._id.section).trim().toUpperCase() : 'A';
+    if (cls) {
+      const key = `${cls}-${sec}`;
+      studentCountMap.set(key, (studentCountMap.get(key) || 0) + g.count);
+    }
+  });
+
+  const allClassKeys = new Set([
+    ...classSections.map((cs) => `${cs.className}-${cs.section}`),
+    ...studentCountMap.keys(),
+    ...classRegMap.keys(),
+  ]);
+
+  const getClassSortWeight = (cls) => {
+    const upper = String(cls || '').trim().toUpperCase();
+    if (upper === 'NURSERY') return -3;
+    if (upper === 'LKG') return -2;
+    if (upper === 'UKG' || upper === 'PP' || upper === 'PRE-PRIMARY') return -1;
+    const num = parseInt(upper, 10);
+    return isNaN(num) ? 0 : num;
+  };
+
+  const classes = Array.from(allClassKeys).map((key) => {
+    const [cls, sec] = key.split('-');
+    const strength = studentCountMap.get(key) || 0;
+    const cr = classRegMap.get(key);
+    const daysCount = cr ? cr.days.size : 0;
+    const studentDays = cr ? cr.studentDays : 0;
+    const avgRate = cr ? calculateAttendancePercentage(cr.presentDays, cr.studentDays).percentage : null;
+    const fullCount = classFullMap.get(key) || 0;
+    const riskCount = classRiskMap.get(key) || 0;
+    let status = 'Not Marked';
+    if (daysCount > 0) {
+      status = riskCount > 0 ? 'Attention' : 'Audit Cleared';
+    }
+    return {
+      class: cls,
+      section: sec,
+      strength,
+      days: daysCount,
+      studentDays,
+      avgRate,
+      fullAttCount: fullCount,
+      riskCount,
+      status,
+    };
+  }).sort((a, b) => {
+    const diff = getClassSortWeight(b.class) - getClassSortWeight(a.class);
+    return diff !== 0 ? diff : String(a.section).localeCompare(String(b.section));
+  });
+
+  // Department breakdown from live Teacher records
+  const deptMap = new Map();
+  teachers.forEach((t) => {
+    const deptName = (t.department && String(t.department).trim()) ? String(t.department).trim() : 'General Faculty';
+    deptMap.set(deptName, (deptMap.get(deptName) || 0) + 1);
+  });
+  const departments = Array.from(deptMap.entries()).map(([dept, staffCount]) => ({
+    dept,
+    staffCount,
+    days: workingDays,
+    staffDays: 0,
+    avgRate: null,
+    fullCount: 0,
+    leaveCount: 0,
+    status: workingDays > 0 ? 'Pending' : 'Not Marked',
+  }));
+
+  // Academic year June-May monthly trends (up to current/selected month)
+  const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const acadMonthAgg = new Map();
+  acadRegisters.forEach((r) => {
+    if (!r.date) return;
+    const d = new Date(r.date);
+    const mk = `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`;
+    if (!acadMonthAgg.has(mk)) acadMonthAgg.set(mk, { present: 0, total: 0 });
+    const agg = acadMonthAgg.get(mk);
+    agg.present += (r.presentCount || 0) + (r.lateCount || 0) + (r.excusedCount || 0) + (r.halfDayCount || 0) * 0.5;
+    agg.total += (r.presentCount || 0) + (r.absentCount || 0) + (r.lateCount || 0) + (r.halfDayCount || 0) + (r.excusedCount || 0);
+  });
+
+  const availableMonths = [];
+  const monthTrends = [];
+  const maxYear = Math.max(istNow.getUTCFullYear(), selYear);
+  const maxMonth = maxYear === istNow.getUTCFullYear() ? Math.max(istNow.getUTCMonth() + 1, selMonth) : selMonth;
+
+  for (let i = 0; i < 12; i += 1) {
+    const mIdx = (5 + i) % 12; // 5 = June
+    const y = 5 + i >= 12 ? acadStartYear + 1 : acadStartYear;
+    const mNum = mIdx + 1;
+    if (y > maxYear || (y === maxYear && mNum > maxMonth)) break;
+
+    const mk = `${y}-${String(mNum).padStart(2, '0')}`;
+    const label = `${monthNames[mIdx]} ${y}`;
+    const agg = acadMonthAgg.get(mk);
+    const studentPct = agg ? calculateAttendancePercentage(agg.present, agg.total).percentage : null;
+
+    availableMonths.unshift({
+      value: mk,
+      label: mk === defaultMonthKey ? `${label} (Current)` : label,
+    });
+    monthTrends.push({
+      monthKey: mk,
+      month: label,
+      studentPct,
+      staffPct: null,
+      isRecent: mk === defaultMonthKey || mk === rawKey,
+      note: agg && agg.total > 0 ? 'Recorded Registers' : 'No Registers Recorded',
+    });
+  }
+
+  return {
+    selectedMonth: rawKey,
+    academicYear: `${acadStartYear}-${acadStartYear + 1}`,
+    workingDays,
+    studentMonthlyTurnout,
+    staffMonthlyTurnout: null,
+    fullAttendanceStudents,
+    fullAttendanceStaff: 0,
+    condonationRiskCount,
+    availableMonths,
+    monthTrends,
+    classes,
+    departments,
+  };
+};
+
+const getManagementCorrections = async () => {
+  const [requests, correctedRecords] = await Promise.all([
+    CorrectionRequest.find({ module: 'ATTENDANCE' })
+      .populate('student', 'studentName admissionNumber class section')
+      .populate('requesterUser', 'fullName role')
+      .sort({ createdAt: -1 })
+      .lean(),
+    AttendanceRecord.find({ 'correctionHistory.0': { $exists: true } })
+      .populate('student', 'studentName admissionNumber class section')
+      .populate('correctionHistory.correctedBy correctionHistory.approvedBy', 'fullName')
+      .sort({ updatedAt: -1 })
+      .lean(),
+  ]);
+
+  const statusMap = {
+    SUBMITTED: 'Pending Principal Sign-off',
+    UNDER_REVIEW: 'Pending Principal Sign-off',
+    APPROVED: 'Approved',
+    REJECTED: 'Returned for Review',
+  };
+
+  const items = [];
+
+  requests.forEach((req) => {
+    const stu = req.student || {};
+    const clsText = stu.class ? `Class ${stu.class}-${stu.section || 'A'}` : 'Attendance';
+    items.push({
+      id: req.requestId || String(req._id),
+      date: req.createdAt ? new Date(req.createdAt).toISOString().split('T')[0] : '',
+      individual: stu.studentName ? `${stu.studentName} (${stu.admissionNumber || ''})` : (req.requesterName || 'Student'),
+      class: clsText,
+      originalValue: req.currentValue || 'Recorded',
+      originalEntry: req.currentValue || 'Recorded',
+      updatedValue: req.requestedValue || '—',
+      requestedChange: req.requestedValue || '—',
+      reason: req.reason || '',
+      proof: req.evidenceUrl || req.recordReference || 'Submitted Request',
+      requestedBy: req.requesterName || req.requesterUser?.fullName || 'Parent / Staff',
+      authorizedBy: req.status === 'APPROVED' ? 'Principal / Admin' : 'Awaiting Review',
+      status: statusMap[req.status] || req.status || 'Pending Principal Sign-off',
+    });
+  });
+
+  correctedRecords.forEach((rec) => {
+    const stu = rec.student || {};
+    const clsText = rec.class ? `Class ${rec.class}-${rec.section || 'A'}` : 'Attendance';
+    (rec.correctionHistory || []).forEach((ch, idx) => {
+      items.push({
+        id: `COR-${String(rec._id).slice(-6).toUpperCase()}-${idx + 1}`,
+        date: ch.correctedAt ? new Date(ch.correctedAt).toISOString().split('T')[0] : '',
+        individual: stu.studentName ? `${stu.studentName} (${stu.admissionNumber || ''})` : 'Student',
+        class: clsText,
+        originalValue: ch.previousStatus || '—',
+        originalEntry: ch.previousStatus || '—',
+        updatedValue: ch.newStatus || '—',
+        requestedChange: ch.newStatus || '—',
+        reason: ch.reason || 'Authorized status correction',
+        proof: 'Register Audit Log',
+        requestedBy: ch.correctedBy?.fullName || 'Faculty / Staff',
+        authorizedBy: ch.approvedBy?.fullName || 'Principal / Admin',
+        status: 'Approved',
+      });
+    });
+  });
+
+  return {
+    total: items.length,
+    corrections: items,
+  };
+};
+
+const getManagementAttendanceAlerts = async () => {
+  const students = await Student.find({ status: 'ACTIVE' })
+    .select('studentName admissionNumber class section rollNumber parentName parentPhone attendancePercentage')
+    .lean();
+
+  if (students.length === 0) {
+    return {
+      total: 0,
+      consecutiveCount: 0,
+      repeatedCount: 0,
+      thresholdCount: 0,
+      dispatchedCount: 0,
+      alerts: [],
+    };
+  }
+
+  const studentIds = students.map((s) => s._id);
+  const now = new Date();
+  const istNow = new Date(now.getTime() + 5.5 * 60 * 60 * 1000);
+  const curYear = istNow.getUTCFullYear();
+  const curMonth = istNow.getUTCMonth();
+  const monthStart = new Date(Date.UTC(curYear, curMonth, 1, 0, 0, 0, 0));
+
+  const [records, smsLogs] = await Promise.all([
+    AttendanceRecord.find({ student: { $in: studentIds } }).sort({ date: -1 }).lean(),
+    SmsLog.find({ student: { $in: studentIds }, category: 'ABSENTEE_ALERT' }).sort({ createdAt: -1 }).lean(),
+  ]);
+
+  const recordsByStudent = new Map();
+  records.forEach((r) => {
+    const sid = String(r.student);
+    if (!recordsByStudent.has(sid)) recordsByStudent.set(sid, []);
+    recordsByStudent.get(sid).push(r);
+  });
+
+  const smsByStudent = new Map();
+  smsLogs.forEach((l) => {
+    const sid = String(l.student);
+    if (!smsByStudent.has(sid)) smsByStudent.set(sid, l);
+  });
+
+  const alerts = [];
+  let consecutiveCount = 0;
+  let repeatedCount = 0;
+  let thresholdCount = 0;
+
+  students.forEach((s) => {
+    const sid = String(s._id);
+    const stuRecs = recordsByStudent.get(sid) || [];
+    if (stuRecs.length === 0) return;
+
+    let attended = 0;
+    let consecutiveAbs = 0;
+    let consecutiveStreakActive = true;
+    let monthAbs = 0;
+
+    stuRecs.forEach((r) => {
+      const st = String(r.status || '').toUpperCase();
+      if (['PRESENT', 'LATE', 'HALF_DAY', 'EXCUSED'].includes(st)) {
+        attended += 1;
+        consecutiveStreakActive = false;
+      } else if (st === 'ABSENT') {
+        if (consecutiveStreakActive) consecutiveAbs += 1;
+        if (r.date && new Date(r.date) >= monthStart) monthAbs += 1;
+      } else {
+        consecutiveStreakActive = false;
+      }
+    });
+
+    const attCalc = calculateAttendancePercentage(attended, stuRecs.length);
+    const rate = attCalc ? attCalc.percentage : null;
+
+    let catType = null;
+    let cat = '';
+    let pattern = '';
+    let thresholdStatus = '';
+
+    if (consecutiveAbs >= 3) {
+      catType = 'consecutive';
+      cat = 'Consecutive Absences (≥3 Days)';
+      pattern = `${consecutiveAbs} Consecutive Days Absent`;
+      thresholdStatus = 'HIGH RISK (Consecutive ≥3 Days)';
+      consecutiveCount += 1;
+    } else if (rate !== null && rate < 75) {
+      catType = 'threshold';
+      cat = 'Critical Threshold (<75%)';
+      pattern = `${stuRecs.length - attended} Days Missed of ${stuRecs.length} Recorded`;
+      thresholdStatus = 'CRITICAL (<75% Condonation Limit)';
+      thresholdCount += 1;
+    } else if (monthAbs >= 4) {
+      catType = 'repeated';
+      cat = 'Repeated Absences (≥4 Times)';
+      pattern = `${monthAbs} Absences This Month`;
+      thresholdStatus = 'WARNING (Repeated Absences)';
+      repeatedCount += 1;
+    }
+
+    if (!catType) return;
+
+    const latestSms = smsByStudent.get(sid);
+    alerts.push({
+      id: `ALT-${s.admissionNumber || sid.slice(-6)}`,
+      admNo: s.admissionNumber || '—',
+      name: s.studentName || 'Student',
+      class: `Class ${s.class}-${s.section || 'A'}`,
+      roll: s.rollNumber || '—',
+      cat,
+      catType,
+      rate: rate !== null ? rate : 0,
+      pattern,
+      historyDetail: `Recorded ${attended}/${stuRecs.length} days present`,
+      thresholdStatus,
+      parent: s.parentName || 'Guardian',
+      phone: s.parentPhone || '',
+      status: latestSms ? 'SMS Notice Dispatched' : 'Pending Intervention',
+      statusBadge: latestSms ? 'badge-primary' : 'badge-warning',
+    });
+  });
+
+  return {
+    total: alerts.length,
+    consecutiveCount,
+    repeatedCount,
+    thresholdCount,
+    dispatchedCount: smsLogs.length,
+    alerts,
+  };
+};
+
 module.exports = {
   normalizeDate,
   getTeacherAssignedClasses,
@@ -885,4 +1388,7 @@ module.exports = {
   getManagementSchoolOverview,
   getManagementReports,
   getTodayAbsenteesList,
+  getManagementMonthlySummary,
+  getManagementCorrections,
+  getManagementAttendanceAlerts,
 };

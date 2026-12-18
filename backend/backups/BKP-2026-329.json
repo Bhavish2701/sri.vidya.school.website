@@ -1,0 +1,9 @@
+{
+  "backupId": "BKP-2026-329",
+  "name": "Pre-Rollup Acceptance Verification Snapshot",
+  "scope": "FULL_TRUST",
+  "campusScope": "ALL_CAMPUSES",
+  "timestamp": "2026-12-07T17:44:28.094Z",
+  "checksumSha256": "d7aee1ab72813d866dfe08edc7ad7afc49f9010464056172920fb2034cbcab86",
+  "operator": "Platform Automated Verifier"
+}

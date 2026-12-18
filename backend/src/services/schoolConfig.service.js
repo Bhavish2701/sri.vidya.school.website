@@ -1,6 +1,7 @@
 const mongoose = require('mongoose');
 const { SchoolConfig } = require('../models/schoolConfig.model');
 const { PlatformAudit } = require('../models/platformAudit.model');
+const PlatformAuditService = require('./platformAudit.service');
 const liveSyncBus = require('../utils/liveSyncBus');
 
 let AuditLogModel = null;
@@ -301,16 +302,14 @@ async function logAuditEvent(action, details, user = 'Platform Administrator', i
           timestamp: new Date()
         });
       }
-      await PlatformAudit.create({
-        eventId: `AUD-CFG-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
-        correlationId: `CORR-CFG-${Date.now()}`,
-        timestamp: new Date(),
+      await PlatformAuditService.logEvent({
         actor: {
           userId: 'USR-PLAT-001',
-          name: user,
+          name: user || 'Platform Super Administrator',
           email: 'superadmin@srividya.edu.in',
           role: 'SUPER_ADMIN',
-          ipAddress: ip
+          scope: 'Platform',
+          ipAddress: ip || '127.0.0.1'
         },
         action,
         category: 'SCHOOL_CONFIG',
@@ -320,7 +319,7 @@ async function logAuditEvent(action, details, user = 'Platform Administrator', i
           entityId: 'SCHOOL-CONFIG',
           displayName: details ? String(details).slice(0, 80) : 'School Configuration'
         },
-        reason: details
+        reason: details || `School configuration updated (${action})`
       });
     } catch (e) {
     }

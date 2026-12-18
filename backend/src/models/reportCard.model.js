@@ -68,10 +68,17 @@ const revisionRecordSchema = new mongoose.Schema({
 
 const reportCardSchema = new mongoose.Schema(
   {
+    schoolId: {
+      type: String,
+      required: true,
+      default: () => process.env.DEFAULT_SCHOOL_ID || 'SCH-SRIVIDYA-001',
+      trim: true,
+      uppercase: true,
+      index: true,
+    },
     reportCardNumber: {
       type: String,
       required: true,
-      unique: true,
       trim: true,
       uppercase: true,
       index: true,
@@ -218,9 +225,10 @@ const reportCardSchema = new mongoose.Schema(
   }
 );
 
-reportCardSchema.index({ student: 1, exam: 1, version: 1 }, { unique: true });
-reportCardSchema.index({ class: 1, section: 1, academicYear: 1 });
-reportCardSchema.index({ 'publication.isPublished': 1, student: 1 });
+// Shard Key: { schoolId: 1, academicYear: 1, student: 1 }
+reportCardSchema.index({ schoolId: 1, academicYear: 1, student: 1, exam: 1, version: 1 }, { unique: true });
+reportCardSchema.index({ schoolId: 1, academicYear: 1, class: 1, section: 1 });
+reportCardSchema.index({ schoolId: 1, 'publication.isPublished': 1, student: 1 });
 
 const ReportCard = mongoose.model('ReportCard', reportCardSchema);
 

@@ -43,10 +43,31 @@ router.get(
 );
 
 router.get(
+  '/assigned-assessments',
+  authenticateUser,
+  authorizeRoles('TEACHER', 'SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE'),
+  admissionController.getAssignedAssessments
+);
+
+router.get(
   '/:id',
   authenticateUser,
   authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE'),
   admissionController.getApplicationById
+);
+
+router.patch(
+  '/:id/schedule-assessment',
+  authenticateUser,
+  authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE'),
+  admissionController.scheduleAssessment
+);
+
+router.patch(
+  '/:id/assessment-marks',
+  authenticateUser,
+  authorizeRoles('TEACHER', 'SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE'),
+  admissionController.submitAssessmentMarks
 );
 
 router.patch(

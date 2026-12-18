@@ -8,6 +8,7 @@ const { Student } = require('../models/student.model');
 const SmsLog = require('../models/smsLog.model');
 const config = require('../config/env');
 const ApiError = require('../utils/apiError');
+const { withSecondaryRead } = require('../utils/dbReadRouting');
 
 const PAYMENT_SECRET = config.paymentSecret;
 
@@ -121,15 +122,40 @@ const assignStudentFee = async (feeData, user) => {
     throw ApiError.badRequest('Total fee amount must be a positive number');
   }
 
-  const netDue = Math.max(0, totalAmount - Number(concessionAmount));
+  const currentYearFee = Number(totalAmount);
+
+  // Automatic Previous-Year Dues Carry-Forward (Arrears Rollover)
+  const priorUnpaidFees = await Fee.find({
+    student: student._id,
+    academicYear: { $lt: academicYear },
+    dueAmount: { $gt: 0 },
+    $or: [{ carriedForwardTo: '' }, { carriedForwardTo: { $exists: false } }],
+  });
+
+  let previousYearDues = 0;
+  for (const pf of priorUnpaidFees) {
+    previousYearDues += Number(pf.dueAmount) || 0;
+  }
+
+  const totalPayable = currentYearFee + previousYearDues;
+  const netDue = Math.max(0, totalPayable - Number(concessionAmount));
   const status = netDue === 0 ? 'Paid' : 'Pending';
+
+  if (previousYearDues > 0) {
+    breakdown = [
+      { item: 'Previous Year Arrears (Carried Forward)', amount: previousYearDues },
+      ...breakdown,
+    ];
+  }
 
   const fee = await Fee.create({
     student: student._id,
     feeStructure: feeStructureId || null,
     academicYear,
     term,
-    totalAmount,
+    previousYearDues,
+    currentYearFee,
+    totalAmount: totalPayable,
     concessionAmount: Number(concessionAmount),
     paidAmount: 0,
     dueAmount: netDue,
@@ -138,9 +164,101 @@ const assignStudentFee = async (feeData, user) => {
     breakdown,
   });
 
+  if (priorUnpaidFees.length > 0) {
+    await Fee.updateMany(
+      { _id: { $in: priorUnpaidFees.map((pf) => pf._id) } },
+      { $set: { carriedForwardTo: academicYear, dueAmount: 0, remarks: `Arrears carried forward to ${academicYear}` } }
+    );
+  }
+
   await Student.findByIdAndUpdate(student._id, { feeStatus: status });
 
   return fee;
+};
+
+const recordStaffPayment = async ({ studentId, feeId, amount, paymentMethod = 'CASH', notes = '' }, user) => {
+  const normalizedMethod = String(paymentMethod || 'CASH').trim().toUpperCase();
+  const payAmount = Number(amount);
+  if (!payAmount || payAmount <= 0) {
+    throw ApiError.badRequest('Payment amount must be a positive number');
+  }
+
+  let fee = null;
+  if (feeId) {
+    fee = await Fee.findById(feeId).populate('student');
+  } else if (studentId) {
+    fee = await Fee.findOne({ student: studentId, dueAmount: { $gt: 0 } })
+      .sort({ academicYear: -1, createdAt: -1 })
+      .populate('student');
+  }
+  if (!fee) {
+    throw ApiError.notFound('No pending fee ledger found for this student');
+  }
+  if (payAmount > fee.dueAmount) {
+    throw ApiError.badRequest(`Payment amount ₹${payAmount} exceeds outstanding due ₹${fee.dueAmount}`);
+  }
+
+  const staffName = (user && (user.fullName || user.username || user.email)) || 'Office Staff';
+  const orderId = `OFF_${Date.now()}_${Math.floor(1000 + Math.random() * 9000)}`;
+  const paymentId = `PAY_OFF_${Date.now()}`;
+  const year = new Date().getFullYear();
+  const receiptNumber = `REC-${year}-${Math.floor(1000 + Math.random() * 9000)}-${String(Date.now()).slice(-3)}`;
+
+  const payment = await Payment.create({
+    orderId,
+    paymentId,
+    fee: fee._id,
+    student: fee.student._id,
+    payer: user._id,
+    amount: payAmount,
+    currency: 'INR',
+    paymentMethod: normalizedMethod,
+    status: 'SUCCESS',
+    verifiedBy: user._id,
+    verifiedAt: new Date(),
+    notes: notes || `Recorded by ${staffName}`,
+  });
+
+  fee.paidAmount += payAmount;
+  fee.dueAmount = Math.max(0, fee.totalAmount - (fee.concessionAmount || 0) - fee.paidAmount);
+  fee.status = fee.dueAmount === 0 ? 'Paid' : (fee.paidAmount > 0 ? 'Partial' : 'Pending');
+  fee.payments.push({
+    transactionId: paymentId,
+    amount: payAmount,
+    date: new Date(),
+    method: normalizedMethod,
+    receiptNumber,
+    verifiedBy: `Staff (${staffName})`,
+    reconciledBy: user._id,
+    reconciledByName: staffName,
+  });
+  await fee.save();
+
+  await Student.findByIdAndUpdate(fee.student._id, { feeStatus: fee.status });
+
+  const receipt = await Receipt.create({
+    receiptNumber,
+    payment: payment._id,
+    fee: fee._id,
+    student: fee.student._id,
+    payer: user._id,
+    amountPaid: payAmount,
+    remainingDue: fee.dueAmount,
+    paymentDate: new Date(),
+    paymentMode: paymentMethod,
+    description: `Fee payment for ${fee.term} (${fee.academicYear})`,
+    issuedBy: staffName,
+  });
+
+  return {
+    fee,
+    receipt,
+    payment,
+    receiptNumber,
+    amountPaid: payAmount,
+    remainingDue: fee.dueAmount,
+    feeStatus: fee.status,
+  };
 };
 
 const getStudentFees = async (studentId, user) => {
@@ -205,9 +323,11 @@ const getPendingFees = async (query = {}) => {
     filter.status = status;
   }
 
-  const fees = await Fee.find(filter)
-    .populate('student', 'admissionNo fullName class section rollNo parentName parentPhone')
-    .sort({ dueDate: 1 });
+  const fees = await withSecondaryRead(
+    Fee.find(filter)
+      .populate('student', 'admissionNo fullName class section rollNo parentName parentPhone')
+      .sort({ dueDate: 1 })
+  );
 
   let filteredFees = fees;
   if (className || section) {
@@ -478,12 +598,14 @@ const getFeeDashboardOverview = async (query = {}) => {
   const startOfToday = new Date(Date.UTC(nowIst.getUTCFullYear(), nowIst.getUTCMonth(), nowIst.getUTCDate(), 0, 0, 0, 0) - istOffsetMs);
   const endOfToday = new Date(Date.UTC(nowIst.getUTCFullYear(), nowIst.getUTCMonth(), nowIst.getUTCDate(), 23, 59, 59, 999) - istOffsetMs);
 
-  const todayReceipts = await Receipt.find({
-    $or: [
-      { paymentDate: { $gte: startOfToday, $lte: endOfToday } },
-      { createdAt: { $gte: startOfToday, $lte: endOfToday } },
-    ],
-  }).lean();
+  const todayReceipts = await withSecondaryRead(
+    Receipt.find({
+      $or: [
+        { paymentDate: { $gte: startOfToday, $lte: endOfToday } },
+        { createdAt: { $gte: startOfToday, $lte: endOfToday } },
+      ],
+    }).lean()
+  );
 
   const todayCollected = todayReceipts.reduce((sum, r) => sum + (r.amountPaid || 0), 0);
   const todayCashAmount = todayReceipts
@@ -741,6 +863,7 @@ module.exports = {
   createFeeStructure,
   getFeeStructures,
   assignStudentFee,
+  recordStaffPayment,
   getStudentFees,
   getPendingFees,
   createPaymentOrder,

@@ -6,10 +6,23 @@ const PAYMENT_CHANNELS = ['ONLINE_GATEWAY', 'OFFLINE_COUNTER', 'BANK_TRANSFER'];
 
 const paymentSchema = new mongoose.Schema(
   {
+    schoolId: {
+      type: String,
+      required: true,
+      default: () => process.env.DEFAULT_SCHOOL_ID || 'SCH-SRIVIDYA-001',
+      trim: true,
+      uppercase: true,
+      index: true,
+    },
+    academicYear: {
+      type: String,
+      default: '2026-2027',
+      trim: true,
+      index: true,
+    },
     orderId: {
       type: String,
       required: [true, 'Payment Order ID is required'],
-      unique: true,
       trim: true,
       index: true,
     },
@@ -103,6 +116,11 @@ const paymentSchema = new mongoose.Schema(
     timestamps: true,
   }
 );
+
+// Shard Key: { schoolId: 1, orderId: 1 }
+paymentSchema.index({ schoolId: 1, orderId: 1 }, { unique: true });
+paymentSchema.index({ schoolId: 1, academicYear: 1, student: 1, status: 1 });
+paymentSchema.index({ schoolId: 1, fee: 1, status: 1 });
 
 const Payment = mongoose.model('Payment', paymentSchema);
 

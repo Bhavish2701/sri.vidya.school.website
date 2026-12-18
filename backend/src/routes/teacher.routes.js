@@ -48,7 +48,8 @@ router
 
 router.patch(
   '/leaves/:id/status',
-  optionalAuthenticateUser,
+  authenticateUser,
+  authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE'),
   validateReviewLeave,
   teacherController.reviewLeave
 );
@@ -85,6 +86,13 @@ router
     authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL'),
     teacherController.updateTimetable
   );
+
+router.get(
+  '/non-teaching',
+  authenticateUser,
+  authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE'),
+  teacherController.getNonTeachingStaff
+);
 
 router
   .route('/')

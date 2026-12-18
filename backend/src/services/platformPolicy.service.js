@@ -2,6 +2,7 @@
 const mongoose = require('mongoose');
 const { GovernancePolicy, RetentionRule, DataRequest } = require('../models/platformPolicy.model');
 const { PlatformAudit } = require('../models/platformAudit.model');
+const PlatformAuditService = require('./platformAudit.service');
 
 let inMemoryPolicies = [];
 let inMemoryRetentionRules = [];
@@ -393,13 +394,8 @@ initializeDefaults();
 
 async function logAudit(category, action, actor, targetRecord, result, severity, details = {}) {
   try {
-    const now = Date.now();
-    const eventId = `AUD-${now}-${Math.random().toString(36).substring(2, 7).toUpperCase()}`;
     const validCategories = ['AUTH_ACCOUNTS','INSTITUTIONS','RBAC_PERMISSIONS','SCHOOL_CONFIG','INTEGRATIONS','DATA_IMPORT_EXPORT','BACKUP_RECOVERY','ADMIN_SUPPORT','SECURITY_ALERTS','DEPLOYMENT_OPS'];
-    const logDoc = {
-      eventId,
-      timestamp: new Date(),
-      correlationId: `CORR-${now}`,
+    await PlatformAuditService.logEvent({
       category: validCategories.includes(category) ? category : 'ADMIN_SUPPORT',
       action,
       actor: {
@@ -419,12 +415,7 @@ async function logAudit(category, action, actor, targetRecord, result, severity,
       result: ['SUCCESS', 'FAILED', 'DENIED', 'WARNING'].includes(result) ? result : 'SUCCESS',
       severity: ['INFO', 'LOW', 'MEDIUM', 'HIGH', 'CRITICAL'].includes(severity) ? severity : 'INFO',
       reason: details?.reason || `Governance policy event: ${action}`,
-      details
-    };
-
-    if (mongoose.connection && mongoose.connection.readyState === 1) {
-      await PlatformAudit.create(logDoc);
-    }
+    });
   } catch (err) {
     console.warn('[PlatformPolicyService] Audit log write warning:', err.message);
   }

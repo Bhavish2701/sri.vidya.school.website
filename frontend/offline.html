@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#13294B">
+  <title>Offline | Sri Vidya E.M High School</title>
+  <link rel="manifest" href="/manifest.json">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #FAF7F0;
+      color: #13294B;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .offline-card {
+      max-width: 440px;
+      width: 100%;
+      background: #FFFFFF;
+      border: 1px solid #EAE2D3;
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(19, 41, 75, 0.08);
+    }
+    .offline-logo {
+      width: 68px;
+      height: 68px;
+      border-radius: 14px;
+      object-fit: cover;
+      margin-bottom: 1rem;
+      border: 1px solid #EAE2D3;
+    }
+    h1 { font-size: 1.35rem; margin-bottom: 0.5rem; }
+    p { font-size: 0.92rem; color: #4A5568; line-height: 1.55; margin-bottom: 1.5rem; }
+    .actions { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      padding: 0.65rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid transparent;
+    }
+    .btn-primary { background: #13294B; color: #FFFFFF; }
+    .btn-secondary { background: #F4EFE6; color: #13294B; border-color: #EAE2D3; }
+  </style>
+</head>
+<body>
+  <div class="offline-card">
+    <img src="/assets/icons/icon-192.png" alt="Sri Vidya Logo" class="offline-logo">
+    <h1>You are currently offline</h1>
+    <p>Please check your internet connection to sync live school data, attendance, and notifications with Sri Vidya ERP.</p>
+    <div class="actions">
+      <button type="button" class="btn btn-primary" onclick="window.location.reload()">Retry Connection</button>
+      <a href="/" class="btn btn-secondary">School Home</a>
+    </div>
+  </div>
+</body>
+</html>

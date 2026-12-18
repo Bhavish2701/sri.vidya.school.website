@@ -3,6 +3,7 @@ const mongoose = require('mongoose');
 const crypto = require('crypto');
 const { Domain, EmailService, NotificationTemplate } = require('../models/domainEmail.model');
 const { PlatformAudit } = require('../models/platformAudit.model');
+const PlatformAuditService = require('./platformAudit.service');
 
 const CONFIDENTIAL_FORBIDDEN_VARIABLES = [
   'password',
@@ -1269,33 +1270,30 @@ class DomainEmailService {
   }
 
   static async _logDomainAudit(action, recordRef, targetName, actor, details) {
-    if (this.isMongoReady()) {
-      try {
-        const now = Date.now();
-        await PlatformAudit.create({
-          eventId: `AUD-DOM-${now.toString().slice(-6)}-${Math.floor(10 + Math.random() * 89)}`,
-          correlationId: `req-dom-${now}`,
-          timestamp: new Date(),
-          category: 'SCHOOL_CONFIG',
-          action,
-          actor: {
-            userId: 'USR-OP-ADMIN',
-            name: actor || 'Platform Administrator',
-            email: 'admin@srividya.edu.in',
-            role: 'SUPER_ADMIN',
-            scope: 'Platform',
-          },
-          institutionId: 'TRUST-ALL',
-          targetEntity: {
-            entityType: 'DomainOrEmail',
-            entityId: String(recordRef || 'DOMAIN'),
-            displayName: String(targetName || action),
-          },
-          result: 'SUCCESS',
-          severity: 'INFO',
-          reason: details || `Domain/Email action: ${action}`,
-        });
-      } catch (e) {}
+    try {
+      await PlatformAuditService.logEvent({
+        category: 'SCHOOL_CONFIG',
+        action,
+        actor: {
+          userId: 'USR-OP-ADMIN',
+          name: actor || 'Platform Administrator',
+          email: 'admin@srividya.edu.in',
+          role: 'SUPER_ADMIN',
+          scope: 'Platform',
+        },
+        institutionId: 'TRUST-ALL',
+        institutionName: 'Sri Vidya Educational Trust',
+        targetEntity: {
+          entityType: 'DomainOrEmail',
+          entityId: String(recordRef || 'DOMAIN'),
+          displayName: String(targetName || action),
+        },
+        result: 'SUCCESS',
+        severity: 'INFO',
+        reason: details || `Domain/Email action: ${action}`,
+      });
+    } catch (e) {
+      console.warn('[DomainEmailService] Audit log warning:', e.message);
     }
   }
 }

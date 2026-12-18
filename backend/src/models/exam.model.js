@@ -16,6 +16,14 @@ const RESULT_STATUS = ['PASSED', 'FAILED', 'WITHHELD', 'PENDING'];
 
 const examSchema = new mongoose.Schema(
   {
+    schoolId: {
+      type: String,
+      required: true,
+      default: () => process.env.DEFAULT_SCHOOL_ID || 'SCH-SRIVIDYA-001',
+      trim: true,
+      uppercase: true,
+      index: true,
+    },
     name: {
       type: String,
       required: [true, 'Exam name is required'],
@@ -106,6 +114,14 @@ const examSchema = new mongoose.Schema(
 
 const examScheduleSchema = new mongoose.Schema(
   {
+    schoolId: {
+      type: String,
+      required: true,
+      default: () => process.env.DEFAULT_SCHOOL_ID || 'SCH-SRIVIDYA-001',
+      trim: true,
+      uppercase: true,
+      index: true,
+    },
     exam: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'Exam',
@@ -171,7 +187,7 @@ const examScheduleSchema = new mongoose.Schema(
   }
 );
 
-examScheduleSchema.index({ exam: 1, class: 1, subject: 1 }, { unique: true });
+examScheduleSchema.index({ schoolId: 1, exam: 1, class: 1, subject: 1 }, { unique: true });
 
 const subjectMarkSchema = new mongoose.Schema({
   subject: {
@@ -233,6 +249,14 @@ const subjectMarkSchema = new mongoose.Schema({
 
 const examMarkSchema = new mongoose.Schema(
   {
+    schoolId: {
+      type: String,
+      required: true,
+      default: () => process.env.DEFAULT_SCHOOL_ID || 'SCH-SRIVIDYA-001',
+      trim: true,
+      uppercase: true,
+      index: true,
+    },
     exam: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'Exam',
@@ -309,8 +333,10 @@ const examMarkSchema = new mongoose.Schema(
   }
 );
 
-examMarkSchema.index({ exam: 1, student: 1 }, { unique: true });
-examMarkSchema.index({ exam: 1, class: 1, section: 1 });
+// Shard Key: { schoolId: 1, academicYear: 1, student: 1 }
+examMarkSchema.index({ schoolId: 1, academicYear: 1, student: 1, exam: 1 }, { unique: true });
+examMarkSchema.index({ schoolId: 1, academicYear: 1, exam: 1, class: 1, section: 1 });
+examMarkSchema.index({ schoolId: 1, student: 1, isPublished: 1 });
 
 const calculateSubjectGrade = (marksObtained, maxMarks = 100, isAbsent = false) => {
   if (isAbsent) {

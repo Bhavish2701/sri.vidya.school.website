@@ -12,7 +12,7 @@ const FALLBACK_USERS = [
     phone: '9398578584',
     isActive: true,
     accountStatus: 'Active',
-    passwords: ['Principal@123', 'G.Varalakshmi.2017.', 'SriVidya@2026', 'Bhavish@2701'],
+    passwords: ['Srividya@2026', 'Principal@123', 'G.Varalakshmi.2017.', 'SriVidya@2026', 'Bhavish@2701'],
   },
   {
     _id: new mongoose.Types.ObjectId('650000000000000000000002'),
@@ -23,7 +23,7 @@ const FALLBACK_USERS = [
     phone: '9876543212',
     isActive: true,
     accountStatus: 'Active',
-    passwords: ['VicePrincipal@123', 'Vp@123', 'SriVidya@2026', 'Bhavish@2701'],
+    passwords: ['Srividya@2026', 'VicePrincipal@123', 'Vp@123', 'SriVidya@2026', 'Bhavish@2701'],
   },
   {
     _id: new mongoose.Types.ObjectId('650000000000000000000003'),
@@ -34,7 +34,7 @@ const FALLBACK_USERS = [
     phone: '9876543210',
     isActive: true,
     accountStatus: 'Active',
-    passwords: ['SuperAdmin@123', 'SriVidya@2026', 'Bhavish@2701'],
+    passwords: ['Srividya@2026', 'SuperAdmin@123', 'SriVidya@2026', 'Bhavish@2701'],
   },
   {
     _id: new mongoose.Types.ObjectId('650000000000000000000004'),
@@ -49,7 +49,7 @@ const FALLBACK_USERS = [
       { class: '10', section: 'A', subject: 'Mathematics' },
       { class: '9', section: 'B', subject: 'Mathematics' },
     ],
-    passwords: ['Teacher@123', 'SriVidya@2026', 'Bhavish@2701'],
+    passwords: ['Srividya@2026', 'Teacher@123', 'SriVidya@2026', 'Bhavish@2701'],
   },
   {
     _id: new mongoose.Types.ObjectId('650000000000000000000005'),
@@ -60,7 +60,7 @@ const FALLBACK_USERS = [
     phone: '9876543213',
     isActive: true,
     accountStatus: 'Active',
-    passwords: ['Office@123', 'SriVidya@2026', 'Bhavish@2701'],
+    passwords: ['Srividya@2026', 'Office@123', 'SriVidya@2026', 'Bhavish@2701'],
   },
   {
     _id: new mongoose.Types.ObjectId('650000000000000000000006'),
@@ -96,8 +96,10 @@ const FALLBACK_USERS = [
 
 const ALIAS_MAP = {
   'srividyaschools2017@gmail.com': 'principal',
+  'sv-exec-001': 'principal',
   'sv200001': 'principal',
   'navva.anand.personal@gmail.com': 'viceprincipal',
+  'sv-exec-002': 'viceprincipal',
   'sv200002': 'viceprincipal',
   'sv-office-01': 'officestaff',
   'sv-clerk-01': 'officestaff',
@@ -120,15 +122,15 @@ const ALIAS_MAP = {
 
 const getFallbackUser = (rawIdentifier) => {
   if (!rawIdentifier) return null;
-  const str = String(rawIdentifier).trim().toLowerCase();
+  const str = String(rawIdentifier).trim();
   const canonical = ALIAS_MAP[str] || str;
 
   return (
     FALLBACK_USERS.find(
       (u) =>
         u._id.toString() === str ||
-        u.username.toLowerCase() === canonical ||
-        u.email.toLowerCase() === canonical
+        u.username === canonical ||
+        u.email === canonical
     ) || null
   );
 };

@@ -103,9 +103,9 @@ const retrieveStudentAcademicData = async (studentAdmNoOrId, examId) => {
   const totalWorkingDays = totalRecordedAtt;
   const daysPresent = presentRecordedAtt;
   const daysAbsent = absentRecordedAtt;
-  const attendancePercentage = totalWorkingDays > 0
-    ? Math.round((daysPresent / totalWorkingDays) * 1000) / 10
-    : (student.attendancePercentage ?? null);
+  const { calculateAttendancePercentage } = require('../utils/attendanceCalculator');
+  const attCalc = calculateAttendancePercentage(daysPresent, totalWorkingDays);
+  const attendancePercentage = attCalc.percentage;
   const standing = attendancePercentage === null
     ? 'No Attendance Recorded'
     : attendancePercentage >= 95

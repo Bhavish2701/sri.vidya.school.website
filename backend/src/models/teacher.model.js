@@ -32,10 +32,23 @@ const assignedClassSchema = new mongoose.Schema({
 
 const teacherSchema = new mongoose.Schema(
   {
+    schoolId: {
+      type: String,
+      required: true,
+      default: () => process.env.DEFAULT_SCHOOL_ID || 'SCH-SRIVIDYA-001',
+      trim: true,
+      uppercase: true,
+      index: true,
+    },
+    academicYear: {
+      type: String,
+      default: '2026-2027',
+      trim: true,
+      index: true,
+    },
     employeeId: {
       type: String,
       required: [true, 'Employee ID is required'],
-      unique: true,
       trim: true,
       uppercase: true,
       index: true,
@@ -120,6 +133,12 @@ const teacherSchema = new mongoose.Schema(
 teacherSchema.virtual('assignedClassCount').get(function () {
   return this.assignedClasses ? this.assignedClasses.length : 0;
 });
+
+// Shard Key: { schoolId: 1, employeeId: 1 }
+teacherSchema.index({ schoolId: 1, employeeId: 1 }, { unique: true });
+teacherSchema.index({ schoolId: 1, status: 1, fullName: 1 });
+teacherSchema.index({ schoolId: 1, email: 1 });
+teacherSchema.index({ schoolId: 1, user: 1 });
 
 teacherSchema.set('toJSON', { virtuals: true });
 teacherSchema.set('toObject', { virtuals: true });

@@ -2,11 +2,12 @@
   'use strict';
 
   const STORAGE_KEY = 'sv_cookie_consent_prefs';
+  const SESSION_CONSENT_KEY = 'sv_cookie_consent_acknowledged';
 
   const CookieConsent = {
     preferences: {
       essential: true,
-      functional: true,
+      functional: false,
       analytics: false,
       timestamp: null,
       version: 'v2.0.0',
@@ -16,9 +17,16 @@
       this.loadStoredPreferences();
       this.injectBannerAndModal();
 
-      const stored = localStorage.getItem(STORAGE_KEY);
-      if (!stored) {
+      if (!this.hasSessionConsent()) {
         setTimeout(() => this.showBanner(), 800);
+      }
+    },
+
+    hasSessionConsent() {
+      try {
+        return sessionStorage.getItem(SESSION_CONSENT_KEY) === '1';
+      } catch (_) {
+        return false;
       }
     },
 
@@ -42,6 +50,10 @@
       } catch (e) {
         console.warn('[CookieConsent] Failed to save preferences to localStorage:', e);
       }
+
+      try {
+        sessionStorage.setItem(SESSION_CONSENT_KEY, '1');
+      } catch (_) {}
 
       this.hideBanner();
       this.closeModal();
@@ -80,6 +92,7 @@
         functional: true,
         analytics: true,
       });
+      this.showToast('All cookie preferences accepted.');
     },
 
     rejectNonEssential() {
@@ -87,6 +100,39 @@
         functional: false,
         analytics: false,
       });
+      this.clearNonEssentialCookies();
+      this.showToast('Essential cookies only enabled. Non-essential cookies disabled.');
+    },
+
+    clearNonEssentialCookies() {
+      try {
+        const nonEssential = ['googtrans'];
+        const hostname = window.location.hostname;
+        nonEssential.forEach((name) => {
+          document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;`;
+          if (hostname) {
+            document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=${hostname};`;
+          }
+        });
+      } catch (_) {}
+    },
+
+    showToast(message) {
+      try {
+        let toast = document.getElementById('svCookieToast');
+        if (!toast) {
+          toast = document.createElement('div');
+          toast.id = 'svCookieToast';
+          toast.className = 'sv-cookie-toast';
+          document.body.appendChild(toast);
+        }
+        toast.textContent = message;
+        toast.classList.add('active');
+        clearTimeout(this._toastTimer);
+        this._toastTimer = setTimeout(() => {
+          if (toast) toast.classList.remove('active');
+        }, 2800);
+      } catch (_) {}
     },
 
     showBanner() {
@@ -171,13 +217,13 @@
             </div>
           </div>
           <div class="cookie-banner-actions">
-            <button type="button" class="btn-cookie-accept" onclick="CookieConsent.acceptAll()">
+            <button type="button" class="btn-cookie-accept">
               <i class="fa-solid fa-check"></i> Accept All
             </button>
-            <button type="button" class="btn-cookie-reject" onclick="CookieConsent.rejectNonEssential()">
+            <button type="button" class="btn-cookie-reject">
               Essential Only
             </button>
-            <button type="button" class="btn-cookie-manage" onclick="CookieConsent.openModal()">
+            <button type="button" class="btn-cookie-manage">
               <i class="fa-solid fa-sliders"></i> Preferences
             </button>
           </div>
@@ -210,15 +256,6 @@
           CookieConsent.openModal();
         });
       }
-
-      banner.addEventListener('click', (e) => {
-        const accept = e.target.closest('.btn-cookie-accept');
-        const reject = e.target.closest('.btn-cookie-reject');
-        const manage = e.target.closest('.btn-cookie-manage');
-        if (accept) { e.preventDefault(); CookieConsent.acceptAll(); }
-        else if (reject) { e.preventDefault(); CookieConsent.rejectNonEssential(); }
-        else if (manage) { e.preventDefault(); CookieConsent.openModal(); }
-      });
 
       const modal = document.createElement('div');
       modal.id = 'skeuoCookieModal';
@@ -690,6 +727,27 @@
         }
         .btn-cookie-manage {
           padding: 9px 14px; background: transparent; color: #13294B; font-size: 0.86rem; font-weight: 700; border: none; cursor: pointer;
+        }
+        .sv-cookie-toast {
+          position: fixed;
+          bottom: 20px;
+          right: 20px;
+          z-index: 99999;
+          background: #13294B;
+          color: #FFFFFF;
+          padding: 10px 16px;
+          border-radius: 10px;
+          font-size: 0.84rem;
+          font-weight: 600;
+          box-shadow: 0 8px 20px rgba(12, 27, 51, 0.25);
+          opacity: 0;
+          transform: translateY(12px);
+          pointer-events: none;
+          transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+        .sv-cookie-toast.active {
+          opacity: 1;
+          transform: translateY(0);
         }
       `;
       document.head.appendChild(style);

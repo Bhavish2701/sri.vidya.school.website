@@ -21,6 +21,11 @@
       } catch (e) { }
     })();
   </script>
+  <meta name="theme-color" content="#13294B">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/assets/icons/icon-192.png">
 </head>
 <body class="portal-body">
   <div class="portal-main-wrapper" style="margin-left: 0; padding: 1.5rem 2.5rem; max-width: 1400px; margin: 0 auto;">
@@ -101,6 +106,33 @@
           <button type="submit" class="btn btn-primary" style="width:100%;"><i class="fa-solid fa-paper-plane"></i> Submit Notice to School</button>
         </div>
       </form>
+    </div>
+
+    <div class="card p-4 mt-4" style="background:var(--color-bg-surface); border:1px solid var(--color-border); border-radius:var(--radius-lg); margin-top: 1.5rem;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; flex-wrap:wrap; gap:0.5rem;">
+        <div>
+          <h3 style="margin:0; font-size:1.15rem; font-weight:700;"><i class="fa-solid fa-file-export text-primary"></i> Transfer Certificate (TC) Application</h3>
+          <p class="text-muted" style="margin:0.25rem 0 0; font-size:0.875rem;">Apply for a Transfer Certificate for your ward. Applications are routed to the Principal / Vice Principal for approval.</p>
+        </div>
+      </div>
+      <form onsubmit="submitParentTcRequest(event)" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:1rem;">
+        <div>
+          <label style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:0.25rem;">Ward Admission Number *</label>
+          <input type="text" id="ppTcAdmissionNo" class="form-control" placeholder="e.g. SV-2026-0001" required>
+        </div>
+        <div>
+          <label style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:0.25rem;">Reason for Transfer / TC *</label>
+          <input type="text" id="ppTcReason" class="form-control" placeholder="e.g. Parent Job Transfer / Relocation" required>
+        </div>
+        <div>
+          <label style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:0.25rem;">Destination School</label>
+          <input type="text" id="ppTcDestSchool" class="form-control" placeholder="e.g. New School Name &amp; City">
+        </div>
+        <div style="display:flex; align-items:flex-end;">
+          <button type="submit" class="btn btn-primary" id="ppTcSubmitBtn" style="width:100%;"><i class="fa-solid fa-paper-plane"></i> Apply for TC</button>
+        </div>
+      </form>
+      <div id="ppTcStatusMsg" style="margin-top:0.75rem; font-size:0.85rem; display:none;"></div>
     </div>
 
     <div class="card p-4 mt-4" style="background:var(--color-bg-surface); border:1px solid var(--color-border); border-radius:var(--radius-lg); margin-top: 1.5rem;">
@@ -236,6 +268,41 @@
       }
     }
 
+    async function submitParentTcRequest(event) {
+      if (event) event.preventDefault();
+      const admNo = (document.getElementById('ppTcAdmissionNo')?.value || '').trim();
+      const reason = (document.getElementById('ppTcReason')?.value || '').trim();
+      const destSchool = (document.getElementById('ppTcDestSchool')?.value || '').trim();
+      const msgEl = document.getElementById('ppTcStatusMsg');
+      const btn = document.getElementById('ppTcSubmitBtn');
+      if (!admNo || !reason) return;
+      if (btn) btn.disabled = true;
+      try {
+        const res = await window.ApiClient.request('/transfers', {
+          method: 'POST',
+          body: {
+            admissionNo: admNo,
+            exitType: 'Transfer Certificate',
+            reasonForLeaving: reason,
+            destinationInstitution: { schoolName: destSchool },
+          }
+        });
+        if (msgEl) {
+          msgEl.style.display = 'block';
+          msgEl.style.color = '#13294B';
+          msgEl.innerHTML = '<strong><i class="fa-solid fa-circle-check"></i> TC Application Submitted:</strong> Reference <code>' + (res?.data?.record?.exitRequestId || '') + '</code> sent to Principal &amp; Vice Principal for approval.';
+        }
+      } catch (err) {
+        if (msgEl) {
+          msgEl.style.display = 'block';
+          msgEl.style.color = '#8A6116';
+          msgEl.textContent = err.message || 'Unable to submit TC application.';
+        }
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
     updateParentClock();
     setInterval(updateParentClock, 1000);
     hydrateLiveParentPortal();
@@ -247,5 +314,6 @@
       PortalAuth.init('parent');
     }
   </script>
+  <script src="/js/pwa-init.js" defer></script>
 </body>
 </html>

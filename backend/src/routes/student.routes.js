@@ -18,6 +18,58 @@ router.get(
   studentController.getDashboardStats
 );
 
+router.get(
+  '/documents',
+  authenticateUser,
+  authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'TEACHER'),
+  studentController.getAllStudentDocuments
+);
+
+router.patch(
+  '/documents/:docId/status',
+  authenticateUser,
+  authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'TEACHER'),
+  studentController.updateDocumentStatus
+);
+router.post(
+  '/documents/:docId/status',
+  authenticateUser,
+  authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'TEACHER'),
+  studentController.updateDocumentStatus
+);
+router.delete(
+  '/documents/:docId',
+  authenticateUser,
+  authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE'),
+  studentController.deleteStudentDocument
+);
+
+router.get(
+  '/:id/documents',
+  authenticateUser,
+  authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'TEACHER', 'STUDENT', 'PARENT'),
+  studentController.getStudentDocumentsByStudent
+);
+router.post(
+  '/:id/documents',
+  authenticateUser,
+  authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'TEACHER'),
+  studentController.uploadStudentDocument
+);
+
+router.get(
+  '/:id/communication',
+  authenticateUser,
+  authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'TEACHER', 'STUDENT', 'PARENT'),
+  studentController.getStudentCommunication
+);
+router.post(
+  '/:id/ptms',
+  authenticateUser,
+  authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'TEACHER'),
+  studentController.createStudentPtm
+);
+
 router
   .route('/')
   .get(
@@ -46,16 +98,5 @@ router
     authorizeRoles('SUPER_ADMIN', 'PRINCIPAL'),
     studentController.deleteStudent
   );
-
-router.patch(
-  '/documents/:docId/status',
-  optionalAuthenticateUser,
-  studentController.updateDocumentStatus
-);
-router.post(
-  '/documents/:docId/status',
-  optionalAuthenticateUser,
-  studentController.updateDocumentStatus
-);
 
 module.exports = router;

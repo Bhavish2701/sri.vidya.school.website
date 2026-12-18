@@ -50,12 +50,20 @@ const documentSchema = new mongoose.Schema({
 
 const admissionSchema = new mongoose.Schema(
   {
+    schoolId: {
+      type: String,
+      required: true,
+      default: () => process.env.DEFAULT_SCHOOL_ID || 'SCH-SRIVIDYA-001',
+      trim: true,
+      uppercase: true,
+      index: true,
+    },
     applicationNumber: {
       type: String,
       required: [true, 'Application number is required'],
-      unique: true,
       trim: true,
       uppercase: true,
+      unique: true,
       index: true,
     },
     studentName: {
@@ -148,6 +156,13 @@ const admissionSchema = new mongoose.Schema(
     reviewedAt: {
       type: Date,
     },
+    approvedBy: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+    },
+    approvedAt: {
+      type: Date,
+    },
     rejectionReason: {
       type: String,
       trim: true,
@@ -178,6 +193,46 @@ const admissionSchema = new mongoose.Schema(
       },
       reviewedAt: { type: Date },
       notes: { type: String, default: '' },
+    },
+    assessment: {
+      assessmentType: { type: String, trim: true, default: '' },
+      scheduledDate: { type: String, trim: true, default: '' },
+      scheduledTime: { type: String, trim: true, default: '' },
+      venue: { type: String, trim: true, default: '' },
+      assignedEvaluatorName: { type: String, trim: true, default: '' },
+      assignedEvaluatorTeacherId: { type: mongoose.Schema.Types.ObjectId, ref: 'Teacher' },
+      assignedEvaluatorUserId: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
+      instructions: { type: String, trim: true, default: '' },
+      status: {
+        type: String,
+        enum: ['NOT_SCHEDULED', 'SCHEDULED', 'COMPLETED', 'RE_EXAM_REQUESTED'],
+        default: 'NOT_SCHEDULED',
+      },
+      marksObtained: { type: Number, min: 0 },
+      maxMarks: { type: Number, min: 1, default: 100 },
+      percentage: { type: Number, min: 0, max: 100 },
+      gradeOrResult: { type: String, trim: true, default: '' },
+      evaluatorRemarks: { type: String, trim: true, default: '' },
+      attemptCount: { type: Number, default: 0 },
+      scheduledAt: { type: Date },
+      scheduledBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
+      evaluatedAt: { type: Date },
+      evaluatedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
+      history: [
+        {
+          attempt: Number,
+          assessmentType: String,
+          scheduledDate: String,
+          scheduledTime: String,
+          venue: String,
+          assignedEvaluatorName: String,
+          marksObtained: Number,
+          maxMarks: Number,
+          evaluatorRemarks: String,
+          status: String,
+          updatedAt: { type: Date, default: Date.now },
+        },
+      ],
     },
     decisionRecord: {
       status: { type: String, default: 'SUBMITTED' },
@@ -212,6 +267,9 @@ const admissionSchema = new mongoose.Schema(
   }
 );
 
+// Shard Key: { schoolId: 1, academicYear: 1, applicationNumber: 1 }
+admissionSchema.index({ schoolId: 1, academicYear: 1, applicationNumber: 1 }, { unique: true });
+admissionSchema.index({ schoolId: 1, academicYear: 1, status: 1, applyingClass: 1 });
 admissionSchema.index({ applicationNumber: 1, phone: 1 });
 
 const Admission = mongoose.model('Admission', admissionSchema);

@@ -8,7 +8,9 @@ const Fee = require('../models/fee.model');
 const Message = require('../models/message.model');
 const { Notification } = require('../models/notification.model');
 const { CorrectionRequest } = require('../models/correctionRequest.model');
+const { AttendanceRecord } = require('../models/attendance.model');
 const ApiError = require('../utils/apiError');
+const { calculateAttendancePercentage } = require('../utils/attendanceCalculator');
 
 class ParentService {
   async getChildrenDocs(currentUser) {
@@ -128,22 +130,26 @@ class ParentService {
   }
 
   async getChildAttendance(currentUser, childStudent) {
-    const totalWorkingDays = 120;
-    const attendancePct = childStudent.attendancePercentage || 94;
-    const presentDays = Math.round((totalWorkingDays * attendancePct) / 100);
-    const absentDays = totalWorkingDays - presentDays;
+    const records = await AttendanceRecord.find({ student: childStudent._id }).select('status').lean();
+    const totalWorkingDays = records.length;
+    const presentDays = records.filter((r) => ['PRESENT', 'LATE', 'HALF_DAY'].includes(String(r.status || '').toUpperCase())).length;
+    const calc = calculateAttendancePercentage(presentDays, totalWorkingDays);
+    const absentDays = Math.max(0, calc.total - calc.attended);
 
     return {
       childId: childStudent._id,
       childName: childStudent.fullName,
       classSection: `${childStudent.class}-${childStudent.section}`,
       metrics: {
-        attendancePercentage: attendancePct,
-        totalWorkingDays,
-        presentDays,
+        attended: calc.attended,
+        total: calc.total,
+        percentage: calc.percentage,
+        attendancePercentage: calc.percentage,
+        totalWorkingDays: calc.total,
+        presentDays: calc.attended,
         absentDays,
       },
-      status: attendancePct >= 85 ? 'GOOD' : 'WARNING',
+      status: calc.percentage === null ? 'NO_RECORDS' : (calc.percentage >= 85 ? 'GOOD' : 'WARNING'),
     };
   }
 

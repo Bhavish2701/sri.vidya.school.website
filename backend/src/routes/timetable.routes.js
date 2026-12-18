@@ -5,6 +5,12 @@ const { authenticateUser, authorizeRoles } = require('../middleware/rbac.middlew
 
 router.get('/today', authenticateUser, timetableController.getTodayTimetable);
 router.get('/substitutions', authenticateUser, timetableController.getSubstitutions);
+router.get(
+  '/management/overview',
+  authenticateUser,
+  authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE'),
+  timetableController.getManagementOverview
+);
 router.get('/class/:className', authenticateUser, timetableController.getClassTimetable);
 
 router.post(

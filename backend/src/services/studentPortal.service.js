@@ -7,7 +7,9 @@ const Assignment = require('../models/assignment.model');
 const StudentRecord = require('../models/studentRecord.model');
 const { Exam } = require('../models/exam.model');
 const { Notification } = require('../models/notification.model');
+const { AttendanceRecord } = require('../models/attendance.model');
 const ApiError = require('../utils/apiError');
+const { calculateAttendancePercentage, buildMonthlyAttendanceBreakdown } = require('../utils/attendanceCalculator');
 
 class StudentPortalService {
   async resolveStudentDoc(currentUser) {
@@ -78,7 +80,7 @@ class StudentPortalService {
         classSection: `${student.class}-${student.section}`,
       },
       metrics: {
-        attendancePercentage: student.attendancePercentage || 94.5,
+        attendancePercentage: typeof student.attendancePercentage === 'number' ? student.attendancePercentage : null,
         gpa: student.gpa || 8.8,
         activeAssignmentsCount: activeAssignments.length,
         feeStatus: student.feeStatus || 'Paid',
@@ -200,31 +202,38 @@ class StudentPortalService {
 
   async getAttendance(currentUser) {
     const student = await this.resolveStudentDoc(currentUser);
+    const records = await AttendanceRecord.find({ student: student._id }).select('status date').sort({ date: 1 }).lean();
+    const monthlyAtt = buildMonthlyAttendanceBreakdown(records, {
+      academicYear: student.academicYear,
+      enrolmentDate: student.createdAt,
+    });
 
-    const totalWorkingDays = 120;
-    const attendancePct = student.attendancePercentage || 94.8;
-    const presentDays = Math.round((totalWorkingDays * attendancePct) / 100);
-    const absentDays = totalWorkingDays - presentDays;
+    const monthlySummary = monthlyAtt.monthlyBreakdown.map((m) => ({
+      month: m.monthLabel,
+      workingDays: m.workingDays,
+      presentDays: m.presentDays,
+      absentDays: m.absentDays,
+      percentage: m.percentage,
+    }));
 
     return {
       studentId: student._id,
       fullName: student.fullName,
       classSection: `${student.class}-${student.section}`,
+      academicYear: monthlyAtt.academicYear,
+      academicYearLabel: monthlyAtt.academicYearLabel,
       metrics: {
-        attendancePercentage: attendancePct,
-        totalWorkingDays,
-        presentDays,
-        absentDays,
+        attended: monthlyAtt.attended,
+        total: monthlyAtt.total,
+        percentage: monthlyAtt.percentage,
+        attendancePercentage: monthlyAtt.percentage,
+        totalWorkingDays: monthlyAtt.total,
+        presentDays: monthlyAtt.attended,
+        absentDays: monthlyAtt.absent,
         minimumRequiredPercentage: 75,
       },
-      status: attendancePct >= 75 ? 'ELIGIBLE' : 'SHORTAGE_WARNING',
-      monthlySummary: [
-        { month: 'June 2026', workingDays: 22, presentDays: 21, absentDays: 1, percentage: 95.5 },
-        { month: 'July 2026', workingDays: 25, presentDays: 24, absentDays: 1, percentage: 96.0 },
-        { month: 'August 2026', workingDays: 24, presentDays: 23, absentDays: 1, percentage: 95.8 },
-        { month: 'September 2026', workingDays: 25, presentDays: 23, absentDays: 2, percentage: 92.0 },
-        { month: 'October 2026', workingDays: 24, presentDays: 23, absentDays: 1, percentage: 95.8 },
-      ],
+      status: monthlyAtt.percentage === null ? 'NO_RECORDS' : (monthlyAtt.percentage >= 75 ? 'ELIGIBLE' : 'SHORTAGE_WARNING'),
+      monthlySummary,
       statutoryAdvisory:
         'Official attendance records are verified daily under Andhra Pradesh Educational Code rules and cannot be directly edited.',
     };

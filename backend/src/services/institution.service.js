@@ -1,6 +1,7 @@
 const mongoose = require('mongoose');
 const { Institution } = require('../models/institution.model');
 const { PlatformAudit } = require('../models/platformAudit.model');
+const PlatformAuditService = require('./platformAudit.service');
 const liveSyncBus = require('../utils/liveSyncBus');
 const crypto = require('crypto');
 
@@ -320,15 +321,13 @@ async function logAuditEvent(action, details, user, ip) {
         timestamp: new Date()
       });
     }
-    await PlatformAudit.create({
-      eventId: `AUD-INST-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
-      correlationId: `CORR-INST-${Date.now()}`,
-      timestamp: new Date(),
+    await PlatformAuditService.logEvent({
       actor: {
         userId: 'USR-PLAT-001',
         name: user || 'Platform Root Administrator',
         email: 'superadmin@srividya.edu.in',
         role: 'SUPER_ADMIN',
+        scope: 'Platform',
         ipAddress: ip || '127.0.0.1'
       },
       action,
@@ -339,7 +338,7 @@ async function logAuditEvent(action, details, user, ip) {
         entityId: 'INSTITUTION',
         displayName: details ? String(details).slice(0, 80) : 'Institution'
       },
-      reason: details
+      reason: details || `Institution action: ${action}`
     });
   } catch (err) {
   }
@@ -809,7 +808,7 @@ class InstitutionService {
           success: true,
           message: `Cryptographic activation invitation generated and dispatched to ${newAdmin.email}`,
           data: newAdmin,
-          inviteLink: `http://localhost:5000/management?activate=${inviteToken}`
+          inviteLink: `${(process.env.PUBLIC_BASE_URL || process.env.APP_URL || '').replace(/\/$/, '')}/management?activate=${inviteToken}`
         };
       } catch (e) {
       }
@@ -822,7 +821,7 @@ class InstitutionService {
         success: true,
         message: `Cryptographic activation invitation generated and dispatched to ${newAdmin.email}`,
         data: newAdmin,
-        inviteLink: `http://localhost:5000/management?activate=${inviteToken}`
+        inviteLink: `${(process.env.PUBLIC_BASE_URL || process.env.APP_URL || '').replace(/\/$/, '')}/management?activate=${inviteToken}`
       };
     }
     return { success: false, message: 'Institution not found' };

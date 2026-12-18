@@ -1,0 +1,247 @@
+# ==============================================================================
+# Local MongoDB Sharded Cluster + Replica Set Topology (Dev & Failover Testing)
+# Architecture:
+#   App -> Driver -> Query Routers (mongos-1, mongos-2)
+#                 -> Config Server Replica Set (configrs: 3 nodes)
+#                 -> Shard 1 Replica Set (shard1rs: 1 Primary + 2 Secondaries)
+#                 -> Shard 2 Replica Set (shard2rs: 1 Primary + 2 Secondaries)
+#
+# Usage:
+#   docker compose -f docker-compose.sharded.yml up -d
+#   MONGODB_URI="mongodb://127.0.0.1:27017,127.0.0.1:27018/srividya_school_db?retryWrites=true&w=majority"
+# ==============================================================================
+
+version: '3.8'
+
+services:
+  # ----------------------------------------------------------------------------
+  # 1. Config Server Replica Set (configrs)
+  # ----------------------------------------------------------------------------
+  configsvr1:
+    image: mongo:7.0-jammy
+    container_name: srividya_configsvr1
+    command: ["mongod", "--configsvr", "--replSet", "configrs", "--port", "27019", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    volumes:
+      - configsvr1_data:/data/db
+    networks:
+      - school_sharded_net
+    healthcheck:
+      test: ["CMD", "mongosh", "--port", "27019", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  configsvr2:
+    image: mongo:7.0-jammy
+    container_name: srividya_configsvr2
+    command: ["mongod", "--configsvr", "--replSet", "configrs", "--port", "27019", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    volumes:
+      - configsvr2_data:/data/db
+    networks:
+      - school_sharded_net
+    healthcheck:
+      test: ["CMD", "mongosh", "--port", "27019", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  configsvr3:
+    image: mongo:7.0-jammy
+    container_name: srividya_configsvr3
+    command: ["mongod", "--configsvr", "--replSet", "configrs", "--port", "27019", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    volumes:
+      - configsvr3_data:/data/db
+    networks:
+      - school_sharded_net
+    healthcheck:
+      test: ["CMD", "mongosh", "--port", "27019", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ----------------------------------------------------------------------------
+  # 2. Shard 1 Replica Set (shard1rs: 1 Primary + 2 Secondaries)
+  # ----------------------------------------------------------------------------
+  shard1-primary:
+    image: mongo:7.0-jammy
+    container_name: srividya_shard1_primary
+    command: ["mongod", "--shardsvr", "--replSet", "shard1rs", "--port", "27018", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    volumes:
+      - shard1_primary_data:/data/db
+    networks:
+      - school_sharded_net
+    healthcheck:
+      test: ["CMD", "mongosh", "--port", "27018", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  shard1-secondary1:
+    image: mongo:7.0-jammy
+    container_name: srividya_shard1_secondary1
+    command: ["mongod", "--shardsvr", "--replSet", "shard1rs", "--port", "27018", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    volumes:
+      - shard1_sec1_data:/data/db
+    networks:
+      - school_sharded_net
+    healthcheck:
+      test: ["CMD", "mongosh", "--port", "27018", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  shard1-secondary2:
+    image: mongo:7.0-jammy
+    container_name: srividya_shard1_secondary2
+    command: ["mongod", "--shardsvr", "--replSet", "shard1rs", "--port", "27018", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    volumes:
+      - shard1_sec2_data:/data/db
+    networks:
+      - school_sharded_net
+    healthcheck:
+      test: ["CMD", "mongosh", "--port", "27018", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ----------------------------------------------------------------------------
+  # 3. Shard 2 Replica Set (shard2rs: 1 Primary + 2 Secondaries)
+  # ----------------------------------------------------------------------------
+  shard2-primary:
+    image: mongo:7.0-jammy
+    container_name: srividya_shard2_primary
+    command: ["mongod", "--shardsvr", "--replSet", "shard2rs", "--port", "27018", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    volumes:
+      - shard2_primary_data:/data/db
+    networks:
+      - school_sharded_net
+    healthcheck:
+      test: ["CMD", "mongosh", "--port", "27018", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  shard2-secondary1:
+    image: mongo:7.0-jammy
+    container_name: srividya_shard2_secondary1
+    command: ["mongod", "--shardsvr", "--replSet", "shard2rs", "--port", "27018", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    volumes:
+      - shard2_sec1_data:/data/db
+    networks:
+      - school_sharded_net
+    healthcheck:
+      test: ["CMD", "mongosh", "--port", "27018", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  shard2-secondary2:
+    image: mongo:7.0-jammy
+    container_name: srividya_shard2_secondary2
+    command: ["mongod", "--shardsvr", "--replSet", "shard2rs", "--port", "27018", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    volumes:
+      - shard2_sec2_data:/data/db
+    networks:
+      - school_sharded_net
+    healthcheck:
+      test: ["CMD", "mongosh", "--port", "27018", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ----------------------------------------------------------------------------
+  # 4. Query Routers (mongos-1 & mongos-2)
+  # ----------------------------------------------------------------------------
+  mongos-1:
+    image: mongo:7.0-jammy
+    container_name: srividya_mongos_1
+    depends_on:
+      configsvr1:
+        condition: service_healthy
+      configsvr2:
+        condition: service_healthy
+      configsvr3:
+        condition: service_healthy
+    command:
+      [
+        "mongos",
+        "--configdb",
+        "configrs/configsvr1:27019,configsvr2:27019,configsvr3:27019",
+        "--bind_ip_all",
+        "--port",
+        "27017"
+      ]
+    ports:
+      - "27017:27017"
+    networks:
+      - school_sharded_net
+    restart: on-failure
+
+  mongos-2:
+    image: mongo:7.0-jammy
+    container_name: srividya_mongos_2
+    depends_on:
+      configsvr1:
+        condition: service_healthy
+      configsvr2:
+        condition: service_healthy
+      configsvr3:
+        condition: service_healthy
+    command:
+      [
+        "mongos",
+        "--configdb",
+        "configrs/configsvr1:27019,configsvr2:27019,configsvr3:27019",
+        "--bind_ip_all",
+        "--port",
+        "27017"
+      ]
+    ports:
+      - "27018:27017"
+    networks:
+      - school_sharded_net
+    restart: on-failure
+
+  # ----------------------------------------------------------------------------
+  # 5. One-Shot Cluster Initializer (ConfigRS, Shards, sh.shardCollection)
+  # ----------------------------------------------------------------------------
+  mongo-shard-init:
+    image: mongo:7.0-jammy
+    container_name: srividya_shard_init
+    depends_on:
+      shard1-primary:
+        condition: service_healthy
+      shard1-secondary1:
+        condition: service_healthy
+      shard1-secondary2:
+        condition: service_healthy
+      shard2-primary:
+        condition: service_healthy
+      shard2-secondary1:
+        condition: service_healthy
+      shard2-secondary2:
+        condition: service_healthy
+      mongos-1:
+        condition: service_started
+    volumes:
+      - ./scripts/init-sharded-cluster.sh:/scripts/init-sharded-cluster.sh:ro
+      - ./scripts/shard-collections.js:/scripts/shard-collections.js:ro
+    entrypoint: ["bash", "/scripts/init-sharded-cluster.sh"]
+    networks:
+      - school_sharded_net
+    restart: "no"
+
+networks:
+  school_sharded_net:
+    driver: bridge
+
+volumes:
+  configsvr1_data:
+  configsvr2_data:
+  configsvr3_data:
+  shard1_primary_data:
+  shard1_sec1_data:
+  shard1_sec2_data:
+  shard2_primary_data:
+  shard2_sec1_data:
+  shard2_sec2_data:

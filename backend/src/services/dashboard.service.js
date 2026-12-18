@@ -30,6 +30,8 @@ const { SecurityEvent, PrivilegedAccessReview } = require('../models/securityMon
 const { Domain, EmailService } = require('../models/domainEmail.model');
 const feeService = require('./fee.service');
 const ApiError = require('../utils/apiError');
+const { withSecondaryRead } = require('../utils/dbReadRouting');
+const { calculateAttendancePercentage } = require('../utils/attendanceCalculator');
 
 function formatExamDateRange(start, end) {
   if (!start) return '';
@@ -103,51 +105,63 @@ class DashboardService {
       upcomingExamsRecords,
     ] = await Promise.all([
       Promise.all([
-        Student.countDocuments({ status: { $ne: 'DELETED' }, ...studentYearFilter }),
-        Student.countDocuments({ status: 'ACTIVE', ...studentYearFilter }),
-        Student.aggregate([
-          { $match: { status: 'ACTIVE', ...studentYearFilter } },
-          { $group: { _id: '$gender', count: { $sum: 1 } } },
-        ]),
+        withSecondaryRead(Student.countDocuments({ status: { $ne: 'DELETED' }, ...studentYearFilter })),
+        withSecondaryRead(Student.countDocuments({ status: 'ACTIVE', ...studentYearFilter })),
+        withSecondaryRead(
+          Student.aggregate([
+            { $match: { status: 'ACTIVE', ...studentYearFilter } },
+            { $group: { _id: '$gender', count: { $sum: 1 } } },
+          ])
+        ),
       ]),
 
       Promise.all([
-        Student.countDocuments({ status: 'TRANSFERRED', ...studentYearFilter }),
-        Student.countDocuments({ status: 'WITHDRAWN', ...studentYearFilter }),
-        Student.countDocuments({ status: 'ARCHIVED', ...studentYearFilter }),
-        Student.countDocuments({ status: 'INACTIVE', ...studentYearFilter }),
-        Student.countDocuments({ status: 'SUSPENDED', ...studentYearFilter }),
+        withSecondaryRead(Student.countDocuments({ status: 'TRANSFERRED', ...studentYearFilter })),
+        withSecondaryRead(Student.countDocuments({ status: 'WITHDRAWN', ...studentYearFilter })),
+        withSecondaryRead(Student.countDocuments({ status: 'ARCHIVED', ...studentYearFilter })),
+        withSecondaryRead(Student.countDocuments({ status: 'INACTIVE', ...studentYearFilter })),
+        withSecondaryRead(Student.countDocuments({ status: 'SUSPENDED', ...studentYearFilter })),
       ]),
 
       Promise.all([
-        Teacher.countDocuments(),
-        Teacher.countDocuments({ status: 'ACTIVE' }),
-        Teacher.countDocuments({ status: 'ON_LEAVE' }),
+        withSecondaryRead(Teacher.countDocuments()),
+        withSecondaryRead(Teacher.countDocuments({ status: 'ACTIVE' })),
+        withSecondaryRead(Teacher.countDocuments({ status: 'ON_LEAVE' })),
       ]),
 
-      User.countDocuments({
-        role: { $in: ['OFFICE', 'VICE_PRINCIPAL', 'PRINCIPAL', 'SUPER_ADMIN'] },
-        isActive: true,
-      }),
+      withSecondaryRead(
+        User.countDocuments({
+          role: { $in: ['OFFICE', 'VICE_PRINCIPAL', 'PRINCIPAL', 'SUPER_ADMIN'] },
+          isActive: true,
+        })
+      ),
 
-      AttendanceRegister.find({
-        date: { $gte: startOfToday, $lte: endOfToday },
-      }).lean(),
+      withSecondaryRead(
+        AttendanceRegister.find({
+          date: { $gte: startOfToday, $lte: endOfToday },
+        }).lean()
+      ),
 
-      AttendanceRecord.find({
-        date: { $gte: startOfToday, $lte: endOfToday },
-      })
-        .populate('student', 'fullName admissionNo rollNo class section parentName parentPhone status')
-        .lean(),
+      withSecondaryRead(
+        AttendanceRecord.find({
+          date: { $gte: startOfToday, $lte: endOfToday },
+        })
+          .populate('student', 'fullName admissionNo rollNo class section parentName parentPhone status')
+          .lean()
+      ),
 
-      SmsLog.find({
-        createdAt: { $gte: startOfToday, $lte: endOfToday },
-      }).lean(),
+      withSecondaryRead(
+        SmsLog.find({
+          createdAt: { $gte: startOfToday, $lte: endOfToday },
+        }).lean()
+      ),
 
-      Admission.aggregate([
-        ...(resolvedAcademicYear ? [{ $match: { $or: [{ academicYear: resolvedAcademicYear }, { academicYear: { $exists: false } }] } }] : []),
-        { $group: { _id: '$status', count: { $sum: 1 } } },
-      ]),
+      withSecondaryRead(
+        Admission.aggregate([
+          ...(resolvedAcademicYear ? [{ $match: { $or: [{ academicYear: resolvedAcademicYear }, { academicYear: { $exists: false } }] } }] : []),
+          { $group: { _id: '$status', count: { $sum: 1 } } },
+        ])
+      ),
       Admission.countDocuments(
         resolvedAcademicYear ? { $or: [{ academicYear: resolvedAcademicYear }, { academicYear: { $exists: false } }] } : {}
       ),
@@ -164,7 +178,10 @@ class DashboardService {
         Exam.countDocuments(resolvedAcademicYear ? { academicYear: resolvedAcademicYear } : {}),
       ]),
 
-      Leave.countDocuments({ status: { $in: ['PENDING', 'APPLIED'] } }),
+      Leave.countDocuments({
+        status: { $in: ['PENDING', 'APPLIED'] },
+        endDate: { $gte: startOfToday },
+      }),
 
       Admission.countDocuments({ status: { $in: ['SUBMITTED', 'UNDER_REVIEW', 'DOCUMENT_VERIFICATION'] } }),
 
@@ -184,16 +201,17 @@ class DashboardService {
 
       feeService.getFeeDashboardOverview({ academicYear: resolvedAcademicYear }),
 
-      Notification.find(
-        currentUser && currentUser._id
+      Notification.find({
+        scope: { $ne: 'PRIVATE' },
+        ...(currentUser && currentUser._id
           ? {
               $or: [
                 { recipientRole: { $in: ['ALL', 'MANAGEMENT', 'SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE'] } },
                 { recipientUser: currentUser._id },
               ],
             }
-          : { recipientRole: { $in: ['ALL', 'MANAGEMENT', 'SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE'] } }
-      )
+          : { recipientRole: { $in: ['ALL', 'MANAGEMENT', 'SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE'] } }),
+      })
         .sort({ createdAt: -1 })
         .limit(10)
         .lean(),
@@ -509,7 +527,10 @@ class DashboardService {
     }
 
     const [pendingLeavesDocs, pendingExitsDocs, pendingArchivalsDocs, pendingAdmissionsDocs] = await Promise.all([
-      Leave.find({ status: { $in: ['PENDING', 'APPLIED'] } })
+      Leave.find({
+        status: { $in: ['PENDING', 'APPLIED'] },
+        endDate: { $gte: startOfToday },
+      })
         .sort({ createdAt: -1 })
         .populate('teacher', 'fullName employeeId specialization department')
         .lean(),
@@ -556,6 +577,8 @@ class DashboardService {
         title: `Staff Leave: ${lv.teacher?.fullName || 'Faculty'}`,
         subtitle: lv.reason || 'Personal Leave',
         status: lv.status,
+        startDate: lv.startDate,
+        endDate: lv.endDate,
         createdAt: lv.createdAt,
       })),
       ...pendingExitsDocs.map((ex) => ({
@@ -589,20 +612,47 @@ class DashboardService {
 
     const firstSub = substitutionsList[0] || null;
 
+    const parseExamEndMsIST = (endDateVal, timingsStr) => {
+      const d = new Date(endDateVal);
+      if (isNaN(d.getTime())) return 0;
+      const dateStr = d.toISOString().split('T')[0];
+      let endHour = 23;
+      let endMin = 59;
+      if (timingsStr) {
+        const matches = [...String(timingsStr).matchAll(/(\d{1,2}):(\d{2})\s*(AM|PM)?/gi)];
+        if (matches.length > 0) {
+          const last = matches[matches.length - 1];
+          let h = parseInt(last[1], 10);
+          const m = parseInt(last[2], 10);
+          const mer = (last[3] || '').toUpperCase();
+          if (mer === 'PM' && h < 12) h += 12;
+          if (mer === 'AM' && h === 12) h = 0;
+          if (!isNaN(h) && !isNaN(m)) {
+            endHour = h;
+            endMin = m;
+          }
+        }
+      }
+      const [y, mo, da] = dateStr.split('-').map(Number);
+      // Convert IST wall time (UTC+05:30) to UTC ms
+      return Date.UTC(y, mo - 1, da, endHour, endMin, 59, 999) - (5.5 * 60 * 60 * 1000);
+    };
+
+    const nowMs = Date.now();
     const upcomingExamsList = (upcomingExamsRecords || [])
       .filter((ex) => {
-        if (ex.status === 'COMPLETED') return false;
-        if (new Date(ex.endDate) < startOfToday) return false;
+        const st = String(ex.status || '').toUpperCase();
+        if (st === 'COMPLETED' || st === 'CANCELLED') return false;
+        const endMs = parseExamEndMsIST(ex.endDate, ex.timings);
+        if (endMs < nowMs) return false;
         return true;
       })
       .map((ex) => {
-        const nowMs = Date.now();
         const startMs = new Date(ex.startDate).getTime();
-        const endMs = new Date(ex.endDate).getTime();
+        const endMs = parseExamEndMsIST(ex.endDate, ex.timings);
 
         let dynamicStatus = 'UPCOMING';
-        if (ex.status === 'CANCELLED') dynamicStatus = 'CANCELLED';
-        else if (ex.status === 'POSTPONED') dynamicStatus = 'POSTPONED';
+        if (ex.status === 'POSTPONED') dynamicStatus = 'POSTPONED';
         else if (nowMs >= startMs && nowMs <= endMs) dynamicStatus = 'ONGOING';
         else dynamicStatus = 'UPCOMING';
 
@@ -612,7 +662,7 @@ class DashboardService {
           id: ex._id,
           name: ex.name,
           description: ex.description || '',
-          classes: Array.isArray(ex.classes) ? ex.classes.join(', ') : (ex.classes || 'Classes I to X'),
+          classes: Array.isArray(ex.classes) ? ex.classes.join(', ') : (ex.classes || 'Classes 1 to 10'),
           startDate: ex.startDate,
           endDate: ex.endDate,
           datesFormatted: dateFormatted,
@@ -733,6 +783,7 @@ class DashboardService {
       const orConditions = [];
       if (currentUser._id) orConditions.push({ user: currentUser._id });
       if (currentUser.email) orConditions.push({ email: currentUser.email });
+      if (currentUser.username) orConditions.push({ employeeId: String(currentUser.username).trim().toUpperCase() });
       if (orConditions.length > 0) {
         teacher = await Teacher.findOne({ $or: orConditions });
       }
@@ -1048,10 +1099,8 @@ class DashboardService {
     studentDayPeriods.sort((a, b) => a.periodNumber - b.periodNumber);
 
     const [totalAttDays, presentDays, absentDays] = attendanceStats;
-    const computedPercentage =
-      totalAttDays > 0
-        ? Math.round((presentDays / totalAttDays) * 1000) / 10
-        : (typeof student.attendancePercentage === 'number' ? student.attendancePercentage : null);
+    const attCalc = calculateAttendancePercentage(presentDays, totalAttDays);
+    const computedPercentage = attCalc.percentage;
 
     return {
       studentProfile: {
@@ -1266,11 +1315,10 @@ class DashboardService {
 
     const childRecordedDays = await AttendanceRecord.countDocuments({ student: activeChild._id });
     const childPresentDays = childRecordedDays > 0
-      ? await AttendanceRecord.countDocuments({ student: activeChild._id, status: { $in: ['PRESENT', 'LATE', 'EXCUSED'] } })
+      ? await AttendanceRecord.countDocuments({ student: activeChild._id, status: { $in: ['PRESENT', 'LATE', 'HALF_DAY'] } })
       : 0;
-    const childAttPct = childRecordedDays > 0
-      ? Math.round((childPresentDays / childRecordedDays) * 1000) / 10
-      : (typeof activeChild.attendancePercentage === 'number' ? activeChild.attendancePercentage : null);
+    const childAttCalc = calculateAttendancePercentage(childPresentDays, childRecordedDays);
+    const childAttPct = childAttCalc.percentage;
 
     return {
       parentProfile: {

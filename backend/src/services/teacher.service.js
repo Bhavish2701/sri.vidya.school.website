@@ -26,9 +26,91 @@ class TeacherService {
       .search(['fullName', 'employeeId', 'specialization', 'qualification', 'email', 'phone'])
       .filter()
       .sort('fullName:asc')
-      .paginate(10, 50);
+      .paginate(50, 500);
 
-    return await queryFeatures.execute();
+    const result = await queryFeatures.execute();
+
+    if (currentUser && currentUser.role !== 'TEACHER' && Number(queryString.page || 1) === 1) {
+      const { User } = require('../models/user.model');
+      const execFilter = { role: { $in: ['PRINCIPAL', 'VICE_PRINCIPAL'] }, isActive: { $ne: false } };
+      if (queryString.search) {
+        const sRe = new RegExp(String(queryString.search).trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
+        execFilter.$or = [{ fullName: sRe }, { email: sRe }, { phone: sRe }, { role: sRe }];
+      }
+      const execUsers = await User.find(execFilter).select('username email fullName role phone createdAt').lean();
+      const existingEmails = new Set((result.records || []).map(r => String(r.email || '').toLowerCase()).filter(Boolean));
+      const execRecords = execUsers
+        .filter(u => !existingEmails.has(String(u.email || '').toLowerCase()))
+        .sort((a, b) => (a.role === 'PRINCIPAL' ? -1 : 1))
+        .map(u => ({
+          _id: u._id,
+          employeeId: u.role === 'PRINCIPAL' ? 'SV-EXEC-001' : 'SV-EXEC-002',
+          fullName: u.fullName,
+          designation: u.role === 'PRINCIPAL' ? 'Principal' : 'Vice Principal',
+          department: 'Administration',
+          qualification: u.role === 'PRINCIPAL' ? 'Executive Principal' : 'Vice Principal',
+          specialization: u.role === 'PRINCIPAL' ? 'Non-Teaching (Administration)' : 'Academic Administration',
+          email: u.email,
+          phone: u.phone || '',
+          status: 'ACTIVE',
+          assignedClasses: [],
+          joiningDate: u.createdAt,
+          isExecutiveLeadership: true,
+        }));
+      result.records = [...execRecords, ...(result.records || [])];
+    }
+
+    return result;
+  }
+
+  async getNonTeachingStaff() {
+    const { User } = require('../models/user.model');
+    const users = await User.find({
+      role: { $in: ['OFFICE', 'VICE_PRINCIPAL', 'PRINCIPAL', 'SUPER_ADMIN'] },
+      isActive: true,
+    })
+      .select('username email fullName role phone createdAt')
+      .sort({ createdAt: 1 })
+      .lean();
+
+    const roleLabelMap = {
+      OFFICE: 'Office Administrator & Clerk',
+      VICE_PRINCIPAL: 'Vice Principal',
+      PRINCIPAL: 'Principal',
+      SUPER_ADMIN: 'System Administrator',
+    };
+    const deptMap = {
+      OFFICE: 'Administrative Office',
+      VICE_PRINCIPAL: 'School Leadership',
+      PRINCIPAL: 'Administration',
+      SUPER_ADMIN: 'IT & Governance',
+    };
+
+    return users.map((u, idx) => {
+      const empId = 'SV-STF-' + String(idx + 1).padStart(4, '0');
+      return {
+        _id: u._id,
+        id: empId,
+        employeeId: empId,
+        name: u.fullName || u.username,
+        fullName: u.fullName || u.username,
+        role: roleLabelMap[u.role] || u.role,
+        designation: roleLabelMap[u.role] || u.role,
+        dept: deptMap[u.role] || 'Administrative Office',
+        department: deptMap[u.role] || 'Administrative Office',
+        phone: u.phone || '',
+        email: u.email || '',
+        reportingManager: 'Principal Smt. Gorle Varalakshmi',
+        employmentType: 'Permanent (Full Time)',
+        shift: '08:00 AM - 04:30 PM (Main Office)',
+        joiningDate: u.createdAt ? new Date(u.createdAt).toISOString().split('T')[0] : '',
+        status: 'Active',
+        accountStatus: 'Active',
+        assignedResponsibilities: u.role === 'OFFICE'
+          ? ['Admissions & Fee Desk', 'Student Records & TC Verification']
+          : ['Institutional Governance & Approvals'],
+      };
+    });
   }
 
   async getTeacherById(id, currentUser = null) {
@@ -48,6 +130,9 @@ class TeacherService {
     let teacher = await this.getTeacherDocByUser(currentUser._id);
     if (!teacher) {
       teacher = await Teacher.findOne({ email: currentUser.email });
+    }
+    if (!teacher && currentUser.username) {
+      teacher = await Teacher.findOne({ employeeId: String(currentUser.username).trim().toUpperCase() });
     }
     if (!teacher) {
       throw ApiError.notFound('Teacher profile not found for the authenticated user');
@@ -144,10 +229,29 @@ class TeacherService {
       throw ApiError.conflict(`Teacher with email '${teacherData.email}' already exists`, 'DUPLICATE_EMAIL');
     }
 
+    const cleanEmail = teacherData.email.trim().toLowerCase();
+    const { User } = require('../models/user.model');
+    let linkedUser = await User.findOne({
+      $or: [{ username: employeeId.toLowerCase() }, { email: cleanEmail }],
+    });
+    if (!linkedUser) {
+      linkedUser = await User.create({
+        username: employeeId.toLowerCase(),
+        email: cleanEmail,
+        password: teacherData.defaultPassword || 'Srividya@2026',
+        fullName: teacherData.fullName,
+        phone: teacherData.phone || '',
+        role: 'TEACHER',
+        isActive: (teacherData.status || 'ACTIVE') !== 'INACTIVE',
+      });
+    }
+
     const newTeacher = await Teacher.create({
       ...teacherData,
+      gender: (teacherData.gender || 'other').toLowerCase(),
       employeeId,
-      email: teacherData.email.trim().toLowerCase(),
+      email: cleanEmail,
+      user: linkedUser._id,
     });
 
     const match = employeeId.match(/^SV-TEA-(\d+)$/);
@@ -360,7 +464,7 @@ class TeacherService {
       title: `New Leave Application - ${teacher.fullName}`,
       message: `${teacher.fullName} (${teacher.employeeId}) has requested ${daysCount} day(s) ${leave.leaveType} leave from ${start.toDateString()} to ${end.toDateString()}.`,
       type: 'LEAVE_STATUS',
-      recipientRole: 'PRINCIPAL',
+      recipientRole: 'MANAGEMENT',
       senderUser: currentUser._id,
     });
 
@@ -380,7 +484,12 @@ class TeacherService {
     }
 
     if (queryString.status) {
-      filter.status = queryString.status.toUpperCase();
+      const upperStatus = queryString.status.toUpperCase();
+      filter.status = upperStatus;
+      if (upperStatus === 'PENDING' || upperStatus === 'APPLIED') {
+        const istDateStr = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
+        filter.endDate = { $gte: new Date(`${istDateStr}T00:00:00.000+05:30`) };
+      }
     }
 
     const leaves = await Leave.find(filter)
@@ -400,6 +509,10 @@ class TeacherService {
     const leave = await Leave.findById(leaveId).populate('teacher');
     if (!leave) {
       throw ApiError.notFound(`Leave request '${leaveId}' not found`);
+    }
+
+    if (leave.status !== 'PENDING' && leave.status !== 'APPLIED') {
+      throw ApiError.badRequest(`This leave request has already been ${leave.status.toLowerCase()}`);
     }
 
     const { User } = require('../models/user.model');
@@ -452,10 +565,14 @@ class TeacherService {
   }
 
   async getNotifications(currentUser) {
+    const roleFilter = ['PRINCIPAL', 'VICE_PRINCIPAL'].includes(currentUser.role)
+      ? { recipientRole: { $in: [currentUser.role, 'MANAGEMENT'] } }
+      : { recipientRole: currentUser.role };
+
     const notifications = await Notification.find({
       $or: [
         { recipientUser: currentUser._id },
-        { recipientRole: currentUser.role },
+        roleFilter,
         { recipientRole: 'ALL' },
       ],
     })

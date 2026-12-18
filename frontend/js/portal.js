@@ -25,7 +25,11 @@ const portalApp = (function () {
     window.__svMgmtFetchPatched = true;
     const rawFetch = window.fetch.bind(window);
     window.fetch = async function (input, init) {
-      const url = typeof input === 'string' ? input : (input && input.url) || '';
+      let url = typeof input === 'string' ? input : (input && input.url) || '';
+      if (typeof window.API_BASE_URL === 'string' && window.API_BASE_URL && url.startsWith('/api/v1')) {
+        url = window.API_BASE_URL.replace(/\/$/, '') + url.slice('/api/v1'.length);
+        if (typeof input === 'string') input = url;
+      }
       const isApi = url.includes('/api/v1/') && !url.includes('/api/v1/dashboard/stream');
       if (!isApi) return rawFetch(input, init);
 
@@ -73,7 +77,7 @@ const portalApp = (function () {
 
   let selectedAcademicYearFilter = '';
 
-  let currentTimetableClass = 'Class X-A';
+  let currentTimetableClass = 'Class 10-A';
   let currentTimetableDay = 'Monday';
   let currentTimetableCalendarView = 'weekly';
   let ttIsDraftMode = false;
@@ -1101,21 +1105,20 @@ const portalApp = (function () {
         f.employmentHistory = seedEmploymentHistory(f);
       }
       if (!f.documents || Array.isArray(f.documents) || !f.documents.qualifications || f.documents.qualifications.length === 0) {
-        const primaryDegree = (f.qualifications || 'M.Sc, B.Ed').split(',')[0].trim();
         f.documents = {
           qualifications: [
-            { name: primaryDegree + ' Degree Certificate', status: 'Verified' },
-            { name: 'Teacher Training / B.Ed Record', status: 'Verified' }
+            { name: 'Degree / Post-Graduate Certificate', status: 'Not Submitted' },
+            { name: 'Teacher Training / B.Ed Record', status: 'Not Submitted' }
           ],
           identity: [
-            { name: 'Aadhaar UID Card', file: 'Aadhaar_' + f.id + '.pdf', status: 'Verified' },
-            { name: 'PAN Card', file: 'PAN_' + f.id + '.pdf', status: 'Verified' }
+            { name: 'Aadhaar UID Card', status: 'Not Submitted' },
+            { name: 'PAN Card', status: 'Not Submitted' }
           ],
           employment: [
-            { name: 'Appointment Letter (' + f.joiningDate + ')', status: 'Verified' },
-            { name: 'Police Verification Record', status: 'Verified' }
+            { name: 'Appointment Letter', status: 'Not Submitted' },
+            { name: 'Police Verification Record', status: 'Not Submitted' }
           ],
-          overallStatus: 'Fully Verified'
+          overallStatus: 'Pending Review'
         };
       }
     });
@@ -1133,10 +1136,10 @@ const portalApp = (function () {
       if (!s.hrNotes) s.hrNotes = 'Permanent institutional staff member. Punctual, verified compliance.';
       if (!s.documents || Array.isArray(s.documents) || !s.documents.qualifications || s.documents.qualifications.length === 0) {
         s.documents = {
-          qualifications: [{ name: (s.qualifications || 'Graduate').split(',')[0].trim() + ' Certificate', status: 'Verified' }],
-          identity: [{ name: 'Aadhaar UID Card', file: 'Aadhaar_' + s.id + '.pdf', status: 'Verified' }, { name: 'PAN Card', file: 'PAN_' + s.id + '.pdf', status: 'Verified' }],
-          employment: [{ name: 'Service Order (' + s.joiningDate + ')', status: 'Verified' }, { name: 'Character Certificate', status: 'Verified' }],
-          overallStatus: 'Fully Verified'
+          qualifications: [{ name: (s.qualifications || 'Graduate').split(',')[0].trim() + ' Certificate', status: 'Not Submitted' }],
+          identity: [{ name: 'Aadhaar UID Card', status: 'Not Submitted' }, { name: 'PAN Card', status: 'Not Submitted' }],
+          employment: [{ name: 'Service Order', status: 'Not Submitted' }, { name: 'Character Certificate', status: 'Not Submitted' }],
+          overallStatus: 'Pending Review'
         };
       }
     });
@@ -1220,16 +1223,16 @@ const portalApp = (function () {
   ];
 
   const ACADEMIC_CLASSES_DATA = [
-    { class: 'Class X-A', wing: 'High School (Senior)', hours: '08:45 AM – 04:30 PM (Special Coaching)', strength: 85, teacher: 'Sri B. Narayana (M.Sc)', room: 'Room 201 (Second Floor)', timetableStatus: 'Approved & Active' },
-    { class: 'Class IX-A', wing: 'High School', hours: '08:45 AM – 04:00 PM', strength: 88, teacher: 'Smt. T. Padmavathi (M.A)', room: 'Room 202 (Second Floor)', timetableStatus: 'Approved & Active' },
-    { class: 'Class VIII-A', wing: 'High School', hours: '08:45 AM – 04:00 PM', strength: 90, teacher: 'Sri M. Raju (M.Sc)', room: 'Room 203 (Second Floor)', timetableStatus: 'Approved & Active' },
-    { class: 'Class VII-A', wing: 'Upper Primary', hours: '08:45 AM – 03:45 PM', strength: 92, teacher: 'Smt. V. Jyothsna (M.A)', room: 'Room 105 (First Floor)', timetableStatus: 'Approved & Active' },
-    { class: 'Class VI-A', wing: 'Upper Primary', hours: '08:45 AM – 03:45 PM', strength: 95, teacher: 'Sri CH. Venkateswara Rao (M.Sc)', room: 'Room 104 (First Floor)', timetableStatus: 'Approved & Active' },
-    { class: 'Class V-A', wing: 'Primary Wing', hours: '09:00 AM – 03:30 PM', strength: 86, teacher: 'Smt. N. Sirisha (B.Sc)', room: 'Room 103 (First Floor)', timetableStatus: 'Approved & Active' },
-    { class: 'Class IV-A', wing: 'Primary Wing', hours: '09:00 AM – 03:30 PM', strength: 84, teacher: 'Sri A. Prasad (B.Sc)', room: 'Room 102 (First Floor)', timetableStatus: 'Approved & Active' },
-    { class: 'Class III-A', wing: 'Primary Wing', hours: '09:00 AM – 03:30 PM', strength: 82, teacher: 'Smt. R. Kavitha (B.A)', room: 'Room 101 (First Floor)', timetableStatus: 'Approved & Active' },
-    { class: 'Class II-A', wing: 'Foundational', hours: '09:00 AM – 03:15 PM', strength: 78, teacher: 'Sri S. Gopal (B.Sc)', room: 'Room 004 (Ground Floor)', timetableStatus: 'Approved & Active' },
-    { class: 'Class I-A', wing: 'Foundational', hours: '09:00 AM – 03:15 PM', strength: 75, teacher: 'Smt. Y. Anusha (B.A)', room: 'Room 003 (Ground Floor)', timetableStatus: 'Approved & Active' }
+    { class: 'Class 10-A', wing: 'High School (Senior)', hours: '08:30 AM – 05:00 PM', strength: 7, teacher: 'M. Sunitha (M.Sc)', room: 'Room 101', timetableStatus: 'Approved & Active' },
+    { class: 'Class 9-B', wing: 'High School', hours: '08:30 AM – 05:00 PM', strength: 0, teacher: 'Unassigned', room: 'Room 203', timetableStatus: 'Approved & Active' },
+    { class: 'Class 8-C', wing: 'High School', hours: '08:30 AM – 05:00 PM', strength: 0, teacher: 'K. Ramesh (M.Sc)', room: 'Room 108', timetableStatus: 'Approved & Active' },
+    { class: 'Class 7-A', wing: 'High School', hours: '08:30 AM – 05:00 PM', strength: 0, teacher: 'Unassigned', room: 'Room 105', timetableStatus: 'Approved & Active' },
+    { class: 'Class 6-A', wing: 'High School', hours: '08:30 AM – 05:00 PM', strength: 0, teacher: 'Unassigned', room: 'Room 004', timetableStatus: 'Approved & Active' },
+    { class: 'Class 5-A', wing: 'Primary Wing', hours: '08:30 AM – 04:00 PM', strength: 1, teacher: 'Unassigned', room: 'Room 103', timetableStatus: 'Approved & Active' },
+    { class: 'Class 4-A', wing: 'Primary Wing', hours: '08:30 AM – 04:00 PM', strength: 0, teacher: 'Unassigned', room: 'Room 102', timetableStatus: 'Approved & Active' },
+    { class: 'Class 3-A', wing: 'Primary Wing', hours: '08:30 AM – 04:00 PM', strength: 0, teacher: 'Unassigned', room: 'Room 101', timetableStatus: 'Approved & Active' },
+    { class: 'Class 2-A', wing: 'Primary Wing', hours: '08:30 AM – 04:00 PM', strength: 0, teacher: 'Unassigned', room: 'Room 004', timetableStatus: 'Approved & Active' },
+    { class: 'Class 1-A', wing: 'Primary Wing', hours: '08:30 AM – 04:00 PM', strength: 0, teacher: 'Unassigned', room: 'Room 003', timetableStatus: 'Approved & Active' }
   ];
 
   const ACADEMIC_SUBJECTS_DATA = [
@@ -2030,8 +2033,8 @@ const FEE_CATEGORY_AUDIT_DATA = [
 
   const NON_TEACHING_STAFF_DATA = [
     {
-      id: 'SV-STF-0201',
-      employeeId: 'SV-STF-0201',
+      id: 'SV-STF-0001',
+      employeeId: 'SV-STF-0001',
       legacyId: 'NT-101',
       name: 'Smt. M. Vijaya',
       role: 'Office Administrator & Head Clerk',
@@ -2078,8 +2081,8 @@ const FEE_CATEGORY_AUDIT_DATA = [
       }
     },
     {
-      id: 'SV-STF-0202',
-      employeeId: 'SV-STF-0202',
+      id: 'SV-STF-0002',
+      employeeId: 'SV-STF-0002',
       legacyId: 'NT-102',
       name: 'Sri B. Kishore',
       role: 'Senior Accounts Officer & Cashier',
@@ -2156,51 +2159,18 @@ const FEE_CATEGORY_AUDIT_DATA = [
 
   function syncFacultyFromStorage() {
     try {
-      const demoFacultyIds = ['SV200001', 'SV200002', 'SV-TEA-001', 'SV-TEA-002', 'SV-TEA-003'];
       const stored = localStorage.getItem('sv_authorized_faculty');
       if (stored) {
-        let parsed = JSON.parse(stored);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          if (parsed.some(f => f.name === 'Smt. M. Sunitha' || f.name === 'Sri P. Satyanarayana' || f.id === 'SV200003' || f.id === 'SV200004') || parsed.length > 5 || parsed.some(f => !demoFacultyIds.includes(f.id) && !demoFacultyIds.includes(f.employeeId))) {
-            const cleaned = parsed.filter(f => demoFacultyIds.includes(f.id) || demoFacultyIds.includes(f.employeeId));
-            parsed = (cleaned.length === 5 && !cleaned.some(f => f.name === 'Smt. M. Sunitha')) ? cleaned : state.faculty.slice(0, 5);
-            localStorage.setItem('sv_authorized_faculty', JSON.stringify(parsed));
-          }
+        const parsed = JSON.parse(stored);
+        if (Array.isArray(parsed) && parsed.length > 0 && (!state.faculty || state.faculty.length === 0)) {
           state.faculty = parsed;
-          ensureTeachersEnriched();
-          if (typeof renderStaffGrid === 'function') {
-            renderStaffGrid(state.faculty);
-          }
-          if (typeof renderTeacherRosterPermissionsTable === 'function') {
-            renderTeacherRosterPermissionsTable();
-          }
-          if (typeof populateTeacherSelectDropdown === 'function') {
-            populateTeacherSelectDropdown();
-          }
-          if (typeof renderStaffAttendanceTable === 'function') {
-            renderStaffAttendanceTable();
-          }
-          if (typeof renderFacultyAppraisals === 'function') {
-            renderFacultyAppraisals();
-          }
-          if (typeof renderFacultyWorkload === 'function') {
-            renderFacultyWorkload();
-          }
-          if (typeof renderStaffLeaveBalances === 'function') {
-            renderStaffLeaveBalances();
-          }
-          if (currentActiveDossierTeacherId) {
-            const modal = document.getElementById('viewFacultyDossierModal');
-            if (modal && modal.classList.contains('active')) {
-              openFacultyDossier(currentActiveDossierTeacherId);
-            }
-          }
         }
-      } else {
-        localStorage.setItem('sv_authorized_faculty', JSON.stringify(state.faculty.slice(0, 5)));
       }
+      if (typeof renderStaffGrid === 'function') renderStaffGrid(state.faculty || []);
+      if (typeof renderTeacherRosterPermissionsTable === 'function') renderTeacherRosterPermissionsTable();
+      if (typeof populateTeacherSelectDropdown === 'function') populateTeacherSelectDropdown();
     } catch (e) {
-      console.warn('Error syncing faculty data from localStorage:', e);
+      console.warn('Error syncing faculty data:', e);
     }
   }
 
@@ -2585,6 +2555,10 @@ const FEE_CATEGORY_AUDIT_DATA = [
 
     initAuthenticatedSession();
 
+    if (window.ApiClient && typeof window.ApiClient.isAuthenticated === 'function' && window.ApiClient.isAuthenticated()) {
+      initDashboardSync();
+    }
+
     if (typeof loadLiveManagementData === 'function') {
       loadLiveManagementData();
     }
@@ -2597,6 +2571,49 @@ const FEE_CATEGORY_AUDIT_DATA = [
     }
 
     restoreSecurityAndToggleSettings();
+    initChartSkeletonLoaders();
+  }
+
+  function hideChartSkeleton(canvasOrCtx) {
+    try {
+      const canvas = canvasOrCtx && canvasOrCtx.canvas ? canvasOrCtx.canvas : (typeof canvasOrCtx === "string" ? document.getElementById(canvasOrCtx) : canvasOrCtx);
+      const container = canvas && typeof canvas.closest === "function" ? canvas.closest(".chart-body") : null;
+      if (!container) return;
+      const overlay = container.querySelector(".chart-skeleton-overlay");
+      if (overlay) {
+        overlay.style.opacity = "0";
+        setTimeout(() => { if (overlay && overlay.parentNode) overlay.remove(); }, 260);
+      }
+    } catch (_) {}
+  }
+
+  function initChartSkeletonLoaders() {
+    try {
+      if (typeof window.Chart === "function" && !window.Chart.__svSkeletonWrapped) {
+        const OrigChart = window.Chart;
+        const WrappedChart = new Proxy(OrigChart, {
+          construct(Target, args, newTarget) {
+            const instance = Reflect.construct(Target, args, newTarget);
+            hideChartSkeleton(args[0]);
+            return instance;
+          }
+        });
+        WrappedChart.__svSkeletonWrapped = true;
+        window.Chart = WrappedChart;
+      }
+      const heights = [45, 72, 58, 88, 64, 78, 52];
+      document.querySelectorAll(".chart-body").forEach((body) => {
+        const canvas = body.querySelector("canvas");
+        if (!canvas || body.querySelector(".chart-skeleton-overlay")) return;
+        if (window.Chart && typeof window.Chart.getChart === "function" && window.Chart.getChart(canvas)) return;
+        const overlay = document.createElement("div");
+        overlay.className = "chart-skeleton-overlay";
+        overlay.innerHTML = "<div class=\"chart-skeleton-bars\">" +
+          heights.map((h) => "<div class=\"skeuo-skeleton chart-skeleton-bar\" style=\"height:" + h + "%\"></div>").join("") +
+          "</div><div class=\"skeuo-skeleton chart-skeleton-axis\"></div>";
+        body.appendChild(overlay);
+      });
+    } catch (_) {}
   }
 
   function getISTDateTime() {
@@ -2646,14 +2663,15 @@ const FEE_CATEGORY_AUDIT_DATA = [
   }
 
   const DASHBOARD_FALLBACK_PERIODS = [
-    { id: 1, periodNumber: 1, num: 'Period 1', time: '09:00 – 09:45 AM', startTime: '09:00 AM', endTime: '09:45 AM', start: 540, end: 585, startMinutes: 540, endMinutes: 585, subj: 'Mathematics', teacher: 'Smt. P. Sunitha (SV-TEA-001)' },
-    { id: 2, periodNumber: 2, num: 'Period 2', time: '09:45 – 10:30 AM', startTime: '09:45 AM', endTime: '10:30 AM', start: 585, end: 630, startMinutes: 585, endMinutes: 630, subj: 'Physical Science', teacher: 'Sri K. Ramesh (SV-TEA-002)' },
-    { id: 3, periodNumber: 3, num: 'Period 3', time: '10:30 – 11:15 AM', startTime: '10:30 AM', endTime: '11:15 AM', start: 630, end: 675, startMinutes: 630, endMinutes: 675, subj: 'Mathematics Tutorial', teacher: 'Smt. P. Sunitha (SV-TEA-001)' },
-    { id: 4, periodNumber: 4, num: 'Period 4', time: '11:15 AM – 12:00 PM', startTime: '11:15 AM', endTime: '12:00 PM', start: 675, end: 720, startMinutes: 675, endMinutes: 720, subj: 'Science Lab & Practicals', teacher: 'Sri K. Ramesh (SV-TEA-002)' },
-    { id: 5, periodNumber: 5, num: 'Period 5', time: '12:45 – 01:30 PM', startTime: '12:45 PM', endTime: '01:30 PM', start: 765, end: 810, startMinutes: 765, endMinutes: 810, subj: 'Institutional Governance', teacher: 'Sri Navva Anand (VP)' },
-    { id: 6, periodNumber: 6, num: 'Period 6', time: '01:30 – 02:15 PM', startTime: '01:30 PM', endTime: '02:15 PM', start: 810, end: 855, startMinutes: 810, endMinutes: 855, subj: 'Mathematics Olympiad', teacher: 'Smt. P. Sunitha (SV-TEA-001)' },
-    { id: 7, periodNumber: 7, num: 'Period 7', time: '02:15 – 03:00 PM', startTime: '02:15 PM', endTime: '03:00 PM', start: 855, end: 900, startMinutes: 855, endMinutes: 900, subj: 'Physical Science Seminar', teacher: 'Sri K. Ramesh (SV-TEA-002)' },
-    { id: 8, periodNumber: 8, num: 'Period 8', time: '03:00 – 03:45 PM', startTime: '03:00 PM', endTime: '03:45 PM', start: 900, end: 945, startMinutes: 900, endMinutes: 945, subj: 'Guided Library & Study', teacher: 'Sri Navva Anand (VP)' }
+    { id: 1, periodNumber: 1, num: 'Period 1', time: '08:45 – 09:30 AM', startTime: '08:45 AM', endTime: '09:30 AM', start: 525, end: 570, startMinutes: 525, endMinutes: 570, subj: 'Mathematics', teacher: 'M. Sunitha (SV-TEA-001)' },
+    { id: 2, periodNumber: 2, num: 'Period 2', time: '09:30 – 10:20 AM', startTime: '09:30 AM', endTime: '10:20 AM', start: 570, end: 620, startMinutes: 570, endMinutes: 620, subj: 'Physical Science', teacher: 'K. Ramesh (SV-TEA-002)' },
+    { id: 3, periodNumber: 3, num: 'Period 3', time: '10:35 – 11:20 AM', startTime: '10:35 AM', endTime: '11:20 AM', start: 635, end: 680, startMinutes: 635, endMinutes: 680, subj: 'Mathematics', teacher: 'M. Sunitha (SV-TEA-001)' },
+    { id: 4, periodNumber: 4, num: 'Period 4', time: '11:20 AM – 12:05 PM', startTime: '11:20 AM', endTime: '12:05 PM', start: 680, end: 725, startMinutes: 680, endMinutes: 725, subj: 'Physical Science', teacher: 'K. Ramesh (SV-TEA-002)' },
+    { id: 5, periodNumber: 5, num: 'Period 5', time: '12:50 – 01:35 PM', startTime: '12:50 PM', endTime: '01:35 PM', start: 770, end: 815, startMinutes: 770, endMinutes: 815, subj: 'Mathematics', teacher: 'M. Sunitha (SV-TEA-001)' },
+    { id: 6, periodNumber: 6, num: 'Period 6', time: '01:35 – 02:20 PM', startTime: '01:35 PM', endTime: '02:20 PM', start: 815, end: 860, startMinutes: 815, endMinutes: 860, subj: 'Physical Science', teacher: 'K. Ramesh (SV-TEA-002)' },
+    { id: 7, periodNumber: 7, num: 'Period 7', time: '02:20 – 03:05 PM', startTime: '02:20 PM', endTime: '03:05 PM', start: 860, end: 905, startMinutes: 860, endMinutes: 905, subj: 'Mathematics', teacher: 'M. Sunitha (SV-TEA-001)' },
+    { id: 8, periodNumber: 8, num: 'Period 8', time: '03:15 – 04:05 PM', startTime: '03:15 PM', endTime: '04:05 PM', start: 915, end: 965, startMinutes: 915, endMinutes: 965, subj: 'Physical Science', teacher: 'K. Ramesh (SV-TEA-002)' },
+    { id: 9, periodNumber: 9, num: 'Period 9', time: '04:05 – 05:00 PM', startTime: '04:05 PM', endTime: '05:00 PM', start: 965, end: 1020, startMinutes: 965, endMinutes: 1020, subj: 'Supervised Study & Coaching', teacher: 'M. Sunitha (SV-TEA-001)' }
   ];
 
   let dashboardActiveTimetablePeriods = [];
@@ -2735,7 +2753,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
       const datesFormatted = escapeDashHtml(exam.datesFormatted || 'Schedule Announced Soon');
       const timingsFormatted = escapeDashHtml(exam.timings || '09:30 AM – 12:30 PM');
 
-      const subjectsFormatted = escapeDashHtml(exam.subjectsCovered || (Array.isArray(exam.subjects) ? exam.subjects.map(s => s.name || s).join(', ') : 'All Core Subjects'));
+      const subjectsFormatted = escapeDashHtml(exam.subjectsCovered || (typeof exam.subjects === 'string' ? exam.subjects : (Array.isArray(exam.subjects) ? exam.subjects.map(s => s.name || s).join(', ') : 'All Core Subjects')));
 
       let statusBadge = '';
       const statusUpper = (exam.status || 'UPCOMING').toUpperCase();
@@ -3374,7 +3392,15 @@ const FEE_CATEGORY_AUDIT_DATA = [
 
       const params = selectedAcademicYearFilter ? { academicYear: selectedAcademicYearFilter } : {};
       const fetcher = async (signal) => {
-        const dashPromise = window.ApiClient.dashboard.getManagementDashboard(params);
+        const dashPromise = window.ApiClient.dashboard.getManagementDashboard(params).then((rawDash) => {
+          const data = (rawDash && rawDash.success && rawDash.data) ? rawDash.data : rawDash;
+          if (data && (data.studentCount || data.teacherCount || data.academic)) {
+            lastDashboardSyncData = data;
+            state.latestDashboardData = data;
+            renderDashboardLiveMetrics(data);
+          }
+          return rawDash;
+        });
         const safeJson = async (fn) => { try { return await fn(); } catch (e) { return null; } };
         const [dashRes, apptsRes, eventsRes, circularsRes, ayRes, feesSummaryRes, receiptsRes, healthRes] = await Promise.all([
           dashPromise,
@@ -3688,10 +3714,50 @@ const FEE_CATEGORY_AUDIT_DATA = [
     }
   }
 
+  async function syncActiveSchoolGrades() {
+    try {
+      const resp = await fetch('/api/v1/academic/grades');
+      if (!resp.ok) return [];
+      const payload = await resp.json();
+      const grades = (payload && payload.data && payload.data.grades) || [];
+      if (!Array.isArray(grades) || grades.length === 0) return [];
+      state.activeGrades = grades;
+
+      const optionsHtml = grades.map(g =>
+        `<option value="${escapeHtml(g.name)}">${escapeHtml(g.label)}</option>`
+      ).join('');
+
+      ['editStudentClass', 'wizClassApplied'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          const prev = el.value;
+          el.innerHTML = optionsHtml;
+          if (prev && grades.some(g => g.name === prev)) el.value = prev;
+        }
+      });
+
+      ['studentClassFilter', 'profileClassFilter'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          const prev = el.value;
+          const firstOpt = el.querySelector('option[value=""]');
+          const allLabel = firstOpt ? firstOpt.textContent : 'All Classes';
+          el.innerHTML = `<option value="">${escapeHtml(allLabel)}</option>` + optionsHtml;
+          if (prev) el.value = prev;
+        }
+      });
+
+      return grades;
+    } catch (e) {
+      return [];
+    }
+  }
+
   let isManagementDataLoading = false;
   async function loadLiveManagementData() {
     if (isManagementDataLoading) return;
     isManagementDataLoading = true;
+    syncActiveSchoolGrades();
 
     const token = localStorage.getItem('sv_token_access') || sessionStorage.getItem('sv_token_access');
     const headers = token ? { 'Authorization': 'Bearer ' + token } : {};
@@ -3711,6 +3777,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
           state.students = records.map(s => ({
             _id: s._id,
             id: s._id,
+            studentId: s.studentId || ('STU-' + (s.admissionNo || s.admNo)),
             admNo: s.admissionNo || s.admNo,
             admissionNo: s.admissionNo || s.admNo,
             name: s.fullName || s.name,
@@ -3719,21 +3786,26 @@ const FEE_CATEGORY_AUDIT_DATA = [
             class: s.class,
             section: s.section || 'A',
             rollNo: s.rollNo || '',
-            dob: s.dob || '2010-05-12',
+            dob: s.dob || '',
             status: s.status === 'ACTIVE' ? 'Active' : (s.status === 'INACTIVE' ? 'Inactive' : (s.status || 'Active')),
-            feeStatus: s.feeStatus || 'Paid',
+            feeStatus: s.feeStatus || 'Pending',
             parent: s.parentName || s.parent || (s.emergencyContact && s.emergencyContact.name) || '',
             parentName: s.parentName || s.parent || '',
             phone: s.parentPhone || s.phone || '',
             email: s.email || '',
             address: s.address || '',
-            attendance: (s.attendancePercentage !== undefined ? s.attendancePercentage : 96) + '%',
-            attendancePercentage: s.attendancePercentage !== undefined ? s.attendancePercentage : 96,
-            gpa: s.gpa || 9.0,
-            bloodGroup: s.bloodGroup || 'O+',
-            transportAllocation: (s.transportDetails && s.transportDetails.isApplicable) ? (s.transportDetails.assignedRoute || 'School Bus') : 'Self Commute',
-            academicYear: s.academicYear || '2025-2026',
-            admissionDate: s.admissionDate || '12-Jun-2025',
+            motherTongue: s.motherTongue || '',
+            attendance: (s.attendancePercentage !== null && s.attendancePercentage !== undefined) ? (s.attendancePercentage + '%') : 'N/A',
+            attendancePercentage: (s.attendancePercentage !== null && s.attendancePercentage !== undefined) ? s.attendancePercentage : null,
+            gpa: (s.gpa !== null && s.gpa !== undefined) ? s.gpa : null,
+            bloodGroup: s.bloodGroup || '',
+            photoUrl: s.photoUrl || s.avatar || '',
+            transportDetails: s.transportDetails || null,
+            transportAllocation: (s.transportDetails && s.transportDetails.isApplicable && s.transportDetails.assignedRoute) ? s.transportDetails.assignedRoute : '',
+            dossierMetrics: s.dossierMetrics || null,
+            enrolmentHistory: Array.isArray(s.enrolmentHistory) ? s.enrolmentHistory : [],
+            academicYear: s.academicYear || '2026-2027',
+            admissionDate: s.admissionDate || (s.createdAt ? new Date(s.createdAt).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : ''),
             docVerificationStatus: 'Verified',
             auditHistory: s.auditHistory || []
           }));
@@ -3757,59 +3829,20 @@ const FEE_CATEGORY_AUDIT_DATA = [
         }
       }
 
-      const tResp = await fetch('/api/v1/teachers', { headers });
+      const tResp = await fetch('/api/v1/teachers?limit=500', { headers });
       if (tResp.ok) {
         const tJson = await tResp.json();
         const tRecords = (tJson && tJson.data && (tJson.data.teachers || tJson.data.records)) || (Array.isArray(tJson.data) ? tJson.data : []);
-        if (Array.isArray(tRecords) && tRecords.length > 0) {
-          const leadership = [
-            {
-              id: 'SV200001',
-              employeeId: 'SV200001',
-              displayId: 'SV200001',
-              name: 'Smt. Gorle Varalakshmi',
-              fullName: 'Smt. Gorle Varalakshmi',
-              role: 'Principal & Academic Director',
-              designation: 'Principal & Academic Director',
-              qualification: 'M.Sc, M.Ed, M.Phil',
-              subject: 'Administration & Mathematics',
-              subjects: 'Administration & Mathematics',
-              status: 'Active',
-              weeklyPeriods: 20,
-              assignedClasses: ['Class X-A', 'Class X-B', 'Class IX-A'],
-              workloadConflict: null,
-              phone: '8106636230',
-              email: 'srividyaschools2017@gmail.com'
-            },
-            {
-              id: 'SV200002',
-              employeeId: 'SV200002',
-              displayId: 'SV200002',
-              name: 'Sri Navva Anand',
-              fullName: 'Sri Navva Anand',
-              role: 'Vice Principal & Discipline Head',
-              designation: 'Vice Principal & Discipline Head',
-              qualification: 'M.Sc (Physics), B.Ed',
-              subject: 'Physical Science & Administration',
-              subjects: 'Physical Science & Administration',
-              status: 'Active',
-              weeklyPeriods: 23,
-              assignedClasses: ['Class X-A', 'Class IX-B', 'Class VIII-A'],
-              workloadConflict: null,
-              phone: '9966422096',
-              email: 'navva.anand@srividya.edu'
-            }
-          ];
-
-          const liveTeachers = tRecords.map(t => {
-            const empId = t.employeeId || 'SV-TEA';
-            const isHOD = empId === 'SV-TEA-001';
-            const role = t.designation || (isHOD ? 'Senior Faculty & Mathematics HOD' : (empId === 'SV-TEA-003' ? 'Faculty - Physical Science' : 'Faculty - General Science'));
-            const sub = t.specialization || (isHOD ? 'High School Mathematics' : (empId === 'SV-TEA-003' ? 'Physics & Chemistry' : 'General Science & Biology'));
-            const periods = isHOD ? 25 : (empId === 'SV-TEA-002' ? 24 : 24);
-            const classes = (t.assignedClasses && t.assignedClasses.length > 0)
-              ? t.assignedClasses.map(c => typeof c === 'object' ? (c.className ? c.className + (c.section ? '-' + c.section : '') : (c.subject || 'Class X-A')) : c)
-              : (isHOD ? ['Class X-A', 'Class IX-A', 'Class VIII-A'] : (empId === 'SV-TEA-002' ? ['Class VIII-A', 'Class VII-A', 'Class VI-A'] : ['Class IX-A', 'Class VIII-B', 'Class VII-B']));
+        if (Array.isArray(tRecords)) {
+          hasLoadedLiveFaculty = true;
+          state.faculty = tRecords.map(t => {
+            const empId = t.employeeId || t._id || '';
+            const isPrincipal = String(t.designation || '').toLowerCase() === 'principal';
+            const role = t.designation || (t.specialization ? `Faculty (${t.specialization})` : 'Teaching Faculty');
+            const sub = isPrincipal ? 'Non-Teaching (Administration)' : (t.specialization || (Array.isArray(t.assignedSubjects) && t.assignedSubjects.join(', ')) || 'General');
+            const classes = isPrincipal ? [] : ((t.assignedClasses && t.assignedClasses.length > 0)
+              ? t.assignedClasses.map(c => typeof c === 'object' ? (c.class ? `Class ${c.class}${c.section ? '-' + c.section : ''}` : (c.className || c.subject || '')) : c).filter(Boolean)
+              : []);
 
             return {
               _id: t._id,
@@ -3818,31 +3851,68 @@ const FEE_CATEGORY_AUDIT_DATA = [
               displayId: empId,
               name: t.fullName || t.name,
               fullName: t.fullName || t.name,
-              gender: t.gender || 'Female',
+              gender: t.gender || 'other',
               role: role,
               designation: role,
-              qualification: t.qualification || 'M.Sc, B.Ed',
+              department: t.department || (isPrincipal ? 'Administration' : ''),
+              isExecutiveLeadership: Boolean(t.isExecutiveLeadership || isPrincipal),
+              qualification: t.qualification || 'B.Ed',
               subject: sub,
               subjects: sub,
               email: t.email || '',
               phone: t.phone || '',
-              status: t.status === 'ACTIVE' ? 'Active' : (t.status || 'Active'),
-              joiningDate: t.joiningDate || '',
-              weeklyPeriods: periods,
+              status: t.status === 'ACTIVE' ? 'Active' : (t.status === 'ON_LEAVE' ? 'On Leave' : (t.status || 'Active')),
+              joiningDate: t.joiningDate ? new Date(t.joiningDate).toISOString().split('T')[0] : '',
+              weeklyPeriods: Array.isArray(t.timetable) ? t.timetable.reduce((sum, d) => sum + (Array.isArray(d.periods) ? d.periods.length : 0), 0) : (classes.length * 6 || 18),
               assignedClasses: classes,
               workloadConflict: null
             };
           });
-
-          state.faculty = [...leadership, ...liveTeachers];
+          try { localStorage.setItem('sv_authorized_faculty', JSON.stringify(state.faculty)); } catch (_) {}
+          if (typeof renderStaffGrid === 'function') renderStaffGrid(state.faculty);
+          if (typeof renderTeacherRosterPermissionsTable === 'function') renderTeacherRosterPermissionsTable();
+          if (typeof populateTeacherSelectDropdown === 'function') populateTeacherSelectDropdown();
+          if (typeof renderStaffAttendanceTable === 'function') renderStaffAttendanceTable();
+          if (typeof renderAcademicSubjects === 'function') renderAcademicSubjects();
+          if (typeof syncTimetableWithLiveFaculty === 'function' && state.masterTimetableAllocations) {
+            syncTimetableWithLiveFaculty();
+            if (typeof renderMasterTimetable === 'function') renderMasterTimetable();
+          }
         }
       }
 
-      const aResp = await fetch('/api/v1/admissions', { headers });
+      try {
+        const dResp = await fetch('/api/v1/students/documents?limit=2000', { headers });
+        if (dResp.ok) {
+          const dJson = await dResp.json();
+          const dRecords = (dJson && dJson.data && dJson.data.documents) || [];
+          if (Array.isArray(dRecords)) {
+            state.studentDocuments = dRecords.map(d => mapBackendStudentDoc(d));
+            if (typeof filterStudentDocs === 'function') filterStudentDocs(false);
+          }
+        }
+      } catch (docErr) {
+        console.warn('[Student Documents Sync Note]:', docErr);
+      }
+
+      try {
+        const ntResp = await fetch('/api/v1/teachers/non-teaching', { headers });
+        if (ntResp.ok) {
+          const ntJson = await ntResp.json();
+          const ntRecords = (ntJson && ntJson.data && ntJson.data.staff) || [];
+          if (Array.isArray(ntRecords)) {
+            state.nonTeachingStaff = ntRecords;
+            if (typeof renderNonTeachingStaff === 'function') renderNonTeachingStaff(state.nonTeachingStaff);
+            if (typeof renderStaffAttendanceTable === 'function') renderStaffAttendanceTable();
+          }
+        }
+      } catch (ntErr) { console.warn('[Live Non-Teaching Staff Load]', ntErr); }
+
+      const aResp = await fetch('/api/v1/admissions?limit=500', { headers });
       if (aResp.ok) {
         const aJson = await aResp.json();
         const aRecords = (aJson && aJson.data && (aJson.data.applications || aJson.data.records)) || (Array.isArray(aJson.data) ? aJson.data : []);
-        if (Array.isArray(aRecords) && aRecords.length > 0) {
+        if (Array.isArray(aRecords)) {
           state.admissions = aRecords.map(a => ({
             _id: a._id,
             id: a._id,
@@ -3850,10 +3920,10 @@ const FEE_CATEGORY_AUDIT_DATA = [
             applicationNumber: a.applicationNumber || a.appId,
             name: a.studentName || a.name,
             studentName: a.studentName || a.name,
-            dob: a.dob ? new Date(a.dob).toISOString().split('T')[0] : '2012-05-14',
+            dob: a.dob ? new Date(a.dob).toISOString().split('T')[0] : '',
             gender: a.gender || 'Male',
-            class: a.applyingClass || a.class || 'VI',
-            grade: 'Class ' + (a.applyingClass || a.class || 'VI'),
+            class: a.applyingClass || a.class || '',
+            grade: 'Class ' + (a.applyingClass || a.class || ''),
             parent: a.parentName || a.parent || '',
             parentName: a.parentName || a.parent || '',
             phone: a.phone || '',
@@ -3861,12 +3931,74 @@ const FEE_CATEGORY_AUDIT_DATA = [
             address: a.address || '',
             prevSchool: a.prevSchool || 'N/A',
             docStatus: (a.documentVerification && a.documentVerification.allVerified) ? 'Verified' : 'Under Review',
-            status: a.status === 'SUBMITTED' ? 'Under Review' : (a.status || 'Under Review'),
-            submissionDate: a.createdAt ? new Date(a.createdAt).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : 'Today',
-            submissionTime: a.createdAt ? new Date(a.createdAt).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true }) : '10:00 AM'
+            status: (a.status === 'SUBMITTED' || a.status === 'UNDER_REVIEW') ? (a.assessment && (a.assessment.status === 'SCHEDULED' || a.assessment.status === 'COMPLETED') ? 'Eligibility Review' : 'Under Review') : (a.status || 'Under Review'),
+            assessment: a.assessment || null,
+            assignedOfficer: (a.assessment && a.assessment.assignedEvaluatorName) || '',
+            score: (a.assessment && a.assessment.status === 'COMPLETED')
+              ? `Marks: ${a.assessment.marksObtained}/${a.assessment.maxMarks} (${a.assessment.percentage}% • ${a.assessment.gradeOrResult || 'Evaluated'})`
+              : ((a.assessment && a.assessment.status === 'SCHEDULED') ? `Scheduled on ${a.assessment.scheduledDate} at ${a.assessment.scheduledTime}` : ''),
+            submissionDate: a.createdAt ? new Date(a.createdAt).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : '',
+            submissionTime: a.createdAt ? new Date(a.createdAt).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true }) : ''
           }));
         }
       }
+
+      try {
+        const tcResp = await fetch('/api/v1/transfers', { headers });
+        if (tcResp.ok) {
+          const tcJson = await tcResp.json();
+          const tcRecords = (tcJson && tcJson.data && (tcJson.data.records || tcJson.data)) || [];
+          if (Array.isArray(tcRecords)) {
+            state.transfers = tcRecords.map(r => {
+              const cl = r.departmentClearances || {};
+              const acadClr = (cl.academics && cl.academics.status === 'Cleared') ? 'Cleared' : 'Pending';
+              const finClr = (cl.finance && cl.finance.status) ? cl.finance.status : 'Pending';
+              const appDec = (r.approval && r.approval.principalDecision) || (r.status === 'Approved' ? 'Approved' : (r.status === 'TC Issued & Archived' ? 'Issued' : (r.status === 'Rejected' ? 'Rejected' : 'Pending')));
+              return {
+                _id: r._id,
+                requestId: r.exitRequestId || r._id,
+                tcNo: (r.transferCertificate && r.transferCertificate.tcNumber) || 'Pending Issue',
+                admNo: r.admissionNo || '',
+                studentId: r.admissionNo || '',
+                name: r.studentName || 'Student',
+                class: r.class ? ('Class ' + r.class + (r.section ? '-' + r.section : '')) : '--',
+                section: r.section || 'A',
+                rollNo: r.rollNo || '--',
+                requestDate: r.createdAt ? new Date(r.createdAt).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : 'Today',
+                requesterName: (r.parentVerification && r.parentVerification.requesterName) || 'Parent / Office',
+                requesterRelationship: (r.parentVerification && r.parentVerification.relationship) || 'Parent',
+                requesterPhone: (r.parentVerification && r.parentVerification.phone) || '',
+                reason: r.reasonForLeaving || r.exitType || 'Transfer Certificate',
+                destinationSchool: (r.destinationInstitution && r.destinationInstitution.schoolName) || '',
+                destinationCity: (r.destinationInstitution && r.destinationInstitution.city) || '',
+                academicClearance: acadClr,
+                financialClearance: finClr,
+                approvalStatus: appDec,
+                studentStatusCategory: (r.academicProfile && r.academicProfile.studentStatusCategory) || 'Present Student'
+              };
+            });
+            if (typeof renderTransfersTable === 'function') renderTransfersTable(state.transfers);
+          }
+        }
+      } catch (tcErr) { console.warn('[Live Transfers Load]', tcErr); }
+
+      try {
+        const mResp = await fetch('/api/v1/marks?limit=1000', { headers });
+        if (mResp.ok) {
+          const mJson = await mResp.json();
+          const mRecords = (mJson && mJson.data && mJson.data.marks) || [];
+          const byAdm = {};
+          mRecords.forEach(m => {
+            const adm = (m.student && m.student.admissionNo) || m.admissionNo;
+            if (!adm) return;
+            if (!byAdm[adm]) byAdm[adm] = [];
+            byAdm[adm].push(m);
+          });
+          state.liveExamMarksByStudent = byAdm;
+          state.performanceRecords = [];
+          if (typeof renderStudentPerformanceRegister === 'function') renderStudentPerformanceRegister();
+        }
+      } catch (mErr) { console.warn('[Live Marks Load]', mErr); }
 
       const fResp = await fetch('/api/v1/fees/dashboard-overview', { headers });
       if (fResp.ok) {
@@ -3881,14 +4013,14 @@ const FEE_CATEGORY_AUDIT_DATA = [
         if (lResp.ok) {
           const lJson = await lResp.json();
           const lRecords = (lJson && lJson.data && (lJson.data.leaves || lJson.data.records)) || (Array.isArray(lJson.data) ? lJson.data : []);
-          if (Array.isArray(lRecords) && lRecords.length > 0) {
+          if (Array.isArray(lRecords)) {
             state.leaveRequests = lRecords.map((l, idx) => {
               const t = l.teacher || {};
               const u = l.user || {};
               const empName = t.fullName || u.fullName || 'Faculty Member';
-              const empId = t.employeeId || 'SV-TEA-00' + (idx + 1);
+              const empId = t.employeeId || '';
               const dept = t.department || t.specialization || 'Academic Faculty';
-              const sDate = l.startDate ? new Date(l.startDate).toISOString().split('T')[0] : '2026-11-24';
+              const sDate = l.startDate ? new Date(l.startDate).toISOString().split('T')[0] : '';
               const eDate = l.endDate ? new Date(l.endDate).toISOString().split('T')[0] : sDate;
               const days = l.daysCount || 1;
               const lType = l.leaveType === 'CASUAL' ? 'Casual Leave' : (l.leaveType === 'SICK' ? 'Medical Leave' : (l.leaveType === 'EARNED' ? 'Earned Leave' : (l.leaveType || 'Casual Leave')));
@@ -3896,7 +4028,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
 
               return {
                 _id: l._id,
-                id: 'LV-2026-00' + (idx + 1),
+                id: l._id || ('LV-' + (idx + 1)),
                 employeeId: empId,
                 employeeName: empName,
                 department: dept,
@@ -3906,15 +4038,12 @@ const FEE_CATEGORY_AUDIT_DATA = [
                 endDate: eDate,
                 duration: days + (days === 1 ? ' Day' : ' Days'),
                 durationDays: days,
-                reason: l.reason || 'Institutional leave application.',
-                supportingDoc: l.leaveType === 'SICK' ? 'Medical_Certificate_Verified.pdf' : null,
-                hasSubstitute: true,
-                substituteId: 'SV200002',
-                substituteName: 'Sri Navva Anand (VP)',
-                classesCovered: 'Classroom Timetable Coverage Assigned',
-                approver: (l.reviewedBy && l.reviewedBy.fullName) || 'Principal Smt. Gorle Varalakshmi',
+                reason: l.reason || '',
+                supportingDoc: null,
+                hasSubstitute: false,
+                approver: (l.reviewedBy && l.reviewedBy.fullName) || 'Principal',
                 decision: dec,
-                remarks: l.reviewRemarks || (dec === 'Approved' ? 'Approved by Principal.' : 'Awaiting executive review.'),
+                remarks: l.reviewRemarks || '',
                 submittedAt: l.createdAt || new Date().toISOString(),
                 reviewedAt: l.updatedAt || null,
                 reviewedBy: (l.reviewedBy && l.reviewedBy.fullName) || null
@@ -3947,6 +4076,8 @@ const FEE_CATEGORY_AUDIT_DATA = [
   }
 
   function initDashboardSync() {
+    if (window.__svDashSyncStarted) return;
+    window.__svDashSyncStarted = true;
     syncManagementDashboardData(true);
     pollSystemHealth();
 
@@ -4031,6 +4162,29 @@ const FEE_CATEGORY_AUDIT_DATA = [
     if (searchInput) {
       searchInput.addEventListener('input', function (e) {
         handleUniversalSearch(e.target.value);
+      });
+    }
+
+    const mobileSearchBtn = document.getElementById('mobileSearchBtn');
+    const headerSearchBox = document.querySelector('.portal-header .header-search');
+    const universalSearchInput = document.getElementById('portalUniversalSearch');
+    if (mobileSearchBtn && headerSearchBox) {
+      mobileSearchBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        const isOpen = headerSearchBox.classList.toggle('mobile-search-open');
+        if (isOpen && universalSearchInput) {
+          setTimeout(() => universalSearchInput.focus(), 50);
+        }
+      });
+      document.addEventListener('click', function (e) {
+        if (headerSearchBox.classList.contains('mobile-search-open') && !headerSearchBox.contains(e.target) && !mobileSearchBtn.contains(e.target)) {
+          headerSearchBox.classList.remove('mobile-search-open');
+        }
+      });
+      window.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          headerSearchBox.classList.remove('mobile-search-open');
+        }
       });
     }
 
@@ -4124,6 +4278,120 @@ const FEE_CATEGORY_AUDIT_DATA = [
   let _lastPortalToggleStamp = 0;
   let _lastPortalToggleMod = null;
 
+  function drillDownSidebar(moduleKey) {
+    const menu = document.getElementById('sidebarMenu');
+    const drillHeader = document.getElementById('sidebarDrillHeader');
+    const drillTitle = document.getElementById('sidebarDrillTitle');
+    const targetItem = document.querySelector(`.nav-item[data-module="${moduleKey}"]`);
+    if (!menu || !targetItem) return;
+
+    const hasSub = !!targetItem.querySelector('.nav-sub');
+    if (!hasSub) {
+      drillUpSidebar();
+      return;
+    }
+
+    document.querySelectorAll('.nav-item').forEach(item => {
+      if (item === targetItem) {
+        item.classList.add('open', 'drilled-active');
+      } else {
+        item.classList.remove('open', 'drilled-active');
+      }
+    });
+
+    menu.classList.add('is-drilled-down');
+    if (drillHeader) drillHeader.style.display = 'flex';
+    if (drillTitle) {
+      const labelEl = targetItem.querySelector('.nav-text');
+      drillTitle.textContent = labelEl ? labelEl.textContent.trim() : moduleKey;
+    }
+    menu.scrollTop = 0;
+  }
+
+  function drillUpSidebar() {
+    const menu = document.getElementById('sidebarMenu');
+    const drillHeader = document.getElementById('sidebarDrillHeader');
+    if (menu) menu.classList.remove('is-drilled-down');
+    if (drillHeader) drillHeader.style.display = 'none';
+    document.querySelectorAll('.nav-item').forEach(item => {
+      item.classList.remove('open', 'drilled-active');
+    });
+  }
+
+  function filterSidebarMenu(rawQuery) {
+    const query = String(rawQuery || '').toLowerCase().trim();
+    const menu = document.getElementById('sidebarMenu');
+    const clearBtn = document.getElementById('sidebarSearchClear');
+    const emptyEl = document.getElementById('sidebarSearchEmpty');
+    const drillHeader = document.getElementById('sidebarDrillHeader');
+    if (!menu) return;
+
+    if (clearBtn) clearBtn.style.display = query ? 'inline-flex' : 'none';
+
+    const navItems = Array.from(menu.querySelectorAll('.nav-item'));
+    if (!query) {
+      menu.classList.remove('is-searching');
+      if (emptyEl) emptyEl.style.display = 'none';
+      navItems.forEach(item => {
+        item.style.display = '';
+        item.classList.remove('search-match-parent');
+        item.querySelectorAll('.nav-sub-link').forEach(sub => {
+          sub.style.display = '';
+        });
+      });
+      const drilled = menu.querySelector('.nav-item.drilled-active');
+      if (drilled) {
+        menu.classList.add('is-drilled-down');
+        if (drillHeader) drillHeader.style.display = 'flex';
+      }
+      return;
+    }
+
+    menu.classList.add('is-searching');
+    menu.classList.remove('is-drilled-down');
+    if (drillHeader) drillHeader.style.display = 'none';
+
+    let matchCount = 0;
+    navItems.forEach(item => {
+      const modText = (item.querySelector('.nav-text')?.textContent || '').toLowerCase();
+      const modMatches = modText.includes(query);
+      const subLinks = Array.from(item.querySelectorAll('.nav-sub-link'));
+      let anySubMatches = false;
+
+      subLinks.forEach(sub => {
+        const subText = (sub.textContent || '').toLowerCase();
+        if (modMatches || subText.includes(query)) {
+          sub.style.display = '';
+          anySubMatches = true;
+        } else {
+          sub.style.display = 'none';
+        }
+      });
+
+      if (modMatches || anySubMatches) {
+        item.style.display = '';
+        if (subLinks.length > 0) {
+          item.classList.add('search-match-parent');
+        }
+        matchCount += 1;
+      } else {
+        item.style.display = 'none';
+        item.classList.remove('search-match-parent');
+      }
+    });
+
+    if (emptyEl) emptyEl.style.display = matchCount === 0 ? 'flex' : 'none';
+  }
+
+  function clearSidebarSearch() {
+    const input = document.getElementById('sidebarSearchInput');
+    if (input) {
+      input.value = '';
+      input.focus();
+    }
+    filterSidebarMenu('');
+  }
+
   function toggleSubmenu(moduleKey, event) {
     if (event) {
       try {
@@ -4148,22 +4416,17 @@ const FEE_CATEGORY_AUDIT_DATA = [
       return;
     }
 
-    const wasOpen = targetItem.classList.contains('open');
-    document.querySelectorAll('.nav-item').forEach(other => {
-      if (other !== targetItem) {
-        other.classList.remove('open');
-      }
-    });
-
-    if (wasOpen) {
-      targetItem.classList.remove('open');
-    } else {
-      targetItem.classList.add('open');
-    }
-
     const sb = document.getElementById('portalSidebar');
     if (sb && sb.classList.contains('collapsed')) {
       toggleSidebarCollapse();
+    }
+
+    const menu = document.getElementById('sidebarMenu');
+    const isAlreadyDrilled = menu && menu.classList.contains('is-drilled-down') && targetItem.classList.contains('drilled-active');
+    if (isAlreadyDrilled) {
+      drillUpSidebar();
+    } else {
+      drillDownSidebar(moduleKey);
     }
   }
 
@@ -4663,14 +4926,22 @@ const FEE_CATEGORY_AUDIT_DATA = [
       const isTarget = (item.getAttribute('data-module') === moduleKey);
       if (isTarget) {
         item.classList.add('active');
-        if (item.querySelector('.nav-sub')) {
-          item.classList.add('open');
-        }
       } else {
         item.classList.remove('active');
-        item.classList.remove('open');
       }
     });
+
+    const searchInput = document.getElementById('sidebarSearchInput');
+    if (searchInput && searchInput.value.trim() !== '') {
+      searchInput.value = '';
+      filterSidebarMenu('');
+    }
+    const targetNav = document.querySelector(`.nav-item[data-module="${moduleKey}"]`);
+    if (targetNav && targetNav.querySelector('.nav-sub')) {
+      drillDownSidebar(moduleKey);
+    } else {
+      drillUpSidebar();
+    }
 
     const activeItem = document.querySelector(`.nav-item[data-module="${moduleKey}"]`);
     if (activeItem) {
@@ -4758,6 +5029,10 @@ const FEE_CATEGORY_AUDIT_DATA = [
         allSubviews[0].style.display = 'block';
         allSubviews[0].classList.add('active');
       }
+    }
+
+    if (moduleKey === 'settings' && subKey === 'my-profile') {
+      if (typeof loadMyProfileData === 'function') loadMyProfileData();
     }
 
     if (moduleKey === 'students') {
@@ -5391,6 +5666,122 @@ const FEE_CATEGORY_AUDIT_DATA = [
   }
 
   let currentWizardStep = 1;
+  let highestUnlockedStep = 1;
+  const WIZARD_DRAFT_STORAGE_KEY = 'srividya_student_wizard_draft_v1';
+  const WIZARD_CHECKBOX_IDS = ['wizGuardianDesignation', 'wizConsentVerified'];
+  const WIZARD_TEXT_FIELD_IDS = [
+    'wizFullName', 'wizDob', 'wizGender', 'wizNationality', 'wizMotherTongue', 'wizBloodGroup', 'wizSupportInfo',
+    'wizGuardianName', 'wizGuardianRel', 'wizGuardianPhone', 'wizGuardianEmail', 'wizResidentialAddress', 'wizEmergName', 'wizEmergPhone',
+    'wizPrevSchool', 'wizLastClass', 'wizTcNumber', 'wizTcIssueDate', 'wizPrevScore', 'wizPrevBoard',
+    'wizEnrolAY', 'wizClassApplied', 'wizApprovedClass', 'wizApprovedSection', 'wizAdmDate', 'wizAdmCategory', 'wizFeeCategory', 'wizTransportReq', 'wizInitialStatus',
+    'wizDocBirthCert', 'wizDocTcCert', 'wizDocAadhaar', 'wizDocPhoto'
+  ];
+
+  function getDefaultWizardFormState() {
+    return {
+      wizFullName: '',
+      wizDob: '2013-05-18',
+      wizGender: 'Male',
+      wizNationality: 'Indian',
+      wizMotherTongue: 'Telugu',
+      wizBloodGroup: 'O+',
+      wizSupportInfo: '',
+      wizGuardianName: '',
+      wizGuardianRel: 'Father',
+      wizGuardianPhone: '',
+      wizGuardianEmail: '',
+      wizResidentialAddress: '',
+      wizEmergName: '',
+      wizEmergPhone: '',
+      wizGuardianDesignation: true,
+      wizConsentVerified: true,
+      wizPrevSchool: '',
+      wizLastClass: 'VII',
+      wizTcNumber: '',
+      wizTcIssueDate: '',
+      wizPrevScore: '',
+      wizPrevBoard: 'AP State Board',
+      wizEnrolAY: '2025-2026',
+      wizClassApplied: 'VIII',
+      wizApprovedClass: 'VIII',
+      wizApprovedSection: 'A',
+      wizAdmDate: new Date().toISOString().split('T')[0],
+      wizAdmCategory: 'General Merit',
+      wizFeeCategory: 'Standard Board Fee',
+      wizTransportReq: 'Self Commute',
+      wizInitialStatus: 'Active',
+      wizDocBirthCert: '',
+      wizDocTcCert: '',
+      wizDocAadhaar: '',
+      wizDocPhoto: '4 Copies Received',
+    };
+  }
+
+  let wizardFormState = getDefaultWizardFormState();
+  let wizardAutoSaveBound = false;
+
+  function persistWizardDraft() {
+    try {
+      localStorage.setItem(
+        WIZARD_DRAFT_STORAGE_KEY,
+        JSON.stringify({
+          currentWizardStep,
+          highestUnlockedStep,
+          formState: wizardFormState,
+          updatedAt: Date.now(),
+        })
+      );
+    } catch (e) {
+      // Ignore storage quota / privacy mode errors
+    }
+  }
+
+  function clearWizardDraft() {
+    wizardFormState = getDefaultWizardFormState();
+    currentWizardStep = 1;
+    highestUnlockedStep = 1;
+    try {
+      localStorage.removeItem(WIZARD_DRAFT_STORAGE_KEY);
+    } catch (e) {
+      // Ignore storage errors
+    }
+  }
+
+  function syncWizardDomToState() {
+    WIZARD_TEXT_FIELD_IDS.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) wizardFormState[id] = el.value;
+    });
+    WIZARD_CHECKBOX_IDS.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) wizardFormState[id] = Boolean(el.checked);
+    });
+    persistWizardDraft();
+  }
+
+  function syncWizardStateToDom() {
+    WIZARD_TEXT_FIELD_IDS.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el && wizardFormState[id] !== undefined) {
+        el.value = wizardFormState[id];
+      }
+    });
+    WIZARD_CHECKBOX_IDS.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el && wizardFormState[id] !== undefined) {
+        el.checked = Boolean(wizardFormState[id]);
+      }
+    });
+  }
+
+  function bindWizardAutoSaveListeners() {
+    if (wizardAutoSaveBound) return;
+    const modal = document.getElementById('addStudentWizardModal');
+    if (!modal) return;
+    wizardAutoSaveBound = true;
+    modal.addEventListener('input', syncWizardDomToState);
+    modal.addEventListener('change', syncWizardDomToState);
+  }
   let currentActiveDossierTab = 'overview';
   let studentTransferTargetAdmNo = null;
 
@@ -5401,26 +5792,28 @@ const FEE_CATEGORY_AUDIT_DATA = [
     if (!s.studentId) s.studentId = 'STU-SV-' + String(num).padStart(4, '0');
     if (!s.admNo) s.admNo = 'SV-' + String(num).padStart(4, '0');
     if (!s.section) s.section = 'A';
-    if (!s.guardianRel) s.guardianRel = 'Father';
-    if (!s.email) s.email = (s.name || 'student').replace(/[^a-zA-Z]/g, '').toLowerCase().slice(0, 10) + '@gmail.com';
-    if (!s.address) s.address = 'D.No 4-12, Main Road, Srikakulam';
+    if (!s.guardianRel) s.guardianRel = 'Parent';
+    if (s.email === undefined) s.email = '';
+    if (s.address === undefined) s.address = '';
     if (!s.nationality) s.nationality = 'Indian';
-    if (!s.motherTongue) s.motherTongue = 'Telugu';
-    if (!s.academicYear) s.academicYear = '2025-2026';
-    if (!s.admissionDate) {
-      s.admissionDate = (num % 7 === 0) ? '12-Jun-2025' : ((num % 3 === 0) ? '15-Jun-2024' : '10-Jun-2023');
+    if (s.motherTongue === undefined) s.motherTongue = '';
+    if (!s.academicYear) s.academicYear = '2026-2027';
+    if (!s.admissionDate && s.createdAt) {
+      s.admissionDate = new Date(s.createdAt).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
     }
     if (!s.status) {
-      s.status = (num === 14 || num === 52) ? 'Pending' : ((num === 28 || num === 96) ? 'Transferred' : ((num === 42 || num === 118) ? 'Withdrawn' : 'Active'));
+      s.status = 'Active';
     }
     if (!s.admissionCategory) {
-      s.admissionCategory = (num % 5 === 0) ? 'RTE Quota' : ((num % 8 === 0) ? 'Sibling Concession' : 'General Merit');
+      s.admissionCategory = 'General Merit';
     }
     if (!s.feeCategory) {
       s.feeCategory = (s.admissionCategory === 'RTE Quota') ? 'RTE Compliant' : 'Standard Board Fee';
     }
-    if (!s.transportAllocation) {
-      s.transportAllocation = (num % 4 === 0) ? 'Route 1' : ((num % 4 === 1) ? 'Route 2' : ((num % 4 === 2) ? 'Route 3' : 'Self Commute'));
+    if (s.transportAllocation === undefined) {
+      s.transportAllocation = (s.transportDetails && s.transportDetails.isApplicable && s.transportDetails.assignedRoute)
+        ? s.transportDetails.assignedRoute
+        : '';
     }
     if (!s.docVerificationStatus) {
       s.docVerificationStatus = (num % 9 === 0) ? 'Pending' : ((num % 17 === 0) ? 'Deficient' : 'Verified');
@@ -5437,31 +5830,36 @@ const FEE_CATEGORY_AUDIT_DATA = [
         score: (82 + (num % 15)) + '% (First Class)'
       };
     }
-    if (!s.enrolmentHistory) {
+    if (!s.enrolmentHistory || !Array.isArray(s.enrolmentHistory) || s.enrolmentHistory.length === 0) {
       s.enrolmentHistory = [
-        { ay: '2023-2024', class: 'VI', sec: 'A', teacher: 'Smt. K. Hymavathi', result: 'Promoted (91.2%)' },
-        { ay: '2024-2025', class: 'VII', sec: 'A', teacher: 'Sri V. Ramanamurthy', result: 'Promoted (89.8%)' },
-        { ay: '2025-2026', class: s.class, sec: s.section || 'A', teacher: 'Ms. Anjali', result: 'Current Active' }
+        {
+          academicYear: s.academicYear || '2026-2027',
+          class: s.class,
+          section: s.section || 'A',
+          classTeacher: '',
+          attendancePercentage: (s.attendancePercentage !== null && s.attendancePercentage !== undefined) ? s.attendancePercentage : null,
+          finalStanding: (s.status || 'Active').toLowerCase() === 'active' ? 'Current Active' : (s.status || 'Inactive'),
+          clearance: (s.feeStatus || '').toLowerCase() === 'paid' ? 'Cleared' : 'Pending',
+          isCurrent: true,
+        },
       ];
     }
-    if (!s.documents) {
-      s.documents = [
-        { type: 'Birth Certificate', ref: 'BC-2012-' + (1000 + num), status: 'Verified', date: s.admissionDate },
-        { type: 'Transfer Certificate (TC)', ref: s.previousEducation.tcNo, status: 'Verified', date: s.admissionDate },
-        { type: 'Aadhaar Identity Proof', ref: 'UID-****-****-' + (4000 + num), status: 'Verified', date: s.admissionDate },
-        { type: 'Medical Fitness Certificate', ref: 'MED-FIT-' + num, status: 'Verified', date: s.admissionDate }
-      ];
+    if (!Array.isArray(s.documents)) {
+      s.documents = [];
     }
     if (!s.attendanceStats) {
-      const pctNum = parseFloat(s.attendance) || 94.5;
-      const working = 182;
-      const pres = Math.round(working * pctNum / 100);
+      const attM = (s.dossierMetrics && s.dossierMetrics.attendance) || {};
+      const total = typeof attM.total === 'number' ? attM.total : (typeof attM.totalWorkingDays === 'number' ? attM.totalWorkingDays : 0);
+      const attended = typeof attM.attended === 'number' ? attM.attended : (typeof attM.presentDays === 'number' ? attM.presentDays : 0);
+      const pct = (attM.percentage !== null && attM.percentage !== undefined) ? (attM.percentage + '%') : 'N/A';
       s.attendanceStats = {
-        workingDays: working,
-        presentDays: pres,
-        absentDays: Math.max(0, working - pres - 3),
-        lateDays: 3,
-        pct: pctNum.toFixed(1) + '%'
+        workingDays: total,
+        presentDays: attended,
+        absentDays: Math.max(0, total - attended),
+        lateDays: 0,
+        pct,
+        academicYearLabel: attM.academicYearLabel || '',
+        monthlyBreakdown: Array.isArray(attM.monthlyBreakdown) ? attM.monthlyBreakdown : [],
       };
     }
     if (!s.auditHistory) {
@@ -5728,6 +6126,11 @@ const FEE_CATEGORY_AUDIT_DATA = [
       }
       const isFemale = (student.gender || '').toLowerCase() === 'female';
       const initial = (student.name || 'S').trim().charAt(0).toUpperCase();
+    const schoolLogoUrl = (typeof window !== 'undefined' && window.location && window.location.origin)
+      ? (window.location.origin + '/assets/images/school-logo.jpg')
+      : '/assets/images/school-logo.jpg';
+    const studentPhotoUrl = resolveStudentPhotoUrl(student);
+    const bloodLabel = (student.bloodGroup && String(student.bloodGroup).trim()) ? student.bloodGroup : 'Not Provided';
 
       return `
         <div class="student-profile-card">
@@ -5755,8 +6158,8 @@ const FEE_CATEGORY_AUDIT_DATA = [
             <div class="profile-card-field">
               <span class="field-label"><i class="fa-solid fa-chart-line"></i> Standing</span>
               <span class="field-value">
-                <span class="standing-pill gpa-pill"><i class="fa-solid fa-star"></i> GPA <strong>${student.gpa || '8.5'}</strong></span>
-                <span class="standing-pill att-pill"><i class="fa-solid fa-chart-simple"></i> Att <strong>${student.attendance || '95%'}</strong></span>
+                <span class="standing-pill gpa-pill"><i class="fa-solid fa-star"></i> GPA <strong>${(student.gpa !== null && student.gpa !== undefined) ? student.gpa : 'N/A'}</strong></span>
+                <span class="standing-pill att-pill"><i class="fa-solid fa-chart-simple"></i> Att <strong>${student.attendance || 'N/A'}</strong></span>
               </span>
             </div>
           </div>
@@ -6007,38 +6410,35 @@ const FEE_CATEGORY_AUDIT_DATA = [
     window.print();
   }
 
-  function openAddStudentWizard() {
-    currentWizardStep = 1;
-    goToWizardStep(1);
+  function openAddStudentWizard(forceReset = false) {
+    bindWizardAutoSaveListeners();
 
-    if (document.getElementById('wizFullName')) document.getElementById('wizFullName').value = '';
-    if (document.getElementById('wizDob')) document.getElementById('wizDob').value = '2013-05-18';
-    if (document.getElementById('wizGender')) document.getElementById('wizGender').value = 'Male';
-    if (document.getElementById('wizNationality')) document.getElementById('wizNationality').value = 'Indian';
-    if (document.getElementById('wizBloodGroup')) document.getElementById('wizBloodGroup').value = 'O+';
-    if (document.getElementById('wizMotherTongue')) document.getElementById('wizMotherTongue').value = 'Telugu';
-    if (document.getElementById('wizSupportInfo')) document.getElementById('wizSupportInfo').value = '';
+    let restored = false;
+    if (!forceReset) {
+      try {
+        const raw = localStorage.getItem(WIZARD_DRAFT_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.formState) {
+            wizardFormState = { ...getDefaultWizardFormState(), ...parsed.formState };
+            highestUnlockedStep = Math.min(6, Math.max(1, Number(parsed.highestUnlockedStep) || 1));
+            currentWizardStep = Math.min(highestUnlockedStep, Math.max(1, Number(parsed.currentWizardStep) || 1));
+            restored = true;
+          }
+        }
+      } catch (e) {
+        restored = false;
+      }
+    }
 
-    if (document.getElementById('wizGuardianName')) document.getElementById('wizGuardianName').value = '';
-    if (document.getElementById('wizGuardianRel')) document.getElementById('wizGuardianRel').value = 'Father';
-    if (document.getElementById('wizGuardianPhone')) document.getElementById('wizGuardianPhone').value = '';
-    if (document.getElementById('wizGuardianEmail')) document.getElementById('wizGuardianEmail').value = '';
-    if (document.getElementById('wizResidentialAddress')) document.getElementById('wizResidentialAddress').value = '';
+    if (!restored) {
+      wizardFormState = getDefaultWizardFormState();
+      currentWizardStep = 1;
+      highestUnlockedStep = 1;
+    }
 
-    if (document.getElementById('wizPrevSchool')) document.getElementById('wizPrevSchool').value = '';
-    if (document.getElementById('wizLastClass')) document.getElementById('wizLastClass').value = 'VII';
-    if (document.getElementById('wizTcNumber')) document.getElementById('wizTcNumber').value = '';
-    if (document.getElementById('wizPrevScore')) document.getElementById('wizPrevScore').value = '';
-
-    if (document.getElementById('wizEnrolAY')) document.getElementById('wizEnrolAY').value = '2025-2026';
-    if (document.getElementById('wizClassApplied')) document.getElementById('wizClassApplied').value = 'VIII';
-    if (document.getElementById('wizApprovedClass')) document.getElementById('wizApprovedClass').value = 'VIII';
-    if (document.getElementById('wizApprovedSection')) document.getElementById('wizApprovedSection').value = 'A';
-    if (document.getElementById('wizAdmDate')) document.getElementById('wizAdmDate').value = new Date().toISOString().split('T')[0];
-    if (document.getElementById('wizAdmCategory')) document.getElementById('wizAdmCategory').value = 'General Merit';
-    if (document.getElementById('wizFeeCategory')) document.getElementById('wizFeeCategory').value = 'Standard Board Fee';
-    if (document.getElementById('wizTransportReq')) document.getElementById('wizTransportReq').value = 'Self Commute';
-    if (document.getElementById('wizInitialStatus')) document.getElementById('wizInitialStatus').value = 'Active';
+    syncWizardStateToDom();
+    goToWizardStep(currentWizardStep, { skipSave: true });
 
     const modal = document.getElementById('addStudentWizardModal');
     if (modal) {
@@ -6048,24 +6448,40 @@ const FEE_CATEGORY_AUDIT_DATA = [
     }
   }
 
-  function goToWizardStep(step) {
+  function goToWizardStep(step, options = {}) {
     if (step < 1 || step > 6) return;
+
+    if (!options.skipSave) {
+      syncWizardDomToState();
+    }
+
+    if (step > highestUnlockedStep) {
+      showToast('Please complete and validate the current step using "Next Step" before jumping ahead.', 'warning');
+      return;
+    }
+
     currentWizardStep = step;
+    syncWizardStateToDom();
+    persistWizardDraft();
 
     for (let i = 1; i <= 6; i++) {
       const pane = document.getElementById('wizPane' + i);
       const node = document.getElementById('wizNode' + i);
       if (pane) pane.style.display = (i === step) ? 'block' : 'none';
       if (node) {
-        if (i === step) {
+        const isLocked = i > highestUnlockedStep;
+        node.disabled = isLocked;
+        node.setAttribute('aria-disabled', isLocked ? 'true' : 'false');
+
+        if (isLocked) {
+          node.classList.remove('active', 'completed');
+          node.classList.add('disabled');
+        } else if (i === step) {
+          node.classList.remove('completed', 'disabled');
           node.classList.add('active');
-          node.classList.remove('completed');
-        } else if (i < step) {
-          node.classList.remove('active');
-          node.classList.add('completed');
         } else {
-          node.classList.remove('active');
-          node.classList.remove('completed');
+          node.classList.remove('active', 'disabled');
+          node.classList.add('completed');
         }
       }
     }
@@ -6086,28 +6502,36 @@ const FEE_CATEGORY_AUDIT_DATA = [
   }
 
   function stepWizardNext() {
+    syncWizardDomToState();
+
     if (currentWizardStep === 1) {
-      const name = document.getElementById('wizFullName')?.value.trim();
-      const dob = document.getElementById('wizDob')?.value.trim();
+      const name = (wizardFormState.wizFullName || '').trim();
+      const dob = (wizardFormState.wizDob || '').trim();
       if (!name) { showToast('Please enter the full legal name of the student.', 'warning'); return; }
       if (!dob) { showToast('Please enter date of birth.', 'warning'); return; }
     } else if (currentWizardStep === 2) {
-      const gName = document.getElementById('wizGuardianName')?.value.trim();
-      const phone = document.getElementById('wizGuardianPhone')?.value.trim();
-      const addr = document.getElementById('wizResidentialAddress')?.value.trim();
+      const gName = (wizardFormState.wizGuardianName || '').trim();
+      const phone = (wizardFormState.wizGuardianPhone || '').trim();
+      const addr = (wizardFormState.wizResidentialAddress || '').trim();
       if (!gName) { showToast('Please enter primary guardian name.', 'warning'); return; }
       if (!phone || phone.length < 10) { showToast('Please enter a valid 10-digit mobile number.', 'warning'); return; }
       if (!addr) { showToast('Please enter residential address.', 'warning'); return; }
     } else if (currentWizardStep === 4) {
-      const admDate = document.getElementById('wizAdmDate')?.value;
+      const admDate = wizardFormState.wizAdmDate;
       if (!admDate) { showToast('Please enter admission date.', 'warning'); return; }
     }
 
-    goToWizardStep(currentWizardStep + 1);
+    const nextStep = Math.min(6, currentWizardStep + 1);
+    if (nextStep > highestUnlockedStep) {
+      highestUnlockedStep = nextStep;
+    }
+    goToWizardStep(nextStep, { skipSave: true });
   }
 
   function stepWizardBack() {
-    goToWizardStep(currentWizardStep - 1);
+    if (currentWizardStep <= 1) return;
+    syncWizardDomToState();
+    goToWizardStep(currentWizardStep - 1, { skipSave: true });
   }
 
   function scanDuplicatesAndPreview() {
@@ -6191,6 +6615,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
 
     ensureStudentRecord(newStudent);
     state.students.unshift(newStudent);
+    clearWizardDraft();
     closeModal('addStudentWizardModal');
     filterStudentProfiles();
     if (typeof syncManagementDashboardData === 'function') syncManagementDashboardData(true);
@@ -6273,6 +6698,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
       };
       ensureStudentRecord(newStudent);
       state.students.unshift(newStudent);
+      clearWizardDraft();
       closeModal('addStudentWizardModal');
       if (typeof filterStudentProfiles === 'function') filterStudentProfiles();
       if (typeof loadLiveManagementData === 'function') await loadLiveManagementData();
@@ -6292,7 +6718,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
     return s;
   }
 
-  function viewStudentProfile(admNo, targetTab = 'overview') {
+  async function viewStudentProfile(admNo, targetTab = 'overview') {
     if (state.__isOpeningDossier) return;
     state.__isOpeningDossier = true;
     try {
@@ -6314,6 +6740,60 @@ const FEE_CATEGORY_AUDIT_DATA = [
         student = state.activeDossierStudent || ((state.students && state.students.length > 0) ? state.students[0] : null);
       }
       if (!student) return;
+
+      if (student._id && /^[a-f0-9]{24}$/i.test(String(student._id))) {
+        try {
+          const token = localStorage.getItem('sv_token_access') || sessionStorage.getItem('sv_token_access');
+          const headers = token ? { 'Authorization': 'Bearer ' + token } : {};
+          const detailResp = await fetch('/api/v1/students/' + encodeURIComponent(student._id), { headers });
+          if (detailResp.ok) {
+            const detailJson = await detailResp.json();
+            const live = detailJson && detailJson.data && detailJson.data.student;
+            if (live) {
+              student.dob = live.dob !== undefined ? live.dob : student.dob;
+              student.rollNo = live.rollNo !== undefined ? live.rollNo : student.rollNo;
+              student.studentId = live.studentId || student.studentId || ('STU-' + student.admNo);
+              student.bloodGroup = live.bloodGroup !== undefined ? live.bloodGroup : student.bloodGroup;
+              student.address = live.address !== undefined ? live.address : student.address;
+              student.email = live.email !== undefined ? live.email : student.email;
+              student.motherTongue = live.motherTongue !== undefined ? live.motherTongue : student.motherTongue;
+              student.attendancePercentage = live.attendancePercentage;
+              student.attendance = (live.attendancePercentage !== null && live.attendancePercentage !== undefined) ? (live.attendancePercentage + '%') : 'N/A';
+              student.gpa = live.gpa;
+              student.feeStatus = live.feeStatus || 'Pending';
+              student.transportDetails = live.transportDetails || null;
+              student.transportAllocation = (live.dossierMetrics && live.dossierMetrics.transport && live.dossierMetrics.transport.isAssigned)
+                ? live.dossierMetrics.transport.route
+                : '';
+              student.dossierMetrics = live.dossierMetrics || null;
+              if (live.dossierMetrics && live.dossierMetrics.attendance) {
+                const am = live.dossierMetrics.attendance;
+                const tot = typeof am.total === 'number' ? am.total : (am.totalWorkingDays || 0);
+                const att = typeof am.attended === 'number' ? am.attended : (am.presentDays || 0);
+                student.attendanceStats = {
+                  workingDays: tot,
+                  presentDays: att,
+                  absentDays: Math.max(0, tot - att),
+                  lateDays: 0,
+                  pct: (am.percentage !== null && am.percentage !== undefined) ? (am.percentage + '%') : 'N/A',
+                  academicYearLabel: am.academicYearLabel || '',
+                  monthlyBreakdown: Array.isArray(am.monthlyBreakdown) ? am.monthlyBreakdown : [],
+                };
+              }
+              if (Array.isArray(live.enrolmentHistory)) {
+                student.enrolmentHistory = live.enrolmentHistory;
+              }
+              student.documents = Array.isArray(live.documents) ? live.documents : [];
+              student.examResults = live.examResults || null;
+              student.communication = live.communication || { smsGatewayConfigured: false, dispatches: [], ptmRecords: [] };
+              student.__selectedExamYear = null;
+              student.__selectedExamId = null;
+            }
+          }
+        } catch (fetchErr) {
+          console.warn('[Dossier Live Fetch Note]:', fetchErr);
+        }
+      }
 
       ensureStudentRecord(student);
       state.activeDossierStudent = student;
@@ -6374,23 +6854,255 @@ const FEE_CATEGORY_AUDIT_DATA = [
     if (container) container.scrollTop = 0;
   }
 
+  function selectDossierExamYear(ay) {
+    const s = state.activeDossierStudent;
+    if (!s) return;
+    s.__selectedExamYear = ay;
+    s.__selectedExamId = null;
+    const pane = document.getElementById('pane-dossier-results');
+    if (pane) pane.innerHTML = renderDossierExamResultsHtml(s);
+  }
+
+  function selectDossierExam(examId) {
+    const s = state.activeDossierStudent;
+    if (!s) return;
+    s.__selectedExamId = examId;
+    const pane = document.getElementById('pane-dossier-results');
+    if (pane) pane.innerHTML = renderDossierExamResultsHtml(s);
+  }
+
+  function renderDossierExamResultsHtml(s) {
+    const er = s.examResults || (s.dossierMetrics && s.dossierMetrics.examResults) || {};
+    const allExams = Array.isArray(er.exams) ? er.exams : [];
+    const defaultAy = er.defaultAcademicYear || s.academicYear || '2026-2027';
+    const availableYears = Array.isArray(er.availableAcademicYears) && er.availableAcademicYears.length > 0
+      ? er.availableAcademicYears
+      : [defaultAy];
+    const selectedYear = s.__selectedExamYear && availableYears.includes(s.__selectedExamYear)
+      ? s.__selectedExamYear
+      : defaultAy;
+
+    const yearExams = allExams.filter(e => e.academicYear === selectedYear);
+    const examsWithMarks = yearExams.filter(e => e.hasMarks);
+
+    let selectedExamId = s.__selectedExamId;
+    if (!selectedExamId || (selectedExamId !== '__OVERALL__' && !yearExams.some(e => e.examId === selectedExamId))) {
+      selectedExamId = (examsWithMarks[0] && examsWithMarks[0].examId) || (yearExams[0] && yearExams[0].examId) || null;
+    }
+
+    const ayOptions = availableYears.map(ay =>
+      `<option value="${escapeHtml(ay)}" ${ay === selectedYear ? 'selected' : ''}>AY ${escapeHtml(ay)}</option>`
+    ).join('');
+
+    const pillsHtml = yearExams.length === 0
+      ? ''
+      : [
+          ...yearExams.map(ex => {
+            const active = selectedExamId === ex.examId;
+            return `<button type="button" onclick="portalApp.selectDossierExam('${escapeHtml(ex.examId)}')" style="white-space:nowrap; padding: 5px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; cursor: pointer; border: 1px solid ${active ? '#13294B' : '#EAE2D3'}; background: ${active ? '#13294B' : '#FFFFFF'}; color: ${active ? '#FFFFFF' : '#13294B'}; flex-shrink: 0;">${escapeHtml(ex.examName)}</button>`;
+          }),
+          ...(examsWithMarks.length > 1 ? [
+            `<button type="button" onclick="portalApp.selectDossierExam('__OVERALL__')" style="white-space:nowrap; padding: 5px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; cursor: pointer; border: 1px solid ${selectedExamId === '__OVERALL__' ? '#8A6116' : '#EAE2D3'}; background: ${selectedExamId === '__OVERALL__' ? '#FBF3DB' : '#FFFFFF'}; color: ${selectedExamId === '__OVERALL__' ? '#8A6116' : '#4A5568'}; flex-shrink: 0;"><i class="fa-solid fa-layer-group me-1"></i>Overall / Annual Summary</button>`
+          ] : []),
+        ].join('');
+
+    const selectedExam = yearExams.find(e => e.examId === selectedExamId) || null;
+    let statusBadgeText = 'No Exams Recorded';
+    if (selectedExamId === '__OVERALL__') {
+      statusBadgeText = `${examsWithMarks.length} Assessment(s) Recorded (${selectedYear})`;
+    } else if (selectedExam) {
+      statusBadgeText = selectedExam.approvalStatus || 'Pending Marks Entry';
+    }
+
+    let tableContentHtml = '';
+    if (yearExams.length === 0) {
+      tableContentHtml = `
+        <tbody>
+          <tr>
+            <td colspan="4" style="text-align:center; padding: 2.25rem 1rem; color: #4A5568;">
+              <i class="fa-regular fa-clipboard" style="font-size: 1.5rem; margin-bottom: 0.5rem; display: block; color: #8A6116;"></i>
+              No exams or marks recorded for <strong>${escapeHtml(selectedYear)}</strong> yet.
+            </td>
+          </tr>
+        </tbody>`;
+    } else if (selectedExamId === '__OVERALL__') {
+      const grandMax = examsWithMarks.reduce((acc, e) => acc + (e.totalMaxMarks || 0), 0);
+      const grandScored = examsWithMarks.reduce((acc, e) => acc + (e.totalMarksScored || 0), 0);
+      const grandPct = grandMax > 0 ? Number(((grandScored / grandMax) * 100).toFixed(1)) : null;
+      const grandStanding = grandPct === null ? 'N/A' : (grandPct >= 90 ? 'Outstanding' : (grandPct >= 75 ? 'Distinction' : (grandPct >= 60 ? 'First Class' : (grandPct >= 35 ? 'Pass' : 'Needs Improvement'))));
+
+      tableContentHtml = `
+        <thead>
+          <tr>
+            <th style="width: 40%;">Assessment / Exam</th>
+            <th style="width: 20%; text-align: center;">Max Marks</th>
+            <th style="width: 20%; text-align: center;">Marks Scored</th>
+            <th style="width: 20%; text-align: center;">Standing</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${examsWithMarks.map(ex => `
+            <tr>
+              <td><strong style="color:#13294B;">${escapeHtml(ex.examName)}</strong></td>
+              <td class="text-center font-monospace">${ex.totalMaxMarks}</td>
+              <td class="text-center font-monospace fw-bold text-dark">${ex.totalMarksScored} (${ex.percentage !== null ? ex.percentage + '%' : 'N/A'})</td>
+              <td class="text-center"><span class="badge" style="background:#FBF3DB; color:#8A6116; border:1px solid #FBF3DB; font-size:0.78rem; font-weight:700; padding:4px 8px; border-radius:6px;">${escapeHtml(ex.standing)}</span></td>
+            </tr>
+          `).join('')}
+          <tr style="background: #F4EFE6; font-weight: 700; border-top: 2px solid #EAE2D3;">
+            <td><strong>Annual Cumulative Aggregate</strong></td>
+            <td class="text-center font-monospace">${grandMax}</td>
+            <td class="text-center font-monospace fw-bold text-primary" style="font-size:0.95rem;">${grandScored} (${grandPct !== null ? grandPct + '%' : 'N/A'})</td>
+            <td class="text-center"><span class="badge" style="background:#13294B; color:#FFFFFF; font-size:0.78rem; padding:5px 9px; border-radius:6px;"><i class="fa-solid fa-award me-1 text-warning"></i>${escapeHtml(grandStanding)}</span></td>
+          </tr>
+        </tbody>`;
+    } else if (!selectedExam || !selectedExam.hasMarks) {
+      const exTitle = selectedExam ? selectedExam.examName : 'this exam';
+      tableContentHtml = `
+        <thead>
+          <tr>
+            <th style="width: 40%;">Subject</th>
+            <th style="width: 20%; text-align: center;">Max Marks</th>
+            <th style="width: 20%; text-align: center;">Marks Scored</th>
+            <th style="width: 20%; text-align: center;">Grade</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td colspan="4" style="text-align:center; padding: 2.25rem 1rem; color: #4A5568;">
+              <i class="fa-regular fa-file-lines" style="font-size: 1.5rem; margin-bottom: 0.5rem; display: block; color: #8A6116;"></i>
+              No marks recorded for <strong>${escapeHtml(exTitle)}</strong> yet.
+            </td>
+          </tr>
+        </tbody>`;
+    } else {
+      tableContentHtml = `
+        <thead>
+          <tr>
+            <th style="width: 40%;">Subject</th>
+            <th style="width: 20%; text-align: center;">Max Marks</th>
+            <th style="width: 20%; text-align: center;">Marks Scored</th>
+            <th style="width: 20%; text-align: center;">Grade</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${selectedExam.subjects.map(sub => `
+            <tr>
+              <td><strong style="color:#13294B;">${escapeHtml(sub.subject)}</strong></td>
+              <td class="text-center font-monospace">${sub.maxMarks}</td>
+              <td class="text-center font-monospace fw-bold text-dark">${escapeHtml(String(sub.marksScored))}</td>
+              <td class="text-center"><span class="badge" style="background:#FBF3DB; color:#8A6116; border:1px solid #FBF3DB; font-size:0.78rem; font-weight:700; padding:4px 8px; border-radius:6px;">${escapeHtml(sub.grade || '—')}</span></td>
+            </tr>
+          `).join('')}
+          <tr style="background: #F4EFE6; font-weight: 700; border-top: 2px solid #EAE2D3;">
+            <td><strong>Cumulative Aggregate / Standing</strong></td>
+            <td class="text-center font-monospace">${selectedExam.totalMaxMarks}</td>
+            <td class="text-center font-monospace fw-bold text-primary" style="font-size:0.95rem;">${selectedExam.totalMarksScored} (${selectedExam.percentage !== null ? selectedExam.percentage + '%' : 'N/A'})</td>
+            <td class="text-center"><span class="badge" style="background:#13294B; color:#FFFFFF; font-size:0.78rem; padding:5px 9px; border-radius:6px;"><i class="fa-solid fa-award me-1 text-warning"></i>${escapeHtml(selectedExam.standing)}</span></td>
+          </tr>
+        </tbody>`;
+    }
+
+    return `
+      <div class="dossier-header-strip" style="flex-wrap: wrap; gap: 10px;">
+        <div>
+          <div class="dossier-header-strip-sub">Academic Evaluation • Marks Ledger</div>
+          <h6 class="dossier-header-strip-title">
+            <i class="fa-solid fa-square-poll-vertical text-primary"></i>Term Examination Results &amp; Marks Sheet
+          </h6>
+          <p class="dossier-header-strip-desc">Official periodic summative and formative assessment evaluation scorecards</p>
+        </div>
+        <div class="dossier-header-strip-badges" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <select class="form-select form-select-sm" style="width: auto; font-size: 0.78rem; font-weight: 600; border-color: #EAE2D3;" onchange="portalApp.selectDossierExamYear(this.value)" aria-label="Select Academic Year">
+            ${ayOptions}
+          </select>
+          <span class="badge" style="background: #FBF3DB; color: #8A6116; border: 1px solid #FBF3DB; font-size: 0.76rem; font-weight: 600; padding: 5px 10px; border-radius: 6px;">
+            <i class="fa-solid fa-circle-check me-1"></i>${escapeHtml(statusBadgeText)}
+          </span>
+        </div>
+      </div>
+      ${pillsHtml ? `<div style="display: flex; gap: 8px; overflow-x: auto; flex-wrap: nowrap; -webkit-overflow-scrolling: touch; padding: 2px 2px 10px; margin-bottom: 6px;">${pillsHtml}</div>` : ''}
+      <div class="table-responsive" style="border: 1px solid #EAE2D3; border-radius: 10px; overflow-x: auto; background: #FFFFFF; box-shadow: 0 1px 3px rgba(12, 27, 51, 0.04);">
+        <table class="dossier-data-table table mb-0" style="margin-bottom: 0 !important; border: none !important; min-width: 480px;">
+          ${tableContentHtml}
+        </table>
+      </div>`;
+  }
+
+  function calculateAgeFromDob(dobStr) {
+    if (!dobStr) return null;
+    const dob = new Date(dobStr);
+    if (Number.isNaN(dob.getTime())) return null;
+    const today = new Date();
+    let age = today.getFullYear() - dob.getFullYear();
+    const monthDiff = today.getMonth() - dob.getMonth();
+    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < dob.getDate())) {
+      age -= 1;
+    }
+    return age >= 0 ? age : null;
+  }
+
   function renderDossierTabs(s) {
     const container = document.getElementById('dossierTabPanesContainer');
     if (!container) return;
 
     const initial = s.name.charAt(0).toUpperCase();
-    const isPaid = (s.feeStatus || '').toLowerCase() === 'paid';
+    const dm = s.dossierMetrics || {};
 
-    let routeVal = s.transportAllocation || 'Route 3';
-    let routeSub = 'Seat Allocated';
-    if (routeVal.includes('(')) {
-      const routeParts = routeVal.split('(');
+    const feeInfo = dm.fee || {};
+    const feeStatus = feeInfo.status || s.feeStatus || 'Pending';
+    const isPaid = feeStatus.toLowerCase() === 'paid';
+    const feeSub = isPaid
+      ? 'All Term Dues Settled'
+      : (feeInfo.hasRecords ? 'Term Dues Pending' : 'No fee payments recorded yet');
+
+    const attInfo = dm.attendance || {};
+    const totalWorkingDays = typeof attInfo.totalWorkingDays === 'number' ? attInfo.totalWorkingDays : 0;
+    const presentDays = typeof attInfo.presentDays === 'number' ? attInfo.presentDays : 0;
+    const attPct = totalWorkingDays > 0
+      ? Math.round((presentDays / totalWorkingDays) * 100) + '%'
+      : (attInfo.percentage !== null && attInfo.percentage !== undefined ? attInfo.percentage + '%' : 'N/A');
+    const attSub = totalWorkingDays > 0
+      ? `${presentDays} / ${totalWorkingDays} Working Days`
+      : '0 / 0 Working Days (No classes recorded yet)';
+
+    const acadInfo = dm.academic || {};
+    const liveGpa = (acadInfo.gpa !== undefined && acadInfo.gpa !== null) ? acadInfo.gpa : (s.gpa !== undefined && s.gpa !== null ? s.gpa : null);
+    const examsCount = typeof acadInfo.examsCount === 'number' ? acadInfo.examsCount : (liveGpa !== null ? 1 : 0);
+    const gpaDisplay = liveGpa !== null ? `${liveGpa} <span class="text-xs text-muted">/ 10.0</span>` : 'N/A';
+    const gpaSub = liveGpa !== null
+      ? (examsCount > 0 ? `Based on ${examsCount} Exam(s) • Class ${s.class}` : `Class ${s.class}`)
+      : 'No exams recorded';
+
+    const trInfo = dm.transport || {};
+    const rawRoute = trInfo.isAssigned ? (trInfo.route || '') : (s.transportAllocation || '');
+    let routeVal = rawRoute ? rawRoute : 'Not Assigned';
+    let routeSub = rawRoute ? 'Seat Allocated' : 'Day Scholar / Self';
+    if (rawRoute && rawRoute.includes('(')) {
+      const routeParts = rawRoute.split('(');
       routeVal = routeParts[0].trim();
       routeSub = routeParts[1].replace(')', '').trim() || 'Seat Allocated';
-    } else if (routeVal.length > 16) {
-      routeSub = routeVal;
+    } else if (rawRoute && rawRoute.length > 16) {
+      routeSub = rawRoute;
       routeVal = 'Allocated';
     }
+
+    const computedAge = calculateAgeFromDob(s.dob);
+    const dobDisplay = s.dob
+      ? `${escapeHtml(s.dob)}${computedAge !== null ? ` <span class="text-muted text-xs">(${computedAge} Yrs)</span>` : ''}`
+      : '<span class="text-muted">Not Provided</span>';
+    const bloodGroupDisplay = (s.bloodGroup && String(s.bloodGroup).trim())
+      ? `<span class="dossier-blood-pill"><i class="fa-solid fa-droplet text-danger"></i> ${escapeHtml(s.bloodGroup)}</span>`
+      : '<span class="text-muted">Not Provided</span>';
+    const motherTongueDisplay = (s.motherTongue && String(s.motherTongue).trim())
+      ? escapeHtml(s.motherTongue)
+      : '<span class="text-muted">Not Provided</span>';
+    const addressDisplay = (s.address && String(s.address).trim())
+      ? `<i class="fa-solid fa-location-dot text-danger"></i> ${escapeHtml(s.address)}`
+      : '<span class="text-muted">Not Provided</span>';
+    const emailDisplay = (s.email && String(s.email).trim())
+      ? `<a href="mailto:${escapeHtml(s.email)}" class="email-link" title="${escapeHtml(s.email)}"><i class="fa-regular fa-envelope text-primary"></i> ${escapeHtml(s.email)}</a>`
+      : '<span class="text-muted">Not Provided</span>';
 
     container.innerHTML = `
       <!-- TAB 1: OVERVIEW -->
@@ -6418,32 +7130,32 @@ const FEE_CATEGORY_AUDIT_DATA = [
             <div class="metric-icon-wrap icon-blue"><i class="fa-solid fa-award"></i></div>
             <div class="metric-details">
               <span class="metric-label">Cumulative GPA</span>
-              <div class="metric-value text-primary">${s.gpa || '8.8'} <span class="text-xs text-muted">/ 10.0</span></div>
-              <div class="metric-trend trend-up"><span>Top 10% in Class ${s.class}</span></div>
+              <div class="metric-value text-primary">${gpaDisplay}</div>
+              <div class="metric-trend trend-up"><span>${gpaSub}</span></div>
             </div>
           </div>
           <div class="metric-card" style="min-height: 140px; justify-content: space-between;">
             <div class="metric-icon-wrap icon-emerald"><i class="fa-solid fa-calendar-check"></i></div>
             <div class="metric-details">
               <span class="metric-label">Annual Attendance</span>
-              <div class="metric-value text-emerald">${s.attendance || '95.0%'}</div>
-              <div class="metric-trend trend-steady"><span>172 / 182 Working Days</span></div>
+              <div class="metric-value text-emerald">${attPct}</div>
+              <div class="metric-trend trend-steady"><span>${attSub}</span></div>
             </div>
           </div>
           <div class="metric-card" style="min-height: 140px; justify-content: space-between;">
             <div class="metric-icon-wrap icon-purple"><i class="fa-solid fa-receipt"></i></div>
             <div class="metric-details">
               <span class="metric-label">Fee Clearance</span>
-              <div class="metric-value ${isPaid ? 'text-purple' : 'text-danger'}">${s.feeStatus || 'Paid'}</div>
-              <div class="metric-trend trend-up"><span>All Term Dues Settled</span></div>
+              <div class="metric-value ${isPaid ? 'text-purple' : 'text-danger'}">${escapeHtml(feeStatus)}</div>
+              <div class="metric-trend trend-up"><span>${feeSub}</span></div>
             </div>
           </div>
           <div class="metric-card" style="min-height: 140px; justify-content: space-between;">
             <div class="metric-icon-wrap icon-amber"><i class="fa-solid fa-bus"></i></div>
             <div class="metric-details">
               <span class="metric-label">Transport Route</span>
-              <div class="metric-value text-amber" style="font-size: 1.55rem; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="${s.transportAllocation || 'Route 3'}">${routeVal}</div>
-              <div class="metric-trend trend-steady"><span title="${routeSub}" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; display: inline-block;">${routeSub}</span></div>
+              <div class="metric-value text-amber" style="font-size: 1.55rem; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="${escapeHtml(rawRoute || 'Not Assigned')}">${escapeHtml(routeVal)}</div>
+              <div class="metric-trend trend-steady"><span title="${escapeHtml(routeSub)}" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; display: inline-block;">${escapeHtml(routeSub)}</span></div>
             </div>
           </div>
         </div>
@@ -6457,25 +7169,23 @@ const FEE_CATEGORY_AUDIT_DATA = [
             <div class="dossier-meta-grid">
               <div class="dossier-meta-item">
                 <span class="dossier-meta-label">Gender</span>
-                <span class="dossier-meta-value"><span class="badge" style="background:#EAE2D3; color:#0C1B33; font-weight:700; padding:3px 8px; border-radius:4px;">${(s.gender || 'Male').toUpperCase()}</span></span>
+                <span class="dossier-meta-value"><span class="badge" style="background:#EAE2D3; color:#0C1B33; font-weight:700; padding:3px 8px; border-radius:4px;">${escapeHtml((s.gender || 'Not Provided').toUpperCase())}</span></span>
               </div>
               <div class="dossier-meta-item">
                 <span class="dossier-meta-label">Blood Group</span>
-                <span class="dossier-meta-value">
-                  <span class="dossier-blood-pill"><i class="fa-solid fa-droplet text-danger"></i> ${s.bloodGroup || 'O+'}</span>
-                </span>
+                <span class="dossier-meta-value">${bloodGroupDisplay}</span>
               </div>
               <div class="dossier-meta-item">
                 <span class="dossier-meta-label">Date of Birth</span>
-                <span class="dossier-meta-value">${s.dob || '15-Aug-2012'} <span class="text-muted text-xs">(13 Yrs)</span></span>
+                <span class="dossier-meta-value">${dobDisplay}</span>
               </div>
               <div class="dossier-meta-item">
                 <span class="dossier-meta-label">Mother Tongue</span>
-                <span class="dossier-meta-value">${s.motherTongue || 'Telugu'}</span>
+                <span class="dossier-meta-value">${motherTongueDisplay}</span>
               </div>
               <div class="dossier-meta-item full-width">
                 <span class="dossier-meta-label">Residential Address</span>
-                <span class="dossier-meta-value"><i class="fa-solid fa-location-dot text-danger"></i> ${s.address || 'Lawsons Bay Colony, Visakhapatnam'}</span>
+                <span class="dossier-meta-value">${addressDisplay}</span>
               </div>
             </div>
           </div>
@@ -6488,23 +7198,21 @@ const FEE_CATEGORY_AUDIT_DATA = [
             <div class="dossier-meta-grid">
               <div class="dossier-meta-item">
                 <span class="dossier-meta-label">Primary Guardian</span>
-                <span class="dossier-meta-value">${(s.parent || s.parentName || "A. Srinivasa Rao").replace(/\s*\([^)]*\)/g, "").trim()}</span>
+                <span class="dossier-meta-value">${escapeHtml((s.parent || s.parentName || 'Not Provided').replace(/\s*\([^)]*\)/g, '').trim())}</span>
               </div>
               <div class="dossier-meta-item">
                 <span class="dossier-meta-label">Relationship</span>
-                <span class="dossier-meta-value"><span class="badge-role-tag">${s.guardianRel || 'Father'}</span></span>
+                <span class="dossier-meta-value"><span class="badge-role-tag">${escapeHtml(s.guardianRel || 'Parent')}</span></span>
               </div>
               <div class="dossier-meta-item">
                 <span class="dossier-meta-label">Mobile Phone</span>
                 <span class="dossier-meta-value">
-                  <a href="tel:${s.phone}" class="phone-link"><i class="fa-solid fa-phone text-primary"></i> ${s.phone}</a>
+                  <a href="tel:${escapeHtml(s.phone || '')}" class="phone-link"><i class="fa-solid fa-phone text-primary"></i> ${escapeHtml(s.phone || 'Not Provided')}</a>
                 </span>
               </div>
               <div class="dossier-meta-item">
                 <span class="dossier-meta-label">Email Address</span>
-                <span class="dossier-meta-value">
-                  <a href="mailto:${s.email}" class="email-link" title="${s.email}"><i class="fa-regular fa-envelope text-primary"></i> ${s.email}</a>
-                </span>
+                <span class="dossier-meta-value">${emailDisplay}</span>
               </div>
               <div class="dossier-meta-item full-width">
                 <span class="dossier-meta-label">Consent Status</span>
@@ -6907,56 +7615,77 @@ const FEE_CATEGORY_AUDIT_DATA = [
               </tr>
             </thead>
             <tbody>
-              ${(s.enrolmentHistory || []).map((h, hIdx) => {
-                const isCurrent = h.ay === '2025-2026' || (h.result && (h.result.includes('Current') || h.result.includes('Active')));
-                const isPromoted = h.result && h.result.includes('Promoted');
-                const attVal = h.attendance || (isCurrent ? (s.attendance || '94.8%') : (hIdx === 0 ? '95.6%' : '96.2%'));
+              ${(() => {
+                const romanMap = { I: '1', II: '2', III: '3', IV: '4', V: '5', VI: '6', VII: '7', VIII: '8', IX: '9', X: '10', XI: '11', XII: '12' };
+                const normCls = (c) => {
+                  const cl = String(c || '').trim().replace(/^class\s*/i, '');
+                  return romanMap[cl.toUpperCase()] || cl || '-';
+                };
+                const rows = [...(s.enrolmentHistory || [])].sort((a, b) =>
+                  String(b.academicYear || b.ay || '').localeCompare(String(a.academicYear || a.ay || ''))
+                );
+                if (rows.length === 0) {
+                  return '<tr><td colspan="6" style="text-align:center;padding:1.5rem;color:#4A5568;">No enrolment history recorded yet.</td></tr>';
+                }
+                return rows.map((h) => {
+                  const ayVal = h.academicYear || h.ay || '--';
+                  const clsVal = normCls(h.class);
+                  const secVal = String(h.section || h.sec || 'A').trim().toUpperCase();
+                  const standing = h.finalStanding || h.result || (h.isCurrent ? 'Current Active' : 'Promoted');
+                  const isCurrent = Boolean(h.isCurrent) || standing.includes('Current') || standing.includes('Active');
+                  const isPromoted = standing.includes('Promoted');
+                  const teacherName = (h.classTeacher || h.teacher || '').trim() || 'Not Assigned';
+                  const attVal = (h.attendancePercentage !== null && h.attendancePercentage !== undefined)
+                    ? (h.attendancePercentage + '%')
+                    : (h.attendance || 'N/A');
+                  const clearanceVal = h.clearance || (isCurrent && (s.feeStatus || '').toLowerCase() === 'paid' ? 'Cleared' : 'Pending');
 
-                return `
+                  return `
                   <tr>
                     <td>
                       <div class="d-flex align-items-center gap-2">
                         <span class="fw-bold text-dark font-monospace" style="font-size: 0.85rem;">
-                          <i class="fa-regular fa-calendar text-primary me-1"></i>${h.ay}
+                          <i class="fa-regular fa-calendar text-primary me-1"></i>${escapeHtml(ayVal)}
                         </span>
                       </div>
                     </td>
                     <td>
                       <span class="badge" style="background: #EAE2D3; color: #0C1B33; border: 1px solid #FBF3DB; font-size: 0.8rem; font-weight: 700; padding: 5px 10px; border-radius: 6px; display: inline-flex; align-items: center; gap: 5px;">
-                        <i class="fa-solid fa-chalkboard-user"></i> Class ${h.class}-${h.sec}
+                        <i class="fa-solid fa-chalkboard-user"></i> Class ${escapeHtml(clsVal)} - ${escapeHtml(secVal)}
                       </span>
                     </td>
                     <td>
-                      <div style="font-weight: 600; color: #13294B; font-size: 0.84rem;">${h.teacher}</div>
+                      <div style="font-weight: 600; color: #13294B; font-size: 0.84rem;">${escapeHtml(teacherName)}</div>
                       <div class="text-muted" style="font-size: 0.72rem;">Designated Class Mentor</div>
                     </td>
                     <td>
                       <span class="badge" style="background: #FBF3DB; color: #8A6116; border: 1px solid #FBF3DB; font-size: 0.8rem; font-weight: 700; padding: 5px 9px; border-radius: 6px; display: inline-flex; align-items: center; gap: 4px;">
-                        <i class="fa-solid fa-user-check text-success"></i> ${attVal}
+                        <i class="fa-solid fa-user-check text-success"></i> ${escapeHtml(attVal)}
                       </span>
                     </td>
                     <td>
                       ${isCurrent
                         ? `<span class="badge" style="background: #EAE2D3; color: #0C1B33; border: 1px solid #FBF3DB; font-size: 0.78rem; font-weight: 700; padding: 5px 9px; border-radius: 6px; display: inline-flex; align-items: center; gap: 5px;">
-                            <span class="status-dot status-dot-active" style="width:6px; height:6px; border-radius:50%; background:#13294B; display:inline-block;"></span> ${h.result || 'Current Active'}
+                            <span class="status-dot status-dot-active" style="width:6px; height:6px; border-radius:50%; background:#13294B; display:inline-block;"></span> ${escapeHtml(standing)}
                           </span>`
                         : isPromoted
                         ? `<span class="badge" style="background: #FBF3DB; color: #8A6116; border: 1px solid #FBF3DB; font-size: 0.78rem; font-weight: 700; padding: 5px 9px; border-radius: 6px; display: inline-flex; align-items: center; gap: 5px;">
-                            <i class="fa-solid fa-circle-check text-success"></i> ${h.result}
+                            <i class="fa-solid fa-circle-check text-success"></i> ${escapeHtml(standing)}
                           </span>`
                         : `<span class="badge" style="background: #F4EFE6; color: #4A5568; border: 1px solid #EAE2D3; font-size: 0.78rem; font-weight: 600; padding: 5px 9px; border-radius: 6px;">
-                            ${h.result}
+                            ${escapeHtml(standing)}
                           </span>`
                       }
                     </td>
                     <td style="text-align: center;">
                       <span class="badge" style="background: #FBF3DB; color: #8A6116; border: 1px solid #FBF3DB; font-size: 0.76rem; font-weight: 700; padding: 4px 8px; border-radius: 6px; display: inline-flex; align-items: center; gap: 4px;">
-                        <i class="fa-solid fa-shield-halved"></i> Cleared
+                        <i class="fa-solid fa-shield-halved"></i> ${escapeHtml(clearanceVal)}
                       </span>
                     </td>
                   </tr>
                 `;
-              }).join('')}
+                }).join('');
+              })()}
             </tbody>
           </table>
         </div>
@@ -6964,6 +7693,65 @@ const FEE_CATEGORY_AUDIT_DATA = [
 
       <!-- TAB 6: DOCUMENTS -->
       <div class="dossier-tab-pane" id="pane-dossier-documents">
+        ${(() => {
+          const docs = Array.isArray(s.documents) ? s.documents : [];
+          const verifiedCount = docs.filter(d => d.status === 'Verified').length;
+          const MANDATORY_TYPES = ['Birth Certificate', 'Transfer Certificate', 'Aadhaar'];
+          const allMandatoryVerified =
+            docs.length > 0 &&
+            MANDATORY_TYPES.every(mt => docs.some(d => (d.docType || d.type || '').toLowerCase().includes(mt.toLowerCase()) && d.status === 'Verified')) &&
+            verifiedCount === docs.length;
+
+          const badgeHtml = allMandatoryVerified
+            ? `<span class="badge" style="background: #FBF3DB; color: #8A6116; border: 1px solid #FBF3DB; font-size: 0.76rem; font-weight: 600; padding: 5px 10px; border-radius: 6px;">
+                <i class="fa-solid fa-check-double me-1"></i>All Mandatory Dockets Verified
+               </span>`
+            : docs.length > 0
+            ? `<span class="badge" style="background: #F4EFE6; color: #13294B; border: 1px solid #EAE2D3; font-size: 0.76rem; font-weight: 600; padding: 5px 10px; border-radius: 6px;">
+                <i class="fa-solid fa-clock me-1 text-warning"></i>${verifiedCount} / ${docs.length} Verified • Pending Review
+               </span>`
+            : `<span class="badge" style="background: #F4EFE6; color: #4A5568; border: 1px solid #EAE2D3; font-size: 0.76rem; font-weight: 600; padding: 5px 10px; border-radius: 6px;">
+                <i class="fa-solid fa-folder-open me-1"></i>Documents Pending (0 Submitted)
+               </span>`;
+
+          const rowsHtml = docs.length === 0
+            ? `<tr>
+                <td colspan="5" style="text-align: center; padding: 2rem 1rem; color: #4A5568;">
+                  <i class="fa-regular fa-folder-open" style="font-size: 1.5rem; margin-bottom: 0.5rem; display: block; color: #8A6116;"></i>
+                  No documents submitted yet. Use <strong>'Upload Document'</strong> to add student records.
+                </td>
+              </tr>`
+            : docs.map(d => {
+                const docLabel = d.docType || d.type || d.title || 'Document';
+                const docketNo = d.docNumber || d.ref || '—';
+                const uploadDate = d.uploadedAt
+                  ? new Date(d.uploadedAt).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })
+                  : (d.date || '—');
+                const docStatus = d.status || 'Pending Verification';
+                const isVerified = docStatus === 'Verified';
+                const statusBadge = isVerified
+                  ? `<span class="badge" style="background:#FBF3DB; color:#8A6116; border:1px solid #FBF3DB; font-size:0.78rem; font-weight:700; padding:4px 8px; border-radius:6px;"><i class="fa-solid fa-circle-check text-success me-1"></i>Verified</span>`
+                  : `<span class="badge" style="background:#F4EFE6; color:#4A5568; border:1px solid #EAE2D3; font-size:0.78rem; font-weight:700; padding:4px 8px; border-radius:6px;"><i class="fa-solid fa-hourglass-half text-warning me-1"></i>${escapeHtml(docStatus)}</span>`;
+                const docId = d.id || d._id || '';
+                const viewAction = d.fileUrl
+                  ? `window.open(${JSON.stringify(d.fileUrl)}, '_blank', 'noopener')`
+                  : (docId ? `portalApp.openDocumentPreviewModal('${escapeHtml(docId)}')` : `portalApp.showToast('No file attachment URL stored for this document.', 'info')`);
+
+                return `
+                <tr>
+                  <td><strong style="color:#13294B;">${escapeHtml(docLabel)}</strong></td>
+                  <td><code style="background:#F4EFE6; padding:2px 6px; border-radius:4px; font-size:0.78rem;">${escapeHtml(docketNo)}</code></td>
+                  <td><span class="font-monospace text-muted" style="font-size:0.8rem;">${escapeHtml(uploadDate)}</span></td>
+                  <td>${statusBadge}</td>
+                  <td style="text-align: right;">
+                    <button type="button" class="btn btn-sm btn-outline-primary" style="padding: 3px 8px; font-size: 0.74rem;" onclick="${escapeHtml(viewAction)}">
+                      <i class="fa-solid fa-eye me-1"></i> View
+                    </button>
+                  </td>
+                </tr>`;
+              }).join('');
+
+          return `
         <div class="dossier-header-strip">
           <div>
             <div class="dossier-header-strip-sub">Statutory Documentation • Verified Archive</div>
@@ -6973,10 +7761,8 @@ const FEE_CATEGORY_AUDIT_DATA = [
             <p class="dossier-header-strip-desc">Verified physical documents, civil identity proofs, and board eligibility certificates</p>
           </div>
           <div class="dossier-header-strip-badges">
-            <span class="badge" style="background: #FBF3DB; color: #8A6116; border: 1px solid #FBF3DB; font-size: 0.76rem; font-weight: 600; padding: 5px 10px; border-radius: 6px;">
-              <i class="fa-solid fa-check-double me-1"></i>All Mandatory Dockets Verified
-            </span>
-            <button type="button" class="btn btn-sm btn-outline-primary" style="font-size: 0.76rem; font-weight: 600; padding: 4px 10px; border-radius: 6px;" onclick="portalApp.openModal('uploadDocumentModal')">
+            ${badgeHtml}
+            <button type="button" class="btn btn-sm btn-outline-primary" style="font-size: 0.76rem; font-weight: 600; padding: 4px 10px; border-radius: 6px;" onclick="portalApp.openStudentDocsModal('${escapeHtml(s.admNo)}')">
               <i class="fa-solid fa-cloud-arrow-up me-1"></i>Upload Document
             </button>
           </div>
@@ -6993,22 +7779,11 @@ const FEE_CATEGORY_AUDIT_DATA = [
               </tr>
             </thead>
             <tbody>
-              ${(s.documents || []).map(d => `
-                <tr>
-                  <td><strong style="color:#13294B;">${d.type}</strong></td>
-                  <td><code style="background:#F4EFE6; padding:2px 6px; border-radius:4px; font-size:0.78rem;">${d.ref}</code></td>
-                  <td><span class="font-monospace text-muted" style="font-size:0.8rem;">${d.date}</span></td>
-                  <td><span class="badge" style="background:#FBF3DB; color:#8A6116; border:1px solid #FBF3DB; font-size:0.78rem; font-weight:700; padding:4px 8px; border-radius:6px;"><i class="fa-solid fa-circle-check text-success me-1"></i>${d.status}</span></td>
-                  <td style="text-align: right;">
-                    <button class="btn btn-sm btn-outline-primary" style="padding: 3px 8px; font-size: 0.74rem;" onclick="portalApp.showToast('Opening verified copy of ${d.type}...', 'info')">
-                      <i class="fa-solid fa-eye me-1"></i> View
-                    </button>
-                  </td>
-                </tr>
-              `).join('')}
+              ${rowsHtml}
             </tbody>
           </table>
-        </div>
+        </div>`;
+        })()}
       </div>
 
       <!-- TAB 7: ATTENDANCE -->
@@ -7031,31 +7806,66 @@ const FEE_CATEGORY_AUDIT_DATA = [
         <div class="dossier-metrics-quad mb-3" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; width: 100%; margin-bottom: 1.25rem;">
           <div class="p-3 bg-white border rounded-3 text-center" style="box-shadow: 0 1px 3px rgba(12, 27, 51, 0.03);">
             <span class="dossier-meta-label d-block mb-1">Total Working Days</span>
-            <strong style="font-size: 1.35rem; color: #1A202C; display: block;">${s.attendanceStats?.workingDays || 182}</strong>
-            <span class="text-xs text-muted">Academic Term 2025-26</span>
+            <strong style="font-size: 1.35rem; color: #1A202C; display: block;">${s.attendanceStats?.workingDays ?? 0}</strong>
+            <span class="text-xs text-muted">${escapeHtml(s.academicYear || '2026-2027')}</span>
           </div>
           <div class="p-3 bg-white border rounded-3 text-center" style="box-shadow: 0 1px 3px rgba(12, 27, 51, 0.03);">
             <span class="dossier-meta-label d-block mb-1">Days Present</span>
-            <strong style="font-size: 1.35rem; color: #B48327; display: block;">${s.attendanceStats?.presentDays || 172}</strong>
-            <span class="text-xs text-success font-weight-bold"><i class="fa-solid fa-arrow-trend-up me-1"></i>Regular Attendance</span>
+            <strong style="font-size: 1.35rem; color: #B48327; display: block;">${s.attendanceStats?.presentDays ?? 0}</strong>
+            <span class="text-xs text-muted">${(s.attendanceStats?.workingDays ?? 0) > 0 ? 'Recorded Attendance' : 'No classes recorded yet'}</span>
           </div>
           <div class="p-3 bg-white border rounded-3 text-center" style="box-shadow: 0 1px 3px rgba(12, 27, 51, 0.03);">
             <span class="dossier-meta-label d-block mb-1">Approved Leaves / Absent</span>
-            <strong style="font-size: 1.35rem; color: #B48327; display: block;">${s.attendanceStats?.absentDays || 7}</strong>
-            <span class="text-xs text-muted">Authorized Parent Slips</span>
+            <strong style="font-size: 1.35rem; color: #B48327; display: block;">${s.attendanceStats?.absentDays ?? 0}</strong>
+            <span class="text-xs text-muted">Recorded Absences</span>
           </div>
           <div class="p-3 bg-white border rounded-3 text-center" style="box-shadow: 0 1px 3px rgba(12, 27, 51, 0.03);">
             <span class="dossier-meta-label d-block mb-1">Cumulative Percentage</span>
-            <strong style="font-size: 1.35rem; color: #13294B; display: block;">${s.attendanceStats?.pct || s.attendance}</strong>
-            <span class="badge" style="background:#FBF3DB; color:#8A6116; font-size:0.72rem; padding:2px 6px;">Exceeds Mandatory 75%</span>
+            <strong style="font-size: 1.35rem; color: #13294B; display: block;">${s.attendanceStats?.pct || s.attendance || 'N/A'}</strong>
+            <span class="badge" style="background:#FBF3DB; color:#8A6116; font-size:0.72rem; padding:2px 6px;">${(s.attendanceStats?.workingDays ?? 0) > 0 ? `${s.attendanceStats.presentDays} / ${s.attendanceStats.workingDays}` : '0 / 0'}</span>
           </div>
         </div>
 
         <!-- Month-Wise Detailed Attendance Breakdown Table -->
+        ${(() => {
+          const attStats = s.attendanceStats || {};
+          const ayStr = s.academicYear || '';
+          const ayMatch = /^(\d{4})-(\d{4})$/.exec(String(ayStr).trim());
+          let defaultAyLabel = '';
+          if (ayMatch) {
+            defaultAyLabel = `June ${ayMatch[1]} – May ${ayMatch[2]}`;
+          } else {
+            const now = new Date();
+            const yr = now.getFullYear();
+            const startYr = now.getMonth() >= 5 ? yr : yr - 1;
+            defaultAyLabel = `June ${startYr} – May ${startYr + 1}`;
+          }
+          const ayLabel = attStats.academicYearLabel || defaultAyLabel;
+          const monthlyRows = Array.isArray(attStats.monthlyBreakdown) ? attStats.monthlyBreakdown : [];
+          const tbodyHtml = monthlyRows.length === 0
+            ? `<tr>
+                <td colspan="5" style="text-align: center; padding: 2rem 1rem; color: #4A5568;">
+                  <i class="fa-regular fa-calendar-xmark" style="font-size: 1.5rem; margin-bottom: 0.5rem; display: block; color: #8A6116;"></i>
+                  No attendance records logged yet for <strong>${escapeHtml(ayLabel)}</strong>.
+                </td>
+              </tr>`
+            : monthlyRows.map(m => {
+                const mPct = (m.percentage !== null && m.percentage !== undefined) ? `${m.percentage}%` : 'N/A';
+                return `
+                <tr>
+                  <td><strong style="color: #0C1B33;"><i class="fa-regular fa-calendar text-primary me-2"></i>${escapeHtml(m.monthLabel || m.month || '--')}</strong></td>
+                  <td style="text-align: center; font-family: monospace;">${m.workingDays ?? 0}</td>
+                  <td style="text-align: center; font-family: monospace; color: #8A6116; font-weight: 700;">${m.presentDays ?? 0}</td>
+                  <td style="text-align: center; font-family: monospace; color: #4A5568;">${m.absentDays ?? 0}</td>
+                  <td style="text-align: right; font-weight: 700; color: #0C1B33;"><span class="badge" style="background: #FBF3DB; color: #8A6116; font-size: 0.78rem; padding: 3px 8px; border-radius: 4px;">${escapeHtml(mPct)}</span></td>
+                </tr>`;
+              }).join('');
+
+          return `
         <div class="dossier-section-card" style="padding: 0; overflow: hidden;">
           <div style="padding: 1rem 1.35rem; border-bottom: 1px solid #EAE2D3; background: #FFFFFF; display: flex; justify-content: space-between; align-items: center;">
             <div style="font-size: 0.9rem; font-weight: 700; color: #0C1B33;">
-              <i class="fa-solid fa-table-list text-primary me-2"></i>Month-Wise Continuous Register Breakdown (June 2025 – March 2026)
+              <i class="fa-solid fa-table-list text-primary me-2"></i>Month-Wise Continuous Register Breakdown (${escapeHtml(ayLabel)})
             </div>
             <span class="badge" style="background: #EAE2D3; color: #0C1B33; border: 1px solid #FBF3DB; font-size: 0.74rem; font-weight: 600; padding: 4px 8px; border-radius: 4px;">
               Statutory 75% Rule Enforced
@@ -7073,80 +7883,12 @@ const FEE_CATEGORY_AUDIT_DATA = [
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <td><strong style="color: #0C1B33;"><i class="fa-regular fa-calendar text-primary me-2"></i>June 2025</strong></td>
-                  <td style="text-align: center; font-family: monospace;">18</td>
-                  <td style="text-align: center; font-family: monospace; color: #8A6116; font-weight: 700;">17</td>
-                  <td style="text-align: center; font-family: monospace; color: #4A5568;">1</td>
-                  <td style="text-align: right; font-weight: 700; color: #0C1B33;"><span class="badge" style="background: #FBF3DB; color: #8A6116; font-size: 0.78rem; padding: 3px 8px; border-radius: 4px;">94.4%</span></td>
-                </tr>
-                <tr>
-                  <td><strong style="color: #0C1B33;"><i class="fa-regular fa-calendar text-primary me-2"></i>July 2025</strong></td>
-                  <td style="text-align: center; font-family: monospace;">24</td>
-                  <td style="text-align: center; font-family: monospace; color: #8A6116; font-weight: 700;">23</td>
-                  <td style="text-align: center; font-family: monospace; color: #4A5568;">1</td>
-                  <td style="text-align: right; font-weight: 700; color: #0C1B33;"><span class="badge" style="background: #FBF3DB; color: #8A6116; font-size: 0.78rem; padding: 3px 8px; border-radius: 4px;">95.8%</span></td>
-                </tr>
-                <tr>
-                  <td><strong style="color: #0C1B33;"><i class="fa-regular fa-calendar text-primary me-2"></i>August 2025</strong></td>
-                  <td style="text-align: center; font-family: monospace;">22</td>
-                  <td style="text-align: center; font-family: monospace; color: #8A6116; font-weight: 700;">21</td>
-                  <td style="text-align: center; font-family: monospace; color: #4A5568;">1</td>
-                  <td style="text-align: right; font-weight: 700; color: #0C1B33;"><span class="badge" style="background: #FBF3DB; color: #8A6116; font-size: 0.78rem; padding: 3px 8px; border-radius: 4px;">95.5%</span></td>
-                </tr>
-                <tr>
-                  <td><strong style="color: #0C1B33;"><i class="fa-regular fa-calendar text-primary me-2"></i>September 2025</strong></td>
-                  <td style="text-align: center; font-family: monospace;">21</td>
-                  <td style="text-align: center; font-family: monospace; color: #8A6116; font-weight: 700;">20</td>
-                  <td style="text-align: center; font-family: monospace; color: #4A5568;">1</td>
-                  <td style="text-align: right; font-weight: 700; color: #0C1B33;"><span class="badge" style="background: #FBF3DB; color: #8A6116; font-size: 0.78rem; padding: 3px 8px; border-radius: 4px;">95.2%</span></td>
-                </tr>
-                <tr>
-                  <td><strong style="color: #0C1B33;"><i class="fa-regular fa-calendar text-primary me-2"></i>October 2025</strong></td>
-                  <td style="text-align: center; font-family: monospace;">19</td>
-                  <td style="text-align: center; font-family: monospace; color: #8A6116; font-weight: 700;">18</td>
-                  <td style="text-align: center; font-family: monospace; color: #4A5568;">1</td>
-                  <td style="text-align: right; font-weight: 700; color: #0C1B33;"><span class="badge" style="background: #FBF3DB; color: #8A6116; font-size: 0.78rem; padding: 3px 8px; border-radius: 4px;">94.7%</span></td>
-                </tr>
-                <tr>
-                  <td><strong style="color: #0C1B33;"><i class="fa-regular fa-calendar text-primary me-2"></i>November 2025</strong></td>
-                  <td style="text-align: center; font-family: monospace;">22</td>
-                  <td style="text-align: center; font-family: monospace; color: #8A6116; font-weight: 700;">21</td>
-                  <td style="text-align: center; font-family: monospace; color: #4A5568;">1</td>
-                  <td style="text-align: right; font-weight: 700; color: #0C1B33;"><span class="badge" style="background: #FBF3DB; color: #8A6116; font-size: 0.78rem; padding: 3px 8px; border-radius: 4px;">95.5%</span></td>
-                </tr>
-                <tr>
-                  <td><strong style="color: #0C1B33;"><i class="fa-regular fa-calendar text-primary me-2"></i>December 2025</strong></td>
-                  <td style="text-align: center; font-family: monospace;">20</td>
-                  <td style="text-align: center; font-family: monospace; color: #8A6116; font-weight: 700;">19</td>
-                  <td style="text-align: center; font-family: monospace; color: #4A5568;">1</td>
-                  <td style="text-align: right; font-weight: 700; color: #0C1B33;"><span class="badge" style="background: #FBF3DB; color: #8A6116; font-size: 0.78rem; padding: 3px 8px; border-radius: 4px;">95.0%</span></td>
-                </tr>
-                <tr>
-                  <td><strong style="color: #0C1B33;"><i class="fa-regular fa-calendar text-primary me-2"></i>January 2026</strong></td>
-                  <td style="text-align: center; font-family: monospace;">20</td>
-                  <td style="text-align: center; font-family: monospace; color: #8A6116; font-weight: 700;">19</td>
-                  <td style="text-align: center; font-family: monospace; color: #4A5568;">1</td>
-                  <td style="text-align: right; font-weight: 700; color: #0C1B33;"><span class="badge" style="background: #FBF3DB; color: #8A6116; font-size: 0.78rem; padding: 3px 8px; border-radius: 4px;">95.0%</span></td>
-                </tr>
-                <tr>
-                  <td><strong style="color: #0C1B33;"><i class="fa-regular fa-calendar text-primary me-2"></i>February 2026</strong></td>
-                  <td style="text-align: center; font-family: monospace;">22</td>
-                  <td style="text-align: center; font-family: monospace; color: #8A6116; font-weight: 700;">21</td>
-                  <td style="text-align: center; font-family: monospace; color: #4A5568;">1</td>
-                  <td style="text-align: right; font-weight: 700; color: #0C1B33;"><span class="badge" style="background: #FBF3DB; color: #8A6116; font-size: 0.78rem; padding: 3px 8px; border-radius: 4px;">95.5%</span></td>
-                </tr>
-                <tr>
-                  <td><strong style="color: #0C1B33;"><i class="fa-regular fa-calendar text-primary me-2"></i>March 2026</strong></td>
-                  <td style="text-align: center; font-family: monospace;">16</td>
-                  <td style="text-align: center; font-family: monospace; color: #8A6116; font-weight: 700;">15</td>
-                  <td style="text-align: center; font-family: monospace; color: #4A5568;">1</td>
-                  <td style="text-align: right; font-weight: 700; color: #0C1B33;"><span class="badge" style="background: #FBF3DB; color: #8A6116; font-size: 0.78rem; padding: 3px 8px; border-radius: 4px;">93.8%</span></td>
-                </tr>
+                ${tbodyHtml}
               </tbody>
             </table>
           </div>
-        </div>
+        </div>`;
+        })()}
       </div>
 
       <!-- TAB 8: ACADEMIC PERFORMANCE -->
@@ -7217,50 +7959,56 @@ const FEE_CATEGORY_AUDIT_DATA = [
 
       <!-- TAB 9: EXAMINATION RESULTS -->
       <div class="dossier-tab-pane" id="pane-dossier-results">
-        <div class="dossier-header-strip">
-          <div>
-            <div class="dossier-header-strip-sub">Academic Evaluation • Marks Ledger</div>
-            <h6 class="dossier-header-strip-title">
-              <i class="fa-solid fa-square-poll-vertical text-primary"></i>Term Examination Results &amp; Marks Sheet
-            </h6>
-            <p class="dossier-header-strip-desc">Official periodic summative and formative assessment evaluation scorecards</p>
-          </div>
-          <div class="dossier-header-strip-badges">
-            <span class="badge" style="background: #FBF3DB; color: #8A6116; border: 1px solid #FBF3DB; font-size: 0.76rem; font-weight: 600; padding: 5px 10px; border-radius: 6px;">
-              <i class="fa-solid fa-circle-check me-1"></i>Term 1 Final Tabulation Approved
-            </span>
-          </div>
-        </div>
-        <div class="table-responsive" style="border: 1px solid #EAE2D3; border-radius: 10px; overflow: hidden; background: #FFFFFF; box-shadow: 0 1px 3px rgba(12, 27, 51, 0.04);">
-          <table class="dossier-data-table table mb-0" style="margin-bottom: 0 !important; border: none !important;">
-            <thead>
-              <tr>
-                <th style="width: 40%;">Subject</th>
-                <th style="width: 20%; text-align: center;">Max Marks</th>
-                <th style="width: 20%; text-align: center;">Marks Scored</th>
-                <th style="width: 20%; text-align: center;">Grade</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td><strong style="color:#13294B;">First Language (Telugu / Hindi)</strong></td><td class="text-center font-monospace">100</td><td class="text-center font-monospace fw-bold text-dark">91</td><td class="text-center"><span class="badge" style="background:#FBF3DB; color:#8A6116; border:1px solid #FBF3DB; font-size:0.78rem; font-weight:700; padding:4px 8px; border-radius:6px;">A1</span></td></tr>
-              <tr><td><strong style="color:#13294B;">Second Language (English)</strong></td><td class="text-center font-monospace">100</td><td class="text-center font-monospace fw-bold text-dark">88</td><td class="text-center"><span class="badge" style="background:#FBF3DB; color:#8A6116; border:1px solid #FBF3DB; font-size:0.78rem; font-weight:700; padding:4px 8px; border-radius:6px;">A2</span></td></tr>
-              <tr><td><strong style="color:#13294B;">Mathematics</strong></td><td class="text-center font-monospace">100</td><td class="text-center font-monospace fw-bold text-dark">95</td><td class="text-center"><span class="badge" style="background:#FBF3DB; color:#8A6116; border:1px solid #FBF3DB; font-size:0.78rem; font-weight:700; padding:4px 8px; border-radius:6px;">A1</span></td></tr>
-              <tr><td><strong style="color:#13294B;">Physical Science &amp; Biological Science</strong></td><td class="text-center font-monospace">100</td><td class="text-center font-monospace fw-bold text-dark">89</td><td class="text-center"><span class="badge" style="background:#FBF3DB; color:#8A6116; border:1px solid #FBF3DB; font-size:0.78rem; font-weight:700; padding:4px 8px; border-radius:6px;">A2</span></td></tr>
-              <tr><td><strong style="color:#13294B;">Social Studies</strong></td><td class="text-center font-monospace">100</td><td class="text-center font-monospace fw-bold text-dark">86</td><td class="text-center"><span class="badge" style="background:#FBF3DB; color:#8A6116; border:1px solid #FBF3DB; font-size:0.78rem; font-weight:700; padding:4px 8px; border-radius:6px;">A2</span></td></tr>
-              <tr><td><strong style="color:#13294B;">Information Technology</strong></td><td class="text-center font-monospace">50</td><td class="text-center font-monospace fw-bold text-dark">48</td><td class="text-center"><span class="badge" style="background:#FBF3DB; color:#8A6116; border:1px solid #FBF3DB; font-size:0.78rem; font-weight:700; padding:4px 8px; border-radius:6px;">A1</span></td></tr>
-              <tr style="background: #F4EFE6; font-weight: 700; border-top: 2px solid #EAE2D3;">
-                <td><strong>Cumulative Aggregate / Standing</strong></td>
-                <td class="text-center font-monospace">550</td>
-                <td class="text-center font-monospace fw-bold text-primary" style="font-size:0.95rem;">497 (90.4%)</td>
-                <td class="text-center"><span class="badge" style="background:#13294B; color:#FFFFFF; font-size:0.78rem; padding:5px 9px; border-radius:6px;"><i class="fa-solid fa-award me-1 text-warning"></i>Outstanding</span></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        ${renderDossierExamResultsHtml(s)}
       </div>
 
       <!-- TAB 10: FEES AND PAYMENTS -->
       <div class="dossier-tab-pane" id="pane-dossier-fees">
+        ${(() => {
+          const feeInfo = (s.dossierMetrics && s.dossierMetrics.fee) || {};
+          const hasRecords = Boolean(feeInfo.hasRecords);
+          const prevDues = Number(feeInfo.previousYearDues) || 0;
+          const currFee = Number(feeInfo.currentYearFee) || 0;
+          const totalPayable = Number(feeInfo.totalPayable || feeInfo.totalAmount) || 0;
+          const totalPaid = Number(feeInfo.totalPaid || feeInfo.paidAmount) || 0;
+          const outstanding = Number(feeInfo.outstandingBalance ?? feeInfo.dueAmount) || 0;
+          const clearanceStatus = feeInfo.clearanceStatus || (totalPaid === 0 ? 'Unpaid' : (outstanding > 0 ? 'Partially Paid' : 'Paid'));
+          const isFeePaid = clearanceStatus === 'Paid' && totalPaid > 0;
+          const nextDueText = feeInfo.nextDueDate
+            ? new Date(feeInfo.nextDueDate).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })
+            : (hasRecords && outstanding === 0 ? 'Nil Dues' : 'Not Scheduled');
+          const latestRec = feeInfo.latestReceipt || null;
+          const fmtINR = (n) => '₹' + Math.round(Number(n) || 0).toLocaleString('en-IN');
+
+          const headerBadge = isFeePaid
+            ? `<span class="badge" style="background: #FBF3DB; color: #8A6116; border: 1px solid #FBF3DB; font-size: 0.76rem; font-weight: 600; padding: 5px 10px; border-radius: 6px;"><i class="fa-solid fa-circle-check me-1"></i>All Term Dues Settled</span>`
+            : `<span class="badge" style="background: #F4EFE6; color: #9B2C2C; border: 1px solid #EAE2D3; font-size: 0.76rem; font-weight: 600; padding: 5px 10px; border-radius: 6px;"><i class="fa-solid fa-hourglass-half me-1"></i>${escapeHtml(clearanceStatus)}</span>`;
+
+          const receiptCardBody = latestRec
+            ? `<div class="dossier-meta-grid">
+                <div class="dossier-meta-item">
+                  <span class="dossier-meta-label">Receipt Number</span>
+                  <span class="dossier-meta-value"><code style="background:#F4EFE6; padding:2px 6px; border-radius:4px; font-size:0.82rem; color:#0C1B33;">${escapeHtml(latestRec.receiptNumber)}</code></span>
+                </div>
+                <div class="dossier-meta-item">
+                  <span class="dossier-meta-label">Payment Channel</span>
+                  <span class="dossier-meta-value">${escapeHtml(latestRec.paymentMode || 'Accounts Counter')}</span>
+                </div>
+                <div class="dossier-meta-item">
+                  <span class="dossier-meta-label">Amount Paid</span>
+                  <span class="dossier-meta-value font-monospace fw-bold text-success">${fmtINR(latestRec.amountPaid)}</span>
+                </div>
+                <div class="dossier-meta-item full-width">
+                  <span class="dossier-meta-label">Ledger Reconciled By</span>
+                  <span class="dossier-meta-value text-muted" style="font-size:0.84rem;">${escapeHtml(latestRec.reconciledBy || 'Accounts Staff')} &bull; Verified on ${escapeHtml(latestRec.paymentDate ? new Date(latestRec.paymentDate).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : '--')}</span>
+                </div>
+              </div>`
+            : `<div style="text-align: center; padding: 1.75rem 1rem; color: #4A5568;">
+                <i class="fa-regular fa-file-excel" style="font-size: 1.4rem; margin-bottom: 0.45rem; display: block; color: #8A6116;"></i>
+                No payments recorded yet.
+              </div>`;
+
+          return `
         <div class="dossier-header-strip">
           <div>
             <div class="dossier-header-strip-sub">Financial Clearance • Audited Accounts Ledger</div>
@@ -7270,9 +8018,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
             <p class="dossier-header-strip-desc">Verified fee structure, accounts counter receipts, and term clearance certification</p>
           </div>
           <div class="dossier-header-strip-badges">
-            <span class="badge" style="background: ${isPaid ? '#FBF3DB' : '#FBF3DB'}; color: ${isPaid ? '#8A6116' : '#8A6116'}; border: 1px solid ${isPaid ? '#FBF3DB' : '#FBF3DB'}; font-size: 0.76rem; font-weight: 600; padding: 5px 10px; border-radius: 6px;">
-              <i class="fa-solid fa-${isPaid ? 'circle-check' : 'hourglass-half'} me-1"></i>${isPaid ? 'All Term Dues Settled' : 'Payment Review'}
-            </span>
+            ${headerBadge}
           </div>
         </div>
 
@@ -7284,20 +8030,29 @@ const FEE_CATEGORY_AUDIT_DATA = [
             </div>
             <div class="dossier-meta-grid">
               <div class="dossier-meta-item">
-                <span class="dossier-meta-label">Annual Tuition Fee</span>
-                <span class="dossier-meta-value font-monospace" style="font-size:1.05rem; font-weight:700;">₹36,000</span>
+                <span class="dossier-meta-label">Current Year Fee</span>
+                <span class="dossier-meta-value font-monospace" style="font-size:1.05rem; font-weight:700;">${hasRecords ? fmtINR(currFee) : 'Not Assigned'}</span>
+              </div>
+              ${prevDues > 0 ? `
+              <div class="dossier-meta-item">
+                <span class="dossier-meta-label">Previous Year Arrears</span>
+                <span class="dossier-meta-value font-monospace text-danger" style="font-size:1.05rem; font-weight:700;">${fmtINR(prevDues)}</span>
+              </div>` : ''}
+              <div class="dossier-meta-item">
+                <span class="dossier-meta-label">Total Payable / Paid</span>
+                <span class="dossier-meta-value font-monospace">${fmtINR(totalPayable)} / <strong class="text-success">${fmtINR(totalPaid)}</strong></span>
               </div>
               <div class="dossier-meta-item">
                 <span class="dossier-meta-label">Clearance Status</span>
-                <span class="dossier-meta-value"><strong class="${isPaid ? 'text-success' : 'text-danger'}">${s.feeStatus || 'Paid in Full'}</strong></span>
+                <span class="dossier-meta-value"><strong class="${isFeePaid ? 'text-success' : 'text-danger'}">${escapeHtml(clearanceStatus)}</strong></span>
               </div>
               <div class="dossier-meta-item">
                 <span class="dossier-meta-label">Outstanding Balance</span>
-                <span class="dossier-meta-value font-monospace text-success" style="font-weight:700;">₹0.00</span>
+                <span class="dossier-meta-value font-monospace ${outstanding > 0 ? 'text-danger' : 'text-success'}" style="font-weight:700;">${fmtINR(outstanding)}</span>
               </div>
               <div class="dossier-meta-item">
                 <span class="dossier-meta-label">Next Due Date</span>
-                <span class="dossier-meta-value text-muted">Term 2 (10-Nov-2025)</span>
+                <span class="dossier-meta-value text-muted">${escapeHtml(nextDueText)}</span>
               </div>
             </div>
           </div>
@@ -7307,22 +8062,10 @@ const FEE_CATEGORY_AUDIT_DATA = [
               <i class="fa-solid fa-file-invoice text-primary"></i>
               <span>Latest Sanctioned Receipt</span>
             </div>
-            <div class="dossier-meta-grid">
-              <div class="dossier-meta-item">
-                <span class="dossier-meta-label">Receipt Number</span>
-                <span class="dossier-meta-value"><code style="background:#F4EFE6; padding:2px 6px; border-radius:4px; font-size:0.82rem; color:#0C1B33;">REC-2025-0482</code></span>
-              </div>
-              <div class="dossier-meta-item">
-                <span class="dossier-meta-label">Payment Channel</span>
-                <span class="dossier-meta-value">Accounts Counter (Cash/UPI)</span>
-              </div>
-              <div class="dossier-meta-item full-width">
-                <span class="dossier-meta-label">Ledger Reconciled By</span>
-                <span class="dossier-meta-value text-muted" style="font-size:0.84rem;">Accounts Officer Sri M. Srinivas Rao &bull; Verified on 14-Aug-2025</span>
-              </div>
-            </div>
+            ${receiptCardBody}
           </div>
-        </div>
+        </div>`;
+        })()}
       </div>
 
       <!-- TAB 11: TRANSPORT -->
@@ -7465,6 +8208,76 @@ const FEE_CATEGORY_AUDIT_DATA = [
 
       <!-- TAB 13: COMMUNICATION HISTORY -->
       <div class="dossier-tab-pane" id="pane-dossier-communication">
+        ${(() => {
+          const comm = s.communication || (s.dossierMetrics && s.dossierMetrics.communication) || {};
+          const dispatches = Array.isArray(comm.dispatches) ? comm.dispatches : [];
+          const ptmRecords = Array.isArray(comm.ptmRecords) ? comm.ptmRecords : [];
+          const gatewayBadge = comm.smsGatewayConfigured
+            ? `<span class="badge" style="background: #FBF3DB; color: #8A6116; border: 1px solid #FBF3DB; font-size: 0.76rem; font-weight: 600; padding: 5px 10px; border-radius: 6px;"><i class="fa-solid fa-tower-broadcast text-success me-1"></i>SMS Gateway Active</span>`
+            : `<span class="badge" style="background: #F4EFE6; color: #4A5568; border: 1px solid #EAE2D3; font-size: 0.76rem; font-weight: 600; padding: 5px 10px; border-radius: 6px;"><i class="fa-solid fa-tower-broadcast me-1"></i>Gateway Not Configured</span>`;
+
+          const dispatchesHtml = dispatches.length === 0
+            ? `<div style="text-align: center; padding: 2rem 1rem; color: #4A5568;">
+                <i class="fa-regular fa-paper-plane" style="font-size: 1.4rem; margin-bottom: 0.5rem; display: block; color: #8A6116;"></i>
+                No messages or notices dispatched yet.
+              </div>`
+            : dispatches.map(d => {
+                const dtText = d.dispatchedAt
+                  ? new Date(d.dispatchedAt).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })
+                  : '--';
+                return `
+              <div class="dossier-dispatch-item">
+                <div class="dossier-dispatch-header">
+                  <span class="badge" style="background: #EAE2D3; color: #0C1B33; border: 1px solid #FBF3DB; font-size: 0.74rem; font-weight: 700;">
+                    <i class="fa-solid fa-comment-sms me-1"></i>${escapeHtml(d.category || 'SMS Dispatch')}
+                  </span>
+                  <span class="font-monospace text-muted" style="font-size: 0.76rem;">
+                    <i class="fa-regular fa-clock me-1"></i>${escapeHtml(dtText)}
+                  </span>
+                </div>
+                <p class="dossier-dispatch-body">${escapeHtml(d.message || '')}</p>
+                <div class="dossier-dispatch-footer">
+                  <span class="text-success" style="font-weight: 600;"><i class="fa-solid fa-circle-check me-1"></i>${escapeHtml(d.status || 'DELIVERED')} via ${escapeHtml(d.gateway || 'Gateway')}</span>
+                  <span class="text-muted font-monospace">${escapeHtml(d.referenceId || '')}</span>
+                </div>
+              </div>`;
+              }).join('');
+
+          const ptmsHtml = ptmRecords.length === 0
+            ? `<div style="text-align: center; padding: 2rem 1rem; color: #4A5568;">
+                <i class="fa-regular fa-handshake" style="font-size: 1.4rem; margin-bottom: 0.5rem; display: block; color: #8A6116;"></i>
+                No Parent-Teacher Meetings recorded yet.
+              </div>`
+            : ptmRecords.map(p => {
+                const dtText = p.date
+                  ? new Date(p.date).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })
+                  : '--';
+                return `
+              <div class="dossier-dispatch-item">
+                <div class="dossier-dispatch-header">
+                  <span class="badge" style="background: #FBF3DB; color: #8A6116; border: 1px solid #FBF3DB; font-size: 0.74rem; font-weight: 700;">
+                    <i class="fa-solid fa-users-rectangle me-1"></i>${escapeHtml(p.meetingTitle || 'PTM')}
+                  </span>
+                  <span class="font-monospace text-muted" style="font-size: 0.76rem;">
+                    <i class="fa-regular fa-calendar-check me-1"></i>${escapeHtml(dtText)}
+                  </span>
+                </div>
+                <p class="dossier-dispatch-body">
+                  ${escapeHtml(p.attendanceStatus || 'Attended')} by guardian <strong style="color: #13294B;">${escapeHtml(p.guardianName || s.parent || 'Parent')}</strong> with <strong style="color: #13294B;">${escapeHtml(p.teacherName || 'Class Teacher')}</strong>.
+                </p>
+                ${(p.focusNotes || p.guardianFeedback) ? `
+                <div class="p-2 bg-white border rounded" style="font-size: 0.78rem; color: #4A5568; margin: 4px 0;">
+                  ${p.focusNotes ? `<div><strong>Focus:</strong> ${escapeHtml(p.focusNotes)}</div>` : ''}
+                  ${p.guardianFeedback ? `<div class="mt-1"><strong>Guardian Feedback:</strong> ${escapeHtml(p.guardianFeedback)}</div>` : ''}
+                </div>` : ''}
+                <div class="dossier-dispatch-footer">
+                  <span class="text-success" style="font-weight: 600;"><i class="fa-solid fa-signature me-1"></i>${escapeHtml(p.attendanceStatus || 'Attended')}</span>
+                  <span class="text-muted font-monospace">${escapeHtml(p.referenceCode || '')}</span>
+                </div>
+              </div>`;
+              }).join('');
+
+          return `
         <div class="dossier-header-strip">
           <div>
             <div class="dossier-header-strip-sub">Parent-School Engagement • Official Dispatch Log</div>
@@ -7474,89 +8287,32 @@ const FEE_CATEGORY_AUDIT_DATA = [
             <p class="dossier-header-strip-desc">Audited record of SMS broadcasts, automated attendance dispatches, and Parent-Teacher meetings</p>
           </div>
           <div class="dossier-header-strip-badges">
-            <span class="badge" style="background: #FBF3DB; color: #8A6116; border: 1px solid #FBF3DB; font-size: 0.76rem; font-weight: 600; padding: 5px 10px; border-radius: 6px;">
-              <i class="fa-solid fa-tower-broadcast text-success me-1"></i>SMS Gateway Active
-            </span>
+            ${gatewayBadge}
           </div>
         </div>
 
         <div class="dossier-cards-grid">
-          <!-- Card 1: Automated Broadcast & Dispatch Records -->
           <div class="dossier-section-card">
             <div class="dossier-section-title">
               <i class="fa-solid fa-paper-plane text-success"></i>
               <span>Automated Dispatches &amp; Notices</span>
             </div>
             <div class="dossier-dispatch-list">
-              <div class="dossier-dispatch-item">
-                <div class="dossier-dispatch-header">
-                  <span class="badge" style="background: #EAE2D3; color: #0C1B33; border: 1px solid #FBF3DB; font-size: 0.74rem; font-weight: 700;">
-                    <i class="fa-solid fa-comment-sms me-1"></i>SMS Attendance Alert
-                  </span>
-                  <span class="font-monospace text-muted" style="font-size: 0.76rem;">
-                    <i class="fa-regular fa-clock me-1"></i>Today, 09:15 AM
-                  </span>
-                </div>
-                <p class="dossier-dispatch-body">
-                  Daily morning attendance status dispatched to registered guardian mobile <strong class="font-monospace" style="color: #13294B;">${s.phone}</strong>.
-                </p>
-                <div class="dossier-dispatch-footer">
-                  <span class="text-success" style="font-weight: 600;"><i class="fa-solid fa-circle-check me-1"></i>Delivered via AP-EDUSMS Gateway</span>
-                  <span class="text-muted font-monospace">ACK #SMS-90184</span>
-                </div>
-              </div>
-
-              <div class="dossier-dispatch-item">
-                <div class="dossier-dispatch-header">
-                  <span class="badge" style="background: #F4EFE6; color: #4A5568; border: 1px solid #EAE2D3; font-size: 0.74rem; font-weight: 700;">
-                    <i class="fa-regular fa-envelope me-1"></i>Email Advisory
-                  </span>
-                  <span class="font-monospace text-muted" style="font-size: 0.76rem;">
-                    <i class="fa-regular fa-calendar me-1"></i>15-Oct-2025
-                  </span>
-                </div>
-                <p class="dossier-dispatch-body">
-                  Term 1 Fee Clearance digital receipt &amp; quarterly academic circular delivered to <strong style="color: #13294B;">${s.email}</strong>.
-                </p>
-                <div class="dossier-dispatch-footer">
-                  <span class="text-primary" style="font-weight: 600;"><i class="fa-solid fa-envelope-circle-check me-1"></i>Opened by Guardian</span>
-                  <span class="text-muted font-monospace">MSG #EML-4819</span>
-                </div>
-              </div>
+              ${dispatchesHtml}
             </div>
           </div>
 
-          <!-- Card 2: Parent-Teacher Meetings (PTM) -->
           <div class="dossier-section-card">
             <div class="dossier-section-title">
               <i class="fa-solid fa-handshake text-primary"></i>
               <span>Parent-Teacher Meetings (PTM)</span>
             </div>
             <div class="dossier-dispatch-list">
-              <div class="dossier-dispatch-item">
-                <div class="dossier-dispatch-header">
-                  <span class="badge" style="background: #FBF3DB; color: #8A6116; border: 1px solid #FBF3DB; font-size: 0.74rem; font-weight: 700;">
-                    <i class="fa-solid fa-users-rectangle me-1"></i>Term 1 Formal PTM
-                  </span>
-                  <span class="font-monospace text-muted" style="font-size: 0.76rem;">
-                    <i class="fa-regular fa-calendar-check me-1"></i>14-Aug-2025
-                  </span>
-                </div>
-                <p class="dossier-dispatch-body">
-                  Attended in person by primary guardian <strong style="color: #13294B;">${s.parent}</strong> with Class Teacher <strong style="color: #13294B;">Smt. K. Hymavathi</strong>.
-                </p>
-                <div class="p-2 bg-white border rounded" style="font-size: 0.78rem; color: #4A5568; margin: 4px 0;">
-                  <div><strong>Focus:</strong> Academic excellence &amp; Mathematics Olympiad preparation.</div>
-                  <div class="mt-1"><strong>Guardian Feedback:</strong> Highly satisfied with teaching methodology and campus safety.</div>
-                </div>
-                <div class="dossier-dispatch-footer">
-                  <span class="text-success" style="font-weight: 600;"><i class="fa-solid fa-signature me-1"></i>Signed Attendance Register</span>
-                  <span class="text-muted font-monospace">PTM-AY25-T1</span>
-                </div>
-              </div>
+              ${ptmsHtml}
             </div>
           </div>
-        </div>
+        </div>`;
+        })()}
       </div>
 
       <!-- TAB 14: AUDIT HISTORY -->
@@ -7626,29 +8382,27 @@ const FEE_CATEGORY_AUDIT_DATA = [
     }
 
     const attStats = s.attendanceStats || {
-      workingDays: 182,
-      presentDays: 172,
-      absentDays: 7,
-      lateDays: 3,
-      pct: s.attendance || '94.8%'
+      workingDays: 0,
+      presentDays: 0,
+      absentDays: 0,
+      lateDays: 0,
+      pct: s.attendance || 'N/A'
     };
 
     const cleanAdm = (s.admNo || '0001').replace(/[^a-zA-Z0-9]/g, '');
     const docketId = 'DOS-SV-' + cleanAdm + '-AY2526';
     const secHash = 'SV-AUTH-' + Math.random().toString(36).substring(2, 9).toUpperCase() + '-' + (s.admNo || '0001');
 
-    const enrolRows = (s.enrolmentHistory && s.enrolmentHistory.length ? s.enrolmentHistory : [
-      { ay: '2023-2024', class: 'VI', sec: 'A', teacher: 'Smt. K. Hymavathi', result: 'Promoted (91.2%)' },
-      { ay: '2024-2025', class: 'VII', sec: 'A', teacher: 'Sri V. Ramanamurthy', result: 'Promoted (89.8%)' },
-      { ay: '2025-2026', class: s.class, sec: s.section || 'A', teacher: 'Ms. Anjali', result: 'Current Active' }
-    ]).map(h => `
+    const enrolRows = [...(s.enrolmentHistory || [])]
+      .sort((a, b) => String(b.academicYear || b.ay || '').localeCompare(String(a.academicYear || a.ay || '')))
+      .map(h => `
       <tr>
-        <td class="fw-bold font-mono">${h.ay}</td>
-        <td class="fw-bold">Class ${h.class}-${h.sec}</td>
-        <td>${h.teacher}</td>
-        <td class="text-center font-mono">${h.attendance || s.attendance || '94.8%'}</td>
-        <td class="fw-bold" style="color: #0C1B33;">${h.result}</td>
-        <td class="text-center fw-bold" style="color: #8A6116;">Cleared</td>
+        <td class="fw-bold font-mono">${escapeHtml(h.academicYear || h.ay || '--')}</td>
+        <td class="fw-bold">Class ${escapeHtml(String(h.class || s.class))} - ${escapeHtml(String(h.section || h.sec || s.section || 'A'))}</td>
+        <td>${escapeHtml((h.classTeacher || h.teacher || '').trim() || 'Not Assigned')}</td>
+        <td class="text-center font-mono">${escapeHtml((h.attendancePercentage !== null && h.attendancePercentage !== undefined) ? (h.attendancePercentage + '%') : (h.attendance || 'N/A'))}</td>
+        <td class="fw-bold" style="color: #0C1B33;">${escapeHtml(h.finalStanding || h.result || 'Current Active')}</td>
+        <td class="text-center fw-bold" style="color: #8A6116;">${escapeHtml(h.clearance || 'Pending')}</td>
       </tr>
     `).join('');
 
@@ -8100,8 +8854,8 @@ const FEE_CATEGORY_AUDIT_DATA = [
       </div>
       <div class="metric-box">
         <div class="metric-box-title">Annual Attendance</div>
-        <div class="metric-box-val" style="color:#8A6116;">${s.attendance || '94.8%'}</div>
-        <div class="metric-box-sub">${attStats.presentDays} of ${attStats.workingDays} Working Days</div>
+        <div class="metric-box-val" style="color:#8A6116;">${attStats.pct || s.attendance || 'N/A'}</div>
+        <div class="metric-box-sub">${attStats.presentDays} / ${attStats.workingDays} Working Days</div>
       </div>
       <div class="metric-box">
         <div class="metric-box-title">Fee Clearance</div>
@@ -8139,66 +8893,54 @@ const FEE_CATEGORY_AUDIT_DATA = [
     </div>
 
     <!-- SECTION 2: ACADEMIC MARKS TABULATION -->
+    ${(() => {
+      const er = s.examResults || (s.dossierMetrics && s.dossierMetrics.examResults) || {};
+      const allExams = Array.isArray(er.exams) ? er.exams : [];
+      const selectedYear = s.__selectedExamYear || er.defaultAcademicYear || s.academicYear || '2026-2027';
+      const yearExams = allExams.filter(e => e.academicYear === selectedYear);
+      const printExam = yearExams.find(e => e.examId === s.__selectedExamId && e.hasMarks)
+        || yearExams.find(e => e.hasMarks)
+        || yearExams[0]
+        || null;
+      const tag = printExam ? `${printExam.examName} (${printExam.approvalStatus})` : 'No Examination Marks Recorded';
+      const bodyRows = (printExam && printExam.hasMarks)
+        ? printExam.subjects.map(sub => `
+          <tr>
+            <td class="fw-bold">${escapeHtml(sub.subject)}</td>
+            <td class="text-center font-mono">${sub.maxMarks}</td>
+            <td class="text-center font-mono fw-bold">${escapeHtml(String(sub.marksScored))}</td>
+            <td class="text-center fw-bold" style="color: #8A6116;">${escapeHtml(sub.grade || '—')}</td>
+          </tr>
+        `).join('') + `
+          <tr style="background: #F4EFE6; font-weight: 700;">
+            <td class="fw-bold">Grand Aggregate Total / Cumulative Standing</td>
+            <td class="text-center font-mono">${printExam.totalMaxMarks}</td>
+            <td class="text-center font-mono fw-bold" style="color: #13294B; font-size: 8.5pt;">${printExam.totalMarksScored} (${printExam.percentage !== null ? printExam.percentage + '%' : 'N/A'})</td>
+            <td class="text-center fw-bold" style="color: #13294B;">${escapeHtml(printExam.standing)}</td>
+          </tr>`
+        : `<tr><td colspan="4" style="text-align:center; padding: 12px; color:#4A5568;">No examination marks recorded for ${escapeHtml(selectedYear)} yet.</td></tr>`;
+
+      return `
     <div class="dossier-section">
       <div class="section-header">
         <span>2. Continuous Comprehensive Evaluation (CCE) - Academic Tabulation</span>
-        <span class="section-tag">Term 1 Final Tabulation Approved</span>
+        <span class="section-tag">${escapeHtml(tag)}</span>
       </div>
       <table class="data-table">
         <thead>
           <tr>
-            <th style="width: 44%;">Subject Curriculum (AP State Board SSC Pattern)</th>
+            <th style="width: 44%;">Subject Curriculum</th>
             <th style="width: 18%; text-align: center;">Maximum Marks</th>
             <th style="width: 18%; text-align: center;">Marks Obtained</th>
             <th style="width: 20%; text-align: center;">Grade &amp; Performance</th>
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td class="fw-bold">First Language (Telugu / Regional)</td>
-            <td class="text-center font-mono">100</td>
-            <td class="text-center font-mono fw-bold">91</td>
-            <td class="text-center fw-bold" style="color: #8A6116;">A1 (Outstanding)</td>
-          </tr>
-          <tr>
-            <td class="fw-bold">Second Language (English)</td>
-            <td class="text-center font-mono">100</td>
-            <td class="text-center font-mono fw-bold">88</td>
-            <td class="text-center fw-bold" style="color: #8A6116;">A2 (Excellent)</td>
-          </tr>
-          <tr>
-            <td class="fw-bold">Third Language / Mathematics</td>
-            <td class="text-center font-mono">100</td>
-            <td class="text-center font-mono fw-bold">95</td>
-            <td class="text-center fw-bold" style="color: #8A6116;">A1 (Outstanding)</td>
-          </tr>
-          <tr>
-            <td class="fw-bold">General Science (Physical &amp; Biological Sciences)</td>
-            <td class="text-center font-mono">100</td>
-            <td class="text-center font-mono fw-bold">89</td>
-            <td class="text-center fw-bold" style="color: #8A6116;">A2 (Excellent)</td>
-          </tr>
-          <tr>
-            <td class="fw-bold">Social Studies (History, Civics, Geography &amp; Economics)</td>
-            <td class="text-center font-mono">100</td>
-            <td class="text-center font-mono fw-bold">86</td>
-            <td class="text-center fw-bold" style="color: #8A6116;">A2 (Excellent)</td>
-          </tr>
-          <tr>
-            <td class="fw-bold">Information Technology &amp; Computer Science Lab</td>
-            <td class="text-center font-mono">50</td>
-            <td class="text-center font-mono fw-bold">48</td>
-            <td class="text-center fw-bold" style="color: #8A6116;">A1 (Outstanding)</td>
-          </tr>
-          <tr style="background: #F4EFE6; font-weight: 700;">
-            <td class="fw-bold">Grand Aggregate Total / Cumulative Standing</td>
-            <td class="text-center font-mono">550</td>
-            <td class="text-center font-mono fw-bold" style="color: #13294B; font-size: 8.5pt;">497 (90.4%)</td>
-            <td class="text-center fw-bold" style="color: #13294B;">First Class Distinction (GPA ${s.gpa || '9.1'})</td>
-          </tr>
+          ${bodyRows}
         </tbody>
       </table>
-    </div>
+    </div>`;
+    })()}
 
     <!-- SECTION 3: ATTENDANCE & FINANCIAL CLEARANCE (2-COL) -->
     <div style="display: flex; gap: 8px; margin-bottom: 9px; page-break-inside: avoid;">
@@ -8224,7 +8966,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
             </tr>
             <tr>
               <td class="bio-lbl">Official Attendance %</td>
-              <td class="font-mono text-center fw-bold" style="color: #13294B;">${s.attendance || '94.8%'}</td>
+              <td class="font-mono text-center fw-bold" style="color: #13294B;">${attStats.pct || s.attendance || 'N/A'}</td>
             </tr>
             <tr>
               <td class="bio-lbl">AP Board Compliance (&gt;=75%)</td>
@@ -8235,36 +8977,43 @@ const FEE_CATEGORY_AUDIT_DATA = [
       </div>
 
       <!-- Financial Clearance -->
+      ${(() => {
+        const feeInfo = (s.dossierMetrics && s.dossierMetrics.fee) || {};
+        const prevDues = Number(feeInfo.previousYearDues) || 0;
+        const currFee = Number(feeInfo.currentYearFee) || 0;
+        const totalPaid = Number(feeInfo.totalPaid || feeInfo.paidAmount) || 0;
+        const outstanding = Number(feeInfo.outstandingBalance ?? feeInfo.dueAmount) || 0;
+        const clearanceStatus = feeInfo.clearanceStatus || (totalPaid === 0 ? 'Unpaid' : (outstanding > 0 ? 'Partially Paid' : 'Paid'));
+        const fmt = (n) => '₹' + Math.round(Number(n) || 0).toLocaleString('en-IN');
+        return `
       <div style="flex: 1;">
         <div class="section-header">
           <span>4. Financial Fee Clearance</span>
-          <span class="section-tag">${isPaid ? '100% Cleared' : 'Settled'}</span>
+          <span class="section-tag">${escapeHtml(clearanceStatus)}</span>
         </div>
         <table class="data-table">
           <tbody>
             <tr>
-              <td class="bio-lbl" style="width: 55%;">Annual Tuition Assessment</td>
-              <td class="font-mono text-right fw-bold">₹36,000</td>
+              <td class="bio-lbl" style="width: 55%;">Current Year Fee</td>
+              <td class="font-mono text-right fw-bold">${feeInfo.hasRecords ? fmt(currFee) : 'Not Assigned'}</td>
             </tr>
+            ${prevDues > 0 ? `
             <tr>
-              <td class="bio-lbl">Laboratory &amp; Library Dues</td>
-              <td class="font-mono text-right fw-bold">₹6,500</td>
-            </tr>
+              <td class="bio-lbl">Previous Year Arrears</td>
+              <td class="font-mono text-right fw-bold" style="color: #9B2C2C;">${fmt(prevDues)}</td>
+            </tr>` : ''}
             <tr>
-              <td class="bio-lbl">Transport Logistics Facility</td>
-              <td class="font-mono text-right fw-bold">₹4,000</td>
-            </tr>
-            <tr>
-              <td class="bio-lbl">Total Discharged Receipts</td>
-              <td class="font-mono text-right fw-bold" style="color: #8A6116;">₹46,500</td>
+              <td class="bio-lbl">Total Paid (Staff Reconciled)</td>
+              <td class="font-mono text-right fw-bold" style="color: #8A6116;">${fmt(totalPaid)}</td>
             </tr>
             <tr>
               <td class="bio-lbl">Outstanding Dues Balance</td>
-              <td class="font-mono text-right fw-bold" style="color: #8A6116;">₹0.00 (NIL DUES)</td>
+              <td class="font-mono text-right fw-bold" style="color: #8A6116;">${fmt(outstanding)}</td>
             </tr>
           </tbody>
         </table>
-      </div>
+      </div>`;
+      })()}
     </div>
 
     <!-- SECTION 5: CO-CURRICULAR, HEALTH & STATUTORY CREDENTIALS -->
@@ -9994,8 +10743,15 @@ const FEE_CATEGORY_AUDIT_DATA = [
     if (document.getElementById('editOriginalAdmNo')) document.getElementById('editOriginalAdmNo').value = student.admNo;
     if (document.getElementById('editStudentName')) document.getElementById('editStudentName').value = student.name;
     if (document.getElementById('editStudentDob')) document.getElementById('editStudentDob').value = student.dob;
-    if (document.getElementById('editStudentClass')) document.getElementById('editStudentClass').value = student.class;
-    if (document.getElementById('editStudentSection')) document.getElementById('editStudentSection').value = student.section || 'A';
+    if (document.getElementById('editStudentClass')) {
+      const romanMap = { I: '1', II: '2', III: '3', IV: '4', V: '5', VI: '6', VII: '7', VIII: '8', IX: '9', X: '10', XI: '11', XII: '12' };
+      const rawCls = String(student.class || '').trim().replace(/^class\s*/i, '');
+      const normalizedCls = romanMap[rawCls.toUpperCase()] || rawCls;
+      document.getElementById('editStudentClass').value = normalizedCls;
+    }
+    if (document.getElementById('editStudentSection')) {
+      document.getElementById('editStudentSection').value = String(student.section || 'A').trim().toUpperCase();
+    }
     if (document.getElementById('editStudentRollNo')) document.getElementById('editStudentRollNo').value = student.rollNo;
     if (document.getElementById('editStudentGuardian')) document.getElementById('editStudentGuardian').value = student.parent;
     if (document.getElementById('editStudentPhone')) document.getElementById('editStudentPhone').value = student.phone;
@@ -10069,7 +10825,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
         const token = localStorage.getItem('sv_token_access') || sessionStorage.getItem('sv_token_access');
         const headers = { 'Content-Type': 'application/json' };
         if (token) headers['Authorization'] = 'Bearer ' + token;
-        await fetch('/api/v1/students/' + encodeURIComponent(studentId), {
+        const resp = await fetch('/api/v1/students/' + encodeURIComponent(studentId), {
           method: 'PATCH',
           headers,
           body: JSON.stringify({
@@ -10084,12 +10840,29 @@ const FEE_CATEGORY_AUDIT_DATA = [
             address: newAddress
           })
         });
+        const payload = await resp.json().catch(() => ({}));
+        if (!resp.ok || payload.success === false) {
+          throw new Error(payload.message || `Failed to save student update (HTTP ${resp.status})`);
+        }
+        const saved = payload.data && (payload.data.student || payload.data);
+        if (saved && saved._id) {
+          student._id = saved._id;
+          student.name = saved.fullName || newName;
+          student.fullName = saved.fullName || newName;
+          student.class = saved.class || newClass;
+          student.section = saved.section || newSec;
+          student.rollNo = saved.rollNo || newRoll;
+          student.feeStatus = saved.feeStatus || newFeeStatus;
+        }
       }
     } catch (saveErr) {
-      console.warn('[Student Save Mutation Note]:', saveErr);
+      console.error('[Student Save Mutation Error]:', saveErr);
+      showToast(saveErr.message || 'Failed to save student changes to MongoDB.', 'danger');
+      return;
     }
 
     closeModal('editStudentModal');
+    if (typeof loadLiveManagementData === 'function') await loadLiveManagementData();
     filterStudentProfiles();
     if (typeof syncManagementDashboardData === 'function') syncManagementDashboardData(true);
     showToast(`Student record for ${student.name} updated and change justification logged to permanent Audit History.`, 'success');
@@ -10560,149 +11333,75 @@ const FEE_CATEGORY_AUDIT_DATA = [
   let activeRejectDocId = null;
   let activeReplaceDocId = null;
   let activeMarkNaDocId = null;
+  let studentDocsFetchPromise = null;
+  let hasLoadedStudentDocsFromApi = false;
+
+  function mapBackendStudentDoc(d) {
+    const stu = (d && d.student && typeof d.student === 'object') ? d.student : {};
+    const fmtDate = (val) => {
+      if (!val) return '';
+      try {
+        return new Date(val).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' });
+      } catch (_) {
+        return String(val);
+      }
+    };
+    return {
+      _id: d._id,
+      id: d._id || d.id,
+      studentId: stu._id || d.student || '',
+      admNo: d.admissionNo || stu.admissionNo || '',
+      studentName: d.studentName || stu.fullName || '',
+      class: d.class || stu.class || '',
+      section: d.section || stu.section || 'A',
+      rollNo: stu.rollNo || d.rollNo || '',
+      category: d.category || 'Identification',
+      docType: d.docType || d.title || 'Document',
+      title: d.title || d.docType || 'Document',
+      docNumber: d.docNumber || '',
+      fileName: d.fileName || '',
+      fileSize: d.fileSize || '',
+      fileUrl: d.fileUrl || '',
+      fileFormat: (d.mimeType && d.mimeType.includes('image')) ? 'IMG' : 'PDF',
+      docSource: d.docSource || 'Uploaded Online',
+      uploadedBy: d.uploadedBy || 'Office Staff',
+      uploadDate: d.createdAt ? new Date(d.createdAt).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : '',
+      issueDate: '',
+      expiryDate: 'N/A',
+      status: d.status || 'Pending Verification',
+      verifiedBy: d.verifiedBy || 'Awaiting Review',
+      verificationDate: d.verificationDate ? fmtDate(d.verificationDate) : 'Pending',
+      notes: d.notes || '',
+      rejectionReason: d.rejectionReason || null,
+      versions: Array.isArray(d.versions) ? d.versions.map(v => ({
+        ...v,
+        uploadedAt: fmtDate(v.uploadedAt),
+        actionDate: v.actionDate ? fmtDate(v.actionDate) : 'Pending',
+      })) : [],
+    };
+  }
 
   function initStudentDocs() {
-    if (state.studentDocuments && state.studentDocuments.length >= 1000) return;
-
-    if ((!state.students || state.students.length === 0) && typeof window !== 'undefined' && Array.isArray(window.STUDENT_ROSTER)) {
-      state.students = [...window.STUDENT_ROSTER];
+    if (!Array.isArray(state.studentDocuments)) {
+      state.studentDocuments = [];
     }
-    const students = sortStudentsByAdmNo(state.students || []);
-
-    const docTemplates = [
-      { category: 'Identification', type: 'Birth Certificate', title: 'Municipal Birth Proof Certificate', prefix: 'BC-2012', ext: 'pdf', size: '1.4 MB' },
-      { category: 'Academic Records', type: 'Transfer Certificate', title: 'Transfer Certificate (TC) / School Leaving Cert', prefix: 'TC-2024', ext: 'pdf', size: '2.1 MB' },
-      { category: 'Identification', type: 'Aadhaar Card', title: 'Child\'s Aadhaar Card (Govt UIDAI)', prefix: 'UID-8821', ext: 'pdf', size: '950 KB' },
-      { category: 'Academic Records', type: 'Previous Marksheet', title: 'Previous Class Cumulative Marksheet', prefix: 'REP-2024', ext: 'pdf', size: '1.8 MB' },
-      { category: 'Medical/Fitness', type: 'Medical Fitness', title: 'Medical Fitness & Blood Group Record', prefix: 'MED-FIT', ext: 'pdf', size: '620 KB' }
-    ];
-
-    const reviewers = [
-      { name: 'Smt. Gorle Varalakshmi', role: 'Principal' },
-      { name: 'Sri Navva Anand', role: 'Vice Principal' },
-      { name: 'Sri Ch. Ramesh', role: 'Academic Dean' },
-      { name: 'M. Ramesh', role: 'Office Superintendent' }
-    ];
-
-    const uploaders = [
-      { name: 'R. Prasad (Office Reception Desk)', role: 'Office Staff', source: 'Received Physically' },
-      { name: 'K. Hymavathi (Admissions Clerk)', role: 'Admissions Staff', source: 'Received Physically' },
-      { name: 'Parent / Guardian (Portal Upload)', role: 'Guardian Self-Service', source: 'Uploaded Online' },
-      { name: 'Class Teacher Ms. Anjali', role: 'Faculty', source: 'Uploaded Online' }
-    ];
-
-    const rejectionReasons = [
-      'Illegible scan: Municipal registration seal and counter-signature unreadable.',
-      'Page 2 missing: Transfer Certificate backside character evaluation omitted.',
-      'DOB Discrepancy: Date of birth differs by one day from admission declaration.',
-      'Missing Official Stamp: Previous institution headmaster seal absent on report card.',
-      'Expired declaration: Medical fitness record older than mandatory 60-day window.'
-    ];
-
-    const docs = [];
-    let docCounter = 1;
-
-    students.forEach((s, sIdx) => {
-      const countForStudent = (sIdx % 4 === 0) ? 2 : ((sIdx % 3 === 0) ? 4 : 3);
-
-      for (let dIdx = 0; dIdx < countForStudent; dIdx++) {
-        const tmpl = docTemplates[dIdx % docTemplates.length];
-        const docId = 'DOC-' + s.admNo + '-' + (dIdx + 1);
-        const docNumber = tmpl.prefix + '-' + (1000 + (sIdx * 3) + dIdx);
-        const up = uploaders[(sIdx + dIdx) % uploaders.length];
-        const rev = reviewers[(sIdx + dIdx) % reviewers.length];
-
-        let status = 'Verified';
-        let verifiedBy = rev.name + ' (' + rev.role + ')';
-        let verificationDate = '14-Oct-2025 11:30 AM';
-        let rejReason = null;
-        let notes = 'Original document verified and attested copy archived in institutional locker.';
-
-        const randSeed = (sIdx * 7 + dIdx * 11) % 100;
-        if (randSeed < 14) {
-          status = 'Pending Verification';
-          verifiedBy = 'Awaiting Review';
-          verificationDate = 'Pending';
-          notes = 'Document submitted and queued for verification by Document Cell.';
-        } else if (randSeed < 17) {
-          status = 'Rejected or Invalid';
-          verifiedBy = rev.name + ' (' + rev.role + ')';
-          verificationDate = '18-Oct-2026 03:45 PM';
-          rejReason = rejectionReasons[(sIdx + dIdx) % rejectionReasons.length];
-          notes = 'Rejection reason: ' + rejReason;
-        } else if (randSeed < 20) {
-          status = 'Replacement Requested';
-          verifiedBy = rev.name + ' (' + rev.role + ')';
-          verificationDate = '20-Oct-2026 09:15 AM';
-          notes = 'Deficiency noted: Parent requested to submit physical counter-signed original copy.';
-        }
-
-        const uploadDate = '12-Jun-2024';
-
-        const versions = [
-          {
-            version: 'v1.0',
-            fileName: s.name.replace(/[^a-zA-Z]/g, '_') + '_' + tmpl.type.replace(/\s+/g, '_') + '.' + tmpl.ext,
-            fileSize: tmpl.size,
-            docSource: up.source,
-            uploadedBy: up.name,
-            uploadedAt: uploadDate + ' 10:00 AM',
-            status: status,
-            actionBy: verifiedBy,
-            actionReason: rejReason || notes,
-            actionDate: verificationDate
-          }
-        ];
-
-        if (status === 'Replacement Requested') {
-          versions.push({
-            version: 'v2.0',
-            fileName: s.name.replace(/[^a-zA-Z]/g, '_') + '_' + tmpl.type.replace(/\s+/g, '_') + '_Revision.' + tmpl.ext,
-            fileSize: tmpl.size,
-            docSource: 'Received Physically',
-            uploadedBy: 'R. Prasad (Office Reception Desk)',
-            uploadedAt: '24-Oct-2026 11:00 AM',
-            status: 'Pending Verification',
-            actionBy: 'Awaiting Final Approval',
-            actionReason: 'Attested physical copy received; awaiting Principal signature.',
-            actionDate: 'Pending'
-          });
-        }
-
-        docs.push({
-          id: docId,
-          studentId: s.studentId || ('STU-' + s.admNo),
-          admNo: s.admNo,
-          studentName: s.name,
-          class: s.class,
-          section: s.section || 'A',
-          rollNo: s.rollNo,
-          category: tmpl.category,
-          docType: tmpl.type,
-          title: tmpl.title,
-          docNumber: docNumber,
-          fileName: versions[versions.length - 1].fileName,
-          fileSize: tmpl.size,
-          fileFormat: 'PDF',
-          docSource: up.source,
-          uploadedBy: up.name,
-          uploadDate: uploadDate,
-          issueDate: '10-May-2023',
-          expiryDate: 'N/A',
-          status: status,
-          verifiedBy: verifiedBy,
-          verificationDate: verificationDate,
-          notes: notes,
-          rejectionReason: rejReason,
-          versions: versions
-        });
-
-        docCounter++;
-      }
-    });
-
-    state.studentDocuments = docs;
     state.studentDocs = state.studentDocuments;
+    if (!hasLoadedStudentDocsFromApi && !studentDocsFetchPromise && window.ApiClient && window.ApiClient.isAuthenticated()) {
+      studentDocsFetchPromise = window.ApiClient.students.getDocuments({ limit: 2000 })
+        .then(res => {
+          hasLoadedStudentDocsFromApi = true;
+          const docs = (res && res.data && res.data.documents) || [];
+          state.studentDocuments = docs.map(mapBackendStudentDoc);
+          state.studentDocs = state.studentDocuments;
+          if (typeof filterStudentDocs === 'function') filterStudentDocs(false);
+        })
+        .catch(err => {
+          console.warn('[Student Documents Load Note]:', err.message);
+        })
+        .finally(() => {
+          studentDocsFetchPromise = null;
+        });
+    }
   }
 
   function updateStudentDocKPIs(list) {
@@ -10743,31 +11442,30 @@ const FEE_CATEGORY_AUDIT_DATA = [
 
     const kpiDossiers = document.getElementById('kpiDocTotalDossiers');
     const kpiTotalDocs = document.getElementById('kpiDocTotal');
-    if (kpiDossiers) kpiDossiers.textContent = (students.length || 500).toLocaleString();
+    if (kpiDossiers) kpiDossiers.textContent = students.length.toLocaleString();
     if (kpiTotalDocs) kpiTotalDocs.textContent = total.toLocaleString();
 
     const kpiVerDossier = document.getElementById('kpiDocFullyVerified');
     const kpiVerDocs = document.getElementById('kpiDocVerified');
-    if (kpiVerDossier) kpiVerDossier.textContent = (fullyVerifiedCount || 285).toLocaleString();
+    if (kpiVerDossier) kpiVerDossier.textContent = fullyVerifiedCount.toLocaleString();
     if (kpiVerDocs) kpiVerDocs.textContent = verified.toLocaleString();
 
     const kpiPendDossier = document.getElementById('kpiDocPendingReview');
     const kpiPendDocs = document.getElementById('kpiDocPending');
-    if (kpiPendDossier) kpiPendDossier.textContent = (pendingDossierCount || 155).toLocaleString();
+    if (kpiPendDossier) kpiPendDossier.textContent = pendingDossierCount.toLocaleString();
     if (kpiPendDocs) kpiPendDocs.textContent = pending.toLocaleString();
 
     const kpiRejDossier = document.getElementById('kpiDocActionRequired');
     const kpiRejDocs = document.getElementById('kpiDocRejected');
-    if (kpiRejDossier) kpiRejDossier.textContent = (actionRequiredCount || 60).toLocaleString();
+    if (kpiRejDossier) kpiRejDossier.textContent = actionRequiredCount.toLocaleString();
     if (kpiRejDocs) kpiRejDocs.textContent = rejected.toLocaleString();
 
     const kpiMis = document.getElementById('kpiDocMissing');
-    if (kpiMis) kpiMis.textContent = (missingCount || 48).toLocaleString();
+    if (kpiMis) kpiMis.textContent = missingCount.toLocaleString();
 
     const badge = document.getElementById('studentDocsCountBadge');
     if (badge) {
-      const displayTotal = total || (state.studentDocs && state.studentDocs.length) || 1500;
-      badge.textContent = displayTotal.toLocaleString();
+      badge.textContent = total.toLocaleString();
     }
 
     const showingCount = document.getElementById('docsShowingCount');
@@ -11077,74 +11775,107 @@ const FEE_CATEGORY_AUDIT_DATA = [
     }
   }
 
-  function handleStudentDocUploadSubmit(event) {
+  async function handleStudentDocUploadSubmit(event) {
     if (event) event.preventDefault();
     initStudentDocs();
 
     const admNo = document.getElementById('uploadDocStudentSelect')?.value;
-    const student = state.students.find(s => s.admNo === admNo) || state.students[0];
+    const student = (state.students || []).find(s => s.admNo === admNo || s.admissionNo === admNo) || (state.students || [])[0];
+    if (!student) {
+      showToast('Please select a valid student before uploading a document.', 'warning');
+      return;
+    }
+
     const cat = document.getElementById('uploadDocCategorySelect')?.value || 'Identification';
     const type = document.getElementById('uploadDocTypeSelect')?.value || 'Birth Certificate';
     const title = (document.getElementById('uploadDocTitleInput')?.value || '').trim() || (type + ' - ' + student.name);
     const docNum = (document.getElementById('uploadDocNumberInput')?.value || '').trim() || ('DOC-' + Math.floor(1000 + Math.random() * 9000));
-    const issueDate = document.getElementById('uploadDocIssueDate')?.value || new Date().toISOString().split('T')[0];
-    const expiryDate = document.getElementById('uploadDocExpiryDate')?.value || 'N/A';
     const source = document.getElementById('uploadDocSourceSelect')?.value || 'Uploaded Online';
     const notes = document.getElementById('uploadDocNotesInput')?.value || 'Submitted for administrative verification.';
 
     const fileInput = document.getElementById('uploadDocFileInput');
-    const fileName = (fileInput && fileInput.files && fileInput.files[0])
-      ? fileInput.files[0].name
-      : (student.name.replace(/[^a-zA-Z]/g, '_') + '_' + type.replace(/\s+/g, '_') + '.pdf');
+    const selectedFile = (fileInput && fileInput.files && fileInput.files[0]) ? fileInput.files[0] : null;
+    const fileName = selectedFile
+      ? selectedFile.name
+      : (student.name.replace(/[^a-zA-Z0-9]/g, '_') + '_' + type.replace(/\s+/g, '_') + '.pdf');
+    const fileSize = selectedFile
+      ? (selectedFile.size > 1024 * 1024 ? (selectedFile.size / (1024 * 1024)).toFixed(2) + ' MB' : Math.max(1, Math.round(selectedFile.size / 1024)) + ' KB')
+      : '';
+    const mimeType = (selectedFile && selectedFile.type) || 'application/pdf';
 
-    const actor = (state.currentUser && state.currentUser.name) || 'R. Prasad (Office Reception Desk)';
-    const newDocId = 'DOC-' + student.admNo + '-' + (state.studentDocuments.length + 1);
+    let fileUrl = '';
+    if (selectedFile) {
+      if (selectedFile.size > 10 * 1024 * 1024) {
+        showToast('File size exceeds 10 MB limit. Please upload a smaller file.', 'warning');
+        return;
+      }
+      try {
+        fileUrl = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(typeof reader.result === 'string' ? reader.result : '');
+          reader.onerror = () => reject(new Error('Failed to read selected file'));
+          reader.readAsDataURL(selectedFile);
+        });
+      } catch (readErr) {
+        showToast(readErr.message || 'Could not read selected file.', 'danger');
+        return;
+      }
+    }
 
-    const newDoc = {
-      id: newDocId,
-      studentId: student.studentId || ('STU-' + student.admNo),
-      admNo: student.admNo,
-      studentName: student.name,
-      class: student.class,
-      section: student.section || 'A',
-      rollNo: student.rollNo,
-      category: cat,
-      docType: type,
-      title: title,
-      docNumber: docNum,
-      fileName: fileName,
-      fileSize: '1.4 MB',
-      fileFormat: 'PDF',
-      docSource: source,
-      uploadedBy: actor,
-      uploadDate: new Date().toISOString().split('T')[0],
-      issueDate: issueDate,
-      expiryDate: expiryDate,
-      status: 'Pending Verification',
-      verifiedBy: 'Awaiting Review',
-      verificationDate: 'Pending',
-      notes: notes,
-      rejectionReason: null,
-      versions: [
-        {
-          version: 'v1.0',
-          fileName: fileName,
-          fileSize: '1.4 MB',
-          docSource: source,
-          uploadedBy: actor,
-          uploadedAt: new Date().toLocaleString(),
-          status: 'Pending Verification',
-          actionBy: 'Awaiting Review',
-          actionReason: notes,
-          actionDate: 'Pending'
+    try {
+      if (!window.ApiClient || !window.ApiClient.students) {
+        throw new Error('ApiClient not initialized');
+      }
+      const targetStudentId = student._id || student.id || student.admNo;
+      const res = await window.ApiClient.students.uploadDocument(targetStudentId, {
+        category: cat,
+        docType: type,
+        title,
+        docNumber: docNum,
+        fileName,
+        fileSize,
+        mimeType,
+        fileUrl,
+        docSource: source,
+        notes,
+        status: 'Pending Verification',
+      });
+      if (!res || res.success === false) {
+        throw new Error((res && res.message) || 'Failed to upload student document to MongoDB');
+      }
+      const savedDoc = res.data && res.data.document;
+      if (savedDoc) {
+        const mapped = mapBackendStudentDoc(savedDoc);
+        state.studentDocuments.unshift(mapped);
+        state.studentDocs = state.studentDocuments;
+        hasLoadedStudentDocsFromApi = true;
+        if (state.activeDossierStudent && (state.activeDossierStudent.admNo === student.admNo || state.activeDossierStudent._id === student._id)) {
+          if (!Array.isArray(state.activeDossierStudent.documents)) state.activeDossierStudent.documents = [];
+          state.activeDossierStudent.documents.unshift({
+            _id: savedDoc._id,
+            id: String(savedDoc._id),
+            category: savedDoc.category,
+            docType: savedDoc.docType || savedDoc.title,
+            title: savedDoc.title,
+            docNumber: savedDoc.docNumber || '',
+            fileName: savedDoc.fileName || '',
+            fileUrl: savedDoc.fileUrl || '',
+            status: savedDoc.status || 'Pending Verification',
+            uploadedAt: savedDoc.createdAt || new Date().toISOString(),
+          });
+          if (typeof renderDossierTabs === 'function') {
+            renderDossierTabs(state.activeDossierStudent);
+            if (typeof switchDossierTab === 'function') switchDossierTab('documents');
+          }
         }
-      ]
-    };
-
-    state.studentDocuments.unshift(newDoc);
-    closeModal('uploadDocumentModal');
-    filterStudentDocs();
-    showToast(`Document "${title}" recorded via ${source} and queued for verification.`, 'success');
+      }
+      closeModal('uploadDocumentModal');
+      filterStudentDocs(false);
+      showToast(`Document "${title}" saved to MongoDB and queued for verification.`, 'success');
+    } catch (err) {
+      console.error('[Student Document Upload Error]:', err);
+      showToast(err.message || 'Failed to upload student document to MongoDB.', 'danger');
+    }
   }
 
     function updateModalVerificationStatusUI(doc) {
@@ -11436,17 +12167,25 @@ const FEE_CATEGORY_AUDIT_DATA = [
   }
 
   async function persistDocumentStatusToBackend(docId, payload) {
-    try {
-      if (typeof window !== 'undefined' && window.fetch) {
-        await fetch('/api/v1/students/documents/' + encodeURIComponent(docId) + '/status', {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-      }
-    } catch (err) {
-      console.warn('[Doc Sync API] Local persistence active:', err.message);
+    if (!window.ApiClient || !window.ApiClient.students) {
+      throw new Error('ApiClient not initialized');
     }
+    const res = await window.ApiClient.students.updateDocumentStatus(docId, payload);
+    if (!res || res.success === false) {
+      throw new Error((res && res.message) || 'Failed to update document status in MongoDB');
+    }
+    const savedDoc = res.data && res.data.document;
+    if (savedDoc && Array.isArray(state.studentDocuments)) {
+      const mapped = mapBackendStudentDoc(savedDoc);
+      const idx = state.studentDocuments.findIndex(d => d.id === docId || d._id === docId);
+      if (idx >= 0) {
+        state.studentDocuments[idx] = mapped;
+      } else {
+        state.studentDocuments.unshift(mapped);
+      }
+      state.studentDocs = state.studentDocuments;
+    }
+    return res;
   }
 
   async function verifyStudentDocument(docId) {
@@ -12400,6 +13139,16 @@ const FEE_CATEGORY_AUDIT_DATA = [
     if (!record) return;
 
     activeGuardianId = record.guardianId;
+    const reqCorrBtn = document.getElementById('btnGuardianRequestCorrection');
+    if (reqCorrBtn) {
+      const rawRole = String(state.currentRole || sessionStorage.getItem('sv_role_management') || localStorage.getItem('sv_user_role') || sessionStorage.getItem('sv_user_role') || '').toLowerCase();
+      const isApprover = rawRole.includes('principal') || rawRole.includes('vp') || rawRole.includes('super_admin');
+      if (isApprover) {
+        reqCorrBtn.style.setProperty('display', 'none', 'important');
+      } else {
+        reqCorrBtn.style.setProperty('display', 'inline-flex', 'important');
+      }
+    }
 
     document.getElementById('dossierGuardianName').textContent = record.guardianName;
     document.getElementById('dossierGuardianId').textContent = record.guardianId;
@@ -12652,6 +13401,10 @@ const FEE_CATEGORY_AUDIT_DATA = [
   }
 
   function openParentCorrectionModal(guardianId) {
+    if (state.currentRole === 'principal' || state.currentRole === 'vice-principal') {
+      showToast('Principal and Vice Principal review and approve correction requests submitted by Teachers or Office Staff.', 'info');
+      return;
+    }
     initParentRecords();
     if (!guardianId && activeGuardianId) guardianId = activeGuardianId;
     const rec = state.parentRecords.find(p => p.guardianId === guardianId) || state.parentRecords[0];
@@ -12660,6 +13413,28 @@ const FEE_CATEGORY_AUDIT_DATA = [
     document.getElementById('corrGuardianName').value = `${rec.guardianName} (${rec.guardianId})`;
     onCorrectionFieldChange();
     openModal('parentCorrectionRequestModal');
+  }
+
+  function approveParentCorrectionRequest(guardianId, requestId, isApproved) {
+    if (state.currentRole !== 'principal' && state.currentRole !== 'vice-principal') {
+      showToast('Only Principal or Vice Principal can approve or reject correction requests.', 'error');
+      return;
+    }
+    initParentRecords();
+    const rec = state.parentRecords.find(p => p.guardianId === guardianId);
+    if (!rec || !Array.isArray(rec.correctionRequests)) return;
+    const req = rec.correctionRequests.find(r => r.requestId === requestId);
+    if (!req) return;
+    req.status = isApproved ? 'Approved' : 'Rejected';
+    if (isApproved) {
+      if (req.field === 'Primary Mobile Number') rec.phone = req.requestedValue;
+      else if (req.field === 'Email Address') rec.email = req.requestedValue;
+      else if (req.field === 'Residential Address') rec.address = req.requestedValue;
+      else if (req.field === 'Occupation / Employer') rec.occupation = req.requestedValue;
+      else if (req.field === 'Alternate Emergency Contact') rec.altPhone = req.requestedValue;
+    }
+    showToast(`Correction request ${requestId} ${req.status.toLowerCase()}.`, isApproved ? 'success' : 'warning');
+    if (activeGuardianId) openGuardianDetailModal(activeGuardianId);
   }
 
   function onCorrectionFieldChange() {
@@ -12807,171 +13582,113 @@ const FEE_CATEGORY_AUDIT_DATA = [
   let activePerfAdmNo = 'SV-0001';
 
   function initPerformanceRecords() {
-    if (state.performanceRecords && state.performanceRecords.length >= 25 && state.performanceRecords[0].subjectMarks) return;
-
     if ((!state.students || state.students.length === 0) && typeof window !== 'undefined' && Array.isArray(window.STUDENT_ROSTER)) {
       state.students = [...window.STUDENT_ROSTER];
     }
     const students = sortStudentsByAdmNo(state.students || []);
+    const marksMap = state.liveExamMarksByStudent || {};
 
-    const remarksPool = [
-      'Exceptional analytical aptitude; consistently excels in Mathematics & Sciences.',
-      'Active classroom contributor; shows keen curiosity and strong presentation skills.',
-      'High concept mastery in languages; recommended for inter-school debates.',
-      'Diligent academic progression; maintains thorough homework records.',
-      'Outstanding laboratory practical score; disciplined problem solver.',
-      'Well-balanced performance; shows commendable improvement across all subjects.',
-      'Strong conceptual foundation; recommended for National Science Olympiad.',
-      'Conscientious effort observed; extra practice recommended in advanced calculus.',
-      'Requires reinforcement in descriptive answers; participating in after-school remedial sessions.',
-      'Steady focus and positive attitude; demonstrates high potential in social sciences.'
-    ];
+    const built = [];
+    students.forEach((s, idx) => {
+      const adm = s.admissionNo || s.admNo;
+      const liveMarks = Array.isArray(marksMap[adm]) ? marksMap[adm] : [];
+      const hasAtt = s.attendancePercentage !== null && s.attendancePercentage !== undefined && !Number.isNaN(Number(s.attendancePercentage));
+      const dm = s.dossierMetrics || {};
+      const daysPresent = Number(dm.daysPresent) || 0;
+      const totalDays = Number(dm.totalDays) || 0;
+      const hasMarks = liveMarks.length > 0;
 
-    state.performanceRecords = students.map((s, idx) => {
-      const gpa = parseFloat(s.gpa) || 8.5;
-      const baseMark = Math.min(98, Math.max(58, Math.round(gpa * 9.8)));
-      
-      const math = Math.min(100, Math.max(35, baseMark + (idx % 5) - 2));
-      const sci = Math.min(100, Math.max(35, baseMark + (idx % 7) - 3));
-      const eng = Math.min(100, Math.max(40, baseMark + (idx % 3) - 1));
-      const soc = Math.min(100, Math.max(38, baseMark + (idx % 4) - 2));
-      const lang1 = Math.min(100, Math.max(42, baseMark + (idx % 6) - 1));
-      const lang2 = Math.min(100, Math.max(40, baseMark + (idx % 8) - 2));
+      if (!hasAtt && !hasMarks) return;
 
-      const totalMarks = math + sci + eng + soc + lang1 + lang2;
-      const maxMarks = 600;
-      const pct = parseFloat(((totalMarks / maxMarks) * 100).toFixed(1));
-
-      let grade = 'A1';
-      if (pct < 91 && pct >= 81) grade = 'A2';
-      else if (pct < 81 && pct >= 71) grade = 'B1';
-      else if (pct < 71 && pct >= 61) grade = 'B2';
-      else if (pct < 61 && pct >= 51) grade = 'C1';
-      else if (pct < 51 && pct >= 35) grade = 'C2';
-      else if (pct < 35) grade = 'D';
-
-      let trend = 'up';
-      let trendLabel = '+3.8% vs FA-1';
-      if (idx % 3 === 1) {
-        trend = 'stable';
-        trendLabel = '+0.4% vs FA-1';
-      } else if (idx % 5 === 2) {
-        trend = 'down';
-        trendLabel = '-1.8% vs FA-1';
+      const latest = hasMarks ? liveMarks[0] : null;
+      const subjectsArr = latest && Array.isArray(latest.subjects) ? latest.subjects : [];
+      const subjectChips = subjectsArr.map(sub => ({
+        label: (sub.subjectName || sub.subject || 'Sub').slice(0, 4),
+        total: Number(sub.marksObtained) || 0
+      }));
+      const totalMarks = latest ? (Number(latest.totalMarksObtained) || subjectsArr.reduce((a, b) => a + (Number(b.marksObtained) || 0), 0)) : null;
+      const maxMarks = latest ? (Number(latest.totalMaxMarks) || subjectsArr.reduce((a, b) => a + (Number(b.maxMarks) || 100), 0) || 100) : null;
+      const pct = (latest && totalMarks !== null && maxMarks > 0) ? parseFloat(((totalMarks / maxMarks) * 100).toFixed(1)) : null;
+      const gpa = pct !== null ? parseFloat(Math.min(10, Math.max(0, pct / 10)).toFixed(1)) : null;
+      let grade = '—';
+      if (pct !== null) {
+        if (pct >= 91) grade = 'A1';
+        else if (pct >= 81) grade = 'A2';
+        else if (pct >= 71) grade = 'B1';
+        else if (pct >= 61) grade = 'B2';
+        else if (pct >= 51) grade = 'C1';
+        else if (pct >= 35) grade = 'C2';
+        else grade = 'D';
       }
+      const pubStatus = latest ? ((latest.exam && latest.exam.isPublished) ? 'Published' : 'Draft (Unapproved)') : 'Pending Marks Entry';
+      const needsSupport = pct !== null && (pct < 65 || grade === 'D');
 
-      let publicationStatus = 'Published';
-      if (idx === 3 || idx === 11 || idx === 22) {
-        publicationStatus = 'Draft (Unapproved)';
-      } else if (idx === 7 || idx === 19) {
-        publicationStatus = 'Moderation Pending';
-      }
-
-      const remarks = remarksPool[idx % remarksPool.length];
-      const needsSupport = pct < 65 || grade.startsWith('C') || grade === 'D';
-
-      return {
-        admNo: s.admNo,
-        name: s.name,
-        class: s.class || s.currentClass || 'Class X',
+      built.push({
+        admNo: adm,
+        name: s.name || s.fullName,
+        class: s.class || '--',
         section: s.section || 'A',
         rollNo: s.rollNo || (idx + 1).toString().padStart(2, '0'),
-        parent: s.parent || s.guardian || 'Parent/Guardian',
-        phone: s.phone || '9848011223',
-        academicYear: '2025-2026',
-        exam: 'Quarterly (SA-1)',
-        subjectMarks: {
-          math: { written: Math.round(math * 0.8), internal: Math.round(math * 0.2), total: math, grade: math >= 90 ? 'A1' : (math >= 80 ? 'A2' : (math >= 70 ? 'B1' : 'B2')), gp: Math.min(10, Math.max(4, Math.round(math / 10))) },
-          sci: { written: Math.round(sci * 0.8), internal: Math.round(sci * 0.2), total: sci, grade: sci >= 90 ? 'A1' : (sci >= 80 ? 'A2' : (sci >= 70 ? 'B1' : 'B2')), gp: Math.min(10, Math.max(4, Math.round(sci / 10))) },
-          eng: { written: Math.round(eng * 0.8), internal: Math.round(eng * 0.2), total: eng, grade: eng >= 90 ? 'A1' : (eng >= 80 ? 'A2' : (eng >= 70 ? 'B1' : 'B2')), gp: Math.min(10, Math.max(4, Math.round(eng / 10))) },
-          soc: { written: Math.round(soc * 0.8), internal: Math.round(soc * 0.2), total: soc, grade: soc >= 90 ? 'A1' : (soc >= 80 ? 'A2' : (soc >= 70 ? 'B1' : 'B2')), gp: Math.min(10, Math.max(4, Math.round(soc / 10))) },
-          lang1: { written: Math.round(lang1 * 0.8), internal: Math.round(lang1 * 0.2), total: lang1, grade: lang1 >= 90 ? 'A1' : (lang1 >= 80 ? 'A2' : (lang1 >= 70 ? 'B1' : 'B2')), gp: Math.min(10, Math.max(4, Math.round(lang1 / 10))) },
-          lang2: { written: Math.round(lang2 * 0.8), internal: Math.round(lang2 * 0.2), total: lang2, grade: lang2 >= 90 ? 'A1' : (lang2 >= 80 ? 'A2' : (lang2 >= 70 ? 'B1' : 'B2')), gp: Math.min(10, Math.max(4, Math.round(lang2 / 10))) }
-        },
+        parent: s.parent || s.parentName || 'Parent/Guardian',
+        phone: s.phone || '',
+        academicYear: s.academicYear || '2026-2027',
+        exam: (latest && latest.exam && latest.exam.name) || 'Pending',
+        hasAttendance: hasAtt,
+        hasMarks: hasMarks,
+        subjectChips: subjectChips,
         totalMarks: totalMarks,
         maxMarks: maxMarks,
         pct: pct,
         gpa: gpa,
         grade: grade,
-        attendance: s.attendance || '94.5%',
-        daysPresent: 182,
-        totalDays: 190,
-        trend: trend,
-        trendLabel: trendLabel,
-        publicationStatus: publicationStatus,
-        remarks: remarks,
+        attendance: hasAtt ? (Number(s.attendancePercentage).toFixed(1) + '%') : 'Not Marked',
+        daysPresent: daysPresent,
+        totalDays: totalDays,
+        trend: 'stable',
+        trendLabel: hasMarks && liveMarks.length > 1 ? 'Updated' : '—',
+        publicationStatus: pubStatus,
+        remarks: (latest && latest.teacherRemarks) || (hasMarks ? 'Marks entered by faculty' : 'Attendance recorded; awaiting exam marks'),
         needsSupport: needsSupport,
-        assessmentHistory: [
-          { exam: 'FA-1 (July)', marks: Math.round(totalMarks * 0.98 / 6) + ' / 100', pct: (pct - 1.5).toFixed(1) + '%', grade: grade, gpa: (gpa - 0.2).toFixed(1), status: 'Published' },
-          { exam: 'FA-2 (August)', marks: Math.round(totalMarks * 0.99 / 6) + ' / 100', pct: (pct - 0.5).toFixed(1) + '%', grade: grade, gpa: (gpa - 0.1).toFixed(1), status: 'Published' },
-          { exam: 'Quarterly (SA-1)', marks: totalMarks + ' / 600', pct: pct + '%', grade: grade, gpa: gpa.toFixed(1), status: publicationStatus },
-          { exam: 'FA-3 (November)', marks: 'Pending Tabulation', pct: '—', grade: '—', gpa: '—', status: 'Draft' }
-        ],
-        attendanceTrends: {
-          overallPct: s.attendance || '94.5%',
-          daysPresent: 182,
-          totalDays: 190,
-          authorizedLeaves: 8,
-          monthly: [
-            { month: 'Jun', pct: 96 },
-            { month: 'Jul', pct: 94 },
-            { month: 'Aug', pct: 92 },
-            { month: 'Sep', pct: 96 },
-            { month: 'Oct', pct: 94 }
-          ]
-        },
-        teacherFeedback: {
-          cognitive: 'Demonstrates deep conceptual understanding in physical sciences and algebraic structures.',
-          coCurricular: 'Active participant in school Science Exhibition and Inter-House Quiz Competition.',
-          behavioral: 'Well-mannered, highly cooperative, and regularly assists peers with problem-solving.'
-        },
-        learningObjectives: [
-          { code: 'LO-M01', subject: 'Mathematics', desc: 'Solves quadratic equations using graphical and algebraic methods', status: math >= 80 ? 'Mastered' : (math >= 60 ? 'Developing' : 'Needs Support') },
-          { code: 'LO-S02', subject: 'Science', desc: 'Applies laws of reflection and refraction in ray diagrams', status: sci >= 80 ? 'Mastered' : (sci >= 60 ? 'Developing' : 'Needs Support') },
-          { code: 'LO-E03', subject: 'English', desc: 'Composes formal letters with appropriate register and precision', status: eng >= 80 ? 'Mastered' : (eng >= 60 ? 'Developing' : 'Needs Support') },
-          { code: 'LO-SS04', subject: 'Social Studies', desc: 'Interprets thematic maps and geographical terrain features', status: soc >= 80 ? 'Mastered' : (soc >= 60 ? 'Developing' : 'Needs Support') }
-        ],
-        improvementAreas: [
-          { area: 'Time Management in Descriptive Answers', recommendation: 'Practice timed past-paper mock sections to optimize word count.' },
-          { area: 'Advanced Geometric Proofs', recommendation: 'Solve supplementary theorem exercises from NCERT exemplar.' }
-        ],
-        interventionPlan: {
-          required: needsSupport,
-          tier: needsSupport ? 'Level 1: Concept Reinforcement' : 'Enrichment Track',
-          assignedMentor: 'Sri Ch. Ramesh (Academic Dean)',
-          schedule: 'Tuesday & Thursday (3:45 PM – 4:30 PM)',
-          targetMilestone: 'Attain 75%+ in core concepts by FA-3 Assessment',
-          status: 'On Track'
-        },
-        parentMeetingHistory: [
-          { date: '18-Aug-2026', meeting: 'Term I Mid-Term PTM', attendees: `${s.guardian || 'Father'} with Class Teacher`, notes: 'Discussed board preparation roadmap. Parent expressed satisfaction with school discipline.' }
-        ]
-      };
+        assessmentHistory: liveMarks.map(m => ({
+          exam: (m.exam && m.exam.name) || 'Exam',
+          marks: (m.totalMarksObtained || 0) + ' / ' + (m.totalMaxMarks || 100),
+          pct: (m.percentage || 0) + '%',
+          grade: m.overallGrade || '—',
+          gpa: m.percentage ? (m.percentage / 10).toFixed(1) : '—',
+          status: (m.exam && m.exam.isPublished) ? 'Published' : 'Draft'
+        }))
+      });
     });
+    state.performanceRecords = built;
   }
 
   function updatePerformanceKPIs(data) {
     initPerformanceRecords();
     const records = data || state.performanceRecords || [];
-
-    if (records.length === 0) return;
-
-    const sumPct = records.reduce((acc, r) => acc + (parseFloat(r.pct) || 0), 0);
-    const avgPct = (sumPct / records.length).toFixed(1);
-    const sumGpa = records.reduce((acc, r) => acc + (parseFloat(r.gpa) || 0), 0);
-    const avgGpa = (sumGpa / records.length).toFixed(1);
-
-    const passedCount = records.filter(r => r.pct >= 35).length;
-    const passRate = ((passedCount / records.length) * 100).toFixed(1);
-
-    const supportCount = records.filter(r => r.needsSupport || r.pct < 65).length;
-
-    const missingCount = records.filter(r => r.publicationStatus !== 'Published').length;
+    const withMarks = records.filter(r => r.hasMarks && r.pct !== null);
+    const totalStudents = (state.students || []).length;
 
     const elAvg = document.getElementById('perfKpiClassAvg');
     const elPass = document.getElementById('perfKpiPassRate');
     const elSupp = document.getElementById('perfKpiSupport');
     const elMiss = document.getElementById('perfKpiMissing');
+
+    if (withMarks.length === 0) {
+      if (elAvg) elAvg.textContent = '--';
+      if (elPass) elPass.textContent = '--';
+      if (elSupp) elSupp.textContent = '0';
+      if (elMiss) elMiss.textContent = String(totalStudents);
+      return;
+    }
+
+    const sumPct = withMarks.reduce((acc, r) => acc + (parseFloat(r.pct) || 0), 0);
+    const avgPct = (sumPct / withMarks.length).toFixed(1);
+    const sumGpa = withMarks.reduce((acc, r) => acc + (parseFloat(r.gpa) || 0), 0);
+    const avgGpa = (sumGpa / withMarks.length).toFixed(1);
+    const passedCount = withMarks.filter(r => r.pct >= 35).length;
+    const passRate = ((passedCount / withMarks.length) * 100).toFixed(1);
+    const supportCount = withMarks.filter(r => r.needsSupport || r.pct < 65).length;
+    const missingCount = Math.max(0, totalStudents - withMarks.length);
 
     if (elAvg) elAvg.textContent = `${avgPct}% (${avgGpa} GPA)`;
     if (elPass) elPass.textContent = `${passRate}%`;
@@ -13008,7 +13725,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
         <tr>
           <td colspan="8" style="text-align:center; padding:3rem; color:var(--color-text-muted);">
             <i class="fa-solid fa-chart-line" style="font-size:2rem; margin-bottom:0.75rem; display:block; color:#4A5568;"></i>
-            No student academic records matched your active search filters.
+            No student academic records yet. Records appear here automatically once teachers mark attendance or enter exam marks.
           </td>
         </tr>`;
       return;
@@ -13022,109 +13739,48 @@ const FEE_CATEGORY_AUDIT_DATA = [
         return 'needs-drill';
       };
 
-      const attNum = parseFloat(p.attendance) || 92;
-
+      const attNum = p.hasAttendance ? Math.min(100, Math.max(0, parseFloat(p.attendance) || 0)) : 0;
+      const attDaysTxt = (p.hasAttendance && p.totalDays > 0) ? `${p.daysPresent} / ${p.totalDays} Days` : (p.hasAttendance ? 'Marked' : 'Not Marked');
       const isOfficial = p.publicationStatus === 'Published';
       const statusPill = isOfficial
         ? `<span class="perf-status-badge published"><i class="fa-solid fa-circle-check"></i> Published (Official)</span>`
-        : (p.publicationStatus.includes('Draft')
-          ? `<span class="perf-status-badge draft" title="Draft / Unapproved marks: Not an official result"><i class="fa-solid fa-triangle-exclamation"></i> Draft (Unapproved)</span>`
-          : `<span class="perf-status-badge moderation"><i class="fa-solid fa-clock-rotate-left"></i> Moderation Pending</span>`);
+        : (p.hasMarks
+          ? `<span class="perf-status-badge draft"><i class="fa-solid fa-triangle-exclamation"></i> ${escapeHtml(p.publicationStatus)}</span>`
+          : `<span class="perf-status-badge moderation"><i class="fa-solid fa-clock"></i> Marks Pending</span>`);
 
-      let cmpClass = 'stable';
-      let cmpIcon = 'fa-minus';
-      if (p.trend === 'up') {
-        cmpClass = 'up';
-        cmpIcon = 'fa-arrow-trend-up';
-      } else if (p.trend === 'down') {
-        cmpClass = 'down';
-        cmpIcon = 'fa-arrow-trend-down';
-      }
+      const marksHtml = (p.hasMarks && p.subjectChips && p.subjectChips.length > 0)
+        ? `<div class="perf-marks-grid">${p.subjectChips.map(c => `<span class="perf-subject-chip ${getChipClass(c.total)}">${escapeHtml(c.label)}: ${c.total}</span>`).join('')}</div>`
+        : '<span class="text-muted" style="font-size:0.78rem;">No exam marks entered</span>';
+
+      const resultHtml = p.hasMarks
+        ? `<div class="perf-gpa-cell"><div class="perf-gpa-score"><strong>${p.totalMarks}</strong> / ${p.maxMarks} (${p.pct}%)</div><div class="perf-gpa-row" style="margin: 3px 0;"><span class="perf-gpa-badge">${p.gpa} GPA</span><span class="perf-grade-pill ${p.grade}">${p.grade}</span></div><div>${statusPill}</div></div>`
+        : `<div>${statusPill}</div>`;
 
       return `
-        <tr style="${!isOfficial ? 'background: rgba(251, 243, 219, 0.25);' : ''}">
-          <!-- 1. Student -->
+        <tr>
           <td>
             <div class="perf-student-cell">
-              <div class="perf-student-avatar">${p.name.charAt(0)}</div>
+              <div class="perf-student-avatar">${escapeHtml((p.name || 'S').charAt(0))}</div>
               <div>
-                <a href="javascript:void(0)" onclick="portalApp.openStudentPerformanceModal('${p.admNo}')" style="font-weight:700; color:#13294B; text-decoration:none;">
-                  ${p.name}
-                </a>
-                <div class="perf-student-meta">
-                  <span class="perf-admno-badge">${p.admNo}</span>
-                  <span>Roll: #${p.rollNo}</span>
-                </div>
+                <a href="javascript:void(0)" onclick="portalApp.openStudentPerformanceModal('${escapeHtml(p.admNo)}')" style="font-weight:700; color:#13294B; text-decoration:none;">${escapeHtml(p.name)}</a>
+                <div class="perf-student-meta"><span class="perf-admno-badge">${escapeHtml(p.admNo)}</span><span>Roll: #${escapeHtml(p.rollNo)}</span></div>
               </div>
             </div>
           </td>
-
-          <!-- 2. Class / Section -->
-          <td>
-            <span class="portal-badge badge-blue">Class ${p.class}-${p.section}</span>
-          </td>
-
-          <!-- 3. Attendance -->
+          <td><span class="portal-badge badge-blue">Class ${escapeHtml(p.class)}-${escapeHtml(p.section)}</span></td>
           <td>
             <div class="perf-att-cell">
-              <div class="perf-att-row">
-                <span class="perf-att-pct">${p.attendance}</span>
-                <span class="perf-att-days">${p.daysPresent} / ${p.totalDays} Days</span>
-              </div>
-              <div class="perf-att-track">
-                <div class="perf-att-bar" style="width: ${attNum}%;"></div>
-              </div>
+              <div class="perf-att-row"><span class="perf-att-pct">${escapeHtml(p.attendance)}</span><span class="perf-att-days">${escapeHtml(attDaysTxt)}</span></div>
+              <div class="perf-att-track"><div class="perf-att-bar" style="width: ${attNum}%;"></div></div>
             </div>
           </td>
-
-          <!-- 4. Subject Marks -->
-          <td>
-            <div class="perf-marks-grid">
-              <span class="perf-subject-chip ${getChipClass(p.subjectMarks.math.total)}">M: ${p.subjectMarks.math.total}</span>
-              <span class="perf-subject-chip ${getChipClass(p.subjectMarks.sci.total)}">Sci: ${p.subjectMarks.sci.total}</span>
-              <span class="perf-subject-chip ${getChipClass(p.subjectMarks.eng.total)}">Eng: ${p.subjectMarks.eng.total}</span>
-              <span class="perf-subject-chip ${getChipClass(p.subjectMarks.soc.total)}">Soc: ${p.subjectMarks.soc.total}</span>
-              <span class="perf-subject-chip ${getChipClass(p.subjectMarks.lang1.total)}">Tel: ${p.subjectMarks.lang1.total}</span>
-              <span class="perf-subject-chip ${getChipClass(p.subjectMarks.lang2.total)}">Hin: ${p.subjectMarks.lang2.total}</span>
-            </div>
-          </td>
-
-          <!-- 5. Overall Result (with Publication Status) -->
-          <td>
-            <div class="perf-gpa-cell">
-              <div class="perf-gpa-score"><strong>${p.totalMarks}</strong> / ${p.maxMarks} (${p.pct}%)</div>
-              <div class="perf-gpa-row" style="margin: 3px 0;">
-                <span class="perf-gpa-badge">${p.gpa} GPA</span>
-                <span class="perf-grade-pill ${p.grade}">${p.grade}</span>
-              </div>
-              <div>${statusPill}</div>
-            </div>
-          </td>
-
-          <!-- 6. Previous Assessment Comparison -->
-          <td>
-            <span class="perf-cmp-pill ${cmpClass}">
-              <i class="fa-solid ${cmpIcon}"></i> ${p.trendLabel}
-            </span>
-          </td>
-
-          <!-- 7. Teacher Remarks -->
-          <td>
-            <div class="perf-remarks-cell" title="${p.remarks}">${p.remarks}</div>
-          </td>
-
-          <!-- 8. Action -->
+          <td>${marksHtml}</td>
+          <td>${resultHtml}</td>
+          <td><span class="perf-cmp-pill stable"><i class="fa-solid fa-minus"></i> ${escapeHtml(p.trendLabel)}</span></td>
+          <td><div class="perf-remarks-cell" title="${escapeHtml(p.remarks)}">${escapeHtml(p.remarks)}</div></td>
           <td style="text-align: center;">
             <div class="table-action-btns" style="justify-content: center; gap: 0.35rem;">
-              <button class="action-icon-btn" onclick="portalApp.openStudentPerformanceModal('${p.admNo}')" title="View 8-Section Performance Dossier">
-                <i class="fa-solid fa-eye text-primary"></i>
-              </button>
-              <button class="action-icon-btn" onclick="portalApp.generateReportCardForStudent('${p.admNo}')" title="Generate Report Card">
-                <i class="fa-solid fa-file-invoice text-emerald"></i>
-              </button>
-              <button class="action-icon-btn" onclick="portalApp.openStudentPerformanceModal('${p.admNo}'); portalApp.switchPerfDetailTab('intervention');" title="Remedial Intervention Plan">
-                <i class="fa-solid fa-user-shield text-warning"></i>
-              </button>
+              <button class="action-icon-btn" onclick="portalApp.openStudentPerformanceModal('${escapeHtml(p.admNo)}')" title="View Performance Dossier"><i class="fa-solid fa-eye text-primary"></i></button>
             </div>
           </td>
         </tr>
@@ -15879,11 +16535,44 @@ function initAdmissions() {
     const chkMarks = document.getElementById('chkDocMarks')?.checked;
     const isDocComplete = chkBirth && chkTc && chkAadhaar && chkMarks;
 
-    const newAppId = getNextApplicationId();
+    let savedBackendApp = null;
+    try {
+      const resp = await fetch('/api/v1/admissions/apply', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          studentName: fullName,
+          dob: dob,
+          gender: gender,
+          applyingClass: cls,
+          parentName: parent,
+          phone: phone,
+          email: email,
+          address: addr,
+          prevSchool: prevSchool,
+          academicYear: '2026-2027',
+          admissionSource: 'OFFLINE_WALKIN'
+        })
+      });
+      const j = await resp.json().catch(() => ({}));
+      if (!resp.ok || !j.success) {
+        showToast(j.message || 'Could not register admission application on server.', 'error');
+        return;
+      }
+      savedBackendApp = (j.data && (j.data.application || j.data)) || {};
+    } catch (admErr) {
+      console.warn('[Admissions Persistence Note]:', admErr);
+      showToast('Network error while registering admission application.', 'error');
+      return;
+    }
+
+    const newAppId = savedBackendApp.applicationNumber;
     const timestamp = new Date().toISOString().split('T')[0];
 
     const newApp = {
+      _id: savedBackendApp._id,
       appId: newAppId,
+      applicationNumber: newAppId,
       name: fullName,
       dob: dob,
       gender: gender,
@@ -15902,7 +16591,7 @@ function initAdmissions() {
       tcNumber: tcNo,
       intakeChannel: channel,
       docStatus: isDocComplete ? 'Complete' : 'Pending Verification',
-      status: isDocComplete ? 'Under Review' : 'Documents Pending',
+      status: savedBackendApp.status || (isDocComplete ? 'Under Review' : 'Documents Pending'),
       score: 'Awaiting Assessment',
       assignedOfficer: 'M. Ramesh (Admissions Desk)',
       submissionDate: timestamp,
@@ -15937,35 +16626,6 @@ function initAdmissions() {
     filterAdmissions();
     if (typeof syncManagementDashboardData === 'function') syncManagementDashboardData(true);
     showToast(`Admission Application ${newApp.appId} for ${fullName} registered and synced live!`, 'success');
-
-    try {
-      const resp = await fetch('/api/v1/admissions/apply', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          studentName: fullName,
-          dob: dob,
-          gender: gender,
-          applyingClass: cls,
-          parentName: parent,
-          phone: phone,
-          email: email,
-          address: addr,
-          prevSchool: prevSchool,
-          academicYear: '2025-2026'
-        })
-      });
-      if (resp.ok) {
-        const j = await resp.json();
-        if (j.data && (j.data.application || j.data.applicationNumber)) {
-          const created = j.data.application || j.data;
-          newApp._id = created._id;
-          newApp.appId = created.applicationNumber || newAppId;
-        }
-      }
-    } catch (admErr) {
-      console.warn('[Admissions Persistence Note]:', admErr);
-    }
   }
 
   function addEnquiryTag(tag) {
@@ -16149,11 +16809,14 @@ function initAdmissions() {
             <i class="fa-solid fa-graduation-cap"></i> Formally Enrol Student
           </button>
         `;
-      } else if (app.status === 'Eligibility Review' || app.status === 'Under Review') {
+      } else if (app.status === 'Eligibility Review' || app.status === 'Under Review' || app.status === 'UNDER_REVIEW') {
+        const hasExam = app.assessment && (app.assessment.status === 'SCHEDULED' || app.assessment.status === 'COMPLETED');
+        const schedLabel = hasExam ? 'Re-schedule Exam' : 'Schedule Assessment';
         btnContainer.innerHTML = `
-          <button type="button" class="btn btn-secondary btn-sm" onclick="portalApp.openScheduleAssessmentModal('${app.appId}')"><i class="fa-solid fa-calendar me-1"></i> Schedule Assessment</button>
+          <button type="button" class="btn btn-outline-danger btn-sm" onclick="portalApp.openCancelApplicationModal('${app.appId}')"><i class="fa-solid fa-ban me-1"></i> Reject</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="portalApp.openScheduleAssessmentModal('${app.appId}')"><i class="fa-solid fa-calendar me-1"></i> ${schedLabel}</button>
           <button type="button" class="btn btn-primary btn-sm" onclick="portalApp.openIssueOfferModal('${app.appId}')" style="display:inline-flex; align-items:center; gap:6px;">
-            <i class="fa-solid fa-envelope-open-text"></i> Issue Admission Offer
+            <i class="fa-solid fa-envelope-open-text"></i> Approve &amp; Issue Offer
           </button>
         `;
       } else if (app.status === 'Offer Issued') {
@@ -16639,17 +17302,101 @@ function initAdmissions() {
       document.getElementById('schedApplicantGuardian').innerHTML = `<i class="fa-solid fa-user-shield me-1 text-primary"></i> Guardian: <strong>${gName}${gRel}</strong> &bull; <i class="fa-solid fa-phone ms-2 me-1 text-success"></i> <strong style="font-family:monospace;">${app.phone || '9848011223'}</strong>`;
     }
 
+    let targetDate = getTodayISTDateISO();
     if (document.getElementById('schedDate')) {
       const d = new Date();
       d.setDate(d.getDate() + 2);
-      document.getElementById('schedDate').value = d.toISOString().split('T')[0];
+      targetDate = d.toISOString().split('T')[0];
+      document.getElementById('schedDate').value = targetDate;
     }
+
+    populatePresentEvaluators(targetDate);
 
     closeModal('applicationDetailModal');
     openModal('scheduleAssessmentModal');
   }
 
-  function submitScheduleAssessment(event) {
+  async function populatePresentEvaluators(selectedDate) {
+    const sel = document.getElementById('schedAssessor');
+    if (!sel) return;
+    const dateStr = selectedDate || document.getElementById('schedDate')?.value || getTodayISTDateISO();
+    const todayStr = getTodayISTDateISO();
+    const prevValue = sel.value;
+
+    let facultyList = Array.isArray(state.faculty) && state.faculty.length > 0 ? state.faculty : [];
+    if (facultyList.length === 0) {
+      try {
+        const token = localStorage.getItem('sv_token_access') || sessionStorage.getItem('sv_token_access');
+        const headers = token ? { 'Authorization': 'Bearer ' + token } : {};
+        const resp = await fetch('/api/v1/teachers?limit=500', { headers });
+        if (resp.ok) {
+          const json = await resp.json();
+          const recs = (json && json.data && (json.data.teachers || json.data.records)) || (Array.isArray(json.data) ? json.data : []);
+          if (Array.isArray(recs)) {
+            facultyList = recs.map(t => ({
+              _id: t._id,
+              id: t.employeeId || t._id || '',
+              employeeId: t.employeeId || t._id || '',
+              name: t.fullName || t.name,
+              fullName: t.fullName || t.name,
+              role: t.designation || (t.specialization ? `Faculty (${t.specialization})` : 'Teaching Faculty'),
+              subject: t.specialization || (Array.isArray(t.assignedSubjects) && t.assignedSubjects.join(', ')) || 'General',
+              status: t.status === 'ACTIVE' ? 'Active' : (t.status === 'ON_LEAVE' ? 'On Leave' : (t.status || 'Active'))
+            }));
+          }
+        }
+      } catch (_) {}
+    }
+
+    const approvedLeaves = (Array.isArray(state.leaveRequests) ? state.leaveRequests : []).filter(l => {
+      const dec = (l.decision || l.status || '').toLowerCase();
+      if (dec !== 'approved') return false;
+      const sDate = l.startDate || '';
+      const eDate = l.endDate || sDate;
+      return sDate && eDate && dateStr >= sDate && dateStr <= eDate;
+    });
+
+    const savedAtt = (typeof getSavedFacultyAttendance === 'function') ? (getSavedFacultyAttendance(dateStr) || {}) : {};
+
+    const presentFaculty = facultyList.filter(f => {
+      const st = (f.status || 'Active').toLowerCase();
+      if (st === 'inactive' || st === 'suspended' || st === 'retired') return false;
+      if (dateStr === todayStr && st === 'on leave') return false;
+      const attVal = savedAtt[f.id] || savedAtt[f._id] || savedAtt[f.employeeId];
+      if (attVal && ['absent', 'leave', 'on leave'].includes(String(attVal).toLowerCase())) return false;
+      const fName = (f.fullName || f.name || '').trim().toLowerCase();
+      const onApprovedLeave = approvedLeaves.some(l => {
+        const lEmp = (l.employeeId || '').trim();
+        const lName = (l.employeeName || '').trim().toLowerCase();
+        return (f.employeeId && lEmp && f.employeeId === lEmp) || (fName && lName && fName === lName);
+      });
+      return !onApprovedLeave;
+    });
+
+    const options = presentFaculty.map(f => {
+      const name = f.fullName || f.name || 'Faculty Member';
+      const meta = f.subject && f.subject !== 'General' ? f.subject : (f.role || 'Teaching Faculty');
+      const val = `${name} (${meta})`;
+      return { value: val, label: `${name} — ${meta} • Present`, teacherId: f._id || '' };
+    });
+
+    const hasPrincipal = options.some(o => o.value.toLowerCase().includes('varalakshmi'));
+    const hasVP = options.some(o => o.value.toLowerCase().includes('navva anand'));
+    if (!hasVP) options.push({ value: 'Sri Navva Anand (Vice Principal)', label: 'Sri Navva Anand — Vice Principal • On Duty', teacherId: '' });
+    if (!hasPrincipal) options.push({ value: 'Smt. Gorle Varalakshmi (Principal)', label: 'Smt. Gorle Varalakshmi — Principal • On Duty', teacherId: '' });
+
+    if (options.length === 0) {
+      sel.innerHTML = '<option value="">No faculty marked present on selected date</option>';
+      return;
+    }
+
+    sel.innerHTML = options.map(o => `<option value="${escapeHtml(o.value)}" data-teacher-id="${escapeHtml(o.teacherId || '')}">${escapeHtml(o.label)}</option>`).join('');
+    if (prevValue && options.some(o => o.value === prevValue)) {
+      sel.value = prevValue;
+    }
+  }
+
+  async function submitScheduleAssessment(event) {
     if (event) event.preventDefault();
     initAdmissions();
 
@@ -16661,7 +17408,36 @@ function initAdmissions() {
     const date = document.getElementById('schedDate')?.value || '28-Oct-2026';
     const time = document.getElementById('schedTime')?.value || '10:00 AM';
     const venue = document.getElementById('schedVenue')?.value || 'Room 102';
-    const assessor = document.getElementById('schedAssessor')?.value || 'Academic Dean';
+    const assessorEl = document.getElementById('schedAssessor');
+    const assessor = assessorEl?.value || 'Academic Dean';
+    const assessorTeacherId = assessorEl && assessorEl.selectedOptions && assessorEl.selectedOptions[0] ? (assessorEl.selectedOptions[0].getAttribute('data-teacher-id') || '') : '';
+    const instructions = (document.getElementById('schedInstructions')?.value || '').trim();
+
+    const targetApiId = app._id || app.appId;
+    if (targetApiId) {
+      try {
+        const token = localStorage.getItem('sv_token_access') || sessionStorage.getItem('sv_token_access');
+        const res = await fetch(`/api/v1/admissions/${encodeURIComponent(targetApiId)}/schedule-assessment`, {
+          method: 'PATCH',
+          headers: Object.assign({ 'Content-Type': 'application/json' }, token ? { 'Authorization': 'Bearer ' + token } : {}),
+          body: JSON.stringify({
+            assessmentType: type,
+            scheduledDate: date,
+            scheduledTime: time,
+            venue: venue,
+            assignedEvaluatorName: assessor,
+            assignedEvaluatorTeacherId: assessorTeacherId || undefined,
+            instructions: instructions
+          })
+        });
+        const payload = await res.json().catch(() => ({}));
+        if (res.ok && payload.success && payload.data && payload.data.admission) {
+          app.assessment = payload.data.admission.assessment;
+        }
+      } catch (err) {
+        console.warn('[Schedule Assessment API]', err);
+      }
+    }
 
     app.status = 'Eligibility Review';
     app.score = `Scheduled on ${date} at ${time}`;
@@ -16680,12 +17456,12 @@ function initAdmissions() {
       timestamp: new Date().toLocaleString(),
       channel: 'SMS & Email',
       recipient: app.phone,
-      message: `Assessment scheduled for ${app.name} on ${date} at ${time} (${venue}).`
+      message: `Assessment scheduled for ${app.name} on ${date} at ${time} (${venue}). Evaluator: ${assessor}.`
     });
 
     closeModal('scheduleAssessmentModal');
     filterAdmissions();
-    showToast(`Assessment scheduled for ${app.name} on ${date}. Parent notified via SMS.`, 'success');
+    showToast(`Exam scheduled for ${app.name} on ${date}. Notification sent to student/parent and assigned teacher.`, 'success');
   }
 
   function openRecordAssessmentModal(appId) {
@@ -16754,6 +17530,30 @@ function initAdmissions() {
       document.getElementById('offerExpiryDate').value = d.toISOString().split('T')[0];
     }
 
+    const canFixFee = state.currentRole === 'principal' || state.currentRole === 'vice-principal';
+    const feeInput = document.getElementById('offerFeeAmount');
+    const concInput = document.getElementById('offerConcession');
+    const termsInput = document.getElementById('offerTerms');
+    const feeHint = document.getElementById('offerFeeRoleHint');
+    if (feeInput) {
+      feeInput.value = app.feeAmount || '';
+      feeInput.readOnly = !canFixFee;
+      feeInput.classList.toggle('readonly-field', !canFixFee);
+    }
+    if (concInput) {
+      concInput.value = app.concession || '';
+      concInput.readOnly = !canFixFee;
+      concInput.classList.toggle('readonly-field', !canFixFee);
+    }
+    if (termsInput) {
+      termsInput.value = app.offerTerms || '';
+      termsInput.readOnly = !canFixFee;
+      termsInput.classList.toggle('readonly-field', !canFixFee);
+    }
+    if (feeHint) {
+      feeHint.textContent = canFixFee ? 'Principal / VP Authorized' : 'Fixed by Principal / VP Only';
+    }
+
     closeModal('applicationDetailModal');
     openModal('issueOfferModal');
   }
@@ -16762,23 +17562,38 @@ function initAdmissions() {
     if (event) event.preventDefault();
     initAdmissions();
 
+    const canFixFee = state.currentRole === 'principal' || state.currentRole === 'vice-principal';
+    if (!canFixFee) {
+      showToast('Only Principal or Vice Principal can fix admission fees and dispatch formal offers.', 'error');
+      return;
+    }
+
     const appId = document.getElementById('offerTargetAppId')?.value;
     const app = state.admissions.find(a => a.appId === appId);
     if (!app) return;
 
-    const feeAmount = document.getElementById('offerFeeAmount')?.value || '₹12,500';
+    const feeAmount = (document.getElementById('offerFeeAmount')?.value || '').trim();
+    if (!feeAmount) {
+      showToast('Please enter the Admission Fee Due fixed by Principal or Vice Principal.', 'error');
+      return;
+    }
+    const concession = (document.getElementById('offerConcession')?.value || '').trim();
+    const offerTerms = (document.getElementById('offerTerms')?.value || '').trim();
     const expiry = document.getElementById('offerExpiryDate')?.value || '10 days';
 
     app.status = 'Offer Issued';
     app.feeStatus = 'Awaiting Parent Acceptance';
     app.feeAmount = feeAmount;
+    app.concession = concession;
+    app.offerTerms = offerTerms;
 
+    const actorLabel = (state.currentUser && state.currentUser.name) || (state.currentRole === 'vice-principal' ? 'Sri Navva Anand (Vice Principal)' : 'Smt. Gorle Varalakshmi (Principal)');
     if (!app.decisionHistory) app.decisionHistory = [];
     app.decisionHistory.unshift({
       timestamp: new Date().toLocaleString(),
-      actor: (state.currentUser && state.currentUser.name) || 'Smt. Gorle Varalakshmi (Principal)',
+      actor: actorLabel,
       action: 'Formal Offer Issued',
-      remarks: `Admission offer issued for Class ${app.class}. Offer valid until ${expiry}.`
+      remarks: `Admission offer issued for Class ${app.class} (Fee: ${feeAmount}). Offer valid until ${expiry}.`
     });
 
     if (!app.communicationHistory) app.communicationHistory = [];
@@ -17401,484 +18216,7 @@ function initAdmissions() {
   let activeIssueTargetId = null;
 
   function initTransfers() {
-    if (state.transfers && state.transfers.length >= 8 && state.transfers[0].requestId) return;
-
-    const seedTransfers = [
-      {
-        requestId: 'TC-REQ-2026-0001',
-        tcNo: 'SV/2026/001',
-        admNo: 'SV-0082',
-        studentId: 'STU-SV-0082',
-        name: 'P. Kiran Kumar',
-        class: 'Class X-A',
-        section: 'A',
-        rollNo: '12',
-        gender: 'Male',
-        dob: '2011-04-07',
-        dobWords: 'Seventh April Two Thousand Eleven',
-        father: 'P. Venkata Ramana',
-        mother: 'P. Lakshmi Devi',
-        guardianContact: '9848011223',
-        address: 'Plot 14, Santhinagar, Srikakulam',
-        requestDate: '12-Apr-2026',
-        requesterName: 'P. Venkata Ramana',
-        requesterRelationship: 'Father',
-        requesterPhone: '9848011223',
-        reason: 'Parent Job Transfer (To Hyderabad)',
-        destinationSchool: 'Hyderabad Public School, Begumpet',
-        destinationCity: 'Hyderabad',
-        transferOrderRef: 'GO-MS-891/2026 (Govt Transfer)',
-        lastDateAttendance: '18-Apr-2026',
-        attendanceRecord: '204 / 220 Days (92.7%)',
-        academicClearance: 'Cleared',
-        financialClearance: 'Cleared (No Dues)',
-        approvalStatus: 'Issued',
-        academicHistory: {
-          lastExam: 'SSC Board Class X Examination',
-          result: 'Passed with 9.8 GPA (First Class with Distinction)',
-          qualifiedForPromotion: 'Yes, Qualified for Class XI / Intermediate',
-          conduct: 'EXEMPLARY • TOP MERIT SCHOLAR',
-          teacherSign: 'Sri K. V. Raman (Approved on 14-Apr-2026)'
-        },
-        libraryAssets: {
-          booksStatus: 'All 4 library books returned intact',
-          labClearance: 'Science Lab clearance verified (No dues)',
-          sportsKit: 'Sports kit returned in full',
-          librarianSign: 'Smt. S. Padma (Approved on 15-Apr-2026)'
-        },
-        feeClearance: {
-          status: 'Cleared (No Dues)',
-          duesAmount: '₹0 (Fully Paid)',
-          noDuesRef: 'NDC-2026-081',
-          isStatutoryOverride: false,
-          statutoryRemarks: 'N/A — No dues remaining',
-          bursarSign: 'Sri P. Srinivas (Bursar) (Approved on 16-Apr-2026)'
-        },
-        approvals: {
-          principalStatus: 'Approved & Signed',
-          principalDate: '18-Apr-2026',
-          principalSign: 'Smt. Gorle Varalakshmi (Executive Principal)'
-        },
-        issueDate: '18-Apr-2026',
-        authorizedSignatory: 'Smt. Gorle Varalakshmi (Executive Principal)',
-        digitalSignHash: 'SV-DIGISIGN-78A92BC01E4'
-      },
-      {
-        requestId: 'TC-REQ-2026-0002',
-        tcNo: 'SV/2026/002',
-        admNo: 'SV-0119',
-        studentId: 'STU-SV-0119',
-        name: 'R. Divya',
-        class: 'Class V-A',
-        section: 'A',
-        rollNo: '08',
-        gender: 'Female',
-        dob: '2015-05-22',
-        dobWords: 'Twenty Second May Two Thousand Fifteen',
-        father: 'R. Subba Rao',
-        mother: 'R. Padmavathi',
-        guardianContact: '9848022334',
-        address: 'Seven Hills Colony, Srikakulam',
-        requestDate: '14-Apr-2026',
-        requesterName: 'R. Subba Rao',
-        requesterRelationship: 'Father',
-        requesterPhone: '9848022334',
-        reason: 'Family Relocation / Residence Change',
-        destinationSchool: 'Atkinson High School, Vijayawada',
-        destinationCity: 'Vijayawada',
-        transferOrderRef: 'Domestic Relocation Request #114',
-        lastDateAttendance: '18-Apr-2026',
-        attendanceRecord: '208 / 220 Days (94.5%)',
-        academicClearance: 'Cleared',
-        financialClearance: 'Cleared (No Dues)',
-        approvalStatus: 'Approved',
-        academicHistory: {
-          lastExam: 'Class V Annual Scholastic Assessment',
-          result: 'Passed with A1 Distinction (94%)',
-          qualifiedForPromotion: 'Yes, Qualified for Class VI',
-          conduct: 'VERY GOOD • WELL-MANNERED',
-          teacherSign: 'Smt. K. Hymavathi (Approved on 15-Apr-2026)'
-        },
-        libraryAssets: {
-          booksStatus: 'All primary readers returned',
-          labClearance: 'Junior STEM lab cleared',
-          sportsKit: 'Athletic kit returned',
-          librarianSign: 'Smt. S. Padma (Approved on 16-Apr-2026)'
-        },
-        feeClearance: {
-          status: 'Cleared (No Dues)',
-          duesAmount: '₹0 (No Dues)',
-          noDuesRef: 'NDC-2026-094',
-          isStatutoryOverride: false,
-          statutoryRemarks: 'Full term fee remitted',
-          bursarSign: 'Sri P. Srinivas (Bursar) (Approved on 17-Apr-2026)'
-        },
-        approvals: {
-          principalStatus: 'Approved for Issue',
-          principalDate: '19-Apr-2026',
-          principalSign: 'Smt. Gorle Varalakshmi (Executive Principal)'
-        },
-        issueDate: 'Pending Formal Dispatch',
-        authorizedSignatory: 'Smt. Gorle Varalakshmi (Executive Principal)',
-        digitalSignHash: 'SV-DIGISIGN-61C39FE4092'
-      },
-      {
-        requestId: 'TC-REQ-2026-0003',
-        tcNo: 'Pending Issue',
-        admNo: 'SV-0214',
-        studentId: 'STU-SV-0214',
-        name: 'G. Harsha Vardhan',
-        class: 'Class IX-A',
-        section: 'A',
-        rollNo: '19',
-        gender: 'Male',
-        dob: '2011-11-09',
-        dobWords: 'Ninth November Two Thousand Eleven',
-        father: 'G. Prasad',
-        mother: 'G. Bhavani',
-        guardianContact: '9848033445',
-        address: 'Arasavalli Junction, Srikakulam',
-        requestDate: '10-Apr-2026',
-        requesterName: 'G. Prasad',
-        requesterRelationship: 'Father',
-        requesterPhone: '9848033445',
-        reason: 'Admission into Specialized Sports/Residential Academy',
-        destinationSchool: 'AP Sports Excellence Academy, Guntur',
-        destinationCity: 'Guntur',
-        transferOrderRef: 'APSA-SELECT-2026-88',
-        lastDateAttendance: '17-Apr-2026',
-        attendanceRecord: '198 / 220 Days (90.0%)',
-        academicClearance: 'Cleared',
-        financialClearance: 'Dues Pending (₹3,200)',
-        approvalStatus: 'Under Review',
-        academicHistory: {
-          lastExam: 'Class IX Cumulative Term Evaluation',
-          result: 'Passed with B1 (82%)',
-          qualifiedForPromotion: 'Yes, Qualified for Class X',
-          conduct: 'GOOD • PROMPT AND OBEDIENT',
-          teacherSign: 'Sri M. Ramesh (Approved on 12-Apr-2026)'
-        },
-        libraryAssets: {
-          booksStatus: '2 library books pending return',
-          labClearance: 'Physics lab cleared',
-          sportsKit: 'Cricket academy gear on loan',
-          librarianSign: 'Pending Asset Handover'
-        },
-        feeClearance: {
-          status: 'Dues Pending',
-          duesAmount: '₹3,200 (Term II Transport & Special Coaching)',
-          noDuesRef: 'Pending Payment / Statutory Undertaking',
-          isStatutoryOverride: false,
-          statutoryRemarks: 'Accounts clearance awaiting parent settlement or statutory promissory bond',
-          bursarSign: 'Under Clearance Review'
-        },
-        approvals: {
-          principalStatus: 'Awaiting Clearances',
-          principalDate: 'Pending',
-          principalSign: 'Pending Clearance Sign-off'
-        },
-        issueDate: 'Pending Issue',
-        authorizedSignatory: 'Smt. Gorle Varalakshmi',
-        digitalSignHash: 'SV-PENDING-HASH'
-      },
-      {
-        requestId: 'TC-REQ-2026-0004',
-        tcNo: 'SV/2026/004',
-        admNo: 'SV-0309',
-        studentId: 'STU-SV-0309',
-        name: 'A. Deepthi',
-        class: 'Class X-A',
-        section: 'A',
-        rollNo: '02',
-        gender: 'Female',
-        dob: '2010-02-03',
-        dobWords: 'Third February Two Thousand Ten',
-        father: 'A. Satyanarayana',
-        mother: 'A. Sarada',
-        guardianContact: '9848044556',
-        address: 'Day & Night Junction, Srikakulam',
-        requestDate: '14-Apr-2026',
-        requesterName: 'A. Satyanarayana',
-        requesterRelationship: 'Father',
-        requesterPhone: '9848044556',
-        reason: 'Higher Secondary / Intermediate Studies (Class X Passed)',
-        destinationSchool: 'Government Junior College for Girls, Srikakulam',
-        destinationCity: 'Srikakulam',
-        transferOrderRef: 'SSC-PASS-MEMO-2026-44',
-        lastDateAttendance: '19-Apr-2026',
-        attendanceRecord: '214 / 220 Days (97.3%)',
-        academicClearance: 'Cleared',
-        financialClearance: 'Cleared (No Dues)',
-        approvalStatus: 'Approved',
-        academicHistory: {
-          lastExam: 'SSC Public Board Examination March 2026',
-          result: 'Passed with 10.0 CGPA (School Topper)',
-          qualifiedForPromotion: 'Yes, Qualified for Intermediate First Year',
-          conduct: 'EXEMPLARY • TOP MERIT SCHOLAR',
-          teacherSign: 'Sri K. V. Raman (Approved on 16-Apr-2026)'
-        },
-        libraryAssets: {
-          booksStatus: 'All 6 reference textbooks returned in mint condition',
-          labClearance: 'Chemistry and Biology lab verified',
-          sportsKit: 'Badminton kit returned',
-          librarianSign: 'Smt. S. Padma (Approved on 17-Apr-2026)'
-        },
-        feeClearance: {
-          status: 'Cleared (No Dues)',
-          duesAmount: '₹0 (Government Merit Scholar)',
-          noDuesRef: 'NDC-2026-102',
-          isStatutoryOverride: false,
-          statutoryRemarks: 'Merit scholarship recipient — No institutional dues',
-          bursarSign: 'Sri P. Srinivas (Bursar) (Approved on 18-Apr-2026)'
-        },
-        approvals: {
-          principalStatus: 'Approved for Issue',
-          principalDate: '19-Apr-2026',
-          principalSign: 'Smt. Gorle Varalakshmi (Executive Principal)'
-        },
-        issueDate: '19-Apr-2026',
-        authorizedSignatory: 'Smt. Gorle Varalakshmi (Executive Principal)',
-        digitalSignHash: 'SV-DIGISIGN-49B81AC9203'
-      },
-      {
-        requestId: 'TC-REQ-2026-0005',
-        tcNo: 'Pending Issue',
-        admNo: 'SV-0145',
-        studentId: 'STU-SV-0145',
-        name: 'V. Sai Teja',
-        class: 'Class VII-B',
-        section: 'B',
-        rollNo: '24',
-        gender: 'Male',
-        dob: '2013-08-14',
-        dobWords: 'Fourteenth August Two Thousand Thirteen',
-        father: 'V. Ramanamurthy',
-        mother: 'V. Annapurna',
-        guardianContact: '9848055667',
-        address: 'Palakonda Road, Srikakulam',
-        requestDate: '21-Oct-2026',
-        requesterName: 'V. Ramanamurthy',
-        requesterRelationship: 'Father',
-        requesterPhone: '9848055667',
-        reason: 'Parent Job Transfer (To Another Station)',
-        destinationSchool: 'Sainik School, Korukonda',
-        destinationCity: 'Korukonda / Vizianagaram',
-        transferOrderRef: 'DEF-TRF-ORDER-2026/89',
-        lastDateAttendance: '24-Oct-2026',
-        attendanceRecord: '192 / 210 Days (91.4%)',
-        academicClearance: 'Cleared',
-        financialClearance: 'Statutory Undertaking (Rule 99 AP Code)',
-        approvalStatus: 'Approved',
-        academicHistory: {
-          lastExam: 'Term I Scholastic Assessment',
-          result: 'Passed with A2 Merit (88%)',
-          qualifiedForPromotion: 'Yes, Progress Satisfactory',
-          conduct: 'EXEMPLARY • DISCIPLINED CADET',
-          teacherSign: 'Smt. G. Bhavani (Approved on 22-Oct-2026)'
-        },
-        libraryAssets: {
-          booksStatus: 'All library books returned',
-          labClearance: 'Junior science lab cleared',
-          sportsKit: 'Athletic uniform surrendered',
-          librarianSign: 'Smt. S. Padma (Approved on 23-Oct-2026)'
-        },
-        feeClearance: {
-          status: 'Statutory Undertaking (Rule 99 AP Code)',
-          duesAmount: '₹2,500 (Term II installment deferred)',
-          noDuesRef: 'BOND-AP-2026/89',
-          isStatutoryOverride: true,
-          statutoryRemarks: 'Statutory undertaking executed by parent per AP Education Code; non-blocking clearance authorized.',
-          bursarSign: 'Sri P. Srinivas (Conditional Undertaking Accepted)'
-        },
-        approvals: {
-          principalStatus: 'Principal Authorized under Statutory Mandate',
-          principalDate: '25-Oct-2026',
-          principalSign: 'Smt. Gorle Varalakshmi (Executive Principal)'
-        },
-        issueDate: 'Pending Formal Dispatch',
-        authorizedSignatory: 'Smt. Gorle Varalakshmi',
-        digitalSignHash: 'SV-DIGISIGN-STAT-9981'
-      },
-      {
-        requestId: 'TC-REQ-2026-0006',
-        tcNo: 'Pending Issue',
-        admNo: 'SV-0288',
-        studentId: 'STU-SV-0288',
-        name: 'K. Manasa',
-        class: 'Class IV-A',
-        section: 'A',
-        rollNo: '15',
-        gender: 'Female',
-        dob: '2016-09-18',
-        dobWords: 'Eighteenth September Two Thousand Sixteen',
-        father: 'K. Simhachalam',
-        mother: 'K. Lakshmi',
-        guardianContact: '9848066778',
-        address: 'GT Road, Srikakulam',
-        requestDate: '24-Oct-2026',
-        requesterName: 'K. Simhachalam',
-        requesterRelationship: 'Father',
-        requesterPhone: '9848066778',
-        reason: 'Family Relocation / Residence Change',
-        destinationSchool: 'St. Mary English Medium School, Rajahmundry',
-        destinationCity: 'Rajahmundry',
-        transferOrderRef: 'Parent Request Form Ref 418',
-        lastDateAttendance: '28-Oct-2026',
-        attendanceRecord: '196 / 210 Days (93.3%)',
-        academicClearance: 'Pending',
-        financialClearance: 'Cleared (No Dues)',
-        approvalStatus: 'Submitted',
-        academicHistory: {
-          lastExam: 'Mid-term Primary Evaluation',
-          result: 'Passed with A1',
-          qualifiedForPromotion: 'Yes',
-          conduct: 'GOOD • PROMPT ATTENDANCE',
-          teacherSign: 'Pending Class Teacher Verification'
-        },
-        libraryAssets: {
-          booksStatus: 'Library card verified',
-          labClearance: 'N/A (Primary)',
-          sportsKit: 'Cleared',
-          librarianSign: 'Smt. S. Padma (Approved on 25-Oct-2026)'
-        },
-        feeClearance: {
-          status: 'Cleared (No Dues)',
-          duesAmount: '₹0',
-          noDuesRef: 'NDC-2026-119',
-          isStatutoryOverride: false,
-          statutoryRemarks: 'Dues cleared in full',
-          bursarSign: 'Sri P. Srinivas (Approved on 25-Oct-2026)'
-        },
-        approvals: {
-          principalStatus: 'Awaiting Class Teacher Review',
-          principalDate: 'Pending',
-          principalSign: 'Pending'
-        },
-        issueDate: 'Pending Issue',
-        authorizedSignatory: 'Smt. Gorle Varalakshmi',
-        digitalSignHash: 'SV-PENDING-HASH'
-      },
-      {
-        requestId: 'TC-REQ-2026-0007',
-        tcNo: 'SV/2026/007',
-        admNo: 'SV-0367',
-        studentId: 'STU-SV-0367',
-        name: 'B. Tarun',
-        class: 'Class VI-B',
-        section: 'B',
-        rollNo: '29',
-        gender: 'Male',
-        dob: '2014-06-30',
-        dobWords: 'Thirtieth June Two Thousand Fourteen',
-        father: 'B. Jagannadham',
-        mother: 'B. Parvathi',
-        guardianContact: '9848077889',
-        address: 'Illisipuram, Srikakulam',
-        requestDate: '18-Oct-2026',
-        requesterName: 'B. Jagannadham',
-        requesterRelationship: 'Father',
-        requesterPhone: '9848077889',
-        reason: 'Change of Curriculum / Board Migration (State to CBSE/ICSE)',
-        destinationSchool: 'Delhi Public School, Visakhapatnam',
-        destinationCity: 'Visakhapatnam',
-        transferOrderRef: 'CBSE-INTAKE-2026-90',
-        lastDateAttendance: '22-Oct-2026',
-        attendanceRecord: '201 / 215 Days (93.5%)',
-        academicClearance: 'Cleared',
-        financialClearance: 'Cleared (No Dues)',
-        approvalStatus: 'Issued',
-        academicHistory: {
-          lastExam: 'Class VI Term I Assessment',
-          result: 'Passed with A2 (89%)',
-          qualifiedForPromotion: 'Yes, Qualified for Class VII',
-          conduct: 'EXEMPLARY • ACTIVE IN SPORTS',
-          teacherSign: 'Sri Ch. Appa Rao (Approved on 20-Oct-2026)'
-        },
-        libraryAssets: {
-          booksStatus: 'All books returned',
-          labClearance: 'Science lab cleared',
-          sportsKit: 'Athletic kit returned',
-          librarianSign: 'Smt. S. Padma (Approved on 21-Oct-2026)'
-        },
-        feeClearance: {
-          status: 'Cleared (No Dues)',
-          duesAmount: '₹0',
-          noDuesRef: 'NDC-2026-112',
-          isStatutoryOverride: false,
-          statutoryRemarks: 'All dues remitted prior to TC request',
-          bursarSign: 'Sri P. Srinivas (Approved on 21-Oct-2026)'
-        },
-        approvals: {
-          principalStatus: 'Approved & Signed',
-          principalDate: '22-Oct-2026',
-          principalSign: 'Smt. Gorle Varalakshmi (Executive Principal)'
-        },
-        issueDate: '22-Oct-2026',
-        authorizedSignatory: 'Smt. Gorle Varalakshmi (Executive Principal)',
-        digitalSignHash: 'SV-DIGISIGN-51A78DE9901'
-      },
-      {
-        requestId: 'TC-REQ-2026-0008',
-        tcNo: 'Pending Issue',
-        admNo: 'SV-0412',
-        studentId: 'STU-SV-0412',
-        name: 'M. Akhila',
-        class: 'Class III-A',
-        section: 'A',
-        rollNo: '04',
-        gender: 'Female',
-        dob: '2017-03-12',
-        dobWords: 'Twelfth March Two Thousand Seventeen',
-        father: 'M. Sanyasi Rao',
-        mother: 'M. Saraswathi',
-        guardianContact: '9848088990',
-        address: 'Old Bus Stand Road, Srikakulam',
-        requestDate: '25-Oct-2026',
-        requesterName: 'M. Sanyasi Rao',
-        requesterRelationship: 'Father',
-        requesterPhone: '9848088990',
-        reason: 'Distance / Transport Constraints',
-        destinationSchool: 'Geethanjali Olympiad School, Srikakulam',
-        destinationCity: 'Srikakulam',
-        transferOrderRef: 'Parent Request Form Ref 429',
-        lastDateAttendance: '29-Oct-2026',
-        attendanceRecord: '190 / 210 Days (90.5%)',
-        academicClearance: 'Pending',
-        financialClearance: 'Dues Pending (₹1,500)',
-        approvalStatus: 'Draft',
-        academicHistory: {
-          lastExam: 'Primary Periodic Test 2',
-          result: 'Passed with B1',
-          qualifiedForPromotion: 'Yes',
-          conduct: 'GOOD • PROMPT ATTENDANCE',
-          teacherSign: 'Pending Evaluation'
-        },
-        libraryAssets: {
-          booksStatus: '1 storybook pending return',
-          labClearance: 'N/A',
-          sportsKit: 'Cleared',
-          librarianSign: 'Pending'
-        },
-        feeClearance: {
-          status: 'Dues Pending',
-          duesAmount: '₹1,500 (Term II transport fee)',
-          noDuesRef: 'Pending Payment',
-          isStatutoryOverride: false,
-          statutoryRemarks: 'Parent requested 10 days to clear dues',
-          bursarSign: 'Under Review'
-        },
-        approvals: {
-          principalStatus: 'Draft Request',
-          principalDate: 'Pending',
-          principalSign: 'Pending'
-        },
-        issueDate: 'Pending Issue',
-        authorizedSignatory: 'Smt. Gorle Varalakshmi',
-        digitalSignHash: 'SV-PENDING-HASH'
-      }
-    ];
-
-    state.transfers = seedTransfers;
+    if (!Array.isArray(state.transfers)) state.transfers = [];
 
     if (!state.externalTransfers) {
       state.externalTransfers = [
@@ -18253,7 +18591,7 @@ function initAdmissions() {
     openModal('newTcRequestModal');
   }
 
-  function submitNewTcRequest(e) {
+  async function submitNewTcRequest(e) {
     if (e && e.preventDefault) e.preventDefault();
     initTransfers();
 
@@ -18274,17 +18612,44 @@ function initAdmissions() {
     }
 
     const students = state.students || (typeof window !== 'undefined' && window.STUDENT_ROSTER) || [];
-    const student = students.find(s => (s.id === studentKey || s.studentId === studentKey || s.admNo === studentKey)) || {
-      name: 'Selected Student',
-      admNo: 'SV-0500',
-      studentId: 'STU-SV-0500',
-      class: 'Class VIII-A',
-      section: 'A',
-      rollNo: '14',
-      gender: 'Male',
-      dob: '2012-05-10',
-      father: requesterName
-    };
+    const student = students.find(s => (s.id === studentKey || s._id === studentKey || s.studentId === studentKey || s.admNo === studentKey || s.admissionNo === studentKey));
+    if (!student) {
+      showToast('Selected student was not found in the school register. TC can only be applied for enrolled or old school students.', 'error');
+      return;
+    }
+
+    try {
+      const token = localStorage.getItem('sv_token_access') || sessionStorage.getItem('sv_token_access');
+      const apiRes = await fetch('/api/v1/transfers', {
+        method: 'POST',
+        headers: Object.assign({ 'Content-Type': 'application/json' }, token ? { 'Authorization': 'Bearer ' + token } : {}),
+        body: JSON.stringify({
+          studentRef: student._id || student.id,
+          admissionNo: student.admissionNo || student.admNo,
+          studentName: student.fullName || student.name,
+          class: student.class,
+          section: student.section || 'A',
+          exitType: 'Transfer Certificate',
+          reasonForLeaving: reason,
+          lastAttendanceDate: lastDate,
+          destinationInstitution: { schoolName: destSchool, city: destCity },
+          parentVerification: { requesterName, relationship: requesterRel, phone: requesterPhone }
+        })
+      });
+      const apiPayload = await apiRes.json().catch(() => ({}));
+      if (!apiRes.ok || apiPayload.success === false) {
+        showToast((apiPayload && apiPayload.message) || 'Unable to submit TC request.', 'error');
+        return;
+      }
+      closeModal('newTcRequestModal');
+      if (typeof loadLiveManagementData === 'function') await loadLiveManagementData();
+      if (typeof syncManagementDashboardData === 'function') await syncManagementDashboardData(true);
+      showToast(`TC Request submitted for ${student.fullName || student.name} and routed to Principal / Vice Principal for approval.`, 'success');
+      return;
+    } catch (tcPostErr) {
+      showToast(tcPostErr.message || 'Network error submitting TC request.', 'error');
+      return;
+    }
 
     let maxSeq = 0;
     (state.transfers || []).forEach(t => {
@@ -20738,9 +21103,10 @@ function initAdmissions() {
           f.displayId = displayId;
           const teacherRef = f.id || f.employeeId || f._id || displayId;
 
-          const dept = f.department || (f.subjects && f.subjects.toLowerCase().includes('math') ? 'Department of Mathematics' : (f.subjects && f.subjects.toLowerCase().includes('sci') ? 'Department of Natural Sciences' : 'Department of Languages'));
+          const isPrincipalRow = String(f.role || f.designation || '').toLowerCase() === 'principal';
+          const dept = f.department || (f.isExecutiveLeadership ? 'Administration' : (f.subjects && f.subjects.toLowerCase().includes('math') ? 'Department of Mathematics' : (f.subjects && f.subjects.toLowerCase().includes('sci') ? 'Department of Natural Sciences' : 'Department of Languages')));
 
-          const classesChips = (f.assignedClasses || []).map(c => {
+          const classesChips = isPrincipalRow ? '' : (f.assignedClasses || []).map(c => {
             const label = formatClassAllocationLabel(c);
             if (!label) return '';
             return `
@@ -20801,11 +21167,11 @@ function initAdmissions() {
                 </span>
               </td>
               <td>
-                <span class="subject-pill">${f.subjects || f.subject || 'Academics'}</span>
+                <span class="subject-pill">${isPrincipalRow ? 'Non-Teaching (Administration)' : (f.subjects || f.subject || 'Academics')}</span>
               </td>
               <td>
                 <div class="faculty-classes-cell">
-                  ${classesChips || '<span class="text-muted text-xs">No classes allocated</span>'}
+                  ${classesChips || (isPrincipalRow ? '<span class="text-muted text-xs">Administration (Non-Teaching)</span>' : '<span class="text-muted text-xs">No classes allocated</span>')}
                 </div>
               </td>
               <td>
@@ -20819,6 +21185,9 @@ function initAdmissions() {
                   <button type="button" class="faculty-action-btn btn-action-dossier" onclick="portalApp.openTeacherDetailModal('${teacherRef}')" title="View Full Teacher Detail Dossier">
                     <i class="fa-regular fa-folder-open"></i>
                     <span>Dossier</span>
+                  </button>
+                  <button type="button" class="faculty-action-btn btn-action-idcard" onclick="portalApp.openTeacherIdCard('${teacherRef}')" title="View &amp; Print Official Teacher ID Card">
+                    <i class="fa-solid fa-id-card-clip"></i>
                   </button>
                   <button type="button" class="faculty-action-btn btn-action-assign" onclick="portalApp.openAssignClassesModal('${teacherRef}')" title="Assign Subjects &amp; Classes">
                     <i class="fa-solid fa-chalkboard-user"></i>
@@ -20869,6 +21238,7 @@ function initAdmissions() {
               <div class="staff-detail-row"><span class="detail-label"><i class="fa-solid fa-phone"></i> Contact:</span><span class="detail-val"><a href="tel:${member.phone}">${member.phone || '9848011001'}</a></span></div>
             </div>
             <div class="staff-footer" style="display:flex; gap:0.5rem; justify-content:flex-end;">
+              <button class="btn btn-secondary btn-sm" onclick="portalApp.openTeacherIdCard('${memberRef}')" title="View Official Teacher ID Card"><i class="fa-solid fa-id-card-clip"></i> ID Card</button>
               <button class="btn btn-secondary btn-sm" onclick="portalApp.openAssignClassesModal('${member.id}')" title="Assign Classes"><i class="fa-solid fa-chalkboard"></i> Allocations</button>
               <button class="btn btn-primary btn-sm" onclick="portalApp.openTeacherDetailModal('${member.id}')" title="View Full Dossier"><i class="fa-regular fa-folder-open"></i> Dossier</button>
             </div>
@@ -20962,9 +21332,13 @@ function initAdmissions() {
 
   function openAddTeacherModal() {
     ensureTeachersEnriched();
-    const nextId = generateNextTeacherEmployeeId();
+    const catSel = document.getElementById('tfCategory');
+    if (catSel) catSel.value = 'Teaching';
+    const nextId = generateNextStaffEmployeeId('Teaching');
     const idInput = document.getElementById('tfEmployeeId');
     if (idInput) idInput.value = nextId;
+    const subjGroup = document.getElementById('tfSubjectGroup');
+    if (subjGroup) subjGroup.style.display = 'block';
 
     openModal('addTeacherModal');
   }
@@ -21015,10 +21389,10 @@ function initAdmissions() {
       weeklyPeriods: 22,
       salary: '₹ 45,000 / mo',
       documents: {
-        qualifications: [{ name: 'Degree & Master Certificate', status: 'Verified' }, { name: 'B.Ed Certificate', status: 'Verified' }],
-        identity: [{ name: 'Aadhaar UID Card', status: 'Verified' }, { name: 'PAN Card', status: 'Verified' }],
-        employment: [{ name: 'Appointment Order', status: 'Verified' }],
-        overallStatus: 'Fully Verified'
+        qualifications: [{ name: 'Degree & Master Certificate', status: 'Not Submitted' }, { name: 'B.Ed Certificate', status: 'Not Submitted' }],
+        identity: [{ name: 'Aadhaar UID Card', status: 'Not Submitted' }, { name: 'PAN Card', status: 'Not Submitted' }],
+        employment: [{ name: 'Appointment Order', status: 'Not Submitted' }],
+        overallStatus: 'Pending Review'
       },
       timetable: {
         mon: ['Class X-A', 'Free', 'Class IX-A', 'Class X-B', 'Class VIII-A', 'Free', 'Remedial', 'Staff Prep'],
@@ -21050,6 +21424,148 @@ function initAdmissions() {
     showToast(`Faculty member ${name} (${empId}) registered. Scoped access restricted to: ${assignedClasses.join(', ')}`, 'success');
   }
 
+  function getTeacherAttendanceSummary(member) {
+    const employeeIds = [member.employeeId, member.id, member.displayId, member._id]
+      .filter(Boolean)
+      .map(String);
+    const monthKey = new Date().toISOString().slice(0, 7);
+    const recordsByDate = new Map();
+
+    try {
+      for (let index = 0; index < localStorage.length; index += 1) {
+        const key = localStorage.key(index);
+        const match = key && key.match(/^sv_faculty_attendance_(\d{4}-\d{2}-\d{2})$/);
+        if (!match || match[1].slice(0, 7) !== monthKey) continue;
+
+        try {
+          const savedStatuses = JSON.parse(localStorage.getItem(key) || '{}');
+          const savedPunches = JSON.parse(localStorage.getItem('sv_offline_punches_' + match[1]) || '{}');
+          const employeeId = employeeIds.find(id => savedStatuses[id] || savedPunches[id]);
+          if (!employeeId) continue;
+
+          const punch = savedPunches[employeeId] || {};
+          const status = String(savedStatuses[employeeId] || punch.status || '').trim().toLowerCase();
+          const recognizedStatuses = ['present', 'late', 'late arrival', 'absent', 'leave', 'on duty', 'half day', 'active'];
+          if (!recognizedStatuses.some(value => status === value || (value === 'on duty' && status.startsWith('on duty')))) continue;
+
+          recordsByDate.set(match[1], {
+            date: match[1],
+            status,
+            timeIn: punch.timeIn,
+            timeOut: punch.timeOut
+          });
+        } catch (error) {
+          console.warn('[Teacher Attendance Summary] Could not read saved attendance for ' + match[1] + ':', error);
+        }
+      }
+    } catch (error) {
+      console.warn('[Teacher Attendance Summary] Browser storage is unavailable:', error);
+    }
+
+    const records = Array.from(recordsByDate.values());
+    const attendedDays = records.reduce((total, record) => {
+      if (record.status === 'half day') return total + 0.5;
+      if (['present', 'late', 'late arrival', 'active'].includes(record.status) || record.status.startsWith('on duty')) return total + 1;
+      return total;
+    }, 0);
+    const punchRecords = records
+      .filter(record => [record.timeIn, record.timeOut].some(time => time && time !== '—' && time !== '-'))
+      .sort((a, b) => a.date.localeCompare(b.date));
+    const latestPunch = punchRecords[punchRecords.length - 1];
+    const lastPunchText = latestPunch
+      ? new Date(latestPunch.date + 'T12:00:00').toLocaleDateString('en-GB', { day: '2-digit', month: 'short' }) +
+        ' · ' + (latestPunch.timeOut && latestPunch.timeOut !== '—' && latestPunch.timeOut !== '-' ? latestPunch.timeOut : latestPunch.timeIn)
+      : 'No punches';
+
+    return {
+      attendedDays,
+      recordedDays: records.length,
+      attendanceRate: records.length ? (attendedDays / records.length) * 100 : null,
+      lastPunchText
+    };
+  }
+
+  function persistAttendanceSummaryRecord(date, employeeId, status, timeIn, timeOut, source) {
+    try {
+      const attendanceKey = 'sv_faculty_attendance_' + date;
+      const savedStatuses = JSON.parse(localStorage.getItem(attendanceKey) || '{}');
+      savedStatuses[employeeId] = status;
+      localStorage.setItem(attendanceKey, JSON.stringify(savedStatuses));
+
+      const punchesKey = 'sv_offline_punches_' + date;
+      const savedPunches = JSON.parse(localStorage.getItem(punchesKey) || '{}');
+      savedPunches[employeeId] = {
+        status,
+        timeIn: timeIn || '—',
+        timeOut: timeOut || '—',
+        source
+      };
+      localStorage.setItem(punchesKey, JSON.stringify(savedPunches));
+    } catch (error) {
+      console.error('[Staff Attendance Save Error]: Could not persist punch data for dossier summaries.', error);
+      showToast('Attendance saved for this session, but could not be stored for monthly summaries.', 'warning');
+    }
+  }
+
+  function getTeacherLeaveSummary(member) {
+    const employeeIds = [member.employeeId, member.id, member.displayId, member._id]
+      .filter(Boolean)
+      .map(value => String(value).toLowerCase());
+    const employeeName = String(member.name || '').trim().toLowerCase();
+    const approvedLeaves = (Array.isArray(state.leaveRequests) ? state.leaveRequests : [])
+      .filter(request => {
+        const status = String(request.decision || request.status || '').toLowerCase();
+        if (status !== 'approved') return false;
+        const requestId = String(request.employeeId || '').toLowerCase();
+        const requestName = String(request.employeeName || '').trim().toLowerCase();
+        return employeeIds.includes(requestId) || (employeeName && employeeName === requestName);
+      });
+
+    const totals = { casual: 12, medical: 10, earned: 15 };
+    const used = { casual: 0, medical: 0, earned: 0 };
+    const currentYear = new Date().getFullYear();
+
+    approvedLeaves.forEach(request => {
+      const requestYear = new Date(request.startDate || request.submittedAt || '').getFullYear();
+      if (requestYear !== currentYear) return;
+
+      const type = String(request.leaveType || '').toLowerCase();
+      const balanceKey = type.includes('casual') ? 'casual' :
+        (type.includes('medical') || type.includes('sick') ? 'medical' :
+          (type.includes('earned') ? 'earned' : null));
+      if (!balanceKey) return;
+
+      const durationText = String(request.duration || '').match(/\d+(?:\.\d+)?/);
+      const days = Number(request.durationDays || request.daysCount || (durationText && durationText[0]) || 1);
+      if (Number.isFinite(days) && days > 0) used[balanceKey] += days;
+    });
+
+    const storedBalance = member.leaveBalance || {};
+    const balanceFor = (key, aliases = [], policyKey = key) => {
+      const storedValue = [key].concat(aliases).map(name => storedBalance[name]).find(value => value !== undefined && value !== null && value !== '');
+      const numericValue = Number(storedValue);
+      return storedValue !== undefined && Number.isFinite(numericValue)
+        ? Math.max(0, numericValue)
+        : Math.max(0, totals[policyKey] - used[policyKey]);
+    };
+
+    approvedLeaves.sort((a, b) => {
+      const aDate = new Date(a.reviewedAt || a.submittedAt || a.startDate || 0).getTime();
+      const bDate = new Date(b.reviewedAt || b.submittedAt || b.startDate || 0).getTime();
+      return bDate - aDate;
+    });
+
+    return {
+      balances: {
+        casual: balanceFor('casual', ['casualBalance', 'clBalance']),
+        medical: balanceFor('sick', ['medical', 'medicalBalance', 'mlBalance'], 'medical'),
+        earned: balanceFor('earned', ['earnedBalance', 'elBalance'])
+      },
+      totals,
+      approvedLeaves
+    };
+  }
+
   function openTeacherDetailModal(teacherId) {
     ensureTeachersEnriched();
     const member = findFacultyMember(teacherId);
@@ -21079,37 +21595,101 @@ function initAdmissions() {
     document.getElementById('tdValAddress').textContent = member.address || 'Door No. 4-21, MVP Colony, Visakhapatnam, AP';
     document.getElementById('tdValEmergency').textContent = member.emergency || 'Spouse: 9848099887';
 
+    const attendanceSummary = getTeacherAttendanceSummary(member);
+    document.getElementById('tdAttPresentDays').textContent =
+      attendanceSummary.attendedDays + ' / ' + attendanceSummary.recordedDays;
+    document.getElementById('tdAttPercentage').textContent = attendanceSummary.attendanceRate === null
+      ? '—'
+      : attendanceSummary.attendanceRate.toFixed(1) + '%';
+    document.getElementById('tdAttBiometric').textContent = attendanceSummary.lastPunchText;
+
+    const leaveSummary = getTeacherLeaveSummary(member);
+    document.getElementById('tdCasualLeaveBalance').textContent =
+      leaveSummary.balances.casual + ' / ' + leaveSummary.totals.casual;
+    document.getElementById('tdMedicalLeaveBalance').textContent =
+      leaveSummary.balances.medical + ' / ' + leaveSummary.totals.medical;
+    document.getElementById('tdEarnedLeaveBalance').textContent =
+      leaveSummary.balances.earned + ' / ' + leaveSummary.totals.earned;
+    const recentLeavesList = document.getElementById('tdRecentLeavesList');
+    if (recentLeavesList) {
+      recentLeavesList.replaceChildren();
+      const recentApprovedLeaves = leaveSummary.approvedLeaves.slice(0, 3);
+      if (recentApprovedLeaves.length === 0) {
+        const emptyMessage = document.createElement('p');
+        emptyMessage.style.cssText = 'font-size:0.82rem; color:#667085; margin:0;';
+        emptyMessage.textContent = 'No approved leave applications recorded.';
+        recentLeavesList.appendChild(emptyMessage);
+      } else {
+        recentApprovedLeaves.forEach(request => {
+          const item = document.createElement('div');
+          item.style.cssText = 'padding:0.65rem 0.75rem; margin-bottom:0.5rem; border:1px solid #EAE2D3; border-radius:8px; background:#F4EFE6;';
+          const title = document.createElement('strong');
+          title.style.cssText = 'display:block; font-size:0.84rem; color:#13294B;';
+          title.textContent = request.leaveType || 'Leave';
+          const dateRange = document.createElement('span');
+          dateRange.style.cssText = 'display:block; margin-top:0.2rem; font-size:0.76rem; color:#4A5568;';
+          dateRange.textContent = (request.startDate || 'Date not recorded') +
+            (request.endDate && request.endDate !== request.startDate ? ' to ' + request.endDate : '') +
+            ' · ' + (request.duration || ((request.durationDays || request.daysCount || 1) + ' day(s)')) +
+            ' · Approved';
+          item.append(title, dateRange);
+          recentLeavesList.appendChild(item);
+        });
+      }
+    }
+
     document.getElementById('tdValQualifications').textContent = member.qualifications || 'M.Sc (Mathematics), B.Ed (First Class)';
     const docsGrid = document.getElementById('tdDocumentsGrid');
     if (docsGrid) {
+      const docs = member.documents && !Array.isArray(member.documents) ? member.documents : {};
+      const getStatus = (items) => {
+        if (!Array.isArray(items) || items.length === 0) return 'Not Submitted';
+        if (items.some(item => item.status === 'Pending' || item.status === 'Pending Review')) return 'Pending Review';
+        if (items.every(item => item.status === 'Verified')) return 'Verified';
+        return items[0].status || 'Not Submitted';
+      };
+      const statusBadge = (status) => {
+        const normalized = String(status || 'Not Submitted');
+        if (normalized === 'Verified') {
+          return '<span class="verify-status-badge verified"><i class="fa-solid fa-check"></i> Verified</span>';
+        }
+        if (normalized === 'Pending Review' || normalized === 'Pending') {
+          return '<span class="verify-status-badge pending"><i class="fa-solid fa-clock"></i> Pending Review</span>';
+        }
+        return '<span class="verify-status-badge not-submitted"><i class="fa-solid fa-minus"></i> Not Submitted</span>';
+      };
+      const qualStatus = getStatus(docs.qualifications);
+      const identityStatus = getStatus(docs.identity);
+      const employmentStatus = getStatus(docs.employment);
+      const serviceStatus = getStatus(docs.service);
       docsGrid.innerHTML = `
         <div class="clearance-checklist-card">
           <div>
             <strong>1. Post-Graduate Degree Certificate</strong>
             <div style="font-size:0.75rem; color:#4A5568;">M.Sc / M.A University Convocation Certificate</div>
           </div>
-          <span class="verify-status-badge verified"><i class="fa-solid fa-check"></i> Verified</span>
+          ${statusBadge(qualStatus)}
         </div>
         <div class="clearance-checklist-card">
           <div>
             <strong>2. B.Ed / Teacher Education Credential</strong>
             <div style="font-size:0.75rem; color:#4A5568;">NCTE Approved Institution Certificate &amp; Methodologies</div>
           </div>
-          <span class="verify-status-badge verified"><i class="fa-solid fa-check"></i> Verified</span>
+          ${statusBadge(qualStatus)}
         </div>
         <div class="clearance-checklist-card">
           <div>
             <strong>3. Statutory Identity (Aadhaar &amp; PAN)</strong>
             <div style="font-size:0.75rem; color:#4A5568;">Identity verification &amp; EPFO linkage recorded</div>
           </div>
-          <span class="verify-status-badge verified"><i class="fa-solid fa-check"></i> Verified</span>
+          ${statusBadge(identityStatus)}
         </div>
         <div class="clearance-checklist-card">
           <div>
             <strong>4. Service Book &amp; Police Verification</strong>
             <div style="font-size:0.75rem; color:#4A5568;">Character verification &amp; institutional service book entry</div>
           </div>
-          <span class="verify-status-badge verified"><i class="fa-solid fa-check"></i> Verified</span>
+          ${statusBadge(serviceStatus !== 'Not Submitted' ? serviceStatus : employmentStatus)}
         </div>
       `;
     }
@@ -21251,45 +21831,12 @@ function initAdmissions() {
       }
     }
 
-    try {
-      const reg = ensureAcademicClassesState();
-      if (Array.isArray(reg)) {
-        reg.forEach(c => {
-          if (c.status !== 'Archived / Completed') {
-            registerClass(c.className, c.section, c.wing);
-          }
-        });
+    const registry = ensureAcademicClassesState();
+    registry.forEach(c => {
+      if (c.status !== 'Archived / Completed') {
+        registerClass(c.className, c.section, c.wing);
       }
-    } catch (e) {
-      console.warn('getAllSchoolClassSections: registry read error', e);
-    }
-
-    if (typeof ACADEMIC_CLASSES_SECTIONS_DATA !== 'undefined' && Array.isArray(ACADEMIC_CLASSES_SECTIONS_DATA)) {
-      ACADEMIC_CLASSES_SECTIONS_DATA.forEach(c => registerClass(c.className, c.section, c.wing));
-    }
-
-    const students = state.students || window.STUDENT_ROSTER || [];
-    if (Array.isArray(students)) {
-      students.forEach(s => {
-        if (s.class) registerClass(s.class, s.section);
-        if (s.currentClass) registerClass(s.currentClass, s.currentSection);
-      });
-    }
-
-    if (Array.isArray(state.faculty)) {
-      state.faculty.forEach(f => {
-        if (Array.isArray(f.assignedClasses)) {
-          f.assignedClasses.forEach(cls => registerClass(cls));
-        }
-      });
-    }
-
-    try {
-      const cached = JSON.parse(localStorage.getItem('sv_academic_classes_registry_v3') || '[]');
-      if (Array.isArray(cached)) {
-        cached.forEach(c => registerClass(c.className, c.section, c.wing));
-      }
-    } catch (e) {}
+    });
 
     const orderRank = {
       'X': 100,
@@ -22910,7 +23457,11 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         throw new Error(payload.message || 'Approval update failed');
       }
 
-      showToast(message || ('Request ' + decision), isApproved ? 'success' : 'warning');
+      const enrolledStu = payload && payload.data && payload.data.student;
+      const toastMsg = (cat === 'ADMISSION' && isApproved && enrolledStu && enrolledStu.admissionNo)
+        ? `${message || 'Admission Approved'} — Student enrolled (${enrolledStu.admissionNo})`
+        : (message || ('Request ' + decision));
+      showToast(toastMsg, isApproved ? 'success' : 'warning');
       if (typeof loadLiveManagementData === 'function') await loadLiveManagementData();
       await syncManagementDashboardData(true);
     } catch (err) {
@@ -26656,7 +27207,16 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     setTimeout(() => { window.print(); }, 300);
   }
 
-  function openStudentIdCard(admNo) {
+  function resolveStudentPhotoUrl(student) {
+    if (!student) return '';
+    if (student.photoUrl && String(student.photoUrl).trim()) return String(student.photoUrl).trim();
+    if (student.avatar && String(student.avatar).trim()) return String(student.avatar).trim();
+    const docs = Array.isArray(student.documents) ? student.documents : [];
+    const photoDoc = docs.find(d => d && d.fileUrl && /photo|passport/i.test(`${d.docType || ''} ${d.type || ''} ${d.title || ''}`));
+    return photoDoc ? String(photoDoc.fileUrl).trim() : '';
+  }
+
+  async function openStudentIdCard(admNo) {
     const student = (admNo ? (state.students || []).find(s => s.admNo === admNo || s.studentId === admNo) : null)
       || state.activeDossierStudent
       || (state.students && state.students[0])
@@ -26667,12 +27227,35 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       return;
     }
 
+    if (student._id && /^[a-f0-9]{24}$/i.test(String(student._id))) {
+      try {
+        const token = localStorage.getItem('sv_token_access') || sessionStorage.getItem('sv_token_access');
+        const headers = token ? { 'Authorization': 'Bearer ' + token } : {};
+        const detailResp = await fetch('/api/v1/students/' + encodeURIComponent(student._id), { headers });
+        if (detailResp.ok) {
+          const detailJson = await detailResp.json();
+          const live = detailJson && detailJson.data && detailJson.data.student;
+          if (live) {
+            if (live.photoUrl) student.photoUrl = live.photoUrl;
+            if (Array.isArray(live.documents)) student.documents = live.documents;
+            if (live.bloodGroup !== undefined) student.bloodGroup = live.bloodGroup;
+            if (live.rollNo !== undefined) student.rollNo = live.rollNo;
+          }
+        }
+      } catch (e) {}
+    }
+
     state.activeIdCardAdmNo = student.admNo;
 
     const renderArea = document.getElementById('idCardRenderArea');
     if (!renderArea) return;
 
     const initial = (student.name || 'S').trim().charAt(0).toUpperCase();
+    const schoolLogoUrl = (typeof window !== 'undefined' && window.location && window.location.origin)
+      ? (window.location.origin + '/assets/images/school-logo.jpg')
+      : '/assets/images/school-logo.jpg';
+    const studentPhotoUrl = resolveStudentPhotoUrl(student);
+    const bloodLabel = (student.bloodGroup && String(student.bloodGroup).trim()) ? student.bloodGroup : 'Not Provided';
 
     renderArea.innerHTML = `
       <div class="school-id-card-wrapper" id="printableIdCardContent">
@@ -26683,8 +27266,9 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           <!-- Header -->
           <div class="id-card-header">
             <div class="id-header-top">
-              <div class="id-school-logo-frame">
-                <i class="fa-solid fa-graduation-cap id-cap-icon" style="font-size:1.6rem;"></i>
+              <div class="id-school-logo-frame" style="background: #FFFFFF; overflow: hidden; padding: 3px;">
+                <img src="${escapeHtml(schoolLogoUrl)}" alt="Sri Vidya E.M. High School Logo" crossorigin="anonymous" style="width:100%; height:100%; object-fit:contain; border-radius:6px; display:block;" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='inline-block';" />
+                <i class="fa-solid fa-graduation-cap id-cap-icon" style="font-size:1.6rem; display:none; color:#13294B;"></i>
               </div>
               <div class="id-school-info">
                 <h4 class="id-school-title">SRI VIDYA E.M. HIGH SCHOOL</h4>
@@ -26692,20 +27276,27 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
                 <div class="id-school-address"><i class="fa-solid fa-location-dot"></i> Vidyathe Vijayam &bull; Visakhapatnam</div>
               </div>
             </div>
-            <div class="id-badge-banner">STUDENT IDENTITY CARD &bull; 2026–2027</div>
+            <div class="id-badge-banner">STUDENT IDENTITY CARD &bull; ${escapeHtml(student.academicYear || '2026–2027')}</div>
           </div>
 
           <!-- Body -->
           <div class="id-card-body">
             <!-- Student Photo / Avatar -->
             <div class="id-photo-section">
-              <div class="id-photo-frame">
-                <div class="id-photo-placeholder">
-                  <i class="fa-solid fa-user id-photo-avatar-icon"></i>
-                  <span class="id-photo-initials">${initial}</span>
-                </div>
+              <div class="id-photo-frame" style="overflow: hidden;">
+                ${studentPhotoUrl
+                  ? `<img src="${escapeHtml(studentPhotoUrl)}" alt="${escapeHtml(student.name)}" crossorigin="anonymous" style="width:100%; height:100%; object-fit:cover; border-radius:8px; display:block;" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';" />
+                     <div class="id-photo-placeholder" style="display:none;">
+                       <i class="fa-solid fa-user id-photo-avatar-icon"></i>
+                       <span class="id-photo-initials">${initial}</span>
+                     </div>`
+                  : `<div class="id-photo-placeholder">
+                       <i class="fa-solid fa-user id-photo-avatar-icon"></i>
+                       <span class="id-photo-initials">${initial}</span>
+                     </div>`
+                }
               </div>
-              <div class="id-blood-tag"><i class="fa-solid fa-droplet"></i> B+ Pos</div>
+              <div class="id-blood-tag"><i class="fa-solid fa-droplet"></i> ${escapeHtml(bloodLabel)}</div>
             </div>
 
             <!-- Details -->
@@ -26809,6 +27400,11 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       return;
     }
     const initial = (student.name || 'S').trim().charAt(0).toUpperCase();
+    const schoolLogoUrl = (typeof window !== 'undefined' && window.location && window.location.origin)
+      ? (window.location.origin + '/assets/images/school-logo.jpg')
+      : '/assets/images/school-logo.jpg';
+    const studentPhotoUrl = resolveStudentPhotoUrl(student);
+    const bloodLabel = (student.bloodGroup && String(student.bloodGroup).trim()) ? student.bloodGroup : 'Not Provided';
 
     printWin.document.write(`
       <!DOCTYPE html>
@@ -26979,14 +27575,25 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         <div class="school-id-card">
           <div class="id-card-top-accent"></div>
           <div class="id-card-header">
-            <h4 class="id-school-title">SRI VIDYA E.M. HIGH SCHOOL</h4>
-            <div class="id-school-board">Recognized by Govt. of Andhra Pradesh (Est. 2017)</div>
-            <div class="id-school-address">Vidyathe Vijayam &bull; Visakhapatnam</div>
-            <div class="id-badge-banner">STUDENT IDENTITY CARD &bull; 2026–2027</div>
+            <div style="display:flex; align-items:center; gap:10px; justify-content:center; margin-bottom:6px;">
+              <div style="width:40px; height:40px; background:#FFFFFF; border-radius:8px; padding:3px; flex-shrink:0; display:flex; align-items:center; justify-content:center;">
+                <img src="${escapeHtml(schoolLogoUrl)}" alt="School Logo" crossorigin="anonymous" style="width:100%; height:100%; object-fit:contain; display:block;" />
+              </div>
+              <div style="text-align:left;">
+                <h4 class="id-school-title">SRI VIDYA E.M. HIGH SCHOOL</h4>
+                <div class="id-school-board">Recognized by Govt. of Andhra Pradesh (Est. 2017)</div>
+                <div class="id-school-address">Vidyathe Vijayam &bull; Visakhapatnam</div>
+              </div>
+            </div>
+            <div class="id-badge-banner">STUDENT IDENTITY CARD &bull; ${escapeHtml(student.academicYear || '2026–2027')}</div>
           </div>
           <div class="id-card-body">
-            <div class="id-photo-frame">${initial}</div>
-            <div class="id-blood-tag">Blood Group: B+ Pos</div>
+            <div class="id-photo-frame" style="overflow:hidden;">
+              ${studentPhotoUrl
+                ? `<img src="${escapeHtml(studentPhotoUrl)}" alt="${escapeHtml(student.name)}" crossorigin="anonymous" style="width:100%; height:100%; object-fit:cover; border-radius:6px; display:block;" />`
+                : escapeHtml(initial)}
+            </div>
+            <div class="id-blood-tag">Blood Group: ${escapeHtml(bloodLabel)}</div>
             <h3 class="id-student-name">${student.name}</h3>
             <div class="id-class-pill">Class ${student.class} - ${student.section || 'A'} &bull; Roll #${student.rollNo || '1'}</div>
             <table class="id-details-table">
@@ -27006,6 +27613,306 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
                 <td class="id-lbl">Academic Session:</td>
                 <td class="id-val">2026 – 2027 (Valid)</td>
               </tr>
+            </table>
+          </div>
+          <div class="id-card-footer">
+            <div style="font-size:9px; color:#4A5568; line-height:1.3;">
+              Phone: +91 93985 78584<br>
+              srividyaschools2017@gmail.com
+            </div>
+            <div style="text-align:right;">
+              <div class="sign-text">G. Varalakshmi</div>
+              <div class="sign-title">Principal Signature</div>
+            </div>
+          </div>
+        </div>
+        <script>
+          window.onload = function() {
+            setTimeout(function() {
+              window.print();
+            }, 300);
+          };
+        </script>
+      </body>
+      </html>
+    `);
+    printWin.document.close();
+  }
+
+  function resolveTeacherPhotoUrl(teacher) {
+    if (!teacher) return '';
+    if (teacher.photoUrl && String(teacher.photoUrl).trim()) return String(teacher.photoUrl).trim();
+    if (teacher.avatarUrl && String(teacher.avatarUrl).trim()) return String(teacher.avatarUrl).trim();
+    if (teacher.avatar && String(teacher.avatar).trim() && /^https?:|^\/|^data:/i.test(String(teacher.avatar).trim())) {
+      return String(teacher.avatar).trim();
+    }
+    return '';
+  }
+
+  function openTeacherIdCard(teacherRef) {
+    ensureTeachersEnriched();
+    const member = findFacultyMember(teacherRef || state.activeIdCardTeacherRef || activeTeacherDossierId);
+    if (!member) {
+      showToast('Teacher record not found for ID Card', 'warning');
+      return;
+    }
+
+    const empId = member.displayId || member.employeeId || member.id || 'SV-TEA-001';
+    state.activeIdCardTeacherRef = member.id || member.employeeId || empId;
+
+    const renderArea = document.getElementById('teacherIdCardRenderArea');
+    if (!renderArea) return;
+
+    const cleanName = String(member.name || 'Faculty').trim();
+    const initial = cleanName.replace(/^(Smt\.|Sri\.|Ms\.|Mr\.|Dr\.)\s*/i, '').trim().charAt(0).toUpperCase() || 'F';
+    const schoolLogoUrl = (typeof window !== 'undefined' && window.location && window.location.origin)
+      ? (window.location.origin + '/assets/images/school-logo.jpg')
+      : '/assets/images/school-logo.jpg';
+    const teacherPhotoUrl = resolveTeacherPhotoUrl(member);
+    const bloodLabel = (member.bloodGroup && String(member.bloodGroup).trim()) ? member.bloodGroup : 'Verified';
+    const deptLabel = String(member.department || (member.isExecutiveLeadership ? 'Administration' : 'Academics')).replace('Department of ', '');
+    const roleLabel = member.role || member.designation || 'Teaching Faculty';
+    const isPrincipalRow = String(roleLabel).toLowerCase() === 'principal';
+    const subjectLabel = isPrincipalRow ? 'School Administration' : (member.subjects || member.subject || 'Academics');
+    const joinDateLabel = formatFacultyJoiningDate(member.joiningDate) || '27 Nov 2026';
+    const phoneLabel = member.phone || '+91 93985 78584';
+
+    renderArea.innerHTML = `
+      <div class="school-id-card-wrapper" id="printableTeacherIdCardContent">
+        <div class="id-card-lanyard-slot"></div>
+        <div class="school-id-card">
+          <div class="id-card-top-accent"></div>
+
+          <div class="id-card-header">
+            <div class="id-header-top">
+              <div class="id-school-logo-frame" style="background: #FFFFFF; overflow: hidden; padding: 3px;">
+                <img src="${escapeHtml(schoolLogoUrl)}" alt="Sri Vidya E.M. High School Logo" crossorigin="anonymous" style="width:100%; height:100%; object-fit:contain; border-radius:6px; display:block;" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='inline-block';" />
+                <i class="fa-solid fa-graduation-cap id-cap-icon" style="font-size:1.6rem; display:none; color:#13294B;"></i>
+              </div>
+              <div class="id-school-info">
+                <h4 class="id-school-title">SRI VIDYA E.M. HIGH SCHOOL</h4>
+                <div class="id-school-board">Recognized by Govt. of Andhra Pradesh (Est. 2017)</div>
+                <div class="id-school-address"><i class="fa-solid fa-location-dot"></i> Vidyathe Vijayam &bull; Visakhapatnam</div>
+              </div>
+            </div>
+            <div class="id-badge-banner">FACULTY &amp; STAFF IDENTITY CARD &bull; 2026–2027</div>
+          </div>
+
+          <div class="id-card-body">
+            <div class="id-photo-section">
+              <div class="id-photo-frame" style="overflow: hidden;">
+                ${teacherPhotoUrl
+                  ? `<img src="${escapeHtml(teacherPhotoUrl)}" alt="${escapeHtml(cleanName)}" crossorigin="anonymous" style="width:100%; height:100%; object-fit:cover; border-radius:8px; display:block;" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';" />
+                     <div class="id-photo-placeholder" style="display:none;">
+                       <i class="fa-solid fa-user-tie id-photo-avatar-icon"></i>
+                       <span class="id-photo-initials">${escapeHtml(initial)}</span>
+                     </div>`
+                  : `<div class="id-photo-placeholder">
+                       <i class="fa-solid fa-user-tie id-photo-avatar-icon"></i>
+                       <span class="id-photo-initials">${escapeHtml(initial)}</span>
+                     </div>`
+                }
+              </div>
+              <div class="id-blood-tag"><i class="fa-solid fa-shield-halved"></i> ${escapeHtml(bloodLabel)}</div>
+            </div>
+
+            <div class="id-student-details">
+              <h3 class="id-student-name">${escapeHtml(cleanName)}</h3>
+              <div class="id-class-pill">
+                <span><strong>${escapeHtml(roleLabel)}</strong></span>
+                <span class="id-roll-tag">${escapeHtml(empId)}</span>
+              </div>
+
+              <table class="id-details-table">
+                <tbody>
+                  <tr>
+                    <td class="id-lbl"><i class="fa-solid fa-id-badge"></i> Employee ID</td>
+                    <td class="id-val"><span class="font-adm">${escapeHtml(empId)}</span></td>
+                  </tr>
+                  <tr>
+                    <td class="id-lbl"><i class="fa-solid fa-building-columns"></i> Department</td>
+                    <td class="id-val">${escapeHtml(deptLabel)}</td>
+                  </tr>
+                  <tr>
+                    <td class="id-lbl"><i class="fa-solid fa-book-open"></i> Subject / Role</td>
+                    <td class="id-val">${escapeHtml(subjectLabel)}</td>
+                  </tr>
+                  <tr>
+                    <td class="id-lbl"><i class="fa-solid fa-phone"></i> Contact No</td>
+                    <td class="id-val">${escapeHtml(phoneLabel)}</td>
+                  </tr>
+                  <tr>
+                    <td class="id-lbl"><i class="fa-solid fa-calendar-check"></i> Joined On</td>
+                    <td class="id-val">${escapeHtml(joinDateLabel)}</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="id-barcode-container">
+                <svg class="id-barcode-svg" viewBox="0 0 170 22">
+                  <rect x="0" y="0" width="3" height="22" fill="#13294B"/>
+                  <rect x="5" y="0" width="2" height="22" fill="#13294B"/>
+                  <rect x="9" y="0" width="4" height="22" fill="#13294B"/>
+                  <rect x="15" y="0" width="1" height="22" fill="#13294B"/>
+                  <rect x="18" y="0" width="5" height="22" fill="#13294B"/>
+                  <rect x="25" y="0" width="2" height="22" fill="#13294B"/>
+                  <rect x="29" y="0" width="3" height="22" fill="#13294B"/>
+                  <rect x="34" y="0" width="6" height="22" fill="#13294B"/>
+                  <rect x="42" y="0" width="2" height="22" fill="#13294B"/>
+                  <rect x="46" y="0" width="4" height="22" fill="#13294B"/>
+                  <rect x="52" y="0" width="1" height="22" fill="#13294B"/>
+                  <rect x="55" y="0" width="5" height="22" fill="#13294B"/>
+                  <rect x="62" y="0" width="3" height="22" fill="#13294B"/>
+                  <rect x="67" y="0" width="2" height="22" fill="#13294B"/>
+                  <rect x="71" y="0" width="4" height="22" fill="#13294B"/>
+                  <rect x="77" y="0" width="2" height="22" fill="#13294B"/>
+                  <rect x="81" y="0" width="5" height="22" fill="#13294B"/>
+                  <rect x="88" y="0" width="2" height="22" fill="#13294B"/>
+                  <rect x="92" y="0" width="3" height="22" fill="#13294B"/>
+                  <rect x="97" y="0" width="5" height="22" fill="#13294B"/>
+                  <rect x="104" y="0" width="2" height="22" fill="#13294B"/>
+                  <rect x="108" y="0" width="4" height="22" fill="#13294B"/>
+                  <rect x="114" y="0" width="1" height="22" fill="#13294B"/>
+                  <rect x="117" y="0" width="6" height="22" fill="#13294B"/>
+                  <rect x="125" y="0" width="2" height="22" fill="#13294B"/>
+                  <rect x="129" y="0" width="4" height="22" fill="#13294B"/>
+                  <rect x="135" y="0" width="3" height="22" fill="#13294B"/>
+                  <rect x="140" y="0" width="2" height="22" fill="#13294B"/>
+                  <rect x="144" y="0" width="5" height="22" fill="#13294B"/>
+                  <rect x="151" y="0" width="2" height="22" fill="#13294B"/>
+                  <rect x="155" y="0" width="4" height="22" fill="#13294B"/>
+                  <rect x="161" y="0" width="3" height="22" fill="#13294B"/>
+                  <rect x="166" y="0" width="4" height="22" fill="#13294B"/>
+                </svg>
+                <span class="id-barcode-text">* ${escapeHtml(empId)} *</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="id-card-footer">
+            <div class="id-footer-contacts">
+              <small class="id-footer-contact-text" style="font-size:0.62rem; line-height:1.2; display:block;">
+                <i class="fa-solid fa-phone"></i> +91 93985 78584<br>
+                srividyaschools2017@gmail.com
+              </small>
+            </div>
+            <div style="text-align:right;">
+              <span class="id-signature-name" style="font-family:'Brush Script MT', cursive, serif; font-size:1.15rem; font-weight:700; display:block; line-height:1;">G. Varalakshmi</span>
+              <span class="id-signature-label" style="font-size:0.58rem; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; display:block;">Principal Signature</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    openModal('teacherIdCardModal');
+  }
+
+  function printTeacherIdCard(teacherRef) {
+    ensureTeachersEnriched();
+    const member = findFacultyMember(teacherRef || state.activeIdCardTeacherRef || activeTeacherDossierId);
+    if (!member) return;
+
+    const printWin = window.open('', '_blank', 'width=500,height=640');
+    if (!printWin) {
+      window.print();
+      return;
+    }
+
+    const empId = member.displayId || member.employeeId || member.id || 'SV-TEA-001';
+    const cleanName = String(member.name || 'Faculty').trim();
+    const initial = cleanName.replace(/^(Smt\.|Sri\.|Ms\.|Mr\.|Dr\.)\s*/i, '').trim().charAt(0).toUpperCase() || 'F';
+    const schoolLogoUrl = (typeof window !== 'undefined' && window.location && window.location.origin)
+      ? (window.location.origin + '/assets/images/school-logo.jpg')
+      : '/assets/images/school-logo.jpg';
+    const teacherPhotoUrl = resolveTeacherPhotoUrl(member);
+    const bloodLabel = (member.bloodGroup && String(member.bloodGroup).trim()) ? member.bloodGroup : 'Verified';
+    const deptLabel = String(member.department || (member.isExecutiveLeadership ? 'Administration' : 'Academics')).replace('Department of ', '');
+    const roleLabel = member.role || member.designation || 'Teaching Faculty';
+    const isPrincipalRow = String(roleLabel).toLowerCase() === 'principal';
+    const subjectLabel = isPrincipalRow ? 'School Administration' : (member.subjects || member.subject || 'Academics');
+    const joinDateLabel = formatFacultyJoiningDate(member.joiningDate) || '27 Nov 2026';
+    const phoneLabel = member.phone || '+91 93985 78584';
+
+    printWin.document.write(`
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <title>Faculty ID Card - ${escapeHtml(cleanName)}</title>
+        <style>
+          * { box-sizing: border-box; }
+          body {
+            font-family: 'Segoe UI', -apple-system, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: #F4EFE6;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+          }
+          @page { size: auto; margin: 15mm; }
+          .school-id-card {
+            width: 350px;
+            background: #FFFFFF;
+            border-radius: 14px;
+            border: 2px solid #EAE2D3;
+            box-shadow: 0 10px 25px rgba(12, 27, 51, 0.12);
+            overflow: hidden;
+          }
+          .id-card-top-accent { height: 6px; background: linear-gradient(90deg, #B48327, #B48327, #B48327); }
+          .id-card-header { background: linear-gradient(135deg, #13294B 0%, #13294B 100%); color: #FFFFFF; padding: 12px 14px 10px; text-align: center; }
+          .id-school-title { margin: 0 0 2px 0; font-size: 13px; font-weight: 800; letter-spacing: 0.3px; }
+          .id-school-board { font-size: 9.5px; color: #FBF3DB; margin-bottom: 2px; }
+          .id-school-address { font-size: 9px; color: #EAE2D3; }
+          .id-badge-banner { margin-top: 6px; background: #B48327; color: #13294B; font-weight: 800; font-size: 10px; padding: 3px 6px; border-radius: 4px; letter-spacing: 0.8px; text-transform: uppercase; }
+          .id-card-body { padding: 14px 16px 10px; background: #FFFFFF; text-align: center; }
+          .id-photo-frame { width: 80px; height: 92px; margin: 0 auto 6px; border: 2px solid #B48327; border-radius: 8px; background: #F4EFE6; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 800; color: #13294B; }
+          .id-blood-tag { display: inline-block; background: #FBF3DB; color: #8A6116; font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 12px; margin-bottom: 8px; }
+          .id-student-name { margin: 0 0 4px 0; font-size: 16px; font-weight: 800; color: #13294B; }
+          .id-class-pill { display: inline-block; background: #F4EFE6; color: #13294B; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 6px; margin-bottom: 10px; }
+          .id-details-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 11px; }
+          .id-details-table td { padding: 4px 2px; border-bottom: 1px dashed #EAE2D3; }
+          .id-lbl { color: #4A5568; font-weight: 600; width: 42%; }
+          .id-val { color: #13294B; font-weight: 700; }
+          .font-adm { font-family: monospace; background: #FBF3DB; color: #0C1B33; padding: 1px 4px; border-radius: 3px; font-weight: 800; }
+          .id-card-footer { background: #F4EFE6; border-top: 1.5px solid #EAE2D3; padding: 8px 14px; display: flex; justify-content: space-between; align-items: flex-end; }
+          .sign-text { font-family: 'Brush Script MT', cursive, serif; font-size: 18px; color: #13294B; font-weight: 700; line-height: 1; }
+          .sign-title { font-size: 9px; font-weight: 800; color: #4A5568; text-transform: uppercase; }
+        </style>
+      </head>
+      <body>
+        <div class="school-id-card">
+          <div class="id-card-top-accent"></div>
+          <div class="id-card-header">
+            <div style="display:flex; align-items:center; gap:10px; justify-content:center; margin-bottom:6px;">
+              <div style="width:40px; height:40px; background:#FFFFFF; border-radius:8px; padding:3px; flex-shrink:0; display:flex; align-items:center; justify-content:center;">
+                <img src="${escapeHtml(schoolLogoUrl)}" alt="School Logo" crossorigin="anonymous" style="width:100%; height:100%; object-fit:contain; display:block;" />
+              </div>
+              <div style="text-align:left;">
+                <h4 class="id-school-title">SRI VIDYA E.M. HIGH SCHOOL</h4>
+                <div class="id-school-board">Recognized by Govt. of Andhra Pradesh (Est. 2017)</div>
+                <div class="id-school-address">Vidyathe Vijayam &bull; Visakhapatnam</div>
+              </div>
+            </div>
+            <div class="id-badge-banner">FACULTY &amp; STAFF IDENTITY CARD &bull; 2026–2027</div>
+          </div>
+          <div class="id-card-body">
+            <div class="id-photo-frame" style="overflow:hidden;">
+              ${teacherPhotoUrl
+                ? `<img src="${escapeHtml(teacherPhotoUrl)}" alt="${escapeHtml(cleanName)}" crossorigin="anonymous" style="width:100%; height:100%; object-fit:cover; border-radius:6px; display:block;" />`
+                : escapeHtml(initial)}
+            </div>
+            <div class="id-blood-tag">Staff Status: ${escapeHtml(bloodLabel)}</div>
+            <h3 class="id-student-name">${escapeHtml(cleanName)}</h3>
+            <div class="id-class-pill">${escapeHtml(roleLabel)} &bull; ${escapeHtml(empId)}</div>
+            <table class="id-details-table">
+              <tr><td class="id-lbl">Employee ID:</td><td class="id-val"><span class="font-adm">${escapeHtml(empId)}</span></td></tr>
+              <tr><td class="id-lbl">Department:</td><td class="id-val">${escapeHtml(deptLabel)}</td></tr>
+              <tr><td class="id-lbl">Subject / Role:</td><td class="id-val">${escapeHtml(subjectLabel)}</td></tr>
+              <tr><td class="id-lbl">Contact No:</td><td class="id-val">${escapeHtml(phoneLabel)}</td></tr>
+              <tr><td class="id-lbl">Joined On:</td><td class="id-val">${escapeHtml(joinDateLabel)}</td></tr>
             </table>
           </div>
           <div class="id-card-footer">
@@ -27116,12 +28023,8 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
   let activeStaffDossierId = null;
 
   function ensureNonTeachingStaffState() {
-    if (!state.nonTeachingStaff || state.nonTeachingStaff.length === 0) {
-      if (Array.isArray(NON_TEACHING_STAFF_DATA) && NON_TEACHING_STAFF_DATA.length > 0) {
-        state.nonTeachingStaff = JSON.parse(JSON.stringify(NON_TEACHING_STAFF_DATA));
-      } else {
-        state.nonTeachingStaff = [];
-      }
+    if (!Array.isArray(state.nonTeachingStaff)) {
+      state.nonTeachingStaff = [];
     }
   }
 
@@ -27195,7 +28098,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
 
     let rowsHtml = '';
     data.forEach(staff => {
-      const empId = staff.employeeId || staff.id || 'SV-STF-0200';
+      const empId = staff.employeeId || staff.id || 'SV-STF-0001';
       const name = staff.name || 'Unnamed Staff';
       const dept = staff.dept || staff.department || 'Administrative Office';
       const designation = staff.role || staff.designation || 'Staff Member';
@@ -27443,31 +28346,53 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     }
   }
 
-  function openAddNonTeachingStaffModal() {
+  function generateNextStaffEmployeeId(category) {
+    const cat = String(category || document.getElementById('tfCategory')?.value || 'Non-Teaching');
+    if (cat === 'Teaching') {
+      const facultyList = state.faculty || [];
+      let maxTea = 0;
+      facultyList.forEach(f => {
+        const m = String(f.employeeId || f.id || '').match(/SV-TEA-(\d+)/i);
+        if (m) {
+          const n = parseInt(m[1], 10);
+          if (n > maxTea) maxTea = n;
+        }
+      });
+      const teaCount = facultyList.filter(f => !f.isExecutiveLeadership).length;
+      const nextTea = Math.max(maxTea, teaCount) + 1;
+      return 'SV-TEA-' + String(nextTea).padStart(3, '0');
+    }
     ensureNonTeachingStaffState();
-    const all = state.nonTeachingStaff || [];
-    
-    let nextNum = 201;
-    all.forEach(s => {
-      const match = (s.employeeId || s.id || '').match(/SV-STF-(\d+)/);
+    const all = Array.isArray(state.nonTeachingStaff) ? state.nonTeachingStaff : [];
+    let maxStf = 0;
+    all.forEach(st => {
+      const match = String(st.employeeId || st.id || '').match(/SV-STF-(\d+)/i);
       if (match) {
         const n = parseInt(match[1], 10);
-        if (n >= nextNum) nextNum = n + 1;
+        if (n > maxStf) maxStf = n;
       }
     });
-    const nextId = 'SV-STF-0' + nextNum;
+    const nextStf = Math.max(maxStf, all.length) + 1;
+    return 'SV-STF-' + String(nextStf).padStart(4, '0');
+  }
 
-    const idInput = document.getElementById('newStaffEmployeeId');
-    if (idInput) idInput.value = nextId;
+  function handleNonTeachingCategoryChange() {
+    const cat = document.getElementById('ntCategory')?.value || 'Non-Teaching';
+    const idInput = document.getElementById('ntEmployeeId') || document.getElementById('newStaffEmployeeId');
+    if (idInput) idInput.value = generateNextStaffEmployeeId(cat);
+  }
 
+  function openAddNonTeachingStaffModal() {
+    ensureNonTeachingStaffState();
     const form = document.getElementById('addNonTeachingStaffForm');
-    if (form) {
-      form.reset();
-      if (idInput) idInput.value = nextId;
-      const joinInput = document.getElementById('newStaffJoiningDate');
-      if (joinInput) joinInput.value = new Date().toISOString().split('T')[0];
-    }
-
+    if (form) form.reset();
+    const catSel = document.getElementById('ntCategory');
+    if (catSel) catSel.value = 'Non-Teaching';
+    const nextId = generateNextStaffEmployeeId('Non-Teaching');
+    const idInput = document.getElementById('ntEmployeeId') || document.getElementById('newStaffEmployeeId');
+    if (idInput) idInput.value = nextId;
+    const joinInput = document.getElementById('ntJoiningDate') || document.getElementById('newStaffJoiningDate');
+    if (joinInput) joinInput.value = new Date().toISOString().split('T')[0];
     openModal('addNonTeachingStaffModal');
   }
 
@@ -27475,7 +28400,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     if (event) event.preventDefault();
     ensureNonTeachingStaffState();
 
-    const empId = document.getElementById('newStaffEmployeeId').value.trim();
+    const empId = (document.getElementById('ntEmployeeId') || document.getElementById('newStaffEmployeeId'))?.value.trim() || generateNextStaffEmployeeId();
     const name = document.getElementById('newStaffFullName').value.trim();
     const gender = document.getElementById('newStaffGender').value;
     const phone = document.getElementById('newStaffMobile').value.trim();
@@ -27970,7 +28895,11 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     const cardsContainer = document.getElementById('facultyLeavesContainer');
     const balancesTbody = document.getElementById('cadreLeaveBalancesTableBody');
 
-    const allRequests = state.leaveRequests || [];
+    const todayISTLeave = getTodayISTDateISO();
+    const allRequests = (state.leaveRequests || []).filter(req => {
+      if ((req.decision || '') === 'Pending Sign-off' && req.endDate && req.endDate < todayISTLeave) return false;
+      return true;
+    });
     const data = customList || allRequests;
 
     if (tbody) {
@@ -34174,23 +35103,6 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     showToast('Academic subjects and syllabus loaded', 'info');
   }
 
-  function switchTimetableClass(val) {
-    currentTimetableClass = val || 'Class X-A';
-    const classBadge = document.getElementById('activeTimetableClassBadge');
-    if (classBadge) classBadge.textContent = currentTimetableClass;
-    const selectEl = document.getElementById('ttClassSelect');
-    if (selectEl && selectEl.value !== currentTimetableClass) {
-      selectEl.value = currentTimetableClass;
-    }
-    if (typeof renderTimetableClassSchedules === 'function') {
-      renderTimetableClassSchedules();
-    }
-    if (typeof renderMasterTimetable === 'function') {
-      renderMasterTimetable();
-    }
-    showToast('Switched timetable to ' + currentTimetableClass, 'info');
-  }
-
   function filterExamsSchedule(val) {
     const q = (val || '').toLowerCase().trim();
     const rows = document.querySelectorAll('#subview-examinations-schedule .data-table tbody tr');
@@ -34718,34 +35630,91 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     }
   }
 
-  function handleAddTeacher(e) {
+  async function handleAddTeacher(e) {
     if (e && e.preventDefault) e.preventDefault();
-    const name = document.getElementById('tfFullName')?.value || 'New Faculty';
+    const name = (document.getElementById('tfFullName')?.value || '').trim();
+    if (!name) { showToast('Please enter faculty full name.', 'warning'); return; }
     const cat = document.getElementById('tfCategory')?.value || 'Teaching';
     const dept = document.getElementById('tfDepartment')?.value || 'Administrative Office';
     const role = document.getElementById('tfRole')?.value || (cat === 'Non-Teaching' ? 'Non-Teaching Staff' : 'Faculty Member');
     const subj = document.getElementById('tfSubject')?.value || document.getElementById('tfSubjects')?.value || 'General';
     const qual = document.getElementById('tfQualification')?.value || document.getElementById('tfQualifications')?.value || 'B.Ed, Master Degree';
     const exp = document.getElementById('tfExperience')?.value || '5 Years';
-    const phone = document.getElementById('tfPhone')?.value || '9848011223';
+    const phone = (document.getElementById('tfPhone')?.value || '').trim() || '9848011223';
     const joinDate = document.getElementById('tfJoiningDate')?.value || new Date().toISOString().split('T')[0];
     const empType = document.getElementById('tfEmploymentType')?.value || 'Permanent (Full Time)';
-    const personalEmail = document.getElementById('tfEmail')?.value || (name.toLowerCase().replace(/[^a-z]/g, '') + '@gmail.com');
+    const personalEmail = (document.getElementById('tfEmail')?.value || '').trim() || (name.toLowerCase().replace(/[^a-z]/g, '') + '@srividya.edu.in');
+    const genderVal = (document.getElementById('tfGender')?.value || 'other').toLowerCase();
 
     const requestedId = (document.getElementById('tfEmployeeId')?.value || '').trim().toUpperCase();
     const newId = (cat === 'Non-Teaching')
       ? generateNextNonTeachingEmployeeId()
-      : (requestedId && /^SV-TEA-\d+$/i.test(requestedId) && !getRetiredEmployeeIds().includes(requestedId) ? requestedId : generateNextTeacherEmployeeId());
+      : (requestedId && /^SV-TEA-\d+$/i.test(requestedId) && !getRetiredEmployeeIds().includes(requestedId) ? requestedId : '');
     const defaultPassword = 'SriVidya@2026';
 
     if (cat !== 'Non-Teaching') {
-      const m = newId.match(/^SV-TEA-(\d+)$/i);
-      if (m) {
-        try { localStorage.setItem('sv_last_teacher_seq', String(parseInt(m[1], 10))); } catch (e) {}
-      }
-    }
+      try {
+        if (!window.ApiClient || !window.ApiClient.teachers) {
+          throw new Error('ApiClient not available');
+        }
+        const classCheckboxes = document.querySelectorAll('input[name="tfClassCheck"]:checked');
+        const assignedClasses = Array.from(classCheckboxes).map(cb => {
+          const parts = String(cb.value || '').replace(/^Class\s+/i, '').split('-');
+          return { class: parts[0] || '10', section: parts[1] || 'A', subject: subj };
+        });
 
-    if (cat === 'Non-Teaching') {
+        const payload = {
+          ...(newId ? { employeeId: newId } : {}),
+          fullName: name,
+          gender: ['male', 'female', 'other'].includes(genderVal) ? genderVal : 'other',
+          qualification: qual,
+          experienceYears: parseInt(exp, 10) || 5,
+          specialization: subj,
+          email: personalEmail,
+          phone,
+          joiningDate: joinDate,
+          status: 'ACTIVE',
+          assignedClasses,
+          assignedSubjects: [subj],
+        };
+
+        const res = await window.ApiClient.teachers.createTeacher(payload);
+        if (!res || res.success === false) {
+          throw new Error((res && res.message) || 'Failed to save teacher to MongoDB');
+        }
+        const saved = (res.data && (res.data.teacher || res.data)) || {};
+        const savedEmpId = saved.employeeId || newId || saved._id;
+        const newTeacher = {
+          _id: saved._id,
+          id: savedEmpId,
+          employeeId: savedEmpId,
+          displayId: savedEmpId,
+          name: saved.fullName || name,
+          fullName: saved.fullName || name,
+          category: cat,
+          role: role,
+          designation: role,
+          qualification: saved.qualification || qual,
+          exp: exp,
+          subject: saved.specialization || subj,
+          subjects: saved.specialization || subj,
+          status: 'Active',
+          phone: saved.phone || phone,
+          email: saved.email || personalEmail,
+          personalEmail: saved.email || personalEmail,
+          joiningDate: joinDate,
+          assignedClasses: assignedClasses.map(c => `Class ${c.class}-${c.section}`),
+          defaultPassword: defaultPassword,
+          mustChangePassword: true,
+        };
+        state.faculty.unshift(newTeacher);
+        try { localStorage.setItem('sv_authorized_faculty', JSON.stringify(state.faculty)); } catch (_) {}
+      } catch (err) {
+        console.error('[Create Teacher Error]:', err);
+        showToast(err.message || 'Failed to save faculty member to MongoDB.', 'danger');
+        return;
+      }
+    } else {
       ensureNonTeachingStaffState();
       const ntId = newId;
       const mNt = ntId.match(/^SV-STF-(\d+)$/i);
@@ -34773,13 +35742,8 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         isTeaching: false,
         shift: '08:30 AM - 04:30 PM (Main Campus)',
         assignedResponsibilities: [subj !== 'General' ? subj : 'Departmental Operations & Support', 'Institutional Record Keeping'],
-        documents: [
-          { type: 'Aadhaar Card (Identity & Residential)', status: 'Verified', verifiedBy: 'Principal Smt. Gorle Varalakshmi', date: joinDate },
-          { type: 'PAN Card (Financial & Tax ID)', status: 'Verified', verifiedBy: 'Accounts Section', date: joinDate },
-          { type: 'Educational Credentials', status: 'Verified', verifiedBy: 'Administrative Office', date: joinDate },
-          { type: 'Police Verification Clearance', status: 'Verified', verifiedBy: 'Local Police Liaison', date: joinDate }
-        ],
-        attendance: { presentDays: 25, workingDays: 26, rate: '96.2%', punctuality: '98.0%', biometricId: 'BIO-' + Math.floor(100 + Math.random() * 900), lastPunch: 'Today at 08:15 AM' },
+        documents: [],
+        attendance: { presentDays: 0, workingDays: 0, rate: '0%', punctuality: '0%', biometricId: '', lastPunch: '' },
         leave: { casualBalance: 8, medicalBalance: 10, earnedBalance: 14, takenThisYear: 0 }
       };
       state.nonTeachingStaff.unshift(newNtStaff);
@@ -34789,45 +35753,6 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       if (typeof renderNonTeachingStaff === 'function') {
         renderNonTeachingStaff();
       }
-    }
-
-    const newTeacher = {
-      id: newId,
-      name: name,
-      category: cat,
-      role: role,
-      qualification: qual,
-      exp: exp,
-      subject: subj,
-      status: 'Active',
-      phone: phone,
-      email: personalEmail,
-      personalEmail: personalEmail,
-      defaultPassword: defaultPassword,
-      mustChangePassword: true,
-      registeredBy: state.currentRole === 'vice-principal' ? 'Vice Principal Sri Navva Anand' : 'Principal Smt. Gorle Varalakshmi',
-      registeredAt: new Date().toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' })
-    };
-
-    if (cat !== 'Non-Teaching') {
-      state.faculty.push(newTeacher);
-
-      try {
-        localStorage.setItem('sv_authorized_faculty', JSON.stringify(state.faculty));
-      } catch (e) {}
-    }
-
-    if (typeof EMAIL_LOGS_DATA !== 'undefined') {
-      EMAIL_LOGS_DATA.unshift({
-        emailId: 'EML-' + Math.floor(94050 + Math.random() * 800),
-        time: 'Just now',
-        recipient: personalEmail,
-        subject: `Welcome to Sri Vidya High School - Your Teacher Credentials (${newId})`,
-        category: 'Staff Onboarding',
-        engagement: 'Credentials Dispatched to Personal Inbox',
-        status: 'Delivered (100%)'
-      });
-      renderEmailLogsTable();
     }
 
     renderStaffGrid(state.faculty);
@@ -34887,6 +35812,8 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     const cat = document.getElementById('tfCategory')?.value || 'Teaching';
     const subjGroup = document.getElementById('tfSubjectGroup');
     if (subjGroup) subjGroup.style.display = (cat === 'Non-Teaching') ? 'none' : 'block';
+    const idInput = document.getElementById('tfEmployeeId');
+    if (idInput) idInput.value = generateNextStaffEmployeeId(cat);
   }
 
   function handleSaveStaffAttendance(e) {
@@ -36474,151 +37401,132 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
   }
 
   if (!state.attendanceCorrections) {
-    state.attendanceCorrections = [
-      {
-        id: 'COR-2026-001',
-        date: '2026-10-26',
-        individual: 'K. Sai Teja (SV-0001)',
-        class: 'Class X-A',
-        originalValue: 'Absent (Morning Session)',
-        originalEntry: 'Absent (Morning Session)',
-        updatedValue: 'Present (On-Duty)',
-        requestedChange: 'Present (On-Duty)',
-        reason: 'Represented school in Inter-School Science Fair at Govt Polytechnic',
-        proof: 'OD Certificate #SF-402',
-        requestedBy: 'Sri Ch. Ramesh (Class Teacher X-A)',
-        authorizedBy: 'Smt. Gorle Varalakshmi (Principal)',
-        status: 'Approved'
-      },
-      {
-        id: 'COR-2026-002',
-        date: '2026-10-25',
-        individual: 'Smt. P. Sunitha (Faculty BIO-SV-105)',
-        class: 'Science Dept',
-        originalValue: 'Uninformed Absent',
-        originalEntry: 'Uninformed Absent',
-        updatedValue: 'On-Duty (Exam Invigilation)',
-        requestedChange: 'On-Duty (Exam Invigilation)',
-        reason: 'Deputed as external board practical observer at Model High School',
-        proof: 'Board Order #DEO-881',
-        requestedBy: 'Self / HOD Science',
-        authorizedBy: 'Sri Navva Anand (Vice Principal)',
-        status: 'Approved'
-      },
-      {
-        id: 'COR-2026-003',
-        date: '2026-10-24',
-        individual: 'M. Manoj (SV-0095)',
-        class: 'Class VIII-A',
-        originalValue: 'Late (+22 mins)',
-        originalEntry: 'Late (+22 mins)',
-        updatedValue: 'Present (On-Time Verified)',
-        requestedChange: 'Present (On-Time Verified)',
-        reason: 'RFID gate entry terminal sync delay; verified against physical gate register',
-        proof: 'Physical Gate Log Book Vol-3',
-        requestedBy: 'Sri M. Raju (Class Teacher)',
-        authorizedBy: 'Smt. Gorle Varalakshmi (Principal)',
-        status: 'Approved'
-      },
-      {
-        id: 'COR-2026-004',
-        date: '2026-10-23',
-        individual: 'CH. Swathi (SV-0182)',
-        class: 'Class VII-A',
-        originalValue: 'Absent',
-        originalEntry: 'Absent',
-        updatedValue: 'Medical Leave (Sanctioned)',
-        requestedChange: 'Medical Leave (Sanctioned)',
-        reason: 'Hospital medical certificate submitted to office reception for acute viral fever',
-        proof: 'Doctor Slip #MED-1049',
-        requestedBy: 'Parent (CH. Mohan Rao)',
-        authorizedBy: 'M. Ramesh (Administrative Head)',
-        status: 'Approved'
-      },
-      {
-        id: 'COR-2026-005',
-        date: '2026-10-27',
-        individual: 'B. Hemanth (SV-0005)',
-        class: 'Class X-A',
-        originalValue: 'Absent (Full Day)',
-        originalEntry: 'Absent (Full Day)',
-        updatedValue: 'Half-Day Present (Afternoon)',
-        requestedChange: 'Half-Day Present (Afternoon)',
-        reason: 'Attended district sports trials in morning session; reported for Period 5 onwards',
-        proof: 'Sports Dept Pass #SP-09',
-        requestedBy: 'Sri V. Ramesh Babu (PET)',
-        authorizedBy: 'Smt. Gorle Varalakshmi (Principal)',
-        status: 'Pending Principal Sign-off'
-      },
-      {
-        id: 'COR-2026-006',
-        date: '2026-10-27',
-        individual: 'P. Keerthi Priya (SV-0022)',
-        class: 'Class X-A',
-        originalValue: 'Unexcused Absence',
-        originalEntry: 'Unexcused Absence',
-        updatedValue: 'Excused Leave (Family Event)',
-        requestedChange: 'Excused Leave (Family Event)',
-        reason: 'Prior written intimation letter provided by parent, not updated by substitute teacher',
-        proof: 'Parent Hand-written Letter',
-        requestedBy: 'Smt. T. Padmavathi (Teacher)',
-        authorizedBy: 'Mrs. L. Vani (Vice Principal)',
-        status: 'Pending Principal Sign-off'
-      },
-      {
-        id: 'COR-2026-007',
-        date: '2026-10-22',
-        individual: 'G. Harsha Vardhan (SV-0089)',
-        class: 'Class IX-A',
-        originalValue: 'Absent',
-        originalEntry: 'Absent',
-        updatedValue: 'Present (Library Study)',
-        requestedChange: 'Present (Library Study)',
-        reason: 'Special state Olympiad preparation study in central library during Period 1-3',
-        proof: 'Librarian Slip Awaited',
-        requestedBy: 'Self / Subject Teacher',
-        authorizedBy: 'Sri Ch. Ramesh (Academic Dean)',
-        status: 'Returned for Review'
+    state.attendanceCorrections = [];
+  }
+  let liveCorrectionsLoaded = false;
+  let liveCorrectionsPromise = null;
+
+  async function loadLiveAttendanceCorrections() {
+    if (liveCorrectionsPromise) return liveCorrectionsPromise;
+    liveCorrectionsPromise = (async () => {
+      try {
+        const headers = { 'Content-Type': 'application/json' };
+        const token = localStorage.getItem('sv_auth_token') || localStorage.getItem('token');
+        if (token) headers['Authorization'] = `Bearer ${token}`;
+        const res = await fetch('/api/v1/attendance/management/corrections', { headers });
+        const json = await res.json();
+        if (res.ok && json && json.success && json.data) {
+          state.attendanceCorrections = Array.isArray(json.data.corrections) ? json.data.corrections : [];
+          liveCorrectionsLoaded = true;
+          return state.attendanceCorrections;
+        }
+      } catch (err) {
+        console.warn('[AttendanceCorrections] Live fetch failed:', err);
+      } finally {
+        liveCorrectionsPromise = null;
       }
-    ];
+      return state.attendanceCorrections || [];
+    })();
+    return liveCorrectionsPromise;
   }
 
-  const ATTENDANCE_CLASS_DATA = [
-    { class: 'Class X', section: 'A', total: 44, present: 42, absent: 2, late: 1, pct: '95.5%', pctVal: 95.5, teacher: 'Sri B. Narayana', wing: 'High School' },
-    { class: 'Class IX', section: 'A', total: 44, present: 42, absent: 2, late: 1, pct: '95.5%', pctVal: 95.5, teacher: 'Smt. T. Padmavathi', wing: 'High School' },
-    { class: 'Class VIII', section: 'A', total: 44, present: 43, absent: 1, late: 1, pct: '97.7%', pctVal: 97.7, teacher: 'Sri M. Raju', wing: 'High School' },
-    { class: 'Class VII', section: 'A', total: 46, present: 44, absent: 2, late: 1, pct: '95.7%', pctVal: 95.7, teacher: 'Smt. V. Jyothsna', wing: 'High School' },
-    { class: 'Class VI', section: 'A', total: 46, present: 44, absent: 2, late: 1, pct: '95.7%', pctVal: 95.7, teacher: 'Sri CH. Venkateswara Rao', wing: 'High School' },
-    { class: 'Class V', section: 'A', total: 44, present: 43, absent: 1, late: 1, pct: '97.7%', pctVal: 97.7, teacher: 'Smt. N. Sirisha', wing: 'Primary' },
-    { class: 'Class IV', section: 'A', total: 44, present: 42, absent: 2, late: 1, pct: '95.5%', pctVal: 95.5, teacher: 'Sri A. Prasad', wing: 'Primary' },
-    { class: 'Class III', section: 'A', total: 44, present: 43, absent: 1, late: 0, pct: '97.7%', pctVal: 97.7, teacher: 'Smt. R. Kavitha', wing: 'Primary' },
-    { class: 'Class II', section: 'A', total: 46, present: 44, absent: 2, late: 1, pct: '95.7%', pctVal: 95.7, teacher: 'Sri S. Gopal', wing: 'Primary' },
-    { class: 'Class I', section: 'A', total: 48, present: 46, absent: 2, late: 1, pct: '95.8%', pctVal: 95.8, teacher: 'Smt. Y. Anusha', wing: 'Primary' },
-    { class: 'Pre-Primary', section: 'A', total: 50, present: 48, absent: 2, late: 0, pct: '96.0%', pctVal: 96.0, teacher: 'Smt. D. Meena', wing: 'Pre-Primary' }
-  ];
+  let liveAttendanceOverview = null;
+  let liveAttendanceOverviewDate = null;
+  let liveAttendanceOverviewPromise = null;
+
+  function formatAttendanceClassLabel(cls) {
+    const raw = String(cls || '').trim();
+    if (!raw) return 'Unassigned';
+    if (/^(nursery|lkg|ukg|pre-primary|pp)$/i.test(raw)) return raw;
+    if (/^class\s+/i.test(raw)) return raw;
+    return `Class ${raw}`;
+  }
+
+  async function loadLiveStudentAttendanceOverview(targetDate) {
+    const dateVal = targetDate || getTodayISTDateISO();
+    if (liveAttendanceOverviewPromise && liveAttendanceOverviewDate === dateVal) {
+      return liveAttendanceOverviewPromise;
+    }
+    liveAttendanceOverviewDate = dateVal;
+    liveAttendanceOverviewPromise = (async () => {
+      try {
+        const headers = { 'Content-Type': 'application/json' };
+        const token = localStorage.getItem('sv_auth_token') || localStorage.getItem('token');
+        if (token) headers['Authorization'] = `Bearer ${token}`;
+        const res = await fetch(`/api/v1/attendance/management/overview?date=${encodeURIComponent(dateVal)}`, { headers });
+        const json = await res.json();
+        if (res.ok && json && json.success && json.data) {
+          liveAttendanceOverview = json.data;
+          return liveAttendanceOverview;
+        }
+      } catch (err) {
+        console.warn('[AttendanceOverview] Live fetch failed:', err);
+      } finally {
+        liveAttendanceOverviewPromise = null;
+      }
+      return null;
+    })();
+    return liveAttendanceOverviewPromise;
+  }
 
   function renderStudentAttendanceTable(customDate) {
     const tbody = document.getElementById('studentAttendanceTableBody') || document.getElementById('attendanceClassTableBody');
     if (!tbody) return;
 
-    const totalEnrolled = ATTENDANCE_CLASS_DATA.reduce((sum, r) => sum + r.total, 0);
-    const totalPresent = ATTENDANCE_CLASS_DATA.reduce((sum, r) => sum + r.present, 0);
-    const totalAbsent = ATTENDANCE_CLASS_DATA.reduce((sum, r) => sum + r.absent, 0);
-    const totalLate = ATTENDANCE_CLASS_DATA.reduce((sum, r) => sum + r.late, 0);
-    const turnoutPct = totalEnrolled > 0 ? ((totalPresent / totalEnrolled) * 100).toFixed(1) : '0.0';
+    const dateInput = document.getElementById('studentAttendanceDateInput');
+    if (dateInput && !dateInput.value) {
+      dateInput.value = getTodayISTDateISO();
+    }
+    const dateVal = customDate || (dateInput && dateInput.value) || getTodayISTDateISO();
+
+    if (!liveAttendanceOverview || liveAttendanceOverviewDate !== dateVal) {
+      tbody.innerHTML = '<tr><td colspan="8" class="text-center py-4 text-muted"><i class="fa-solid fa-circle-notch fa-spin me-1"></i> Loading live attendance register from database...</td></tr>';
+      loadLiveStudentAttendanceOverview(dateVal).then((data) => {
+        if (data) {
+          renderStudentAttendanceTable(dateVal);
+          renderDailyAttendanceReport();
+        } else {
+          tbody.innerHTML = '<tr><td colspan="8" class="text-center py-4 text-muted">Unable to load live attendance register. Please retry.</td></tr>';
+        }
+      });
+      return;
+    }
+
+    const overview = liveAttendanceOverview;
+    const classesList = Array.isArray(overview.classes) ? overview.classes : [];
+    const totalEnrolled = Number(overview.totalSchoolStudents) || 0;
+    const totalPresent = Number(overview.totalPresent) || 0;
+    const totalAbsent = Number(overview.totalAbsent) || 0;
+    const totalLate = Number(overview.totalLate) || 0;
+    const markedClasses = Number(overview.markedClasses) || 0;
+    const totalClasses = Number(overview.totalClasses) || classesList.length;
 
     const elTotal = document.getElementById('studentTotalEnrolled');
     if (elTotal) elTotal.textContent = totalEnrolled;
+    const elEnrolledSub = document.getElementById('studentEnrolledSubtext');
+    if (elEnrolledSub) {
+      elEnrolledSub.innerHTML = `<i class="fa-solid fa-building-columns"></i> ${totalClasses} Class${totalClasses === 1 ? '' : 'es'} • Active Enrolled Roster`;
+    }
     const elPresent = document.getElementById('studentPresentToday');
     if (elPresent) elPresent.textContent = totalPresent;
     const elTurnout = document.getElementById('studentTurnoutSubtext');
-    if (elTurnout) elTurnout.innerHTML = `<i class="fa-solid fa-circle-check"></i> ${turnoutPct}% Campus Turnout`;
+    if (elTurnout) {
+      if (markedClasses === 0 || overview.overallAttendanceRate === null || overview.overallAttendanceRate === undefined) {
+        elTurnout.innerHTML = `<i class="fa-solid fa-circle-info"></i> N/A (No register marked yet)`;
+      } else {
+        elTurnout.innerHTML = `<i class="fa-solid fa-circle-check"></i> ${Number(overview.overallAttendanceRate).toFixed(1)}% Campus Turnout`;
+      }
+    }
     const elAbsent = document.getElementById('studentAbsenteesToday');
     if (elAbsent) elAbsent.textContent = totalAbsent;
     const elLate = document.getElementById('studentLateToday');
     if (elLate) elLate.textContent = totalLate;
 
-    const dateVal = customDate || document.getElementById('studentAttendanceDateInput')?.value || getTodayISTDateISO();
+    const elRegBadge = document.getElementById('studentRegClassCountBadge');
+    if (elRegBadge) {
+      elRegBadge.textContent = `${totalClasses} Class${totalClasses === 1 ? '' : 'es'} • ${markedClasses} Marked`;
+    }
+
     const filterWing = document.getElementById('studentAttendanceClassFilter')?.value || 'all';
     const searchVal = (document.getElementById('studentAttendanceSearchInput')?.value || '').toLowerCase().trim();
 
@@ -36627,9 +37535,14 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       ? dObj.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })
       : dateVal;
 
-    const filtered = ATTENDANCE_CLASS_DATA.filter(item => {
-      const matchWing = filterWing === 'all' || item.wing === filterWing || (filterWing === 'Pre-Primary' && item.class.includes('Pre-Primary'));
-      const matchSearch = !searchVal || item.class.toLowerCase().includes(searchVal) || item.section.toLowerCase().includes(searchVal) || item.teacher.toLowerCase().includes(searchVal);
+    const filtered = classesList.filter(item => {
+      const clsLabel = formatAttendanceClassLabel(item.class);
+      const matchWing = filterWing === 'all' || item.wing === filterWing;
+      const matchSearch = !searchVal
+        || clsLabel.toLowerCase().includes(searchVal)
+        || String(item.class || '').toLowerCase().includes(searchVal)
+        || String(item.section || '').toLowerCase().includes(searchVal)
+        || String(item.classTeacher || '').toLowerCase().includes(searchVal);
       return matchWing && matchSearch;
     });
 
@@ -36639,8 +37552,14 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     }
 
     tbody.innerHTML = filtered.map(row => {
-      const barColor = row.pctVal >= 96 ? 'bg-emerald' : row.pctVal >= 90 ? 'bg-blue' : 'bg-amber';
-      const labelText = row.pctVal >= 96 ? 'Optimal' : row.pctVal >= 90 ? 'Satisfactory' : 'Attention';
+      const clsLabel = formatAttendanceClassLabel(row.class);
+      const isMarked = Boolean(row.isMarked);
+      const hasRate = isMarked && row.attendanceRate !== null && row.attendanceRate !== undefined && Number(row.totalStudents) > 0;
+      const pctVal = hasRate ? Number(row.attendanceRate) : 0;
+      const pctStr = hasRate ? `${pctVal.toFixed(1)}%` : 'N/A';
+      const barColor = !hasRate ? 'bg-secondary' : (pctVal >= 96 ? 'bg-emerald' : pctVal >= 90 ? 'bg-blue' : 'bg-amber');
+      const labelText = !hasRate ? 'Not Marked' : (pctVal >= 96 ? 'Optimal' : pctVal >= 90 ? 'Satisfactory' : 'Attention');
+      const lateVal = Number(row.lateCount) || 0;
       return `
         <tr>
           <td>
@@ -36649,24 +37568,24 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
               <span>${dateFormatted}</span>
             </div>
           </td>
-          <td><strong style="color: #13294B; font-size: 0.9rem;">${row.class}</strong></td>
+          <td><strong style="color: #13294B; font-size: 0.9rem;">${clsLabel}</strong></td>
           <td style="text-align:center;"><span class="portal-badge badge-primary" style="font-weight: 700;">Sec ${row.section}</span></td>
-          <td style="text-align:center;"><strong class="text-emerald" style="font-size:0.95rem;">${row.present}</strong> <span style="color:#4A5568; font-size:0.8rem;">/ ${row.total}</span></td>
-          <td style="text-align:center;"><strong class="text-red" style="font-size:0.95rem;">${row.absent}</strong></td>
-          <td style="text-align:center;"><strong style="color:${row.late > 0 ? '#B48327' : '#4A5568'}; font-size:0.95rem;">${row.late}</strong></td>
+          <td style="text-align:center;"><strong class="text-emerald" style="font-size:0.95rem;">${row.presentCount || 0}</strong> <span style="color:#4A5568; font-size:0.8rem;">/ ${row.totalStudents || 0}</span></td>
+          <td style="text-align:center;"><strong class="text-red" style="font-size:0.95rem;">${row.absentCount || 0}</strong></td>
+          <td style="text-align:center;"><strong style="color:${lateVal > 0 ? '#B48327' : '#4A5568'}; font-size:0.95rem;">${lateVal}</strong></td>
           <td>
             <div class="att-turnout-wrap">
               <div class="att-turnout-header">
-                <strong class="${row.pctVal >= 96 ? 'text-emerald' : row.pctVal >= 90 ? 'text-blue' : 'text-amber'}">${row.pct}</strong>
+                <strong class="${!hasRate ? 'text-muted' : (pctVal >= 96 ? 'text-emerald' : pctVal >= 90 ? 'text-blue' : 'text-amber')}">${pctStr}</strong>
                 <span class="att-turnout-label">${labelText}</span>
               </div>
               <div class="att-progress-track">
-                <div class="att-progress-bar ${barColor}" style="width: ${row.pct}"></div>
+                <div class="att-progress-bar ${barColor}" style="width: ${hasRate ? pctVal : 0}%"></div>
               </div>
             </div>
           </td>
           <td style="text-align:center;">
-            <button type="button" class="btn btn-secondary btn-sm" onclick="portalApp.showToast('Class roll-call roster loaded for ${row.class}-${row.section}', 'info')" title="View Class Roll Call">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="portalApp.showToast('Class roll-call roster loaded for ${clsLabel}-${row.section}', 'info')" title="View Class Roll Call">
               <i class="fa-solid fa-list-check"></i> Roster
             </button>
           </td>
@@ -36680,6 +37599,8 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
   }
 
   function filterStudentAttendanceByDate(dateVal) {
+    liveAttendanceOverview = null;
+    liveAttendanceOverviewDate = null;
     renderStudentAttendanceTable(dateVal);
   }
 
@@ -36853,43 +37774,176 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
 
   function renderDailyAttendanceReport() {
     const tbody = document.getElementById('dailyClassSummaryTableBody');
+    const dateVal = document.getElementById('studentAttendanceDateInput')?.value || getTodayISTDateISO();
+
+    if (!liveAttendanceOverview || liveAttendanceOverviewDate !== dateVal) {
+      if (tbody) {
+        tbody.innerHTML = '<tr><td colspan="10" class="text-center py-4 text-muted"><i class="fa-solid fa-circle-notch fa-spin me-1"></i> Loading live daily attendance summary...</td></tr>';
+      }
+      loadLiveStudentAttendanceOverview(dateVal).then((data) => {
+        if (data) renderDailyAttendanceReport();
+      });
+      return;
+    }
+
+    const overview = liveAttendanceOverview;
+    const classesList = Array.isArray(overview.classes) ? overview.classes : [];
+    const totalEnrolled = Number(overview.totalSchoolStudents) || 0;
+    const totalPresent = Number(overview.totalPresent) || 0;
+    const totalAbsent = Number(overview.totalAbsent) || 0;
+    const totalLate = Number(overview.totalLate) || 0;
+    const markedClasses = Number(overview.markedClasses) || 0;
+
+    // Update header Send Absentee SMS button & badge
+    const smsBtn = document.getElementById('sendAbsenteeSmsBtn');
+    if (smsBtn) {
+      smsBtn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> Send Absentee SMS (${totalAbsent})`;
+    }
+    const classesBadge = document.getElementById('dailyRepClassesBadge');
+    if (classesBadge) {
+      classesBadge.textContent = `${classesList.length} Class${classesList.length === 1 ? '' : 'es'} Enrolled`;
+    }
+
+    // 1. Overall Student Turnout card
+    const stVal = document.getElementById('dailyRepStudentTurnoutVal');
+    const stSub = document.getElementById('dailyRepStudentTurnoutSub');
+    if (stVal) {
+      stVal.textContent = (markedClasses > 0 && overview.overallAttendanceRate !== null && overview.overallAttendanceRate !== undefined)
+        ? `${Number(overview.overallAttendanceRate).toFixed(1)}%`
+        : 'N/A';
+    }
+    if (stSub) {
+      stSub.innerHTML = `<i class="fa-solid fa-users"></i> ${totalPresent} Present / ${totalEnrolled} Enrolled (${totalAbsent} Absent)`;
+    }
+
+    // 2. Overall Staff Turnout card (derived from live teachers list if available)
+    const staffList = Array.isArray(window.liveManagementData?.teachers) ? window.liveManagementData.teachers : [];
+    const staffTotal = staffList.length;
+    const staffPresent = staffList.filter(t => t.todayStatus === 'Present' || t.todayStatus === 'On-Duty (OD)').length;
+    const staffLeave = staffList.filter(t => t.todayStatus === 'Approved Leave' || t.todayStatus === 'On Leave').length;
+    const staffLate = staffList.filter(t => t.todayStatus === 'Late Arrival').length;
+    const staffAbsent = staffList.filter(t => t.todayStatus === 'Uninformed Absent' || t.todayStatus === 'Absent').length;
+    const staffMarked = staffPresent + staffLeave + staffLate + staffAbsent;
+    const sfVal = document.getElementById('dailyRepStaffTurnoutVal');
+    const sfSub = document.getElementById('dailyRepStaffTurnoutSub');
+    if (sfVal) {
+      sfVal.textContent = (staffTotal > 0 && staffMarked > 0)
+        ? `${((staffPresent / staffTotal) * 100).toFixed(1)}%`
+        : 'N/A';
+    }
+    if (sfSub) {
+      sfSub.innerHTML = `<i class="fa-solid fa-user-tie"></i> ${staffPresent} Present / ${staffTotal} Staff (${staffLeave} Leave, ${staffAbsent} Absent)`;
+    }
+
+    // 3. Gate Punctuality card
+    const gpVal = document.getElementById('dailyRepGatePunctualityVal');
+    const gpSub = document.getElementById('dailyRepGatePunctualitySub');
+    const punctualityDenom = totalPresent + staffPresent;
+    const totalLateCombined = totalLate + staffLate;
+    if (gpVal) {
+      if (punctualityDenom > 0) {
+        const onTimePct = Math.max(0, ((punctualityDenom - totalLateCombined) / punctualityDenom) * 100);
+        gpVal.textContent = `${onTimePct.toFixed(1)}%`;
+      } else {
+        gpVal.textContent = 'N/A';
+      }
+    }
+    if (gpSub) {
+      gpSub.innerHTML = `<i class="fa-solid fa-clock"></i> ${totalLate} Students &amp; ${staffLate} Staff Late`;
+    }
+
+    // 4. Parent Notification Rate card
+    const pnVal = document.getElementById('dailyRepParentNotifVal');
+    const pnSub = document.getElementById('dailyRepParentNotifSub');
+    if (pnVal) pnVal.textContent = totalAbsent > 0 ? 'Pending' : 'N/A';
+    if (pnSub) {
+      pnSub.innerHTML = totalAbsent > 0
+        ? `<i class="fa-solid fa-paper-plane"></i> ${totalAbsent} Absentee${totalAbsent === 1 ? '' : 's'} Pending Dispatch`
+        : `<i class="fa-solid fa-check-double"></i> 0 Dispatched via SMS Gateway`;
+    }
+
+    // 5. Wing breakdown cards
+    const updateWingCard = (wingName, badgeId, statsId, barId) => {
+      const wingRows = classesList.filter(c => c.wing === wingName);
+      const strength = wingRows.reduce((s, r) => s + (Number(r.totalStudents) || 0), 0);
+      const present = wingRows.reduce((s, r) => s + (Number(r.presentCount) || 0), 0);
+      const absent = wingRows.reduce((s, r) => s + (Number(r.absentCount) || 0), 0);
+      const markedWing = wingRows.some(r => r.isMarked);
+      const pct = (markedWing && strength > 0) ? ((present / strength) * 100) : null;
+
+      const bEl = document.getElementById(badgeId);
+      if (bEl) {
+        bEl.textContent = pct !== null ? `${pct.toFixed(1)}% Turnout` : 'N/A';
+        bEl.className = `portal-badge ${pct !== null ? (pct >= 90 ? 'badge-success' : 'badge-warning') : 'badge-secondary'}`;
+      }
+      const sEl = document.getElementById(statsId);
+      if (sEl) {
+        sEl.innerHTML = `Strength: <strong>${strength} Student${strength === 1 ? '' : 's'}</strong> • Present: <strong class="text-emerald">${present}</strong> • Absent: <strong class="text-red">${absent}</strong>`;
+      }
+      const barEl = document.getElementById(barId);
+      if (barEl) {
+        barEl.style.width = `${pct !== null ? pct.toFixed(1) : 0}%`;
+      }
+    };
+
+    updateWingCard('High School', 'dailyRepWingHighBadge', 'dailyRepWingHighStats', 'dailyRepWingHighBar');
+    updateWingCard('Primary', 'dailyRepWingPrimaryBadge', 'dailyRepWingPrimaryStats', 'dailyRepWingPrimaryBar');
+    updateWingCard('Pre-Primary', 'dailyRepWingPreBadge', 'dailyRepWingPreStats', 'dailyRepWingPreBar');
+
     if (!tbody) return;
 
-    tbody.innerHTML = ATTENDANCE_CLASS_DATA.map(row => {
-      let statusBadge = 'badge-success';
-      let statusText = 'Excellent (≥95%)';
-      if (row.pctVal < 90) {
-        statusBadge = 'badge-warning';
-        statusText = 'Needs Attention';
-      } else if (row.pctVal < 95) {
-        statusBadge = 'badge-primary';
-        statusText = 'Satisfactory';
+    if (classesList.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="10" class="text-center py-4 text-muted">No attendance register data available for the selected date.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = classesList.map(row => {
+      const clsLabel = formatAttendanceClassLabel(row.class);
+      const isMarked = Boolean(row.isMarked);
+      const hasRate = isMarked && row.attendanceRate !== null && row.attendanceRate !== undefined && Number(row.totalStudents) > 0;
+      const pctVal = hasRate ? Number(row.attendanceRate) : 0;
+      const pctStr = hasRate ? `${pctVal.toFixed(1)}%` : 'N/A';
+
+      let statusBadge = 'badge-secondary';
+      let statusText = 'Not Marked';
+      if (hasRate) {
+        if (pctVal >= 95) {
+          statusBadge = 'badge-success';
+          statusText = 'Excellent (≥95%)';
+        } else if (pctVal >= 90) {
+          statusBadge = 'badge-primary';
+          statusText = 'Satisfactory';
+        } else {
+          statusBadge = 'badge-warning';
+          statusText = 'Needs Attention';
+        }
       }
 
-      const barColor = row.pctVal >= 96 ? 'bg-emerald' : row.pctVal >= 90 ? 'bg-blue' : 'bg-amber';
+      const barColor = !hasRate ? 'bg-secondary' : (pctVal >= 96 ? 'bg-emerald' : pctVal >= 90 ? 'bg-blue' : 'bg-amber');
+      const lateVal = Number(row.lateCount) || 0;
 
       return `
         <tr>
-          <td><strong style="color: #13294B; font-size: 0.9rem;">${row.class}-${row.section}</strong></td>
-          <td><strong>${row.teacher}</strong></td>
-          <td style="text-align:center;">${row.total}</td>
-          <td style="text-align:center;"><strong class="text-emerald" style="font-size:0.95rem;">${row.present}</strong></td>
-          <td style="text-align:center;"><strong class="text-red" style="font-size:0.95rem;">${row.absent}</strong></td>
-          <td style="text-align:center;">${row.late} Late • 0 Leave</td>
+          <td><strong style="color: #13294B; font-size: 0.9rem;">${clsLabel}-${row.section}</strong></td>
+          <td><strong>${row.classTeacher || 'Unassigned'}</strong></td>
+          <td style="text-align:center;">${row.totalStudents || 0}</td>
+          <td style="text-align:center;"><strong class="text-emerald" style="font-size:0.95rem;">${row.presentCount || 0}</strong></td>
+          <td style="text-align:center;"><strong class="text-red" style="font-size:0.95rem;">${row.absentCount || 0}</strong></td>
+          <td style="text-align:center;">${lateVal} Late • 0 Leave</td>
           <td>
             <div class="att-turnout-wrap">
               <div class="att-turnout-header">
-                <strong class="${row.pctVal >= 96 ? 'text-emerald' : row.pctVal >= 90 ? 'text-blue' : 'text-amber'}">${row.pct}</strong>
+                <strong class="${!hasRate ? 'text-muted' : (pctVal >= 96 ? 'text-emerald' : pctVal >= 90 ? 'text-blue' : 'text-amber')}">${pctStr}</strong>
                 <span class="att-turnout-label">${statusText}</span>
               </div>
               <div class="att-progress-track">
-                <div class="att-progress-bar ${barColor}" style="width: ${row.pct}"></div>
+                <div class="att-progress-bar ${barColor}" style="width: ${hasRate ? pctVal : 0}%"></div>
               </div>
             </div>
           </td>
           <td style="text-align:center;"><span class="portal-badge ${statusBadge}">${statusText}</span></td>
           <td style="text-align:center;">
-            <button class="btn btn-secondary btn-sm" onclick="portalApp.showToast('Class attendance ledger slip generated for ${row.class}', 'info')" title="Export Class Slip">
+            <button class="btn btn-secondary btn-sm" onclick="portalApp.showToast('Class attendance ledger slip generated for ${clsLabel}-${row.section}', 'info')" title="Export Class Slip">
               <i class="fa-solid fa-file-arrow-down"></i> Slip
             </button>
           </td>
@@ -36898,137 +37952,220 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     }).join('');
   }
 
+  let liveMonthlySummary = null;
+  let liveMonthlySummaryKey = null;
+  let liveMonthlySummaryPromise = null;
+
+  async function loadLiveMonthlyAttendanceSummary(monthKey) {
+    const query = monthKey ? `?month=${encodeURIComponent(monthKey)}` : '';
+    if (liveMonthlySummaryPromise && liveMonthlySummaryKey === (monthKey || '')) {
+      return liveMonthlySummaryPromise;
+    }
+    liveMonthlySummaryKey = monthKey || '';
+    liveMonthlySummaryPromise = (async () => {
+      try {
+        const headers = { 'Content-Type': 'application/json' };
+        const token = localStorage.getItem('sv_auth_token') || localStorage.getItem('token');
+        if (token) headers['Authorization'] = `Bearer ${token}`;
+        const res = await fetch(`/api/v1/attendance/management/monthly-summary${query}`, { headers });
+        const json = await res.json();
+        if (res.ok && json && json.success && json.data) {
+          liveMonthlySummary = json.data;
+          liveMonthlySummaryKey = json.data.selectedMonth || monthKey || '';
+          return liveMonthlySummary;
+        }
+      } catch (err) {
+        console.warn('[MonthlySummary] Live fetch failed:', err);
+      } finally {
+        liveMonthlySummaryPromise = null;
+      }
+      return null;
+    })();
+    return liveMonthlySummaryPromise;
+  }
+
   function renderMonthlyAttendanceSummary(monthKey) {
-    const selMonth = monthKey || document.getElementById('monthlyAttendanceSelector')?.value || '2026-09';
+    const selEl = document.getElementById('monthlyAttendanceSelector');
+    const requestedMonth = monthKey || (selEl && selEl.value) || '';
 
-    const monthMetaMap = {
-      '2026-10': { days: 21, term: 'Academic Term 2', studentTurnout: '96.5%', studentDelta: '+0.3% vs September 2026', staffTurnout: '95.5%', staffDelta: '+0.7% vs September 2026', fullStudents: 262, fullStaff: 24 },
-      '2026-09': { days: 24, term: 'Academic Term 1', studentTurnout: '96.2%', studentDelta: '+0.8% vs August 2026', staffTurnout: '94.8%', staffDelta: '+0.5% vs August 2026', fullStudents: 248, fullStaff: 23 },
-      '2026-08': { days: 23, term: 'Academic Term 1', studentTurnout: '95.4%', studentDelta: '-0.4% vs July 2026', staffTurnout: '93.8%', staffDelta: '-1.2% vs July 2026', fullStudents: 231, fullStaff: 21 },
-      '2026-07': { days: 25, term: 'Academic Term 1', studentTurnout: '95.8%', studentDelta: '+0.7% vs June 2026', staffTurnout: '95.0%', staffDelta: '+0.8% vs June 2026', fullStudents: 240, fullStaff: 22 }
-    };
-    const meta = monthMetaMap[selMonth] || monthMetaMap['2026-09'];
+    if (!liveMonthlySummary || (requestedMonth && liveMonthlySummary.selectedMonth !== requestedMonth)) {
+      const trendsContainer = document.getElementById('attendanceMonthlyTrendsComparison');
+      if (trendsContainer) {
+        trendsContainer.innerHTML = '<div class="text-muted py-3"><i class="fa-solid fa-circle-notch fa-spin me-1"></i> Loading live monthly attendance trends...</div>';
+      }
+      loadLiveMonthlyAttendanceSummary(requestedMonth).then((data) => {
+        if (data) renderMonthlyAttendanceSummary(data.selectedMonth);
+      });
+      return;
+    }
 
+    const data = liveMonthlySummary;
+    if (selEl && Array.isArray(data.availableMonths) && data.availableMonths.length > 0) {
+      selEl.innerHTML = data.availableMonths.map(m =>
+        `<option value="${m.value}" ${m.value === data.selectedMonth ? 'selected' : ''}>${m.label}</option>`
+      ).join('');
+    }
+
+    const workingDays = Number(data.workingDays) || 0;
     const elDays = document.getElementById('monthlyWorkingDaysVal');
-    if (elDays) elDays.textContent = `${meta.days} Days`;
+    if (elDays) elDays.textContent = `${workingDays} Day${workingDays === 1 ? '' : 's'}`;
     const elDaysSub = document.getElementById('monthlyWorkingDaysSub');
-    if (elDaysSub) elDaysSub.innerHTML = `<i class="fa-regular fa-calendar"></i> ${meta.term}`;
+    if (elDaysSub) elDaysSub.innerHTML = `<i class="fa-regular fa-calendar"></i> AY ${data.academicYear || '2026-2027'}`;
+
     const elStudTurn = document.getElementById('monthlyStudentTurnoutVal');
-    if (elStudTurn) elStudTurn.textContent = meta.studentTurnout;
+    const hasStudTurn = data.studentMonthlyTurnout !== null && data.studentMonthlyTurnout !== undefined;
+    if (elStudTurn) elStudTurn.textContent = hasStudTurn ? `${Number(data.studentMonthlyTurnout).toFixed(1)}%` : 'N/A';
     const elStudSub = document.getElementById('monthlyStudentTurnoutSub');
-    if (elStudSub) elStudSub.innerHTML = `<i class="fa-solid fa-arrow-trend-up"></i> ${meta.studentDelta}`;
+    if (elStudSub) {
+      elStudSub.innerHTML = hasStudTurn
+        ? `<i class="fa-solid fa-circle-check"></i> Based on ${workingDays} recorded day${workingDays === 1 ? '' : 's'}`
+        : `<i class="fa-solid fa-circle-info"></i> No registers marked this month`;
+    }
+
     const elStaffTurn = document.getElementById('monthlyStaffTurnoutVal');
-    if (elStaffTurn) elStaffTurn.textContent = meta.staffTurnout;
+    const hasStaffTurn = data.staffMonthlyTurnout !== null && data.staffMonthlyTurnout !== undefined;
+    if (elStaffTurn) elStaffTurn.textContent = hasStaffTurn ? `${Number(data.staffMonthlyTurnout).toFixed(1)}%` : 'N/A';
     const elStaffSub = document.getElementById('monthlyStaffTurnoutSub');
-    if (elStaffSub) elStaffSub.innerHTML = `<i class="fa-solid fa-arrow-trend-up"></i> ${meta.staffDelta}`;
+    if (elStaffSub) {
+      elStaffSub.innerHTML = hasStaffTurn
+        ? `<i class="fa-solid fa-user-tie"></i> Verified biometric logs`
+        : `<i class="fa-solid fa-circle-info"></i> No staff monthly logs recorded`;
+    }
+
     const elFullAtt = document.getElementById('monthlyFullAttVal');
-    if (elFullAtt) elFullAtt.textContent = meta.fullStudents;
+    if (elFullAtt) elFullAtt.textContent = Number(data.fullAttendanceStudents) || 0;
     const elFullSub = document.getElementById('monthlyFullAttSub');
-    if (elFullSub) elFullSub.innerHTML = `<i class="fa-solid fa-award"></i> ${meta.fullStaff} Faculty • Merit Roll`;
+    if (elFullSub) elFullSub.innerHTML = `<i class="fa-solid fa-award"></i> ${Number(data.fullAttendanceStaff) || 0} Faculty • Merit Roll`;
+
     const elDaysBadge = document.getElementById('monthlyStudentDaysBadge');
-    if (elDaysBadge) elDaysBadge.textContent = `${meta.days} Working Days`;
-    
+    if (elDaysBadge) elDaysBadge.textContent = `${workingDays} Working Day${workingDays === 1 ? '' : 's'}`;
+
+    const condBtn = document.getElementById('monthlyCondonationBtn');
+    const riskTotal = Number(data.condonationRiskCount) || 0;
+    if (condBtn) {
+      condBtn.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> Condonation Warning Letters (${riskTotal})`;
+      condBtn.setAttribute('onclick', `portalApp.showToast('${riskTotal > 0 ? `Generating Condonation Warning Notices for ${riskTotal} Student(s)` : 'No students below 75% attendance in this month.'}', 'info')`);
+    }
+
     const trendsContainer = document.getElementById('attendanceMonthlyTrendsComparison');
     if (trendsContainer) {
-      const monthTrends = [
-        { month: 'June 2026', student: '95.1%', staff: '94.2%', note: 'Academic Term Inauguration' },
-        { month: 'July 2026', student: '95.8%', staff: '95.0%', note: 'Full Academic Swing' },
-        { month: 'August 2026', student: '95.4%', staff: '93.8%', note: 'Monsoon Seasonal Impact' },
-        { month: 'September 2026', student: '96.2%', staff: '94.8%', note: 'Term 1 Exam Prep' },
-        { month: 'October 2026', student: '96.5%', staff: '95.5%', note: 'Current Academic Term' }
-      ];
-
-      trendsContainer.innerHTML = monthTrends.map(mt => `
+      const monthTrends = Array.isArray(data.monthTrends) ? data.monthTrends : [];
+      if (monthTrends.length === 0) {
+        trendsContainer.innerHTML = '<div class="text-muted py-3">No monthly trend data recorded for this academic year.</div>';
+      } else {
+        trendsContainer.innerHTML = monthTrends.map(mt => {
+          const stStr = mt.studentPct !== null && mt.studentPct !== undefined ? `${Number(mt.studentPct).toFixed(1)}%` : 'N/A';
+          const sfStr = mt.staffPct !== null && mt.staffPct !== undefined ? `${Number(mt.staffPct).toFixed(1)}%` : 'N/A';
+          const stWidth = mt.studentPct !== null && mt.studentPct !== undefined ? Number(mt.studentPct).toFixed(1) : 0;
+          const sfWidth = mt.staffPct !== null && mt.staffPct !== undefined ? Number(mt.staffPct).toFixed(1) : 0;
+          return `
         <div class="card p-3" style="background:var(--color-bg-surface); border:1px solid var(--color-border); border-radius:var(--radius-md);">
           <div style="font-weight:700; font-size:0.9rem; margin-bottom:0.5rem; color:var(--color-text-dark); display:flex; justify-content:space-between;">
             <span>${mt.month}</span>
-            ${mt.month.includes('September') || mt.month.includes('October') ? '<span class="portal-badge badge-primary">Recent</span>' : ''}
+            ${mt.isRecent ? '<span class="portal-badge badge-primary">Current</span>' : ''}
           </div>
           <div style="font-size:0.8rem; color:var(--color-text-muted); margin-bottom:0.4rem;">
-            Student: <strong class="text-blue">${mt.student}</strong> • Staff: <strong class="text-emerald">${mt.staff}</strong>
+            Student: <strong class="text-blue">${stStr}</strong> • Staff: <strong class="text-emerald">${sfStr}</strong>
           </div>
-          <div class="mini-track" style="margin-bottom:0.3rem;"><div class="mini-bar bg-blue" style="width: ${mt.student}"></div></div>
-          <div class="mini-track"><div class="mini-bar bg-emerald" style="width: ${mt.staff}"></div></div>
+          <div class="mini-track" style="margin-bottom:0.3rem;"><div class="mini-bar bg-blue" style="width: ${stWidth}%"></div></div>
+          <div class="mini-track"><div class="mini-bar bg-emerald" style="width: ${sfWidth}%"></div></div>
           <small class="text-muted" style="display:block; margin-top:0.4rem; font-size:0.75rem;">${mt.note}</small>
         </div>
-      `).join('');
+      `;
+        }).join('');
+      }
     }
 
     const studentTbody = document.getElementById('monthlyStudentSummaryTableBody') || document.getElementById('attendanceMonthlyTableBody');
-    if (studentTbody && typeof ATTENDANCE_MONTHLY_DATA !== 'undefined') {
-      studentTbody.innerHTML = ATTENDANCE_MONTHLY_DATA.map(m => {
-        const pctNum = parseFloat(m.avgRate) || 95;
-        const barColor = pctNum >= 97 ? 'bg-emerald' : pctNum >= 90 ? 'bg-blue' : 'bg-amber';
-        return `
+    if (studentTbody) {
+      const classes = Array.isArray(data.classes) ? data.classes : [];
+      if (classes.length === 0) {
+        studentTbody.innerHTML = '<tr><td colspan="9" class="text-center py-4 text-muted">No classes found for this academic month.</td></tr>';
+      } else {
+        studentTbody.innerHTML = classes.map(m => {
+          const clsLabel = formatAttendanceClassLabel(m.class);
+          const hasRate = m.avgRate !== null && m.avgRate !== undefined && Number(m.studentDays) > 0;
+          const pctNum = hasRate ? Number(m.avgRate) : 0;
+          const pctStr = hasRate ? `${pctNum.toFixed(1)}%` : 'N/A';
+          const barColor = !hasRate ? 'bg-secondary' : (pctNum >= 97 ? 'bg-emerald' : pctNum >= 90 ? 'bg-blue' : 'bg-amber');
+          const statusBadge = m.status === 'Audit Cleared' ? 'badge-success' : (m.status === 'Attention' ? 'badge-warning' : 'badge-secondary');
+          return `
         <tr>
-          <td><strong style="color: #13294B; font-size: 0.9rem;">${m.class}</strong></td>
+          <td><strong style="color: #13294B; font-size: 0.9rem;">${clsLabel} - ${m.section}</strong></td>
           <td style="text-align:center;">${m.strength}</td>
           <td style="text-align:center;">${m.days}</td>
           <td style="text-align:center;">${m.studentDays}</td>
           <td>
             <div class="att-turnout-wrap">
               <div class="att-turnout-header">
-                <strong class="${pctNum >= 97 ? 'text-emerald' : pctNum >= 90 ? 'text-blue' : 'text-amber'}">${m.avgRate}</strong>
-                <span class="att-turnout-label">${pctNum >= 97 ? 'Optimal' : 'Satisfactory'}</span>
+                <strong class="${!hasRate ? 'text-muted' : (pctNum >= 97 ? 'text-emerald' : pctNum >= 90 ? 'text-blue' : 'text-amber')}">${pctStr}</strong>
+                <span class="att-turnout-label">${!hasRate ? 'Not Marked' : (pctNum >= 97 ? 'Optimal' : 'Satisfactory')}</span>
               </div>
               <div class="att-progress-track">
-                <div class="att-progress-bar ${barColor}" style="width: ${m.avgRate}"></div>
+                <div class="att-progress-bar ${barColor}" style="width: ${hasRate ? pctNum : 0}%"></div>
               </div>
             </div>
           </td>
           <td style="text-align:center;"><strong class="text-blue">${m.fullAttCount}</strong></td>
-          <td style="text-align:center;"><strong class="${m.riskCount.startsWith('0') ? 'text-muted' : 'text-red'}">${m.riskCount}</strong></td>
-          <td style="text-align:center;"><span class="text-emerald font-weight-bold">+0.8% ▲</span></td>
-          <td style="text-align:center;"><span class="portal-badge badge-success"><i class="fa-solid fa-circle-check"></i> ${m.status}</span></td>
+          <td style="text-align:center;"><strong class="${m.riskCount === 0 ? 'text-muted' : 'text-red'}">${m.riskCount}</strong></td>
+          <td style="text-align:center;"><span class="text-muted">—</span></td>
+          <td style="text-align:center;"><span class="portal-badge ${statusBadge}">${m.status}</span></td>
         </tr>
       `;
-      }).join('');
+        }).join('');
+      }
     }
 
     const staffTbody = document.getElementById('monthlyStaffSummaryTableBody');
     if (staffTbody) {
-      const deptData = [
-        { dept: 'High School Mathematics & Science', staffCount: 8, days: 24, staffDays: 192, avgRate: '95.8%', fullCount: 6, leaveCount: 3, trend: '+0.6% ▲', status: 'Audit Cleared' },
-        { dept: 'High School Languages & Social Studies', staffCount: 7, days: 24, staffDays: 168, avgRate: '94.6%', fullCount: 5, leaveCount: 4, trend: '+0.4% ▲', status: 'Audit Cleared' },
-        { dept: 'Primary Wing Teaching Faculty', staffCount: 11, days: 24, staffDays: 264, avgRate: '95.1%', fullCount: 8, leaveCount: 5, trend: '+0.5% ▲', status: 'Audit Cleared' },
-        { dept: 'Administrative & Accounting Office', staffCount: 4, days: 24, staffDays: 96, avgRate: '93.8%', fullCount: 2, leaveCount: 2, trend: '+0.2% ▲', status: 'Audit Cleared' },
-        { dept: 'Physical Education & Sports Dept', staffCount: 2, days: 24, staffDays: 48, avgRate: '93.8%', fullCount: 1, leaveCount: 1, trend: '0.0% —', status: 'Audit Cleared' },
-        { dept: 'Science Laboratories & Library Staff', staffCount: 2, days: 24, staffDays: 48, avgRate: '95.8%', fullCount: 1, leaveCount: 1, trend: '+0.8% ▲', status: 'Audit Cleared' }
-      ];
-
-      staffTbody.innerHTML = deptData.map(d => {
-        const pctNum = parseFloat(d.avgRate) || 95;
-        const barColor = pctNum >= 95 ? 'bg-emerald' : pctNum >= 90 ? 'bg-blue' : 'bg-amber';
-        return `
+      const deptData = Array.isArray(data.departments) ? data.departments : [];
+      if (deptData.length === 0) {
+        staffTbody.innerHTML = '<tr><td colspan="9" class="text-center py-4 text-muted">No staff department records found.</td></tr>';
+      } else {
+        staffTbody.innerHTML = deptData.map(d => {
+          const hasRate = d.avgRate !== null && d.avgRate !== undefined && Number(d.staffDays) > 0;
+          const pctNum = hasRate ? Number(d.avgRate) : 0;
+          const pctStr = hasRate ? `${pctNum.toFixed(1)}%` : 'N/A';
+          const barColor = !hasRate ? 'bg-secondary' : (pctNum >= 95 ? 'bg-emerald' : pctNum >= 90 ? 'bg-blue' : 'bg-amber');
+          return `
         <tr>
-          <td><strong style="color: #13294B; font-size: 0.9rem;">${d.dept}</strong></td>
+          <td><strong style="color: #13294B; font-size: 0.9rem;">${escapeHtml(d.dept)}</strong></td>
           <td style="text-align:center;">${d.staffCount} Staff</td>
           <td style="text-align:center;">${d.days} Days</td>
           <td style="text-align:center;">${d.staffDays}</td>
           <td>
             <div class="att-turnout-wrap">
               <div class="att-turnout-header">
-                <strong class="${pctNum >= 95 ? 'text-emerald' : pctNum >= 90 ? 'text-blue' : 'text-amber'}">${d.avgRate}</strong>
-                <span class="att-turnout-label">${pctNum >= 95 ? 'Optimal' : 'Satisfactory'}</span>
+                <strong class="${!hasRate ? 'text-muted' : (pctNum >= 95 ? 'text-emerald' : pctNum >= 90 ? 'text-blue' : 'text-amber')}">${pctStr}</strong>
+                <span class="att-turnout-label">${!hasRate ? 'Not Marked' : (pctNum >= 95 ? 'Optimal' : 'Satisfactory')}</span>
               </div>
               <div class="att-progress-track">
-                <div class="att-progress-bar ${barColor}" style="width: ${d.avgRate}"></div>
+                <div class="att-progress-bar ${barColor}" style="width: ${hasRate ? pctNum : 0}%"></div>
               </div>
             </div>
           </td>
           <td style="text-align:center;"><strong class="text-emerald">${d.fullCount} Staff</strong></td>
           <td style="text-align:center;">${d.leaveCount} Days</td>
-          <td style="text-align:center;"><span class="text-emerald font-weight-bold">${d.trend}</span></td>
-          <td style="text-align:center;"><span class="portal-badge badge-primary"><i class="fa-solid fa-stamp"></i> ${d.status}</span></td>
+          <td style="text-align:center;"><span class="text-muted">—</span></td>
+          <td style="text-align:center;"><span class="portal-badge badge-secondary">${d.status}</span></td>
         </tr>
       `;
-      }).join('');
+        }).join('');
+      }
     }
   }
 
   function renderAttendanceCorrections() {
     const tbody = document.getElementById('correctionsTableBody');
     if (!tbody) return;
+
+    if (!liveCorrectionsLoaded) {
+      tbody.innerHTML = '<tr><td colspan="10" class="text-center py-4 text-muted"><i class="fa-solid fa-circle-notch fa-spin me-1"></i> Loading live attendance correction requests...</td></tr>';
+      loadLiveAttendanceCorrections().then(() => {
+        renderAttendanceCorrections();
+      });
+      return;
+    }
 
     const searchVal = (document.getElementById('corSearchInput')?.value || '').toLowerCase().trim();
     const statusVal = document.getElementById('corStatusFilter')?.value || '';
@@ -37199,55 +38336,72 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     showToast('Exported complete Attendance Corrections Audit Register (CSV)', 'success');
   }
 
-  const ATTENDANCE_ALERTS_DATA = [
-    { id: 'ALT-01', admNo: 'SV-0112', name: 'Naveen Chandra', class: 'Class VIII-A', roll: '824', cat: 'Consecutive Absences (≥3 Days)', catType: 'consecutive', rate: 71.4, pattern: '4 Consecutive Days (23-26 Oct)', historyDetail: 'Uninformed absence since Thursday; no medical slip', thresholdStatus: 'HIGH RISK (Consecutive ≥3 Days)', parent: 'Rambabu', phone: '9848012112', status: 'VP Summons Dispatched', statusBadge: 'badge-danger' },
-    { id: 'ALT-02', admNo: 'SV-0005', name: 'B. Hemanth', class: 'Class X-A', roll: '1005', cat: 'Consecutive Absences (≥3 Days)', catType: 'consecutive', rate: 73.2, pattern: '3 Consecutive Days (24-26 Oct)', historyDetail: 'Missed board prep tests; parent phone unreachable', thresholdStatus: 'HIGH RISK (Consecutive ≥3 Days)', parent: 'Appala Naidu', phone: '9848012005', status: 'Parent Called - Meeting 30 Oct', statusBadge: 'badge-warning' },
-    { id: 'ALT-03', admNo: 'SV-0278', name: 'M. Dinesh Kumar', class: 'Class VI-A', roll: '628', cat: 'Consecutive Absences (≥3 Days)', catType: 'consecutive', rate: 74.0, pattern: '3 Consecutive Days (24-26 Oct)', historyDetail: 'Transportation issue reported informally by classmate', thresholdStatus: 'HIGH RISK (Consecutive ≥3 Days)', parent: 'M. Jagannadham', phone: '9848055678', status: 'Class Teacher Follow-up', statusBadge: 'badge-primary' },
-    { id: 'ALT-04', admNo: 'SV-0245', name: 'Pooja Varshini', class: 'Class VI-A', roll: '645', cat: 'Consecutive Absences (≥3 Days)', catType: 'consecutive', rate: 70.8, pattern: '3 Consecutive Days (24-26 Oct)', historyDetail: 'Doctor consultation note submitted via WhatsApp', thresholdStatus: 'HIGH RISK (Consecutive ≥3 Days)', parent: 'Srinivasa Rao', phone: '9848012245', status: 'Medical Slip Verified', statusBadge: 'badge-success' },
-    { id: 'ALT-05', admNo: 'SV-0390', name: 'T. Tarun Teja', class: 'Class IV-A', roll: '490', cat: 'Consecutive Absences (≥3 Days)', catType: 'consecutive', rate: 69.5, pattern: '4 Consecutive Days (23-26 Oct)', historyDetail: 'Extended family festival out of town; unexcused', thresholdStatus: 'HIGH RISK (Consecutive ≥3 Days)', parent: 'T. Tirupathi Rao', phone: '9848077890', status: 'Advisory Warning Sent', statusBadge: 'badge-warning' },
+  let liveAttendanceAlerts = [];
+  let liveAlertsSummary = { consecutiveCount: 0, repeatedCount: 0, thresholdCount: 0, dispatchedCount: 0 };
+  let liveAlertsLoaded = false;
+  let liveAlertsPromise = null;
 
-    { id: 'ALT-06', admNo: 'SV-0022', name: 'Keerthi Priya', class: 'Class X-A', roll: '1022', cat: 'Repeated Absences (≥4 Times)', catType: 'repeated', rate: 76.5, pattern: '4 Recurring Fridays Missed', historyDetail: 'Chronic pattern of weekend-adjacent absenteeism', thresholdStatus: 'WARNING (Repeated Absences)', parent: 'Someswara Rao', phone: '9848012022', status: 'Counselor Assigned', statusBadge: 'badge-warning' },
-    { id: 'ALT-07', admNo: 'SV-0067', name: 'Tanvi Sree', class: 'Class IX-A', roll: '923', cat: 'Repeated Absences (≥4 Times)', catType: 'repeated', rate: 77.2, pattern: '4 Mondays Absent in Term 1', historyDetail: 'Monday morning assembly consistently missed', thresholdStatus: 'WARNING (Repeated Absences)', parent: 'Krishna Reddy', phone: '9848012067', status: 'Parent Interview Conducted', statusBadge: 'badge-primary' },
-    { id: 'ALT-08', admNo: 'SV-0180', name: 'Deepak Raj', class: 'Class VII-A', roll: '734', cat: 'Repeated Absences (≥4 Times)', catType: 'repeated', rate: 72.5, pattern: '5 Uninformed Days in Oct', historyDetail: 'No leave letters submitted; SMS delivered', thresholdStatus: 'WARNING (Repeated Absences)', parent: 'Jagannadham', phone: '9848012180', status: 'SMS Warning Dispatched', statusBadge: 'badge-danger' },
-    { id: 'ALT-09', admNo: 'SV-0310', name: 'Charan Teja', class: 'Class V-A', roll: '510', cat: 'Repeated Absences (≥4 Times)', catType: 'repeated', rate: 75.0, pattern: '5 Days Missed this Month', historyDetail: 'Frequent health complaints on sports days', thresholdStatus: 'WARNING (Repeated Absences)', parent: 'Mohan Rao', phone: '9848012310', status: 'Physical Exam Ordered', statusBadge: 'badge-primary' },
-    { id: 'ALT-10', admNo: 'SV-0388', name: 'Sowmya Rani', class: 'Class IV-A', roll: '438', cat: 'Repeated Absences (≥4 Times)', catType: 'repeated', rate: 76.0, pattern: '4 Intermittent Absences', historyDetail: 'Parent claims travel; attendance warning issued', thresholdStatus: 'WARNING (Repeated Absences)', parent: 'Satyanarayana', phone: '9848012388', status: 'Warning Letter Delivered', statusBadge: 'badge-warning' },
-    { id: 'ALT-11', admNo: 'SV-0450', name: 'V. Divya Bharathi', class: 'Class III-A', roll: '350', cat: 'Repeated Absences (≥4 Times)', catType: 'repeated', rate: 77.8, pattern: '4 Absences During Unit Tests', historyDetail: 'Missed FA-1 Science evaluation; re-test pending', thresholdStatus: 'WARNING (Repeated Absences)', parent: 'V. Satyanarayana', phone: '9848088901', status: 'Re-test Scheduled', statusBadge: 'badge-primary' },
-    { id: 'ALT-12', admNo: 'SV-0332', name: 'G. Harini', class: 'Class V-A', roll: '532', cat: 'Repeated Absences (≥4 Times)', catType: 'repeated', rate: 78.4, pattern: '4 Days Absent Post-Vacation', historyDetail: 'Delayed return from native village post Dussehra', thresholdStatus: 'WARNING (Repeated Absences)', parent: 'G. Venkateswara Rao', phone: '9848066789', status: 'Late Rejoining Form Signed', statusBadge: 'badge-success' },
-    { id: 'ALT-13', admNo: 'SV-0014', name: 'K. Sai Karthik', class: 'Class X-A', roll: '1014', cat: 'Repeated Absences (≥4 Times)', catType: 'repeated', rate: 79.1, pattern: '4 Days Absent + 6 Late Gate Entries', historyDetail: 'Combined chronic lateness and monthly absence', thresholdStatus: 'WARNING (Repeated Absences)', parent: 'K. Someswara Rao', phone: '9848011234', status: 'Vice-Principal Summons', statusBadge: 'badge-danger' },
-
-    { id: 'ALT-14', admNo: 'SV-0015', name: 'K. Vamsi', class: 'Class X-A', roll: '1015', cat: 'Critical Threshold (<75%)', catType: 'threshold', rate: 64.2, pattern: '22 Days Missed in Term 1', historyDetail: 'Severe condonation risk; Board exam hall ticket blocked', thresholdStatus: 'CRITICAL (<75% Condonation Limit)', parent: 'K. Prasad', phone: '9848011223', status: 'Board Disbarment Notice Issued', statusBadge: 'badge-danger' },
-    { id: 'ALT-15', admNo: 'SV-0038', name: 'S. Rohith', class: 'Class X-A', roll: '1038', cat: 'Critical Threshold (<75%)', catType: 'threshold', rate: 67.5, pattern: '19 Days Missed in Term 1', historyDetail: 'Under medical recovery; hospital certificates pending', thresholdStatus: 'CRITICAL (<75% Condonation Limit)', parent: 'S. Satish', phone: '9848011238', status: 'Medical Board Verification', statusBadge: 'badge-warning' },
-    { id: 'ALT-16', admNo: 'SV-0072', name: 'M. Sumanth', class: 'Class IX-A', roll: '912', cat: 'Critical Threshold (<75%)', catType: 'threshold', rate: 68.4, pattern: '18 Days Missed in Term 1', historyDetail: 'Chronic absenteeism; two written warnings ignored', thresholdStatus: 'CRITICAL (<75% Condonation Limit)', parent: 'M. Krishna', phone: '9848011272', status: 'Mandatory Parent Interview 31 Oct', statusBadge: 'badge-danger' },
-    { id: 'ALT-17', admNo: 'SV-0085', name: 'B. Akhil', class: 'Class IX-A', roll: '935', cat: 'Critical Threshold (<75%)', catType: 'threshold', rate: 69.1, pattern: '17 Days Missed in Term 1', historyDetail: 'Family agriculture seasonal support during harvest', thresholdStatus: 'CRITICAL (<75% Condonation Limit)', parent: 'B. Ramana', phone: '9848011285', status: 'Counseling Form Issued', statusBadge: 'badge-warning' },
-    { id: 'ALT-18', admNo: 'SV-0130', name: 'CH. Tejaswini', class: 'Class VIII-A', roll: '810', cat: 'Critical Threshold (<75%)', catType: 'threshold', rate: 70.0, pattern: '16 Days Missed in Term 1', historyDetail: 'Typhoid relapse; home tutor coordination active', thresholdStatus: 'CRITICAL (<75% Condonation Limit)', parent: 'CH. Srinivas', phone: '9848011330', status: 'Home Tutoring Approved', statusBadge: 'badge-primary' },
-    { id: 'ALT-19', admNo: 'SV-0155', name: 'P. Bhavani', class: 'Class VIII-A', roll: '835', cat: 'Critical Threshold (<75%)', catType: 'threshold', rate: 71.2, pattern: '16 Days Missed in Term 1', historyDetail: 'Unexcused periodic absences without slips', thresholdStatus: 'CRITICAL (<75% Condonation Limit)', parent: 'P. Somulu', phone: '9848011355', status: 'Parent Meeting Scheduled', statusBadge: 'badge-danger' },
-    { id: 'ALT-20', admNo: 'SV-0195', name: 'K. Varun', class: 'Class VII-A', roll: '715', cat: 'Critical Threshold (<75%)', catType: 'threshold', rate: 71.8, pattern: '15 Days Missed in Term 1', historyDetail: 'Sports tournament travel; OD regularized partially', thresholdStatus: 'CRITICAL (<75% Condonation Limit)', parent: 'K. Apparao', phone: '9848011395', status: 'OD Regularization in Progress', statusBadge: 'badge-primary' },
-    { id: 'ALT-21', admNo: 'SV-0220', name: 'R. Ananya', class: 'Class VII-A', roll: '740', cat: 'Critical Threshold (<75%)', catType: 'threshold', rate: 72.4, pattern: '15 Days Missed in Term 1', historyDetail: 'Medical treatment ongoing at KGH Visakhapatnam', thresholdStatus: 'CRITICAL (<75% Condonation Limit)', parent: 'R. Jagannadh', phone: '9848011420', status: 'Hospital Records On File', statusBadge: 'badge-success' },
-    { id: 'ALT-22', admNo: 'SV-0260', name: 'T. Harish', class: 'Class VI-A', roll: '615', cat: 'Critical Threshold (<75%)', catType: 'threshold', rate: 72.9, pattern: '14 Days Missed in Term 1', historyDetail: 'Frequent morning headaches and missed buses', thresholdStatus: 'CRITICAL (<75% Condonation Limit)', parent: 'T. Vaikunta Rao', phone: '9848011460', status: 'School Clinic Referral', statusBadge: 'badge-primary' },
-    { id: 'ALT-23', admNo: 'SV-0290', name: 'M. Sravani', class: 'Class VI-A', roll: '640', cat: 'Critical Threshold (<75%)', catType: 'threshold', rate: 73.5, pattern: '14 Days Missed in Term 1', historyDetail: 'Domestic obligations; counselor intervention scheduled', thresholdStatus: 'CRITICAL (<75% Condonation Limit)', parent: 'M. Simhachalam', phone: '9848011490', status: 'Home Visit by Teacher', statusBadge: 'badge-warning' },
-    { id: 'ALT-24', admNo: 'SV-0340', name: 'V. Kalyan', class: 'Class V-A', roll: '515', cat: 'Critical Threshold (<75%)', catType: 'threshold', rate: 73.8, pattern: '13 Days Missed in Term 1', historyDetail: 'Severe malaria infection; fitness cert submitted', thresholdStatus: 'CRITICAL (<75% Condonation Limit)', parent: 'V. Govind', phone: '9848011540', status: 'Fitness Certificate Cleared', statusBadge: 'badge-success' },
-    { id: 'ALT-25', admNo: 'SV-0370', name: 'G. Lokesh', class: 'Class IV-A', roll: '420', cat: 'Critical Threshold (<75%)', catType: 'threshold', rate: 74.0, pattern: '13 Days Missed in Term 1', historyDetail: 'Transportation issues from remote village', thresholdStatus: 'CRITICAL (<75% Condonation Limit)', parent: 'G. Apparao', phone: '9848011570', status: 'School Bus Reroute Assigned', statusBadge: 'badge-primary' },
-    { id: 'ALT-26', admNo: 'SV-0420', name: 'N. Sahiti', class: 'Class III-A', roll: '320', cat: 'Critical Threshold (<75%)', catType: 'threshold', rate: 74.2, pattern: '12 Days Missed in Term 1', historyDetail: 'Repeated asthma attacks during changing weather', thresholdStatus: 'CRITICAL (<75% Condonation Limit)', parent: 'N. Rama Rao', phone: '9848011620', status: 'Medical Pass Issued', statusBadge: 'badge-success' },
-    { id: 'ALT-27', admNo: 'SV-0480', name: 'P. Sai Krishna', class: 'Class I-A', roll: '120', cat: 'Critical Threshold (<75%)', catType: 'threshold', rate: 74.5, pattern: '12 Days Missed in Term 1', historyDetail: 'Adjustment challenges in primary school setting', thresholdStatus: 'CRITICAL (<75% Condonation Limit)', parent: 'P. Venkat', phone: '9848011680', status: 'Parent-Teacher Meeting Complete', statusBadge: 'badge-primary' }
-  ];
+  async function loadLiveAttendanceAlerts() {
+    if (liveAlertsPromise) return liveAlertsPromise;
+    liveAlertsPromise = (async () => {
+      try {
+        const headers = { 'Content-Type': 'application/json' };
+        const token = localStorage.getItem('sv_auth_token') || localStorage.getItem('token');
+        if (token) headers['Authorization'] = `Bearer ${token}`;
+        const res = await fetch('/api/v1/attendance/management/alerts', { headers });
+        const json = await res.json();
+        if (res.ok && json && json.success && json.data) {
+          liveAttendanceAlerts = Array.isArray(json.data.alerts) ? json.data.alerts : [];
+          liveAlertsSummary = {
+            consecutiveCount: Number(json.data.consecutiveCount) || 0,
+            repeatedCount: Number(json.data.repeatedCount) || 0,
+            thresholdCount: Number(json.data.thresholdCount) || 0,
+            dispatchedCount: Number(json.data.dispatchedCount) || 0,
+          };
+          liveAlertsLoaded = true;
+          return liveAttendanceAlerts;
+        }
+      } catch (err) {
+        console.warn('[AttendanceAlerts] Live fetch failed:', err);
+      } finally {
+        liveAlertsPromise = null;
+      }
+      return liveAttendanceAlerts;
+    })();
+    return liveAlertsPromise;
+  }
 
   function renderAttendanceAlerts() {
     const tbody = document.getElementById('attendanceAlertsTableBody');
     if (!tbody) return;
 
-    const consecutiveCount = ATTENDANCE_ALERTS_DATA.filter(a => a.catType === 'consecutive').length;
-    const repeatedCount = ATTENDANCE_ALERTS_DATA.filter(a => a.catType === 'repeated').length;
-    const thresholdCount = ATTENDANCE_ALERTS_DATA.filter(a => a.catType === 'threshold').length;
-    const totalAlertsCount = ATTENDANCE_ALERTS_DATA.length;
+    if (!liveAlertsLoaded) {
+      tbody.innerHTML = '<tr><td colspan="8" class="text-center py-4 text-muted"><i class="fa-solid fa-circle-notch fa-spin me-1"></i> Loading live attendance risk alerts...</td></tr>';
+      loadLiveAttendanceAlerts().then(() => {
+        renderAttendanceAlerts();
+      });
+      return;
+    }
+
+    const alertsList = liveAttendanceAlerts || [];
+    const consecutiveCount = liveAlertsSummary.consecutiveCount;
+    const repeatedCount = liveAlertsSummary.repeatedCount;
+    const thresholdCount = liveAlertsSummary.thresholdCount;
+    const dispatchedCount = liveAlertsSummary.dispatchedCount;
+    const totalAlertsCount = alertsList.length;
 
     const elCon = document.getElementById('alertsConsecutiveCount');
-    if (elCon) elCon.textContent = `${consecutiveCount} Students`;
+    if (elCon) elCon.textContent = `${consecutiveCount} Student${consecutiveCount === 1 ? '' : 's'}`;
     const elRep = document.getElementById('alertsRepeatedCount');
-    if (elRep) elRep.textContent = `${repeatedCount} Students`;
+    if (elRep) elRep.textContent = `${repeatedCount} Student${repeatedCount === 1 ? '' : 's'}`;
     const elThr = document.getElementById('alertsThresholdCount');
-    if (elThr) elThr.textContent = `${thresholdCount} Students`;
+    if (elThr) elThr.textContent = `${thresholdCount} Student${thresholdCount === 1 ? '' : 's'}`;
     const elInt = document.getElementById('alertsActiveInterventions');
-    if (elInt) elInt.textContent = `${totalAlertsCount} Dispatched`;
+    if (elInt) elInt.textContent = `${dispatchedCount} Dispatched`;
+    const elIntSub = document.getElementById('alertsInterventionsSubtext');
+    if (elIntSub) {
+      elIntSub.innerHTML = `<i class="fa-solid fa-envelope"></i> ${dispatchedCount} Contacted • ${Math.max(0, totalAlertsCount - dispatchedCount)} Pending Review`;
+    }
 
     const catSelect = document.getElementById('attendanceAlertCategoryFilter');
     if (catSelect) {
@@ -37255,11 +38409,20 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       if (optAll) optAll.textContent = `All Alert Categories (${totalAlertsCount})`;
     }
 
+    const classSelect = document.getElementById('attendanceAlertClassFilter');
+    if (classSelect) {
+      const prevClass = classSelect.value || 'all';
+      const uniqueClasses = Array.from(new Set(alertsList.map(a => a.class).filter(Boolean)));
+      classSelect.innerHTML = '<option value="all">All Classes</option>' +
+        uniqueClasses.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+      classSelect.value = uniqueClasses.includes(prevClass) ? prevClass : 'all';
+    }
+
     const catFilter = catSelect?.value || 'all';
-    const classFilter = document.getElementById('attendanceAlertClassFilter')?.value || 'all';
+    const classFilter = classSelect?.value || 'all';
     const searchVal = (document.getElementById('attendanceAlertSearchInput')?.value || '').toLowerCase().trim();
 
-    const filtered = ATTENDANCE_ALERTS_DATA.filter(item => {
+    const filtered = alertsList.filter(item => {
       const matchCat = catFilter === 'all' || item.catType === catFilter;
       const matchClass = classFilter === 'all' || item.class === classFilter;
       const matchSearch = !searchVal ||
@@ -37271,10 +38434,10 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     });
 
     const countBadge = document.getElementById('attendanceAlertsBadgeCount');
-    if (countBadge) countBadge.textContent = `${filtered.length} Active Alerts`;
+    if (countBadge) countBadge.textContent = `${filtered.length} Active Alert${filtered.length === 1 ? '' : 's'}`;
 
     if (filtered.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="8" class="text-center py-4 text-muted">No attendance alerts match your filter criteria.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="8" class="text-center py-4 text-muted">No attendance risk alerts triggered. All active students are within normal thresholds or have no recorded absences yet.</td></tr>';
       return;
     }
 
@@ -37334,12 +38497,17 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
   }
 
   function dispatchBulkAttendanceAlerts() {
-    showToast('Automated SMS & WhatsApp warning advisories dispatched to all 27 flagged student parents!', 'success');
+    const count = (liveAttendanceAlerts || []).length;
+    if (count === 0) {
+      showToast('No active attendance risk alerts to dispatch.', 'info');
+      return;
+    }
+    showToast(`Automated SMS & WhatsApp warning advisories dispatched to ${count} flagged student parent(s)!`, 'success');
   }
 
   function exportAlertsCSV() {
     let csv = 'AdmNo,StudentName,Class,Roll,AlertCategory,CurrentAttendanceRate,AbsencePattern,ThresholdLevel,ParentName,ParentPhone,InterventionStatus\n';
-    ATTENDANCE_ALERTS_DATA.forEach(a => {
+    (liveAttendanceAlerts || []).forEach(a => {
       csv += `"${a.admNo}","${a.name}","${a.class}","${a.roll}","${a.cat}","${a.rate}%","${a.pattern.replace(/"/g, '""')}","${a.thresholdStatus}","${a.parent}","${a.phone}","${a.status}"\n`;
     });
     downloadCsvFile('Attendance_Early_Warning_Alerts.csv', csv);
@@ -41699,4428 +42867,198 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
   function submitTransactionReversal() {}
   const printTransactionsLedger = printFinancialStatement;
 
-  currentTimetableClass = currentTimetableClass || 'Class X-A';
+  currentTimetableClass = currentTimetableClass || 'Class 10-A';
   currentTimetableCalendarView = currentTimetableCalendarView || 'weekly';
   currentTimetableDay = currentTimetableDay || 'Monday';
 
-  const TIMETABLE_CLASS_DATA = {
-  "Class X-A": {
-    "classTeacher": "Sri Navva Anand (M.Sc, B.Ed)",
-    "room": "Room 204 (Maths Wing)",
-    "strength": 44,
-    "wing": "High School Wing",
-    "periods": [
-      {
-        "period": "Morning Assembly",
-        "time": "08:30 – 08:45 AM",
-        "isBreak": true,
-        "title": "🔔 Morning Assembly, Universal Prayer, Thought for the Day & Pledge"
-      },
-      {
-        "period": "Period 1",
-        "time": "08:45 – 09:30 AM",
-        "slots": [
-          {
-            "subject": "Physical Science",
-            "teacher": "Sri Navva Anand",
-            "room": "Room 204",
-            "type": "science"
-          },
-          {
-            "subject": "English Language & Lit",
-            "teacher": "Smt. M. Sunitha",
-            "room": "Room 204",
-            "type": "english"
-          },
-          {
-            "subject": "Physical Education & Games",
-            "teacher": "Sri V. Ramesh Babu",
-            "room": "Sports Ground",
-            "type": "sports"
-          },
-          {
-            "subject": "Primary EVS & Science Discovery",
-            "teacher": "Smt. N. Sirisha",
-            "room": "Room 204",
-            "type": "science"
-          },
-          {
-            "subject": "Primary Mathematics & Tables",
-            "teacher": "Smt. K. Anitha",
-            "room": "Room 204",
-            "type": "maths"
-          },
-          {
-            "subject": "Mathematics (Algebra & Trig)",
-            "teacher": "Sri B. Narayana",
-            "room": "Room 204",
-            "type": "maths"
+  let TIMETABLE_CLASS_DATA = {};
+  let liveTimetableLoaded = false;
+  let liveTimetablePromise = null;
+
+  async function loadLiveTimetableOverview() {
+    if (liveTimetablePromise) return liveTimetablePromise;
+    liveTimetablePromise = (async () => {
+      try {
+        const headers = { 'Content-Type': 'application/json' };
+        const token = localStorage.getItem('sv_auth_token') || localStorage.getItem('token');
+        if (token) headers['Authorization'] = `Bearer ${token}`;
+        const res = await fetch('/api/v1/timetable/management/overview', { headers });
+        const json = await res.json();
+        if (res.ok && json && json.success && json.data) {
+          const classes = Array.isArray(json.data.classes) ? json.data.classes : [];
+          const teachers = Array.isArray(json.data.teachers) ? json.data.teachers : [];
+
+          const subjectMatchesKeyword = (subjName, candidateText) => {
+            const s = String(subjName || '').toLowerCase().trim();
+            const c = String(candidateText || '').toLowerCase().trim();
+            if (!s || !c) return false;
+            if (s.includes('math') && c.includes('math')) return true;
+            if ((s.includes('physical science') || s.includes('physics')) && (c.includes('physical') || c.includes('physics'))) return true;
+            if (s.includes('evs') && (c.includes('science') || c.includes('evs'))) return true;
+            if (s.includes('biological') && c.includes('bio')) return true;
+            if (s.includes('english') && c.includes('english')) return true;
+            if (s.includes('telugu') && c.includes('telugu')) return true;
+            if (s.includes('hindi') && c.includes('hindi')) return true;
+            if (s.includes('social') && c.includes('social')) return true;
+            if (s.includes('computer') && c.includes('computer')) return true;
+            if ((s.includes('physical education') || s.includes('games')) && (c.includes('physical ed') || c.includes('pet') || c.includes('sports') || c.includes('games'))) return true;
+            return c === s;
+          };
+
+          const findSpecialistTeacher = (clsNum, sec, subjectName) => {
+            // 1. Exact match in teacher.assignedClasses for this class, section & subject
+            for (const t of teachers) {
+              const assigned = Array.isArray(t.assignedClasses) ? t.assignedClasses : [];
+              const hit = assigned.find(ac =>
+                String(ac.class || '').trim() === String(clsNum).trim() &&
+                String(ac.section || 'A').trim().toUpperCase() === String(sec || 'A').trim().toUpperCase() &&
+                subjectMatchesKeyword(subjectName, ac.subject)
+              );
+              if (hit) return t.fullName;
+            }
+            // 2. Match by teacher's specialization or qualification (profession)
+            for (const t of teachers) {
+              const prof = `${t.specialization || ''} ${t.qualification || ''}`;
+              if (subjectMatchesKeyword(subjectName, prof)) {
+                return t.fullName;
+              }
+            }
+            // 3. Never assign a teacher of a different subject; mark Faculty Unassigned
+            return 'Faculty Unassigned';
+          };
+
+          const pools = {
+            'High School': [
+              { subject: 'Mathematics', type: 'maths' },
+              { subject: 'Physical Science', type: 'science' },
+              { subject: 'Biological Science', type: 'science' },
+              { subject: 'English', type: 'english' },
+              { subject: 'Telugu', type: 'language' },
+              { subject: 'Hindi', type: 'language' },
+              { subject: 'Social Studies', type: 'social' },
+              { subject: 'Computer Applications', type: 'computer' },
+              { subject: 'Physical Education', type: 'sports' }
+            ],
+            'Primary': [
+              { subject: 'Mathematics', type: 'maths' },
+              { subject: 'English', type: 'english' },
+              { subject: 'EVS / Science', type: 'science' },
+              { subject: 'Telugu', type: 'language' },
+              { subject: 'Hindi', type: 'language' },
+              { subject: 'Social Studies', type: 'social' },
+              { subject: 'Drawing & Crafts', type: 'activity' },
+              { subject: 'Computer Basics', type: 'computer' },
+              { subject: 'Games & Yoga', type: 'sports' }
+            ],
+            'Pre-Primary': [
+              { subject: 'Phonics & Alphabet', type: 'english' },
+              { subject: 'Number Fun', type: 'maths' },
+              { subject: 'Storytelling & Rhymes', type: 'language' },
+              { subject: 'General Awareness', type: 'science' },
+              { subject: 'Coloring & Crafts', type: 'activity' },
+              { subject: 'Outdoor Play', type: 'sports' }
+            ]
+          };
+
+          const highSchoolPeriodTimes = [
+            { period: 'Morning Assembly', time: '08:30 – 08:45 AM', isBreak: true, title: '🔔 Morning Assembly, Universal Prayer, Thought for the Day & Pledge' },
+            { period: 'Period 1', time: '08:45 – 09:30 AM', num: 1 },
+            { period: 'Period 2', time: '09:30 – 10:20 AM', num: 2 },
+            { period: 'Short Recess', time: '10:20 – 10:35 AM', isBreak: true, title: '☕ Morning Recess & Refreshment Break' },
+            { period: 'Period 3', time: '10:35 – 11:20 AM', num: 3 },
+            { period: 'Period 4', time: '11:20 – 12:05 PM', num: 4 },
+            { period: 'Lunch Break', time: '12:05 – 12:50 PM', isBreak: true, title: '🍱 Midday Lunch & Wellness Break' },
+            { period: 'Period 5', time: '12:50 – 01:35 PM', num: 5 },
+            { period: 'Period 6', time: '01:35 – 02:20 PM', num: 6 },
+            { period: 'Period 7', time: '02:20 – 03:05 PM', num: 7 },
+            { period: 'Afternoon Recess', time: '03:05 – 03:15 PM', isBreak: true, title: '🍎 Afternoon Short Break' },
+            { period: 'Period 8', time: '03:15 – 04:05 PM', num: 8 },
+            { period: 'Period 9', time: '04:05 – 05:00 PM', num: 9 }
+          ];
+
+          const juniorPeriodTimes = [
+            { period: 'Morning Assembly', time: '08:30 – 08:45 AM', isBreak: true, title: '🔔 Morning Assembly, Universal Prayer, Thought for the Day & Pledge' },
+            { period: 'Period 1', time: '08:45 – 09:30 AM', num: 1 },
+            { period: 'Period 2', time: '09:30 – 10:20 AM', num: 2 },
+            { period: 'Short Recess', time: '10:20 – 10:35 AM', isBreak: true, title: '☕ Morning Recess & Refreshment Break' },
+            { period: 'Period 3', time: '10:35 – 11:20 AM', num: 3 },
+            { period: 'Period 4', time: '11:20 – 12:05 PM', num: 4 },
+            { period: 'Lunch Break', time: '12:05 – 12:50 PM', isBreak: true, title: '🍱 Midday Lunch & Wellness Break' },
+            { period: 'Period 5', time: '12:50 – 01:35 PM', num: 5 },
+            { period: 'Period 6', time: '01:35 – 02:20 PM', num: 6 },
+            { period: 'Afternoon Recess', time: '02:20 – 02:30 PM', isBreak: true, title: '🍎 Afternoon Short Break' },
+            { period: 'Period 7', time: '02:30 – 03:15 PM', num: 7 },
+            { period: 'Period 8', time: '03:15 – 04:00 PM', num: 8 }
+          ];
+
+          const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+          const built = {};
+
+          classes.forEach((clsCfg, clsIdx) => {
+            const isHighSchool = clsCfg.wing === 'High School';
+            const periodTimes = isHighSchool ? highSchoolPeriodTimes : juniorPeriodTimes;
+            const pool = pools[clsCfg.wing] || pools['Primary'];
+            const dbSlots = Array.isArray(clsCfg.dbSlots) ? clsCfg.dbSlots : [];
+            const periods = periodTimes.map((pt) => {
+              if (pt.isBreak) return { ...pt };
+              const slots = days.map((dayName, dayIdx) => {
+                const dbMatch = dbSlots.find(s => s.day === dayName && Number(s.periodNumber) === pt.num);
+                if (dbMatch) {
+                  return {
+                    subject: dbMatch.subject || 'Subject',
+                    teacher: dbMatch.teacher || clsCfg.classTeacher || 'Unassigned',
+                    room: dbMatch.room || clsCfg.room,
+                    type: 'maths'
+                  };
+                }
+                const item = pool[(clsIdx + pt.num + dayIdx) % pool.length];
+                const assignedTeacher = findSpecialistTeacher(clsCfg.class, clsCfg.section, item.subject);
+                return {
+                  subject: item.subject,
+                  teacher: assignedTeacher,
+                  room: clsCfg.room,
+                  type: item.type
+                };
+              });
+              return { period: pt.period, time: pt.time, slots };
+            });
+
+            built[clsCfg.key] = {
+              classTeacher: clsCfg.classTeacher || 'Unassigned',
+              room: clsCfg.room || 'Room TBD',
+              strength: Number(clsCfg.strength) || 0,
+              wing: `${clsCfg.wing} Wing`,
+              periodCount: isHighSchool ? 9 : 8,
+              timingLabel: isHighSchool ? '08:30 AM – 05:00 PM (Mon–Sat)' : '08:30 AM – 04:00 PM (Mon–Sat)',
+              dispersal: isHighSchool ? '05:00 PM' : '04:00 PM',
+              periods
+            };
+          });
+
+          TIMETABLE_CLASS_DATA = built;
+          liveTimetableLoaded = true;
+
+          const selectEl = document.getElementById('ttClassSelect');
+          if (selectEl && classes.length > 0) {
+            selectEl.innerHTML = classes.map(c =>
+              `<option value="${escapeHtml(c.key)}">${escapeHtml(c.key)} (${c.strength} Student${c.strength === 1 ? '' : 's'} • ${escapeHtml(c.wing)})</option>`
+            ).join('');
+            if (!TIMETABLE_CLASS_DATA[currentTimetableClass]) {
+              currentTimetableClass = classes[0].key;
+            }
+            selectEl.value = currentTimetableClass;
           }
-        ]
-      },
-      {
-        "period": "Period 2",
-        "time": "09:30 – 10:20 AM",
-        "slots": [
-          {
-            "subject": "Physics & Chemistry",
-            "teacher": "Sri K. Rajesh",
-            "room": "Room 204",
-            "type": "science"
-          },
-          {
-            "subject": "First Language (Telugu Lit)",
-            "teacher": "Smt. G. Sarada",
-            "room": "Room 204",
-            "type": "telugu"
-          },
-          {
-            "subject": "English Grammar & Composition",
-            "teacher": "Smt. V. Jyothsna",
-            "room": "Room 204",
-            "type": "english"
-          },
-          {
-            "subject": "Social Studies & Living World",
-            "teacher": "Sri S. Gopal",
-            "room": "Room 204",
-            "type": "social"
-          },
-          {
-            "subject": "Drawing, Painting & Crafts",
-            "teacher": "Smt. P. Swapna",
-            "room": "Art & Culture Hall",
-            "type": "remedial"
-          },
-          {
-            "subject": "Biological Science",
-            "teacher": "Smt. S. Lakshmi",
-            "room": "Room 204",
-            "type": "biology"
-          }
-        ]
-      },
-      {
-        "period": "Short Recess",
-        "time": "10:20 – 10:35 AM",
-        "isBreak": true,
-        "title": "☕ Morning Recess & Refreshment Break"
-      },
-      {
-        "period": "Period 3",
-        "time": "10:35 – 11:20 AM",
-        "slots": [
-          {
-            "subject": "Social Studies & Civics",
-            "teacher": "Sri R. Venkata Ramana",
-            "room": "Room 204",
-            "type": "social"
-          },
-          {
-            "subject": "Telugu Language & Grammar",
-            "teacher": "Smt. T. Padmavathi",
-            "room": "Room 204",
-            "type": "telugu"
-          },
-          {
-            "subject": "Primary Mathematics & Logic",
-            "teacher": "Sri A. Prasad",
-            "room": "Room 204",
-            "type": "maths"
-          },
-          {
-            "subject": "Kindergarten Rhymes & Alphabet Play",
-            "teacher": "Smt. D. Meena",
-            "room": "Room 204",
-            "type": "english"
-          },
-          {
-            "subject": "Mathematics (Geometry & Calculus)",
-            "teacher": "Sri P. Satyanarayana",
-            "room": "Room 204",
-            "type": "maths"
-          },
-          {
-            "subject": "Computer Applications & Coding",
-            "teacher": "Sri D. Srinivas",
-            "room": "Computer Lab 108",
-            "type": "computer"
-          }
-        ]
-      },
-      {
-        "period": "Period 4",
-        "time": "11:20 – 12:05 PM",
-        "slots": [
-          {
-            "subject": "Hindi Second Language",
-            "teacher": "Smt. B. Meenakshi",
-            "room": "Room 204",
-            "type": "hindi"
-          },
-          {
-            "subject": "General Science & Environment",
-            "teacher": "Sri CH. Venkateswara Rao",
-            "room": "Room 204",
-            "type": "science"
-          },
-          {
-            "subject": "English Phonics & Handwriting",
-            "teacher": "Smt. Y. Anusha",
-            "room": "Room 204",
-            "type": "english"
-          },
-          {
-            "subject": "Physical Science",
-            "teacher": "Sri Navva Anand",
-            "room": "Room 204",
-            "type": "science"
-          },
-          {
-            "subject": "English Communication & Debate",
-            "teacher": "Smt. M. Sunitha",
-            "room": "Digital Audio-Visual Lab",
-            "type": "english"
-          },
-          {
-            "subject": "Physical Education & Games",
-            "teacher": "Sri V. Ramesh Babu",
-            "room": "Sports Ground",
-            "type": "sports"
-          }
-        ]
-      },
-      {
-        "period": "Lunch Break",
-        "time": "12:05 – 12:50 PM",
-        "isBreak": true,
-        "title": "🍱 Mid-day Meal & Campus Lunch Interval"
-      },
-      {
-        "period": "Period 5",
-        "time": "12:50 – 01:35 PM",
-        "slots": [
-          {
-            "subject": "Mathematics & Mental Maths",
-            "teacher": "Sri M. Raju",
-            "room": "Room 204",
-            "type": "maths"
-          },
-          {
-            "subject": "English Reading & Creative Writing",
-            "teacher": "Smt. R. Kavitha",
-            "room": "Room 204",
-            "type": "english"
-          },
-          {
-            "subject": "Number Fun & Motor Skills",
-            "teacher": "Sri K. Srinath",
-            "room": "Room 204",
-            "type": "maths"
-          },
-          {
-            "subject": "Physics Lab Experiments",
-            "teacher": "Sri K. Rajesh",
-            "room": "Physics Lab",
-            "type": "science"
-          },
-          {
-            "subject": "First Language (Telugu Lit)",
-            "teacher": "Smt. G. Sarada",
-            "room": "Room 204",
-            "type": "telugu"
-          },
-          {
-            "subject": "English Grammar & Composition",
-            "teacher": "Smt. V. Jyothsna",
-            "room": "Room 204",
-            "type": "english"
-          }
-        ]
-      },
-      {
-        "period": "Period 6",
-        "time": "01:35 – 02:45 PM",
-        "slots": [
-          {
-            "subject": "Primary EVS & Science Discovery",
-            "teacher": "Smt. N. Sirisha",
-            "room": "Room 204",
-            "type": "science"
-          },
-          {
-            "subject": "Primary Mathematics & Tables",
-            "teacher": "Smt. K. Anitha",
-            "room": "Room 204",
-            "type": "maths"
-          },
-          {
-            "subject": "Mathematics (Algebra & Trig)",
-            "teacher": "Sri B. Narayana",
-            "room": "Room 204",
-            "type": "maths"
-          },
-          {
-            "subject": "Social Studies & Civics",
-            "teacher": "Sri R. Venkata Ramana",
-            "room": "Room 204",
-            "type": "social"
-          },
-          {
-            "subject": "Telugu Language & Grammar",
-            "teacher": "Smt. T. Padmavathi",
-            "room": "Room 204",
-            "type": "telugu"
-          },
-          {
-            "subject": "Primary Mathematics & Logic",
-            "teacher": "Sri A. Prasad",
-            "room": "Room 204",
-            "type": "maths"
-          }
-        ]
-      },
-      {
-        "period": "Afternoon Recess",
-        "time": "02:45 – 02:55 PM",
-        "isBreak": true,
-        "title": "🍎 Afternoon Recess & Water Interval"
-      },
-      {
-        "period": "Period 7",
-        "time": "02:55 – 03:40 PM",
-        "slots": [
-          {
-            "subject": "Social Studies & Living World",
-            "teacher": "Sri S. Gopal",
-            "room": "Room 204",
-            "type": "social"
-          },
-          {
-            "subject": "Drawing, Painting & Crafts",
-            "teacher": "Smt. P. Swapna",
-            "room": "Art & Culture Hall",
-            "type": "remedial"
-          },
-          {
-            "subject": "Biological Science",
-            "teacher": "Smt. S. Lakshmi",
-            "room": "Room 204",
-            "type": "biology"
-          },
-          {
-            "subject": "Hindi Second Language",
-            "teacher": "Smt. B. Meenakshi",
-            "room": "Room 204",
-            "type": "hindi"
-          },
-          {
-            "subject": "General Science & Environment",
-            "teacher": "Sri CH. Venkateswara Rao",
-            "room": "Room 204",
-            "type": "science"
-          },
-          {
-            "subject": "English Phonics & Handwriting",
-            "teacher": "Smt. Y. Anusha",
-            "room": "Room 204",
-            "type": "english"
-          }
-        ]
-      },
-      {
-        "period": "Period 8",
-        "time": "03:40 – 04:30 PM",
-        "slots": [
-          {
-            "subject": "Kindergarten Rhymes & Alphabet Play",
-            "teacher": "Smt. D. Meena",
-            "room": "Room 204",
-            "type": "english"
-          },
-          {
-            "subject": "Mathematics (Geometry & Calculus)",
-            "teacher": "Sri P. Satyanarayana",
-            "room": "Room 204",
-            "type": "maths"
-          },
-          {
-            "subject": "Computer Applications & Coding",
-            "teacher": "Sri D. Srinivas",
-            "room": "Computer Lab 108",
-            "type": "computer"
-          },
-          {
-            "subject": "Mathematics & Mental Maths",
-            "teacher": "Sri M. Raju",
-            "room": "Room 204",
-            "type": "maths"
-          },
-          {
-            "subject": "English Reading & Creative Writing",
-            "teacher": "Smt. R. Kavitha",
-            "room": "Room 204",
-            "type": "english"
-          },
-          {
-            "subject": "Number Fun & Motor Skills",
-            "teacher": "Sri K. Srinath",
-            "room": "Room 204",
-            "type": "maths"
-          }
-        ]
+          return built;
+        }
+      } catch (err) {
+        console.warn('[TimetableOverview] Live fetch failed:', err);
+      } finally {
+        liveTimetablePromise = null;
       }
-    ]
-  },
-  "Class IX-A": {
-    "classTeacher": "Sri P. Satyanarayana (M.Sc)",
-    "room": "Room 203 (Senior Block)",
-    "strength": 42,
-    "wing": "High School Wing",
-    "periods": [
-      {
-        "period": "Morning Assembly",
-        "time": "08:30 – 08:45 AM",
-        "isBreak": true,
-        "title": "🔔 Morning Assembly, Universal Prayer, Thought for the Day & Pledge"
-      },
-      {
-        "period": "Period 1",
-        "time": "08:45 – 09:30 AM",
-        "slots": [
-          {
-            "subject": "Mathematics (Algebra & Trig)",
-            "teacher": "Sri B. Narayana",
-            "room": "Room 203",
-            "type": "maths"
-          },
-          {
-            "subject": "Social Studies & Civics",
-            "teacher": "Sri R. Venkata Ramana",
-            "room": "Room 203",
-            "type": "social"
-          },
-          {
-            "subject": "Telugu Language & Grammar",
-            "teacher": "Smt. T. Padmavathi",
-            "room": "Room 203",
-            "type": "telugu"
-          },
-          {
-            "subject": "Primary Mathematics & Logic",
-            "teacher": "Sri A. Prasad",
-            "room": "Room 203",
-            "type": "maths"
-          },
-          {
-            "subject": "Kindergarten Rhymes & Alphabet Play",
-            "teacher": "Smt. D. Meena",
-            "room": "Room 203",
-            "type": "english"
-          },
-          {
-            "subject": "Mathematics (Geometry & Calculus)",
-            "teacher": "Sri P. Satyanarayana",
-            "room": "Room 203",
-            "type": "maths"
-          }
-        ]
-      },
-      {
-        "period": "Period 2",
-        "time": "09:30 – 10:20 AM",
-        "slots": [
-          {
-            "subject": "Biological Science",
-            "teacher": "Smt. S. Lakshmi",
-            "room": "Room 203",
-            "type": "biology"
-          },
-          {
-            "subject": "Hindi Second Language",
-            "teacher": "Smt. B. Meenakshi",
-            "room": "Room 203",
-            "type": "hindi"
-          },
-          {
-            "subject": "General Science & Environment",
-            "teacher": "Sri CH. Venkateswara Rao",
-            "room": "Room 203",
-            "type": "science"
-          },
-          {
-            "subject": "English Phonics & Handwriting",
-            "teacher": "Smt. Y. Anusha",
-            "room": "Room 203",
-            "type": "english"
-          },
-          {
-            "subject": "Physical Science",
-            "teacher": "Sri Navva Anand",
-            "room": "Room 203",
-            "type": "science"
-          },
-          {
-            "subject": "English Language & Lit",
-            "teacher": "Smt. M. Sunitha",
-            "room": "Room 203",
-            "type": "english"
-          }
-        ]
-      },
-      {
-        "period": "Short Recess",
-        "time": "10:20 – 10:35 AM",
-        "isBreak": true,
-        "title": "☕ Morning Recess & Refreshment Break"
-      },
-      {
-        "period": "Period 3",
-        "time": "10:35 – 11:20 AM",
-        "slots": [
-          {
-            "subject": "Computer Applications & Coding",
-            "teacher": "Sri D. Srinivas",
-            "room": "Computer Lab 108",
-            "type": "computer"
-          },
-          {
-            "subject": "Mathematics & Mental Maths",
-            "teacher": "Sri M. Raju",
-            "room": "Room 203",
-            "type": "maths"
-          },
-          {
-            "subject": "English Reading & Creative Writing",
-            "teacher": "Smt. R. Kavitha",
-            "room": "Room 203",
-            "type": "english"
-          },
-          {
-            "subject": "Number Fun & Motor Skills",
-            "teacher": "Sri K. Srinath",
-            "room": "Room 203",
-            "type": "maths"
-          },
-          {
-            "subject": "Physics Lab Experiments",
-            "teacher": "Sri K. Rajesh",
-            "room": "Physics Lab",
-            "type": "science"
-          },
-          {
-            "subject": "First Language (Telugu Lit)",
-            "teacher": "Smt. G. Sarada",
-            "room": "Room 203",
-            "type": "telugu"
-          }
-        ]
-      },
-      {
-        "period": "Period 4",
-        "time": "11:20 – 12:05 PM",
-        "slots": [
-          {
-            "subject": "Physical Education & Games",
-            "teacher": "Sri V. Ramesh Babu",
-            "room": "Sports Ground",
-            "type": "sports"
-          },
-          {
-            "subject": "Primary EVS & Science Discovery",
-            "teacher": "Smt. N. Sirisha",
-            "room": "Room 203",
-            "type": "science"
-          },
-          {
-            "subject": "Primary Mathematics & Tables",
-            "teacher": "Smt. K. Anitha",
-            "room": "Room 203",
-            "type": "maths"
-          },
-          {
-            "subject": "Mathematics (Algebra & Trig)",
-            "teacher": "Sri B. Narayana",
-            "room": "Room 203",
-            "type": "maths"
-          },
-          {
-            "subject": "Social Studies & Civics",
-            "teacher": "Sri R. Venkata Ramana",
-            "room": "Room 203",
-            "type": "social"
-          },
-          {
-            "subject": "Telugu Language & Grammar",
-            "teacher": "Smt. T. Padmavathi",
-            "room": "Room 203",
-            "type": "telugu"
-          }
-        ]
-      },
-      {
-        "period": "Lunch Break",
-        "time": "12:05 – 12:50 PM",
-        "isBreak": true,
-        "title": "🍱 Mid-day Meal & Campus Lunch Interval"
-      },
-      {
-        "period": "Period 5",
-        "time": "12:50 – 01:35 PM",
-        "slots": [
-          {
-            "subject": "English Grammar & Composition",
-            "teacher": "Smt. V. Jyothsna",
-            "room": "Room 203",
-            "type": "english"
-          },
-          {
-            "subject": "Social Studies & Living World",
-            "teacher": "Sri S. Gopal",
-            "room": "Room 203",
-            "type": "social"
-          },
-          {
-            "subject": "Drawing, Painting & Crafts",
-            "teacher": "Smt. P. Swapna",
-            "room": "Art & Culture Hall",
-            "type": "remedial"
-          },
-          {
-            "subject": "Biological Science",
-            "teacher": "Smt. S. Lakshmi",
-            "room": "Room 203",
-            "type": "biology"
-          },
-          {
-            "subject": "Hindi Second Language",
-            "teacher": "Smt. B. Meenakshi",
-            "room": "Room 203",
-            "type": "hindi"
-          },
-          {
-            "subject": "General Science & Environment",
-            "teacher": "Sri CH. Venkateswara Rao",
-            "room": "Room 203",
-            "type": "science"
-          }
-        ]
-      },
-      {
-        "period": "Period 6",
-        "time": "01:35 – 02:45 PM",
-        "slots": [
-          {
-            "subject": "Primary Mathematics & Logic",
-            "teacher": "Sri A. Prasad",
-            "room": "Room 203",
-            "type": "maths"
-          },
-          {
-            "subject": "Kindergarten Rhymes & Alphabet Play",
-            "teacher": "Smt. D. Meena",
-            "room": "Room 203",
-            "type": "english"
-          },
-          {
-            "subject": "Mathematics (Geometry & Calculus)",
-            "teacher": "Sri P. Satyanarayana",
-            "room": "Room 203",
-            "type": "maths"
-          },
-          {
-            "subject": "Computer Applications & Coding",
-            "teacher": "Sri D. Srinivas",
-            "room": "Computer Lab 108",
-            "type": "computer"
-          },
-          {
-            "subject": "Mathematics & Mental Maths",
-            "teacher": "Sri M. Raju",
-            "room": "Room 203",
-            "type": "maths"
-          },
-          {
-            "subject": "English Reading & Creative Writing",
-            "teacher": "Smt. R. Kavitha",
-            "room": "Room 203",
-            "type": "english"
-          }
-        ]
-      },
-      {
-        "period": "Afternoon Recess",
-        "time": "02:45 – 02:55 PM",
-        "isBreak": true,
-        "title": "🍎 Afternoon Recess & Water Interval"
-      },
-      {
-        "period": "Period 7",
-        "time": "02:55 – 03:40 PM",
-        "slots": [
-          {
-            "subject": "English Phonics & Handwriting",
-            "teacher": "Smt. Y. Anusha",
-            "room": "Room 203",
-            "type": "english"
-          },
-          {
-            "subject": "Physical Science",
-            "teacher": "Sri Navva Anand",
-            "room": "Room 203",
-            "type": "science"
-          },
-          {
-            "subject": "English Language & Lit",
-            "teacher": "Smt. M. Sunitha",
-            "room": "Room 203",
-            "type": "english"
-          },
-          {
-            "subject": "Physical Education & Games",
-            "teacher": "Sri V. Ramesh Babu",
-            "room": "Sports Ground",
-            "type": "sports"
-          },
-          {
-            "subject": "Primary EVS & Science Discovery",
-            "teacher": "Smt. N. Sirisha",
-            "room": "Room 203",
-            "type": "science"
-          },
-          {
-            "subject": "Primary Mathematics & Tables",
-            "teacher": "Smt. K. Anitha",
-            "room": "Room 203",
-            "type": "maths"
-          }
-        ]
-      },
-      {
-        "period": "Period 8",
-        "time": "03:40 – 04:30 PM",
-        "slots": [
-          {
-            "subject": "Number Fun & Motor Skills",
-            "teacher": "Sri K. Srinath",
-            "room": "Room 203",
-            "type": "maths"
-          },
-          {
-            "subject": "Physics & Chemistry",
-            "teacher": "Sri K. Rajesh",
-            "room": "Room 203",
-            "type": "science"
-          },
-          {
-            "subject": "First Language (Telugu Lit)",
-            "teacher": "Smt. G. Sarada",
-            "room": "Room 203",
-            "type": "telugu"
-          },
-          {
-            "subject": "English Grammar & Composition",
-            "teacher": "Smt. V. Jyothsna",
-            "room": "Room 203",
-            "type": "english"
-          },
-          {
-            "subject": "Social Studies & Living World",
-            "teacher": "Sri S. Gopal",
-            "room": "Room 203",
-            "type": "social"
-          },
-          {
-            "subject": "Drawing, Painting & Crafts",
-            "teacher": "Smt. P. Swapna",
-            "room": "Art & Culture Hall",
-            "type": "remedial"
-          }
-        ]
-      }
-    ]
-  },
-  "Class VIII-A": {
-    "classTeacher": "Smt. S. Lakshmi (M.Sc, B.Ed)",
-    "room": "Room 202 (Senior Block)",
-    "strength": 45,
-    "wing": "High School Wing",
-    "periods": [
-      {
-        "period": "Morning Assembly",
-        "time": "08:30 – 08:45 AM",
-        "isBreak": true,
-        "title": "🔔 Morning Assembly, Universal Prayer, Thought for the Day & Pledge"
-      },
-      {
-        "period": "Period 1",
-        "time": "08:45 – 09:30 AM",
-        "slots": [
-          {
-            "subject": "Mathematics (Geometry & Calculus)",
-            "teacher": "Sri P. Satyanarayana",
-            "room": "Room 202",
-            "type": "maths"
-          },
-          {
-            "subject": "Computer Applications & Coding",
-            "teacher": "Sri D. Srinivas",
-            "room": "Computer Lab 108",
-            "type": "computer"
-          },
-          {
-            "subject": "Mathematics & Mental Maths",
-            "teacher": "Sri M. Raju",
-            "room": "Room 202",
-            "type": "maths"
-          },
-          {
-            "subject": "English Reading & Creative Writing",
-            "teacher": "Smt. R. Kavitha",
-            "room": "Room 202",
-            "type": "english"
-          },
-          {
-            "subject": "Number Fun & Motor Skills",
-            "teacher": "Sri K. Srinath",
-            "room": "Room 202",
-            "type": "maths"
-          },
-          {
-            "subject": "Physics & Chemistry",
-            "teacher": "Sri K. Rajesh",
-            "room": "Room 202",
-            "type": "science"
-          }
-        ]
-      },
-      {
-        "period": "Period 2",
-        "time": "09:30 – 10:20 AM",
-        "slots": [
-          {
-            "subject": "English Language & Lit",
-            "teacher": "Smt. M. Sunitha",
-            "room": "Room 202",
-            "type": "english"
-          },
-          {
-            "subject": "Physical Education & Games",
-            "teacher": "Sri V. Ramesh Babu",
-            "room": "Sports Ground",
-            "type": "sports"
-          },
-          {
-            "subject": "Primary EVS & Science Discovery",
-            "teacher": "Smt. N. Sirisha",
-            "room": "Room 202",
-            "type": "science"
-          },
-          {
-            "subject": "Primary Mathematics & Tables",
-            "teacher": "Smt. K. Anitha",
-            "room": "Room 202",
-            "type": "maths"
-          },
-          {
-            "subject": "Mathematics (Algebra & Trig)",
-            "teacher": "Sri B. Narayana",
-            "room": "Room 202",
-            "type": "maths"
-          },
-          {
-            "subject": "Social Studies & Civics",
-            "teacher": "Sri R. Venkata Ramana",
-            "room": "Room 202",
-            "type": "social"
-          }
-        ]
-      },
-      {
-        "period": "Short Recess",
-        "time": "10:20 – 10:35 AM",
-        "isBreak": true,
-        "title": "☕ Morning Recess & Refreshment Break"
-      },
-      {
-        "period": "Period 3",
-        "time": "10:35 – 11:20 AM",
-        "slots": [
-          {
-            "subject": "First Language (Telugu Lit)",
-            "teacher": "Smt. G. Sarada",
-            "room": "Room 202",
-            "type": "telugu"
-          },
-          {
-            "subject": "English Grammar & Composition",
-            "teacher": "Smt. V. Jyothsna",
-            "room": "Room 202",
-            "type": "english"
-          },
-          {
-            "subject": "Social Studies & Living World",
-            "teacher": "Sri S. Gopal",
-            "room": "Room 202",
-            "type": "social"
-          },
-          {
-            "subject": "Drawing, Painting & Crafts",
-            "teacher": "Smt. P. Swapna",
-            "room": "Art & Culture Hall",
-            "type": "remedial"
-          },
-          {
-            "subject": "Biology Lab / Specimen Study",
-            "teacher": "Smt. S. Lakshmi",
-            "room": "Biology Lab",
-            "type": "biology"
-          },
-          {
-            "subject": "Hindi Second Language",
-            "teacher": "Smt. B. Meenakshi",
-            "room": "Room 202",
-            "type": "hindi"
-          }
-        ]
-      },
-      {
-        "period": "Period 4",
-        "time": "11:20 – 12:05 PM",
-        "slots": [
-          {
-            "subject": "Telugu Language & Grammar",
-            "teacher": "Smt. T. Padmavathi",
-            "room": "Room 202",
-            "type": "telugu"
-          },
-          {
-            "subject": "Primary Mathematics & Logic",
-            "teacher": "Sri A. Prasad",
-            "room": "Room 202",
-            "type": "maths"
-          },
-          {
-            "subject": "Kindergarten Rhymes & Alphabet Play",
-            "teacher": "Smt. D. Meena",
-            "room": "Room 202",
-            "type": "english"
-          },
-          {
-            "subject": "Mathematics (Geometry & Calculus)",
-            "teacher": "Sri P. Satyanarayana",
-            "room": "Room 202",
-            "type": "maths"
-          },
-          {
-            "subject": "Computer Applications & Coding",
-            "teacher": "Sri D. Srinivas",
-            "room": "Computer Lab 108",
-            "type": "computer"
-          },
-          {
-            "subject": "Mathematics & Mental Maths",
-            "teacher": "Sri M. Raju",
-            "room": "Room 202",
-            "type": "maths"
-          }
-        ]
-      },
-      {
-        "period": "Lunch Break",
-        "time": "12:05 – 12:50 PM",
-        "isBreak": true,
-        "title": "🍱 Mid-day Meal & Campus Lunch Interval"
-      },
-      {
-        "period": "Period 5",
-        "time": "12:50 – 01:35 PM",
-        "slots": [
-          {
-            "subject": "General Science & Environment",
-            "teacher": "Sri CH. Venkateswara Rao",
-            "room": "Room 202",
-            "type": "science"
-          },
-          {
-            "subject": "English Phonics & Handwriting",
-            "teacher": "Smt. Y. Anusha",
-            "room": "Room 202",
-            "type": "english"
-          },
-          {
-            "subject": "Physical Science",
-            "teacher": "Sri Navva Anand",
-            "room": "Room 202",
-            "type": "science"
-          },
-          {
-            "subject": "English Language & Lit",
-            "teacher": "Smt. M. Sunitha",
-            "room": "Room 202",
-            "type": "english"
-          },
-          {
-            "subject": "Physical Education & Games",
-            "teacher": "Sri V. Ramesh Babu",
-            "room": "Sports Ground",
-            "type": "sports"
-          },
-          {
-            "subject": "Primary EVS & Science Discovery",
-            "teacher": "Smt. N. Sirisha",
-            "room": "Room 202",
-            "type": "science"
-          }
-        ]
-      },
-      {
-        "period": "Period 6",
-        "time": "01:35 – 02:45 PM",
-        "slots": [
-          {
-            "subject": "English Reading & Creative Writing",
-            "teacher": "Smt. R. Kavitha",
-            "room": "Room 202",
-            "type": "english"
-          },
-          {
-            "subject": "Number Fun & Motor Skills",
-            "teacher": "Sri K. Srinath",
-            "room": "Room 202",
-            "type": "maths"
-          },
-          {
-            "subject": "Physics & Chemistry",
-            "teacher": "Sri K. Rajesh",
-            "room": "Room 202",
-            "type": "science"
-          },
-          {
-            "subject": "First Language (Telugu Lit)",
-            "teacher": "Smt. G. Sarada",
-            "room": "Room 202",
-            "type": "telugu"
-          },
-          {
-            "subject": "English Grammar & Composition",
-            "teacher": "Smt. V. Jyothsna",
-            "room": "Room 202",
-            "type": "english"
-          },
-          {
-            "subject": "Social Studies & Living World",
-            "teacher": "Sri S. Gopal",
-            "room": "Room 202",
-            "type": "social"
-          }
-        ]
-      },
-      {
-        "period": "Afternoon Recess",
-        "time": "02:45 – 02:55 PM",
-        "isBreak": true,
-        "title": "🍎 Afternoon Recess & Water Interval"
-      },
-      {
-        "period": "Period 7",
-        "time": "02:55 – 03:40 PM",
-        "slots": [
-          {
-            "subject": "Primary Mathematics & Tables",
-            "teacher": "Smt. K. Anitha",
-            "room": "Room 202",
-            "type": "maths"
-          },
-          {
-            "subject": "Mathematics (Algebra & Trig)",
-            "teacher": "Sri B. Narayana",
-            "room": "Room 202",
-            "type": "maths"
-          },
-          {
-            "subject": "Social Studies & Civics",
-            "teacher": "Sri R. Venkata Ramana",
-            "room": "Room 202",
-            "type": "social"
-          },
-          {
-            "subject": "Telugu Language & Grammar",
-            "teacher": "Smt. T. Padmavathi",
-            "room": "Room 202",
-            "type": "telugu"
-          },
-          {
-            "subject": "Primary Mathematics & Logic",
-            "teacher": "Sri A. Prasad",
-            "room": "Room 202",
-            "type": "maths"
-          },
-          {
-            "subject": "Kindergarten Rhymes & Alphabet Play",
-            "teacher": "Smt. D. Meena",
-            "room": "Room 202",
-            "type": "english"
-          }
-        ]
-      },
-      {
-        "period": "Period 8",
-        "time": "03:40 – 04:30 PM",
-        "slots": [
-          {
-            "subject": "Drawing, Painting & Crafts",
-            "teacher": "Smt. P. Swapna",
-            "room": "Art & Culture Hall",
-            "type": "remedial"
-          },
-          {
-            "subject": "Biological Science",
-            "teacher": "Smt. S. Lakshmi",
-            "room": "Room 202",
-            "type": "biology"
-          },
-          {
-            "subject": "Hindi Second Language",
-            "teacher": "Smt. B. Meenakshi",
-            "room": "Room 202",
-            "type": "hindi"
-          },
-          {
-            "subject": "General Science & Environment",
-            "teacher": "Sri CH. Venkateswara Rao",
-            "room": "Room 202",
-            "type": "science"
-          },
-          {
-            "subject": "English Phonics & Handwriting",
-            "teacher": "Smt. Y. Anusha",
-            "room": "Room 202",
-            "type": "english"
-          },
-          {
-            "subject": "Physical Science",
-            "teacher": "Sri Navva Anand",
-            "room": "Room 202",
-            "type": "science"
-          }
-        ]
-      }
-    ]
-  },
-  "Class VII-A": {
-    "classTeacher": "Sri R. Venkata Ramana (M.A)",
-    "room": "Room 201 (Middle Wing)",
-    "strength": 46,
-    "wing": "High School Wing",
-    "periods": [
-      {
-        "period": "Morning Assembly",
-        "time": "08:30 – 08:45 AM",
-        "isBreak": true,
-        "title": "🔔 Morning Assembly, Universal Prayer, Thought for the Day & Pledge"
-      },
-      {
-        "period": "Period 1",
-        "time": "08:45 – 09:30 AM",
-        "slots": [
-          {
-            "subject": "Physics & Chemistry",
-            "teacher": "Sri K. Rajesh",
-            "room": "Room 201",
-            "type": "science"
-          },
-          {
-            "subject": "First Language (Telugu Lit)",
-            "teacher": "Smt. G. Sarada",
-            "room": "Room 201",
-            "type": "telugu"
-          },
-          {
-            "subject": "English Grammar & Composition",
-            "teacher": "Smt. V. Jyothsna",
-            "room": "Room 201",
-            "type": "english"
-          },
-          {
-            "subject": "Social Studies & Living World",
-            "teacher": "Sri S. Gopal",
-            "room": "Room 201",
-            "type": "social"
-          },
-          {
-            "subject": "Drawing, Painting & Crafts",
-            "teacher": "Smt. P. Swapna",
-            "room": "Art & Culture Hall",
-            "type": "remedial"
-          },
-          {
-            "subject": "Biological Science",
-            "teacher": "Smt. S. Lakshmi",
-            "room": "Room 201",
-            "type": "biology"
-          }
-        ]
-      },
-      {
-        "period": "Period 2",
-        "time": "09:30 – 10:20 AM",
-        "slots": [
-          {
-            "subject": "Social Studies & Civics",
-            "teacher": "Sri R. Venkata Ramana",
-            "room": "Room 201",
-            "type": "social"
-          },
-          {
-            "subject": "Telugu Language & Grammar",
-            "teacher": "Smt. T. Padmavathi",
-            "room": "Room 201",
-            "type": "telugu"
-          },
-          {
-            "subject": "Primary Mathematics & Logic",
-            "teacher": "Sri A. Prasad",
-            "room": "Room 201",
-            "type": "maths"
-          },
-          {
-            "subject": "Kindergarten Rhymes & Alphabet Play",
-            "teacher": "Smt. D. Meena",
-            "room": "Room 201",
-            "type": "english"
-          },
-          {
-            "subject": "Mathematics (Geometry & Calculus)",
-            "teacher": "Sri P. Satyanarayana",
-            "room": "Room 201",
-            "type": "maths"
-          },
-          {
-            "subject": "Computer Applications & Coding",
-            "teacher": "Sri D. Srinivas",
-            "room": "Computer Lab 108",
-            "type": "computer"
-          }
-        ]
-      },
-      {
-        "period": "Short Recess",
-        "time": "10:20 – 10:35 AM",
-        "isBreak": true,
-        "title": "☕ Morning Recess & Refreshment Break"
-      },
-      {
-        "period": "Period 3",
-        "time": "10:35 – 11:20 AM",
-        "slots": [
-          {
-            "subject": "Hindi Second Language",
-            "teacher": "Smt. B. Meenakshi",
-            "room": "Room 201",
-            "type": "hindi"
-          },
-          {
-            "subject": "General Science & Environment",
-            "teacher": "Sri CH. Venkateswara Rao",
-            "room": "Room 201",
-            "type": "science"
-          },
-          {
-            "subject": "English Phonics & Handwriting",
-            "teacher": "Smt. Y. Anusha",
-            "room": "Room 201",
-            "type": "english"
-          },
-          {
-            "subject": "Physical Science",
-            "teacher": "Sri Navva Anand",
-            "room": "Room 201",
-            "type": "science"
-          },
-          {
-            "subject": "English Language & Lit",
-            "teacher": "Smt. M. Sunitha",
-            "room": "Room 201",
-            "type": "english"
-          },
-          {
-            "subject": "Physical Education & Games",
-            "teacher": "Sri V. Ramesh Babu",
-            "room": "Sports Ground",
-            "type": "sports"
-          }
-        ]
-      },
-      {
-        "period": "Period 4",
-        "time": "11:20 – 12:05 PM",
-        "slots": [
-          {
-            "subject": "Mathematics & Mental Maths",
-            "teacher": "Sri M. Raju",
-            "room": "Room 201",
-            "type": "maths"
-          },
-          {
-            "subject": "English Reading & Creative Writing",
-            "teacher": "Smt. R. Kavitha",
-            "room": "Room 201",
-            "type": "english"
-          },
-          {
-            "subject": "Number Fun & Motor Skills",
-            "teacher": "Sri K. Srinath",
-            "room": "Room 201",
-            "type": "maths"
-          },
-          {
-            "subject": "Physics & Chemistry",
-            "teacher": "Sri K. Rajesh",
-            "room": "Room 201",
-            "type": "science"
-          },
-          {
-            "subject": "First Language (Telugu Lit)",
-            "teacher": "Smt. G. Sarada",
-            "room": "Room 201",
-            "type": "telugu"
-          },
-          {
-            "subject": "English Grammar & Composition",
-            "teacher": "Smt. V. Jyothsna",
-            "room": "Room 201",
-            "type": "english"
-          }
-        ]
-      },
-      {
-        "period": "Lunch Break",
-        "time": "12:05 – 12:50 PM",
-        "isBreak": true,
-        "title": "🍱 Mid-day Meal & Campus Lunch Interval"
-      },
-      {
-        "period": "Period 5",
-        "time": "12:50 – 01:35 PM",
-        "slots": [
-          {
-            "subject": "Primary EVS & Science Discovery",
-            "teacher": "Smt. N. Sirisha",
-            "room": "Room 201",
-            "type": "science"
-          },
-          {
-            "subject": "Primary Mathematics & Tables",
-            "teacher": "Smt. K. Anitha",
-            "room": "Room 201",
-            "type": "maths"
-          },
-          {
-            "subject": "Mathematics (Algebra & Trig)",
-            "teacher": "Sri B. Narayana",
-            "room": "Room 201",
-            "type": "maths"
-          },
-          {
-            "subject": "Social Studies & Civics",
-            "teacher": "Sri R. Venkata Ramana",
-            "room": "Room 201",
-            "type": "social"
-          },
-          {
-            "subject": "Telugu Language & Grammar",
-            "teacher": "Smt. T. Padmavathi",
-            "room": "Room 201",
-            "type": "telugu"
-          },
-          {
-            "subject": "Primary Mathematics & Logic",
-            "teacher": "Sri A. Prasad",
-            "room": "Room 201",
-            "type": "maths"
-          }
-        ]
-      },
-      {
-        "period": "Period 6",
-        "time": "01:35 – 02:45 PM",
-        "slots": [
-          {
-            "subject": "Social Studies & Living World",
-            "teacher": "Sri S. Gopal",
-            "room": "Room 201",
-            "type": "social"
-          },
-          {
-            "subject": "Drawing, Painting & Crafts",
-            "teacher": "Smt. P. Swapna",
-            "room": "Art & Culture Hall",
-            "type": "remedial"
-          },
-          {
-            "subject": "Biological Science",
-            "teacher": "Smt. S. Lakshmi",
-            "room": "Room 201",
-            "type": "biology"
-          },
-          {
-            "subject": "Hindi Second Language",
-            "teacher": "Smt. B. Meenakshi",
-            "room": "Room 201",
-            "type": "hindi"
-          },
-          {
-            "subject": "General Science & Environment",
-            "teacher": "Sri CH. Venkateswara Rao",
-            "room": "Room 201",
-            "type": "science"
-          },
-          {
-            "subject": "English Phonics & Handwriting",
-            "teacher": "Smt. Y. Anusha",
-            "room": "Room 201",
-            "type": "english"
-          }
-        ]
-      },
-      {
-        "period": "Afternoon Recess",
-        "time": "02:45 – 02:55 PM",
-        "isBreak": true,
-        "title": "🍎 Afternoon Recess & Water Interval"
-      },
-      {
-        "period": "Period 7",
-        "time": "02:55 – 03:40 PM",
-        "slots": [
-          {
-            "subject": "Kindergarten Rhymes & Alphabet Play",
-            "teacher": "Smt. D. Meena",
-            "room": "Room 201",
-            "type": "english"
-          },
-          {
-            "subject": "Mathematics (Geometry & Calculus)",
-            "teacher": "Sri P. Satyanarayana",
-            "room": "Room 201",
-            "type": "maths"
-          },
-          {
-            "subject": "Computer Applications & Coding",
-            "teacher": "Sri D. Srinivas",
-            "room": "Computer Lab 108",
-            "type": "computer"
-          },
-          {
-            "subject": "Mathematics & Mental Maths",
-            "teacher": "Sri M. Raju",
-            "room": "Room 201",
-            "type": "maths"
-          },
-          {
-            "subject": "English Reading & Creative Writing",
-            "teacher": "Smt. R. Kavitha",
-            "room": "Room 201",
-            "type": "english"
-          },
-          {
-            "subject": "Number Fun & Motor Skills",
-            "teacher": "Sri K. Srinath",
-            "room": "Room 201",
-            "type": "maths"
-          }
-        ]
-      },
-      {
-        "period": "Period 8",
-        "time": "03:40 – 04:30 PM",
-        "slots": [
-          {
-            "subject": "Physical Science",
-            "teacher": "Sri Navva Anand",
-            "room": "Room 201",
-            "type": "science"
-          },
-          {
-            "subject": "English Communication & Debate",
-            "teacher": "Smt. M. Sunitha",
-            "room": "Digital Audio-Visual Lab",
-            "type": "english"
-          },
-          {
-            "subject": "Physical Education & Games",
-            "teacher": "Sri V. Ramesh Babu",
-            "room": "Sports Ground",
-            "type": "sports"
-          },
-          {
-            "subject": "Primary EVS & Science Discovery",
-            "teacher": "Smt. N. Sirisha",
-            "room": "Room 201",
-            "type": "science"
-          },
-          {
-            "subject": "Primary Mathematics & Tables",
-            "teacher": "Smt. K. Anitha",
-            "room": "Room 201",
-            "type": "maths"
-          },
-          {
-            "subject": "Mathematics (Algebra & Trig)",
-            "teacher": "Sri B. Narayana",
-            "room": "Room 201",
-            "type": "maths"
-          }
-        ]
-      }
-    ]
-  },
-  "Class VI-A": {
-    "classTeacher": "Sri D. Srinivas (MCA)",
-    "room": "Room 104 (Middle Wing)",
-    "strength": 44,
-    "wing": "High School Wing",
-    "periods": [
-      {
-        "period": "Morning Assembly",
-        "time": "08:30 – 08:45 AM",
-        "isBreak": true,
-        "title": "🔔 Morning Assembly, Universal Prayer, Thought for the Day & Pledge"
-      },
-      {
-        "period": "Period 1",
-        "time": "08:45 – 09:30 AM",
-        "slots": [
-          {
-            "subject": "Biological Science",
-            "teacher": "Smt. S. Lakshmi",
-            "room": "Room 104",
-            "type": "biology"
-          },
-          {
-            "subject": "Hindi Second Language",
-            "teacher": "Smt. B. Meenakshi",
-            "room": "Room 104",
-            "type": "hindi"
-          },
-          {
-            "subject": "General Science & Environment",
-            "teacher": "Sri CH. Venkateswara Rao",
-            "room": "Room 104",
-            "type": "science"
-          },
-          {
-            "subject": "English Phonics & Handwriting",
-            "teacher": "Smt. Y. Anusha",
-            "room": "Room 104",
-            "type": "english"
-          },
-          {
-            "subject": "Physical Science",
-            "teacher": "Sri Navva Anand",
-            "room": "Room 104",
-            "type": "science"
-          },
-          {
-            "subject": "English Language & Lit",
-            "teacher": "Smt. M. Sunitha",
-            "room": "Room 104",
-            "type": "english"
-          }
-        ]
-      },
-      {
-        "period": "Period 2",
-        "time": "09:30 – 10:20 AM",
-        "slots": [
-          {
-            "subject": "Computer Applications & Coding",
-            "teacher": "Sri D. Srinivas",
-            "room": "Computer Lab 108",
-            "type": "computer"
-          },
-          {
-            "subject": "Mathematics & Mental Maths",
-            "teacher": "Sri M. Raju",
-            "room": "Room 104",
-            "type": "maths"
-          },
-          {
-            "subject": "English Reading & Creative Writing",
-            "teacher": "Smt. R. Kavitha",
-            "room": "Room 104",
-            "type": "english"
-          },
-          {
-            "subject": "Number Fun & Motor Skills",
-            "teacher": "Sri K. Srinath",
-            "room": "Room 104",
-            "type": "maths"
-          },
-          {
-            "subject": "Physics & Chemistry",
-            "teacher": "Sri K. Rajesh",
-            "room": "Room 104",
-            "type": "science"
-          },
-          {
-            "subject": "First Language (Telugu Lit)",
-            "teacher": "Smt. G. Sarada",
-            "room": "Room 104",
-            "type": "telugu"
-          }
-        ]
-      },
-      {
-        "period": "Short Recess",
-        "time": "10:20 – 10:35 AM",
-        "isBreak": true,
-        "title": "☕ Morning Recess & Refreshment Break"
-      },
-      {
-        "period": "Period 3",
-        "time": "10:35 – 11:20 AM",
-        "slots": [
-          {
-            "subject": "Physical Education & Games",
-            "teacher": "Sri V. Ramesh Babu",
-            "room": "Sports Ground",
-            "type": "sports"
-          },
-          {
-            "subject": "Primary EVS & Science Discovery",
-            "teacher": "Smt. N. Sirisha",
-            "room": "Room 104",
-            "type": "science"
-          },
-          {
-            "subject": "Primary Mathematics & Tables",
-            "teacher": "Smt. K. Anitha",
-            "room": "Room 104",
-            "type": "maths"
-          },
-          {
-            "subject": "Mathematics (Algebra & Trig)",
-            "teacher": "Sri B. Narayana",
-            "room": "Room 104",
-            "type": "maths"
-          },
-          {
-            "subject": "Social Studies & Civics",
-            "teacher": "Sri R. Venkata Ramana",
-            "room": "Room 104",
-            "type": "social"
-          },
-          {
-            "subject": "Telugu Language & Grammar",
-            "teacher": "Smt. T. Padmavathi",
-            "room": "Room 104",
-            "type": "telugu"
-          }
-        ]
-      },
-      {
-        "period": "Period 4",
-        "time": "11:20 – 12:05 PM",
-        "slots": [
-          {
-            "subject": "English Grammar & Composition",
-            "teacher": "Smt. V. Jyothsna",
-            "room": "Room 104",
-            "type": "english"
-          },
-          {
-            "subject": "Social Studies & Living World",
-            "teacher": "Sri S. Gopal",
-            "room": "Room 104",
-            "type": "social"
-          },
-          {
-            "subject": "Drawing, Painting & Crafts",
-            "teacher": "Smt. P. Swapna",
-            "room": "Art & Culture Hall",
-            "type": "remedial"
-          },
-          {
-            "subject": "Biological Science",
-            "teacher": "Smt. S. Lakshmi",
-            "room": "Room 104",
-            "type": "biology"
-          },
-          {
-            "subject": "Hindi Second Language",
-            "teacher": "Smt. B. Meenakshi",
-            "room": "Room 104",
-            "type": "hindi"
-          },
-          {
-            "subject": "General Science & Environment",
-            "teacher": "Sri CH. Venkateswara Rao",
-            "room": "Room 104",
-            "type": "science"
-          }
-        ]
-      },
-      {
-        "period": "Lunch Break",
-        "time": "12:05 – 12:50 PM",
-        "isBreak": true,
-        "title": "🍱 Mid-day Meal & Campus Lunch Interval"
-      },
-      {
-        "period": "Period 5",
-        "time": "12:50 – 01:35 PM",
-        "slots": [
-          {
-            "subject": "Primary Mathematics & Logic",
-            "teacher": "Sri A. Prasad",
-            "room": "Room 104",
-            "type": "maths"
-          },
-          {
-            "subject": "Kindergarten Rhymes & Alphabet Play",
-            "teacher": "Smt. D. Meena",
-            "room": "Room 104",
-            "type": "english"
-          },
-          {
-            "subject": "Mathematics (Geometry & Calculus)",
-            "teacher": "Sri P. Satyanarayana",
-            "room": "Room 104",
-            "type": "maths"
-          },
-          {
-            "subject": "Computer Applications & Coding",
-            "teacher": "Sri D. Srinivas",
-            "room": "Computer Lab 108",
-            "type": "computer"
-          },
-          {
-            "subject": "Mathematics & Mental Maths",
-            "teacher": "Sri M. Raju",
-            "room": "Room 104",
-            "type": "maths"
-          },
-          {
-            "subject": "English Reading & Creative Writing",
-            "teacher": "Smt. R. Kavitha",
-            "room": "Room 104",
-            "type": "english"
-          }
-        ]
-      },
-      {
-        "period": "Period 6",
-        "time": "01:35 – 02:45 PM",
-        "slots": [
-          {
-            "subject": "English Phonics & Handwriting",
-            "teacher": "Smt. Y. Anusha",
-            "room": "Room 104",
-            "type": "english"
-          },
-          {
-            "subject": "Physical Science",
-            "teacher": "Sri Navva Anand",
-            "room": "Room 104",
-            "type": "science"
-          },
-          {
-            "subject": "English Language & Lit",
-            "teacher": "Smt. M. Sunitha",
-            "room": "Room 104",
-            "type": "english"
-          },
-          {
-            "subject": "Physical Education & Games",
-            "teacher": "Sri V. Ramesh Babu",
-            "room": "Sports Ground",
-            "type": "sports"
-          },
-          {
-            "subject": "Primary EVS & Science Discovery",
-            "teacher": "Smt. N. Sirisha",
-            "room": "Room 104",
-            "type": "science"
-          },
-          {
-            "subject": "Primary Mathematics & Tables",
-            "teacher": "Smt. K. Anitha",
-            "room": "Room 104",
-            "type": "maths"
-          }
-        ]
-      },
-      {
-        "period": "Afternoon Recess",
-        "time": "02:45 – 02:55 PM",
-        "isBreak": true,
-        "title": "🍎 Afternoon Recess & Water Interval"
-      },
-      {
-        "period": "Period 7",
-        "time": "02:55 – 03:40 PM",
-        "slots": [
-          {
-            "subject": "Number Fun & Motor Skills",
-            "teacher": "Sri K. Srinath",
-            "room": "Room 104",
-            "type": "maths"
-          },
-          {
-            "subject": "Physics & Chemistry",
-            "teacher": "Sri K. Rajesh",
-            "room": "Room 104",
-            "type": "science"
-          },
-          {
-            "subject": "First Language (Telugu Lit)",
-            "teacher": "Smt. G. Sarada",
-            "room": "Room 104",
-            "type": "telugu"
-          },
-          {
-            "subject": "English Grammar & Composition",
-            "teacher": "Smt. V. Jyothsna",
-            "room": "Room 104",
-            "type": "english"
-          },
-          {
-            "subject": "Social Studies & Living World",
-            "teacher": "Sri S. Gopal",
-            "room": "Room 104",
-            "type": "social"
-          },
-          {
-            "subject": "Drawing, Painting & Crafts",
-            "teacher": "Smt. P. Swapna",
-            "room": "Art & Culture Hall",
-            "type": "remedial"
-          }
-        ]
-      },
-      {
-        "period": "Period 8",
-        "time": "03:40 – 04:30 PM",
-        "slots": [
-          {
-            "subject": "Mathematics (Algebra & Trig)",
-            "teacher": "Sri B. Narayana",
-            "room": "Room 104",
-            "type": "maths"
-          },
-          {
-            "subject": "Social Studies & Civics",
-            "teacher": "Sri R. Venkata Ramana",
-            "room": "Room 104",
-            "type": "social"
-          },
-          {
-            "subject": "Telugu Language & Grammar",
-            "teacher": "Smt. T. Padmavathi",
-            "room": "Room 104",
-            "type": "telugu"
-          },
-          {
-            "subject": "Primary Mathematics & Logic",
-            "teacher": "Sri A. Prasad",
-            "room": "Room 104",
-            "type": "maths"
-          },
-          {
-            "subject": "Kindergarten Rhymes & Alphabet Play",
-            "teacher": "Smt. D. Meena",
-            "room": "Room 104",
-            "type": "english"
-          },
-          {
-            "subject": "Mathematics (Geometry & Calculus)",
-            "teacher": "Sri P. Satyanarayana",
-            "room": "Room 104",
-            "type": "maths"
-          }
-        ]
-      }
-    ]
-  },
-  "Class V-A": {
-    "classTeacher": "Smt. N. Sirisha (B.Sc, B.Ed)",
-    "room": "Room 103 (Primary Wing)",
-    "strength": 44,
-    "wing": "Primary Wing",
-    "periods": [
-      {
-        "period": "Morning Assembly",
-        "time": "08:30 – 08:45 AM",
-        "isBreak": true,
-        "title": "🔔 Morning Assembly, Universal Prayer, Thought for the Day & Pledge"
-      },
-      {
-        "period": "Period 1",
-        "time": "08:45 – 09:30 AM",
-        "slots": [
-          {
-            "subject": "English Language & Lit",
-            "teacher": "Smt. M. Sunitha",
-            "room": "Room 103",
-            "type": "english"
-          },
-          {
-            "subject": "Physical Education & Games",
-            "teacher": "Sri V. Ramesh Babu",
-            "room": "Sports Ground",
-            "type": "sports"
-          },
-          {
-            "subject": "Primary EVS & Science Discovery",
-            "teacher": "Smt. N. Sirisha",
-            "room": "Room 103",
-            "type": "science"
-          },
-          {
-            "subject": "Primary Mathematics & Tables",
-            "teacher": "Smt. K. Anitha",
-            "room": "Room 103",
-            "type": "maths"
-          },
-          {
-            "subject": "Chemistry Fundamentals",
-            "teacher": "Sri B. Narayana",
-            "room": "Room 103",
-            "type": "science"
-          },
-          {
-            "subject": "Social Studies & Civics",
-            "teacher": "Sri R. Venkata Ramana",
-            "room": "Room 103",
-            "type": "social"
-          }
-        ]
-      },
-      {
-        "period": "Period 2",
-        "time": "09:30 – 10:20 AM",
-        "slots": [
-          {
-            "subject": "First Language (Telugu Lit)",
-            "teacher": "Smt. G. Sarada",
-            "room": "Room 103",
-            "type": "telugu"
-          },
-          {
-            "subject": "English Grammar & Composition",
-            "teacher": "Smt. V. Jyothsna",
-            "room": "Room 103",
-            "type": "english"
-          },
-          {
-            "subject": "Social Studies & Living World",
-            "teacher": "Sri S. Gopal",
-            "room": "Room 103",
-            "type": "social"
-          },
-          {
-            "subject": "Drawing, Painting & Crafts",
-            "teacher": "Smt. P. Swapna",
-            "room": "Art & Culture Hall",
-            "type": "remedial"
-          },
-          {
-            "subject": "Biological Science",
-            "teacher": "Smt. S. Lakshmi",
-            "room": "Room 103",
-            "type": "biology"
-          },
-          {
-            "subject": "Hindi Second Language",
-            "teacher": "Smt. B. Meenakshi",
-            "room": "Room 103",
-            "type": "hindi"
-          }
-        ]
-      },
-      {
-        "period": "Short Recess",
-        "time": "10:20 – 10:35 AM",
-        "isBreak": true,
-        "title": "☕ Morning Recess & Refreshment Break"
-      },
-      {
-        "period": "Period 3",
-        "time": "10:35 – 11:20 AM",
-        "slots": [
-          {
-            "subject": "Telugu Language & Grammar",
-            "teacher": "Smt. T. Padmavathi",
-            "room": "Room 103",
-            "type": "telugu"
-          },
-          {
-            "subject": "Primary Mathematics & Logic",
-            "teacher": "Sri A. Prasad",
-            "room": "Room 103",
-            "type": "maths"
-          },
-          {
-            "subject": "Kindergarten Rhymes & Alphabet Play",
-            "teacher": "Smt. D. Meena",
-            "room": "Room 103",
-            "type": "english"
-          },
-          {
-            "subject": "Mathematics (Geometry & Calculus)",
-            "teacher": "Sri P. Satyanarayana",
-            "room": "Room 103",
-            "type": "maths"
-          },
-          {
-            "subject": "Computer Applications & Coding",
-            "teacher": "Sri D. Srinivas",
-            "room": "Computer Lab 108",
-            "type": "computer"
-          },
-          {
-            "subject": "Mathematics & Mental Maths",
-            "teacher": "Sri M. Raju",
-            "room": "Room 103",
-            "type": "maths"
-          }
-        ]
-      },
-      {
-        "period": "Period 4",
-        "time": "11:20 – 12:05 PM",
-        "slots": [
-          {
-            "subject": "General Science & Environment",
-            "teacher": "Sri CH. Venkateswara Rao",
-            "room": "Room 103",
-            "type": "science"
-          },
-          {
-            "subject": "English Phonics & Handwriting",
-            "teacher": "Smt. Y. Anusha",
-            "room": "Room 103",
-            "type": "english"
-          },
-          {
-            "subject": "Physical Science",
-            "teacher": "Sri Navva Anand",
-            "room": "Room 103",
-            "type": "science"
-          },
-          {
-            "subject": "English Communication & Debate",
-            "teacher": "Smt. M. Sunitha",
-            "room": "Digital Audio-Visual Lab",
-            "type": "english"
-          },
-          {
-            "subject": "Physical Education & Games",
-            "teacher": "Sri V. Ramesh Babu",
-            "room": "Sports Ground",
-            "type": "sports"
-          },
-          {
-            "subject": "Primary EVS & Science Discovery",
-            "teacher": "Smt. N. Sirisha",
-            "room": "Room 103",
-            "type": "science"
-          }
-        ]
-      },
-      {
-        "period": "Lunch Break",
-        "time": "12:05 – 12:50 PM",
-        "isBreak": true,
-        "title": "🍱 Mid-day Meal & Campus Lunch Interval"
-      },
-      {
-        "period": "Period 5",
-        "time": "12:50 – 01:35 PM",
-        "slots": [
-          {
-            "subject": "English Reading & Creative Writing",
-            "teacher": "Smt. R. Kavitha",
-            "room": "Room 103",
-            "type": "english"
-          },
-          {
-            "subject": "Number Fun & Motor Skills",
-            "teacher": "Sri K. Srinath",
-            "room": "Room 103",
-            "type": "maths"
-          },
-          {
-            "subject": "Physics & Chemistry",
-            "teacher": "Sri K. Rajesh",
-            "room": "Room 103",
-            "type": "science"
-          },
-          {
-            "subject": "First Language (Telugu Lit)",
-            "teacher": "Smt. G. Sarada",
-            "room": "Room 103",
-            "type": "telugu"
-          },
-          {
-            "subject": "English Grammar & Composition",
-            "teacher": "Smt. V. Jyothsna",
-            "room": "Room 103",
-            "type": "english"
-          },
-          {
-            "subject": "Social Studies & Living World",
-            "teacher": "Sri S. Gopal",
-            "room": "Room 103",
-            "type": "social"
-          }
-        ]
-      },
-      {
-        "period": "Period 6",
-        "time": "01:35 – 02:45 PM",
-        "slots": [
-          {
-            "subject": "Primary Mathematics & Tables",
-            "teacher": "Smt. K. Anitha",
-            "room": "Room 103",
-            "type": "maths"
-          },
-          {
-            "subject": "Chemistry Fundamentals",
-            "teacher": "Sri B. Narayana",
-            "room": "Room 103",
-            "type": "science"
-          },
-          {
-            "subject": "Social Studies & Civics",
-            "teacher": "Sri R. Venkata Ramana",
-            "room": "Room 103",
-            "type": "social"
-          },
-          {
-            "subject": "Telugu Language & Grammar",
-            "teacher": "Smt. T. Padmavathi",
-            "room": "Room 103",
-            "type": "telugu"
-          },
-          {
-            "subject": "Primary Mathematics & Logic",
-            "teacher": "Sri A. Prasad",
-            "room": "Room 103",
-            "type": "maths"
-          },
-          {
-            "subject": "Kindergarten Rhymes & Alphabet Play",
-            "teacher": "Smt. D. Meena",
-            "room": "Room 103",
-            "type": "english"
-          }
-        ]
-      },
-      {
-        "period": "Afternoon Recess",
-        "time": "02:45 – 02:55 PM",
-        "isBreak": true,
-        "title": "🍎 Afternoon Recess & Water Interval"
-      },
-      {
-        "period": "Period 7",
-        "time": "02:55 – 03:40 PM",
-        "slots": [
-          {
-            "subject": "Drawing, Painting & Crafts",
-            "teacher": "Smt. P. Swapna",
-            "room": "Art & Culture Hall",
-            "type": "remedial"
-          },
-          {
-            "subject": "Biological Science",
-            "teacher": "Smt. S. Lakshmi",
-            "room": "Room 103",
-            "type": "biology"
-          },
-          {
-            "subject": "Hindi Second Language",
-            "teacher": "Smt. B. Meenakshi",
-            "room": "Room 103",
-            "type": "hindi"
-          },
-          {
-            "subject": "General Science & Environment",
-            "teacher": "Sri CH. Venkateswara Rao",
-            "room": "Room 103",
-            "type": "science"
-          },
-          {
-            "subject": "English Phonics & Handwriting",
-            "teacher": "Smt. Y. Anusha",
-            "room": "Room 103",
-            "type": "english"
-          },
-          {
-            "subject": "Physical Science",
-            "teacher": "Sri Navva Anand",
-            "room": "Room 103",
-            "type": "science"
-          }
-        ]
-      },
-      {
-        "period": "Period 8",
-        "time": "03:40 – 04:30 PM",
-        "slots": [
-          {
-            "subject": "Mathematics (Geometry & Calculus)",
-            "teacher": "Sri P. Satyanarayana",
-            "room": "Room 103",
-            "type": "maths"
-          },
-          {
-            "subject": "Computer Applications & Coding",
-            "teacher": "Sri D. Srinivas",
-            "room": "Computer Lab 108",
-            "type": "computer"
-          },
-          {
-            "subject": "Mathematics & Mental Maths",
-            "teacher": "Sri M. Raju",
-            "room": "Room 103",
-            "type": "maths"
-          },
-          {
-            "subject": "English Reading & Creative Writing",
-            "teacher": "Smt. R. Kavitha",
-            "room": "Room 103",
-            "type": "english"
-          },
-          {
-            "subject": "Number Fun & Motor Skills",
-            "teacher": "Sri K. Srinath",
-            "room": "Room 103",
-            "type": "maths"
-          },
-          {
-            "subject": "Physics & Chemistry",
-            "teacher": "Sri K. Rajesh",
-            "room": "Room 103",
-            "type": "science"
-          }
-        ]
-      }
-    ]
-  },
-  "Class IV-A": {
-    "classTeacher": "Sri A. Prasad (B.Sc, B.Ed)",
-    "room": "Room 102 (Primary Wing)",
-    "strength": 44,
-    "wing": "Primary Wing",
-    "periods": [
-      {
-        "period": "Morning Assembly",
-        "time": "08:30 – 08:45 AM",
-        "isBreak": true,
-        "title": "🔔 Morning Assembly, Universal Prayer, Thought for the Day & Pledge"
-      },
-      {
-        "period": "Period 1",
-        "time": "08:45 – 09:30 AM",
-        "slots": [
-          {
-            "subject": "Social Studies & Civics",
-            "teacher": "Sri R. Venkata Ramana",
-            "room": "Room 102",
-            "type": "social"
-          },
-          {
-            "subject": "Telugu Language & Grammar",
-            "teacher": "Smt. T. Padmavathi",
-            "room": "Room 102",
-            "type": "telugu"
-          },
-          {
-            "subject": "Primary Mathematics & Logic",
-            "teacher": "Sri A. Prasad",
-            "room": "Room 102",
-            "type": "maths"
-          },
-          {
-            "subject": "Kindergarten Rhymes & Alphabet Play",
-            "teacher": "Smt. D. Meena",
-            "room": "Room 102",
-            "type": "english"
-          },
-          {
-            "subject": "Mathematics (Geometry & Calculus)",
-            "teacher": "Sri P. Satyanarayana",
-            "room": "Room 102",
-            "type": "maths"
-          },
-          {
-            "subject": "Computer Applications & Coding",
-            "teacher": "Sri D. Srinivas",
-            "room": "Computer Lab 108",
-            "type": "computer"
-          }
-        ]
-      },
-      {
-        "period": "Period 2",
-        "time": "09:30 – 10:20 AM",
-        "slots": [
-          {
-            "subject": "Hindi Second Language",
-            "teacher": "Smt. B. Meenakshi",
-            "room": "Room 102",
-            "type": "hindi"
-          },
-          {
-            "subject": "General Science & Environment",
-            "teacher": "Sri CH. Venkateswara Rao",
-            "room": "Room 102",
-            "type": "science"
-          },
-          {
-            "subject": "English Phonics & Handwriting",
-            "teacher": "Smt. Y. Anusha",
-            "room": "Room 102",
-            "type": "english"
-          },
-          {
-            "subject": "Physical Science",
-            "teacher": "Sri Navva Anand",
-            "room": "Room 102",
-            "type": "science"
-          },
-          {
-            "subject": "English Language & Lit",
-            "teacher": "Smt. M. Sunitha",
-            "room": "Room 102",
-            "type": "english"
-          },
-          {
-            "subject": "Physical Education & Games",
-            "teacher": "Sri V. Ramesh Babu",
-            "room": "Sports Ground",
-            "type": "sports"
-          }
-        ]
-      },
-      {
-        "period": "Short Recess",
-        "time": "10:20 – 10:35 AM",
-        "isBreak": true,
-        "title": "☕ Morning Recess & Refreshment Break"
-      },
-      {
-        "period": "Period 3",
-        "time": "10:35 – 11:20 AM",
-        "slots": [
-          {
-            "subject": "Mathematics & Mental Maths",
-            "teacher": "Sri M. Raju",
-            "room": "Room 102",
-            "type": "maths"
-          },
-          {
-            "subject": "English Reading & Creative Writing",
-            "teacher": "Smt. R. Kavitha",
-            "room": "Room 102",
-            "type": "english"
-          },
-          {
-            "subject": "Number Fun & Motor Skills",
-            "teacher": "Sri K. Srinath",
-            "room": "Room 102",
-            "type": "maths"
-          },
-          {
-            "subject": "Physics & Chemistry",
-            "teacher": "Sri K. Rajesh",
-            "room": "Room 102",
-            "type": "science"
-          },
-          {
-            "subject": "First Language (Telugu Lit)",
-            "teacher": "Smt. G. Sarada",
-            "room": "Room 102",
-            "type": "telugu"
-          },
-          {
-            "subject": "English Grammar & Composition",
-            "teacher": "Smt. V. Jyothsna",
-            "room": "Room 102",
-            "type": "english"
-          }
-        ]
-      },
-      {
-        "period": "Period 4",
-        "time": "11:20 – 12:05 PM",
-        "slots": [
-          {
-            "subject": "Primary EVS & Science Discovery",
-            "teacher": "Smt. N. Sirisha",
-            "room": "Room 102",
-            "type": "science"
-          },
-          {
-            "subject": "Primary Mathematics & Tables",
-            "teacher": "Smt. K. Anitha",
-            "room": "Room 102",
-            "type": "maths"
-          },
-          {
-            "subject": "Chemistry Fundamentals",
-            "teacher": "Sri B. Narayana",
-            "room": "Room 102",
-            "type": "science"
-          },
-          {
-            "subject": "Social Studies & Civics",
-            "teacher": "Sri R. Venkata Ramana",
-            "room": "Room 102",
-            "type": "social"
-          },
-          {
-            "subject": "Telugu Language & Grammar",
-            "teacher": "Smt. T. Padmavathi",
-            "room": "Room 102",
-            "type": "telugu"
-          },
-          {
-            "subject": "Primary Mathematics & Logic",
-            "teacher": "Sri A. Prasad",
-            "room": "Room 102",
-            "type": "maths"
-          }
-        ]
-      },
-      {
-        "period": "Lunch Break",
-        "time": "12:05 – 12:50 PM",
-        "isBreak": true,
-        "title": "🍱 Mid-day Meal & Campus Lunch Interval"
-      },
-      {
-        "period": "Period 5",
-        "time": "12:50 – 01:35 PM",
-        "slots": [
-          {
-            "subject": "Social Studies & Living World",
-            "teacher": "Sri S. Gopal",
-            "room": "Room 102",
-            "type": "social"
-          },
-          {
-            "subject": "Drawing, Painting & Crafts",
-            "teacher": "Smt. P. Swapna",
-            "room": "Art & Culture Hall",
-            "type": "remedial"
-          },
-          {
-            "subject": "Biological Science",
-            "teacher": "Smt. S. Lakshmi",
-            "room": "Room 102",
-            "type": "biology"
-          },
-          {
-            "subject": "Hindi Second Language",
-            "teacher": "Smt. B. Meenakshi",
-            "room": "Room 102",
-            "type": "hindi"
-          },
-          {
-            "subject": "General Science & Environment",
-            "teacher": "Sri CH. Venkateswara Rao",
-            "room": "Room 102",
-            "type": "science"
-          },
-          {
-            "subject": "English Phonics & Handwriting",
-            "teacher": "Smt. Y. Anusha",
-            "room": "Room 102",
-            "type": "english"
-          }
-        ]
-      },
-      {
-        "period": "Period 6",
-        "time": "01:35 – 02:45 PM",
-        "slots": [
-          {
-            "subject": "Kindergarten Rhymes & Alphabet Play",
-            "teacher": "Smt. D. Meena",
-            "room": "Room 102",
-            "type": "english"
-          },
-          {
-            "subject": "Mathematics (Geometry & Calculus)",
-            "teacher": "Sri P. Satyanarayana",
-            "room": "Room 102",
-            "type": "maths"
-          },
-          {
-            "subject": "Computer Applications & Coding",
-            "teacher": "Sri D. Srinivas",
-            "room": "Computer Lab 108",
-            "type": "computer"
-          },
-          {
-            "subject": "Mathematics & Mental Maths",
-            "teacher": "Sri M. Raju",
-            "room": "Room 102",
-            "type": "maths"
-          },
-          {
-            "subject": "English Reading & Creative Writing",
-            "teacher": "Smt. R. Kavitha",
-            "room": "Room 102",
-            "type": "english"
-          },
-          {
-            "subject": "Number Fun & Motor Skills",
-            "teacher": "Sri K. Srinath",
-            "room": "Room 102",
-            "type": "maths"
-          }
-        ]
-      },
-      {
-        "period": "Afternoon Recess",
-        "time": "02:45 – 02:55 PM",
-        "isBreak": true,
-        "title": "🍎 Afternoon Recess & Water Interval"
-      },
-      {
-        "period": "Period 7",
-        "time": "02:55 – 03:40 PM",
-        "slots": [
-          {
-            "subject": "Physical Science",
-            "teacher": "Sri Navva Anand",
-            "room": "Room 102",
-            "type": "science"
-          },
-          {
-            "subject": "English Language & Lit",
-            "teacher": "Smt. M. Sunitha",
-            "room": "Room 102",
-            "type": "english"
-          },
-          {
-            "subject": "Physical Education & Games",
-            "teacher": "Sri V. Ramesh Babu",
-            "room": "Sports Ground",
-            "type": "sports"
-          },
-          {
-            "subject": "Primary EVS & Science Discovery",
-            "teacher": "Smt. N. Sirisha",
-            "room": "Room 102",
-            "type": "science"
-          },
-          {
-            "subject": "Primary Mathematics & Tables",
-            "teacher": "Smt. K. Anitha",
-            "room": "Room 102",
-            "type": "maths"
-          },
-          {
-            "subject": "Chemistry Fundamentals",
-            "teacher": "Sri B. Narayana",
-            "room": "Room 102",
-            "type": "science"
-          }
-        ]
-      },
-      {
-        "period": "Period 8",
-        "time": "03:40 – 04:30 PM",
-        "slots": [
-          {
-            "subject": "Physics & Chemistry",
-            "teacher": "Sri K. Rajesh",
-            "room": "Room 102",
-            "type": "science"
-          },
-          {
-            "subject": "First Language (Telugu Lit)",
-            "teacher": "Smt. G. Sarada",
-            "room": "Room 102",
-            "type": "telugu"
-          },
-          {
-            "subject": "English Grammar & Composition",
-            "teacher": "Smt. V. Jyothsna",
-            "room": "Room 102",
-            "type": "english"
-          },
-          {
-            "subject": "Social Studies & Living World",
-            "teacher": "Sri S. Gopal",
-            "room": "Room 102",
-            "type": "social"
-          },
-          {
-            "subject": "Drawing, Painting & Crafts",
-            "teacher": "Smt. P. Swapna",
-            "room": "Art & Culture Hall",
-            "type": "remedial"
-          },
-          {
-            "subject": "Biological Science",
-            "teacher": "Smt. S. Lakshmi",
-            "room": "Room 102",
-            "type": "biology"
-          }
-        ]
-      }
-    ]
-  },
-  "Class III-A": {
-    "classTeacher": "Smt. R. Kavitha (B.A, B.Ed)",
-    "room": "Room 101 (Primary Wing)",
-    "strength": 44,
-    "wing": "Primary Wing",
-    "periods": [
-      {
-        "period": "Morning Assembly",
-        "time": "08:30 – 08:45 AM",
-        "isBreak": true,
-        "title": "🔔 Morning Assembly, Universal Prayer, Thought for the Day & Pledge"
-      },
-      {
-        "period": "Period 1",
-        "time": "08:45 – 09:30 AM",
-        "slots": [
-          {
-            "subject": "Computer Applications & Coding",
-            "teacher": "Sri D. Srinivas",
-            "room": "Computer Lab 108",
-            "type": "computer"
-          },
-          {
-            "subject": "Mathematics & Mental Maths",
-            "teacher": "Sri M. Raju",
-            "room": "Room 101",
-            "type": "maths"
-          },
-          {
-            "subject": "English Reading & Creative Writing",
-            "teacher": "Smt. R. Kavitha",
-            "room": "Room 101",
-            "type": "english"
-          },
-          {
-            "subject": "Number Fun & Motor Skills",
-            "teacher": "Sri K. Srinath",
-            "room": "Room 101",
-            "type": "maths"
-          },
-          {
-            "subject": "Physics & Chemistry",
-            "teacher": "Sri K. Rajesh",
-            "room": "Room 101",
-            "type": "science"
-          },
-          {
-            "subject": "First Language (Telugu Lit)",
-            "teacher": "Smt. G. Sarada",
-            "room": "Room 101",
-            "type": "telugu"
-          }
-        ]
-      },
-      {
-        "period": "Period 2",
-        "time": "09:30 – 10:20 AM",
-        "slots": [
-          {
-            "subject": "Physical Education & Games",
-            "teacher": "Sri V. Ramesh Babu",
-            "room": "Sports Ground",
-            "type": "sports"
-          },
-          {
-            "subject": "Primary EVS & Science Discovery",
-            "teacher": "Smt. N. Sirisha",
-            "room": "Room 101",
-            "type": "science"
-          },
-          {
-            "subject": "Primary Mathematics & Tables",
-            "teacher": "Smt. K. Anitha",
-            "room": "Room 101",
-            "type": "maths"
-          },
-          {
-            "subject": "Chemistry Fundamentals",
-            "teacher": "Sri B. Narayana",
-            "room": "Room 101",
-            "type": "science"
-          },
-          {
-            "subject": "Social Studies & Civics",
-            "teacher": "Sri R. Venkata Ramana",
-            "room": "Room 101",
-            "type": "social"
-          },
-          {
-            "subject": "Telugu Language & Grammar",
-            "teacher": "Smt. T. Padmavathi",
-            "room": "Room 101",
-            "type": "telugu"
-          }
-        ]
-      },
-      {
-        "period": "Short Recess",
-        "time": "10:20 – 10:35 AM",
-        "isBreak": true,
-        "title": "☕ Morning Recess & Refreshment Break"
-      },
-      {
-        "period": "Period 3",
-        "time": "10:35 – 11:20 AM",
-        "slots": [
-          {
-            "subject": "English Grammar & Composition",
-            "teacher": "Smt. V. Jyothsna",
-            "room": "Room 101",
-            "type": "english"
-          },
-          {
-            "subject": "Social Studies & Living World",
-            "teacher": "Sri S. Gopal",
-            "room": "Room 101",
-            "type": "social"
-          },
-          {
-            "subject": "Drawing, Painting & Crafts",
-            "teacher": "Smt. P. Swapna",
-            "room": "Art & Culture Hall",
-            "type": "remedial"
-          },
-          {
-            "subject": "Biological Science",
-            "teacher": "Smt. S. Lakshmi",
-            "room": "Room 101",
-            "type": "biology"
-          },
-          {
-            "subject": "Hindi Second Language",
-            "teacher": "Smt. B. Meenakshi",
-            "room": "Room 101",
-            "type": "hindi"
-          },
-          {
-            "subject": "General Science & Environment",
-            "teacher": "Sri CH. Venkateswara Rao",
-            "room": "Room 101",
-            "type": "science"
-          }
-        ]
-      },
-      {
-        "period": "Period 4",
-        "time": "11:20 – 12:05 PM",
-        "slots": [
-          {
-            "subject": "Primary Mathematics & Logic",
-            "teacher": "Sri A. Prasad",
-            "room": "Room 101",
-            "type": "maths"
-          },
-          {
-            "subject": "Kindergarten Rhymes & Alphabet Play",
-            "teacher": "Smt. D. Meena",
-            "room": "Room 101",
-            "type": "english"
-          },
-          {
-            "subject": "Mathematics (Geometry & Calculus)",
-            "teacher": "Sri P. Satyanarayana",
-            "room": "Room 101",
-            "type": "maths"
-          },
-          {
-            "subject": "Computer Applications & Coding",
-            "teacher": "Sri D. Srinivas",
-            "room": "Computer Lab 108",
-            "type": "computer"
-          },
-          {
-            "subject": "Mathematics & Mental Maths",
-            "teacher": "Sri M. Raju",
-            "room": "Room 101",
-            "type": "maths"
-          },
-          {
-            "subject": "English Reading & Creative Writing",
-            "teacher": "Smt. R. Kavitha",
-            "room": "Room 101",
-            "type": "english"
-          }
-        ]
-      },
-      {
-        "period": "Lunch Break",
-        "time": "12:05 – 12:50 PM",
-        "isBreak": true,
-        "title": "🍱 Mid-day Meal & Campus Lunch Interval"
-      },
-      {
-        "period": "Period 5",
-        "time": "12:50 – 01:35 PM",
-        "slots": [
-          {
-            "subject": "English Phonics & Handwriting",
-            "teacher": "Smt. Y. Anusha",
-            "room": "Room 101",
-            "type": "english"
-          },
-          {
-            "subject": "Physical Science",
-            "teacher": "Sri Navva Anand",
-            "room": "Room 101",
-            "type": "science"
-          },
-          {
-            "subject": "English Language & Lit",
-            "teacher": "Smt. M. Sunitha",
-            "room": "Room 101",
-            "type": "english"
-          },
-          {
-            "subject": "Physical Education & Games",
-            "teacher": "Sri V. Ramesh Babu",
-            "room": "Sports Ground",
-            "type": "sports"
-          },
-          {
-            "subject": "Primary EVS & Science Discovery",
-            "teacher": "Smt. N. Sirisha",
-            "room": "Room 101",
-            "type": "science"
-          },
-          {
-            "subject": "Primary Mathematics & Tables",
-            "teacher": "Smt. K. Anitha",
-            "room": "Room 101",
-            "type": "maths"
-          }
-        ]
-      },
-      {
-        "period": "Period 6",
-        "time": "01:35 – 02:45 PM",
-        "slots": [
-          {
-            "subject": "Number Fun & Motor Skills",
-            "teacher": "Sri K. Srinath",
-            "room": "Room 101",
-            "type": "maths"
-          },
-          {
-            "subject": "Physics & Chemistry",
-            "teacher": "Sri K. Rajesh",
-            "room": "Room 101",
-            "type": "science"
-          },
-          {
-            "subject": "First Language (Telugu Lit)",
-            "teacher": "Smt. G. Sarada",
-            "room": "Room 101",
-            "type": "telugu"
-          },
-          {
-            "subject": "English Grammar & Composition",
-            "teacher": "Smt. V. Jyothsna",
-            "room": "Room 101",
-            "type": "english"
-          },
-          {
-            "subject": "Social Studies & Living World",
-            "teacher": "Sri S. Gopal",
-            "room": "Room 101",
-            "type": "social"
-          },
-          {
-            "subject": "Drawing, Painting & Crafts",
-            "teacher": "Smt. P. Swapna",
-            "room": "Art & Culture Hall",
-            "type": "remedial"
-          }
-        ]
-      },
-      {
-        "period": "Afternoon Recess",
-        "time": "02:45 – 02:55 PM",
-        "isBreak": true,
-        "title": "🍎 Afternoon Recess & Water Interval"
-      },
-      {
-        "period": "Period 7",
-        "time": "02:55 – 03:40 PM",
-        "slots": [
-          {
-            "subject": "Chemistry Fundamentals",
-            "teacher": "Sri B. Narayana",
-            "room": "Room 101",
-            "type": "science"
-          },
-          {
-            "subject": "Social Studies & Civics",
-            "teacher": "Sri R. Venkata Ramana",
-            "room": "Room 101",
-            "type": "social"
-          },
-          {
-            "subject": "Telugu Language & Grammar",
-            "teacher": "Smt. T. Padmavathi",
-            "room": "Room 101",
-            "type": "telugu"
-          },
-          {
-            "subject": "Primary Mathematics & Logic",
-            "teacher": "Sri A. Prasad",
-            "room": "Room 101",
-            "type": "maths"
-          },
-          {
-            "subject": "Kindergarten Rhymes & Alphabet Play",
-            "teacher": "Smt. D. Meena",
-            "room": "Room 101",
-            "type": "english"
-          },
-          {
-            "subject": "Mathematics (Geometry & Calculus)",
-            "teacher": "Sri P. Satyanarayana",
-            "room": "Room 101",
-            "type": "maths"
-          }
-        ]
-      },
-      {
-        "period": "Period 8",
-        "time": "03:40 – 04:30 PM",
-        "slots": [
-          {
-            "subject": "Biological Science",
-            "teacher": "Smt. S. Lakshmi",
-            "room": "Room 101",
-            "type": "biology"
-          },
-          {
-            "subject": "Hindi Second Language",
-            "teacher": "Smt. B. Meenakshi",
-            "room": "Room 101",
-            "type": "hindi"
-          },
-          {
-            "subject": "General Science & Environment",
-            "teacher": "Sri CH. Venkateswara Rao",
-            "room": "Room 101",
-            "type": "science"
-          },
-          {
-            "subject": "English Phonics & Handwriting",
-            "teacher": "Smt. Y. Anusha",
-            "room": "Room 101",
-            "type": "english"
-          },
-          {
-            "subject": "Physical Science",
-            "teacher": "Sri Navva Anand",
-            "room": "Room 101",
-            "type": "science"
-          },
-          {
-            "subject": "English Communication & Debate",
-            "teacher": "Smt. M. Sunitha",
-            "room": "Digital Audio-Visual Lab",
-            "type": "english"
-          }
-        ]
-      }
-    ]
-  },
-  "Class II-A": {
-    "classTeacher": "Sri S. Gopal (B.Sc, D.Ed)",
-    "room": "Room 004 (Junior Wing)",
-    "strength": 46,
-    "wing": "Primary Wing",
-    "periods": [
-      {
-        "period": "Morning Assembly",
-        "time": "08:30 – 08:45 AM",
-        "isBreak": true,
-        "title": "🔔 Morning Assembly, Universal Prayer, Thought for the Day & Pledge"
-      },
-      {
-        "period": "Period 1",
-        "time": "08:45 – 09:30 AM",
-        "slots": [
-          {
-            "subject": "First Language (Telugu Lit)",
-            "teacher": "Smt. G. Sarada",
-            "room": "Room 004",
-            "type": "telugu"
-          },
-          {
-            "subject": "English Grammar & Composition",
-            "teacher": "Smt. V. Jyothsna",
-            "room": "Room 004",
-            "type": "english"
-          },
-          {
-            "subject": "Social Studies & Living World",
-            "teacher": "Sri S. Gopal",
-            "room": "Room 004",
-            "type": "social"
-          },
-          {
-            "subject": "Drawing, Painting & Crafts",
-            "teacher": "Smt. P. Swapna",
-            "room": "Art & Culture Hall",
-            "type": "remedial"
-          },
-          {
-            "subject": "Biological Science",
-            "teacher": "Smt. S. Lakshmi",
-            "room": "Room 004",
-            "type": "biology"
-          },
-          {
-            "subject": "Hindi Second Language",
-            "teacher": "Smt. B. Meenakshi",
-            "room": "Room 004",
-            "type": "hindi"
-          }
-        ]
-      },
-      {
-        "period": "Period 2",
-        "time": "09:30 – 10:20 AM",
-        "slots": [
-          {
-            "subject": "Telugu Language & Grammar",
-            "teacher": "Smt. T. Padmavathi",
-            "room": "Room 004",
-            "type": "telugu"
-          },
-          {
-            "subject": "Primary Mathematics & Logic",
-            "teacher": "Sri A. Prasad",
-            "room": "Room 004",
-            "type": "maths"
-          },
-          {
-            "subject": "Kindergarten Rhymes & Alphabet Play",
-            "teacher": "Smt. D. Meena",
-            "room": "Room 004",
-            "type": "english"
-          },
-          {
-            "subject": "Mathematics (Geometry & Calculus)",
-            "teacher": "Sri P. Satyanarayana",
-            "room": "Room 004",
-            "type": "maths"
-          },
-          {
-            "subject": "Computer Applications & Coding",
-            "teacher": "Sri D. Srinivas",
-            "room": "Computer Lab 108",
-            "type": "computer"
-          },
-          {
-            "subject": "Mathematics & Mental Maths",
-            "teacher": "Sri M. Raju",
-            "room": "Room 004",
-            "type": "maths"
-          }
-        ]
-      },
-      {
-        "period": "Short Recess",
-        "time": "10:20 – 10:35 AM",
-        "isBreak": true,
-        "title": "☕ Morning Recess & Refreshment Break"
-      },
-      {
-        "period": "Period 3",
-        "time": "10:35 – 11:20 AM",
-        "slots": [
-          {
-            "subject": "General Science & Environment",
-            "teacher": "Sri CH. Venkateswara Rao",
-            "room": "Room 004",
-            "type": "science"
-          },
-          {
-            "subject": "English Phonics & Handwriting",
-            "teacher": "Smt. Y. Anusha",
-            "room": "Room 004",
-            "type": "english"
-          },
-          {
-            "subject": "Physical Science",
-            "teacher": "Sri Navva Anand",
-            "room": "Room 004",
-            "type": "science"
-          },
-          {
-            "subject": "English Language & Lit",
-            "teacher": "Smt. M. Sunitha",
-            "room": "Room 004",
-            "type": "english"
-          },
-          {
-            "subject": "Physical Education & Games",
-            "teacher": "Sri V. Ramesh Babu",
-            "room": "Sports Ground",
-            "type": "sports"
-          },
-          {
-            "subject": "Primary EVS & Science Discovery",
-            "teacher": "Smt. N. Sirisha",
-            "room": "Room 004",
-            "type": "science"
-          }
-        ]
-      },
-      {
-        "period": "Period 4",
-        "time": "11:20 – 12:05 PM",
-        "slots": [
-          {
-            "subject": "English Reading & Creative Writing",
-            "teacher": "Smt. R. Kavitha",
-            "room": "Room 004",
-            "type": "english"
-          },
-          {
-            "subject": "Number Fun & Motor Skills",
-            "teacher": "Sri K. Srinath",
-            "room": "Room 004",
-            "type": "maths"
-          },
-          {
-            "subject": "Physics & Chemistry",
-            "teacher": "Sri K. Rajesh",
-            "room": "Room 004",
-            "type": "science"
-          },
-          {
-            "subject": "First Language (Telugu Lit)",
-            "teacher": "Smt. G. Sarada",
-            "room": "Room 004",
-            "type": "telugu"
-          },
-          {
-            "subject": "English Grammar & Composition",
-            "teacher": "Smt. V. Jyothsna",
-            "room": "Room 004",
-            "type": "english"
-          },
-          {
-            "subject": "Social Studies & Living World",
-            "teacher": "Sri S. Gopal",
-            "room": "Room 004",
-            "type": "social"
-          }
-        ]
-      },
-      {
-        "period": "Lunch Break",
-        "time": "12:05 – 12:50 PM",
-        "isBreak": true,
-        "title": "🍱 Mid-day Meal & Campus Lunch Interval"
-      },
-      {
-        "period": "Period 5",
-        "time": "12:50 – 01:35 PM",
-        "slots": [
-          {
-            "subject": "Primary Mathematics & Tables",
-            "teacher": "Smt. K. Anitha",
-            "room": "Room 004",
-            "type": "maths"
-          },
-          {
-            "subject": "Chemistry Fundamentals",
-            "teacher": "Sri B. Narayana",
-            "room": "Room 004",
-            "type": "science"
-          },
-          {
-            "subject": "Social Studies & Civics",
-            "teacher": "Sri R. Venkata Ramana",
-            "room": "Room 004",
-            "type": "social"
-          },
-          {
-            "subject": "Telugu Language & Grammar",
-            "teacher": "Smt. T. Padmavathi",
-            "room": "Room 004",
-            "type": "telugu"
-          },
-          {
-            "subject": "Primary Mathematics & Logic",
-            "teacher": "Sri A. Prasad",
-            "room": "Room 004",
-            "type": "maths"
-          },
-          {
-            "subject": "Kindergarten Rhymes & Alphabet Play",
-            "teacher": "Smt. D. Meena",
-            "room": "Room 004",
-            "type": "english"
-          }
-        ]
-      },
-      {
-        "period": "Period 6",
-        "time": "01:35 – 02:45 PM",
-        "slots": [
-          {
-            "subject": "Drawing, Painting & Crafts",
-            "teacher": "Smt. P. Swapna",
-            "room": "Art & Culture Hall",
-            "type": "remedial"
-          },
-          {
-            "subject": "Biological Science",
-            "teacher": "Smt. S. Lakshmi",
-            "room": "Room 004",
-            "type": "biology"
-          },
-          {
-            "subject": "Hindi Second Language",
-            "teacher": "Smt. B. Meenakshi",
-            "room": "Room 004",
-            "type": "hindi"
-          },
-          {
-            "subject": "General Science & Environment",
-            "teacher": "Sri CH. Venkateswara Rao",
-            "room": "Room 004",
-            "type": "science"
-          },
-          {
-            "subject": "English Phonics & Handwriting",
-            "teacher": "Smt. Y. Anusha",
-            "room": "Room 004",
-            "type": "english"
-          },
-          {
-            "subject": "Physical Science",
-            "teacher": "Sri Navva Anand",
-            "room": "Room 004",
-            "type": "science"
-          }
-        ]
-      },
-      {
-        "period": "Afternoon Recess",
-        "time": "02:45 – 02:55 PM",
-        "isBreak": true,
-        "title": "🍎 Afternoon Recess & Water Interval"
-      },
-      {
-        "period": "Period 7",
-        "time": "02:55 – 03:40 PM",
-        "slots": [
-          {
-            "subject": "Mathematics (Geometry & Calculus)",
-            "teacher": "Sri P. Satyanarayana",
-            "room": "Room 004",
-            "type": "maths"
-          },
-          {
-            "subject": "Computer Applications & Coding",
-            "teacher": "Sri D. Srinivas",
-            "room": "Computer Lab 108",
-            "type": "computer"
-          },
-          {
-            "subject": "Mathematics & Mental Maths",
-            "teacher": "Sri M. Raju",
-            "room": "Room 004",
-            "type": "maths"
-          },
-          {
-            "subject": "English Reading & Creative Writing",
-            "teacher": "Smt. R. Kavitha",
-            "room": "Room 004",
-            "type": "english"
-          },
-          {
-            "subject": "Number Fun & Motor Skills",
-            "teacher": "Sri K. Srinath",
-            "room": "Room 004",
-            "type": "maths"
-          },
-          {
-            "subject": "Physics & Chemistry",
-            "teacher": "Sri K. Rajesh",
-            "room": "Room 004",
-            "type": "science"
-          }
-        ]
-      },
-      {
-        "period": "Period 8",
-        "time": "03:40 – 04:30 PM",
-        "slots": [
-          {
-            "subject": "English Communication & Debate",
-            "teacher": "Smt. M. Sunitha",
-            "room": "Digital Audio-Visual Lab",
-            "type": "english"
-          },
-          {
-            "subject": "Physical Education & Games",
-            "teacher": "Sri V. Ramesh Babu",
-            "room": "Sports Ground",
-            "type": "sports"
-          },
-          {
-            "subject": "Primary EVS & Science Discovery",
-            "teacher": "Smt. N. Sirisha",
-            "room": "Room 004",
-            "type": "science"
-          },
-          {
-            "subject": "Primary Mathematics & Tables",
-            "teacher": "Smt. K. Anitha",
-            "room": "Room 004",
-            "type": "maths"
-          },
-          {
-            "subject": "Chemistry Fundamentals",
-            "teacher": "Sri B. Narayana",
-            "room": "Room 004",
-            "type": "science"
-          },
-          {
-            "subject": "Social Studies & Civics",
-            "teacher": "Sri R. Venkata Ramana",
-            "room": "Room 004",
-            "type": "social"
-          }
-        ]
-      }
-    ]
-  },
-  "Class I-A": {
-    "classTeacher": "Smt. Y. Anusha (B.A, D.Ed)",
-    "room": "Room 003 (Junior Wing)",
-    "strength": 48,
-    "wing": "Primary Wing",
-    "periods": [
-      {
-        "period": "Morning Assembly",
-        "time": "08:30 – 08:45 AM",
-        "isBreak": true,
-        "title": "🔔 Morning Assembly, Universal Prayer, Thought for the Day & Pledge"
-      },
-      {
-        "period": "Period 1",
-        "time": "08:45 – 09:30 AM",
-        "slots": [
-          {
-            "subject": "Hindi Second Language",
-            "teacher": "Smt. B. Meenakshi",
-            "room": "Room 003",
-            "type": "hindi"
-          },
-          {
-            "subject": "General Science & Environment",
-            "teacher": "Sri CH. Venkateswara Rao",
-            "room": "Room 003",
-            "type": "science"
-          },
-          {
-            "subject": "English Phonics & Handwriting",
-            "teacher": "Smt. Y. Anusha",
-            "room": "Room 003",
-            "type": "english"
-          },
-          {
-            "subject": "Physical Science",
-            "teacher": "Sri Navva Anand",
-            "room": "Room 003",
-            "type": "science"
-          },
-          {
-            "subject": "English Language & Lit",
-            "teacher": "Smt. M. Sunitha",
-            "room": "Room 003",
-            "type": "english"
-          },
-          {
-            "subject": "Physical Education & Games",
-            "teacher": "Sri V. Ramesh Babu",
-            "room": "Sports Ground",
-            "type": "sports"
-          }
-        ]
-      },
-      {
-        "period": "Period 2",
-        "time": "09:30 – 10:20 AM",
-        "slots": [
-          {
-            "subject": "Mathematics & Mental Maths",
-            "teacher": "Sri M. Raju",
-            "room": "Room 003",
-            "type": "maths"
-          },
-          {
-            "subject": "English Reading & Creative Writing",
-            "teacher": "Smt. R. Kavitha",
-            "room": "Room 003",
-            "type": "english"
-          },
-          {
-            "subject": "Number Fun & Motor Skills",
-            "teacher": "Sri K. Srinath",
-            "room": "Room 003",
-            "type": "maths"
-          },
-          {
-            "subject": "Physics & Chemistry",
-            "teacher": "Sri K. Rajesh",
-            "room": "Room 003",
-            "type": "science"
-          },
-          {
-            "subject": "First Language (Telugu Lit)",
-            "teacher": "Smt. G. Sarada",
-            "room": "Room 003",
-            "type": "telugu"
-          },
-          {
-            "subject": "English Grammar & Composition",
-            "teacher": "Smt. V. Jyothsna",
-            "room": "Room 003",
-            "type": "english"
-          }
-        ]
-      },
-      {
-        "period": "Short Recess",
-        "time": "10:20 – 10:35 AM",
-        "isBreak": true,
-        "title": "☕ Morning Recess & Refreshment Break"
-      },
-      {
-        "period": "Period 3",
-        "time": "10:35 – 11:20 AM",
-        "slots": [
-          {
-            "subject": "Primary EVS & Science Discovery",
-            "teacher": "Smt. N. Sirisha",
-            "room": "Room 003",
-            "type": "science"
-          },
-          {
-            "subject": "Primary Mathematics & Tables",
-            "teacher": "Smt. K. Anitha",
-            "room": "Room 003",
-            "type": "maths"
-          },
-          {
-            "subject": "Chemistry Fundamentals",
-            "teacher": "Sri B. Narayana",
-            "room": "Room 003",
-            "type": "science"
-          },
-          {
-            "subject": "Social Studies & Civics",
-            "teacher": "Sri R. Venkata Ramana",
-            "room": "Room 003",
-            "type": "social"
-          },
-          {
-            "subject": "Telugu Language & Grammar",
-            "teacher": "Smt. T. Padmavathi",
-            "room": "Room 003",
-            "type": "telugu"
-          },
-          {
-            "subject": "Primary Mathematics & Logic",
-            "teacher": "Sri A. Prasad",
-            "room": "Room 003",
-            "type": "maths"
-          }
-        ]
-      },
-      {
-        "period": "Period 4",
-        "time": "11:20 – 12:05 PM",
-        "slots": [
-          {
-            "subject": "Social Studies & Living World",
-            "teacher": "Sri S. Gopal",
-            "room": "Room 003",
-            "type": "social"
-          },
-          {
-            "subject": "Drawing, Painting & Crafts",
-            "teacher": "Smt. P. Swapna",
-            "room": "Art & Culture Hall",
-            "type": "remedial"
-          },
-          {
-            "subject": "Biological Science",
-            "teacher": "Smt. S. Lakshmi",
-            "room": "Room 003",
-            "type": "biology"
-          },
-          {
-            "subject": "Hindi Second Language",
-            "teacher": "Smt. B. Meenakshi",
-            "room": "Room 003",
-            "type": "hindi"
-          },
-          {
-            "subject": "General Science & Environment",
-            "teacher": "Sri CH. Venkateswara Rao",
-            "room": "Room 003",
-            "type": "science"
-          },
-          {
-            "subject": "English Phonics & Handwriting",
-            "teacher": "Smt. Y. Anusha",
-            "room": "Room 003",
-            "type": "english"
-          }
-        ]
-      },
-      {
-        "period": "Lunch Break",
-        "time": "12:05 – 12:50 PM",
-        "isBreak": true,
-        "title": "🍱 Mid-day Meal & Campus Lunch Interval"
-      },
-      {
-        "period": "Period 5",
-        "time": "12:50 – 01:35 PM",
-        "slots": [
-          {
-            "subject": "Kindergarten Rhymes & Alphabet Play",
-            "teacher": "Smt. D. Meena",
-            "room": "Room 003",
-            "type": "english"
-          },
-          {
-            "subject": "Mathematics (Geometry & Calculus)",
-            "teacher": "Sri P. Satyanarayana",
-            "room": "Room 003",
-            "type": "maths"
-          },
-          {
-            "subject": "Computer Applications & Coding",
-            "teacher": "Sri D. Srinivas",
-            "room": "Computer Lab 108",
-            "type": "computer"
-          },
-          {
-            "subject": "Mathematics & Mental Maths",
-            "teacher": "Sri M. Raju",
-            "room": "Room 003",
-            "type": "maths"
-          },
-          {
-            "subject": "English Reading & Creative Writing",
-            "teacher": "Smt. R. Kavitha",
-            "room": "Room 003",
-            "type": "english"
-          },
-          {
-            "subject": "Number Fun & Motor Skills",
-            "teacher": "Sri K. Srinath",
-            "room": "Room 003",
-            "type": "maths"
-          }
-        ]
-      },
-      {
-        "period": "Period 6",
-        "time": "01:35 – 02:45 PM",
-        "slots": [
-          {
-            "subject": "Physical Science",
-            "teacher": "Sri Navva Anand",
-            "room": "Room 003",
-            "type": "science"
-          },
-          {
-            "subject": "English Language & Lit",
-            "teacher": "Smt. M. Sunitha",
-            "room": "Room 003",
-            "type": "english"
-          },
-          {
-            "subject": "Physical Education & Games",
-            "teacher": "Sri V. Ramesh Babu",
-            "room": "Sports Ground",
-            "type": "sports"
-          },
-          {
-            "subject": "Primary EVS & Science Discovery",
-            "teacher": "Smt. N. Sirisha",
-            "room": "Room 003",
-            "type": "science"
-          },
-          {
-            "subject": "Primary Mathematics & Tables",
-            "teacher": "Smt. K. Anitha",
-            "room": "Room 003",
-            "type": "maths"
-          },
-          {
-            "subject": "Chemistry Fundamentals",
-            "teacher": "Sri B. Narayana",
-            "room": "Room 003",
-            "type": "science"
-          }
-        ]
-      },
-      {
-        "period": "Afternoon Recess",
-        "time": "02:45 – 02:55 PM",
-        "isBreak": true,
-        "title": "🍎 Afternoon Recess & Water Interval"
-      },
-      {
-        "period": "Period 7",
-        "time": "02:55 – 03:40 PM",
-        "slots": [
-          {
-            "subject": "Physics & Chemistry",
-            "teacher": "Sri K. Rajesh",
-            "room": "Room 003",
-            "type": "science"
-          },
-          {
-            "subject": "First Language (Telugu Lit)",
-            "teacher": "Smt. G. Sarada",
-            "room": "Room 003",
-            "type": "telugu"
-          },
-          {
-            "subject": "English Grammar & Composition",
-            "teacher": "Smt. V. Jyothsna",
-            "room": "Room 003",
-            "type": "english"
-          },
-          {
-            "subject": "Social Studies & Living World",
-            "teacher": "Sri S. Gopal",
-            "room": "Room 003",
-            "type": "social"
-          },
-          {
-            "subject": "Drawing, Painting & Crafts",
-            "teacher": "Smt. P. Swapna",
-            "room": "Art & Culture Hall",
-            "type": "remedial"
-          },
-          {
-            "subject": "Biological Science",
-            "teacher": "Smt. S. Lakshmi",
-            "room": "Room 003",
-            "type": "biology"
-          }
-        ]
-      },
-      {
-        "period": "Period 8",
-        "time": "03:40 – 04:30 PM",
-        "slots": [
-          {
-            "subject": "Social Studies & Civics",
-            "teacher": "Sri R. Venkata Ramana",
-            "room": "Room 003",
-            "type": "social"
-          },
-          {
-            "subject": "Telugu Language & Grammar",
-            "teacher": "Smt. T. Padmavathi",
-            "room": "Room 003",
-            "type": "telugu"
-          },
-          {
-            "subject": "Primary Mathematics & Logic",
-            "teacher": "Sri A. Prasad",
-            "room": "Room 003",
-            "type": "maths"
-          },
-          {
-            "subject": "Kindergarten Rhymes & Alphabet Play",
-            "teacher": "Smt. D. Meena",
-            "room": "Room 003",
-            "type": "english"
-          },
-          {
-            "subject": "Mathematics (Geometry & Calculus)",
-            "teacher": "Sri P. Satyanarayana",
-            "room": "Room 003",
-            "type": "maths"
-          },
-          {
-            "subject": "Computer Applications & Coding",
-            "teacher": "Sri D. Srinivas",
-            "room": "Computer Lab 108",
-            "type": "computer"
-          }
-        ]
-      }
-    ]
-  },
-  "UKG": {
-    "classTeacher": "Smt. D. Meena (B.Ed)",
-    "room": "Room 002 (Foundational Wing)",
-    "strength": 25,
-    "wing": "Pre-Primary",
-    "periods": [
-      {
-        "period": "Morning Assembly",
-        "time": "08:30 – 08:45 AM",
-        "isBreak": true,
-        "title": "🔔 Morning Assembly, Universal Prayer, Thought for the Day & Pledge"
-      },
-      {
-        "period": "Period 1",
-        "time": "08:45 – 09:30 AM",
-        "slots": [
-          {
-            "subject": "Physical Education & Games",
-            "teacher": "Sri V. Ramesh Babu",
-            "room": "Sports Ground",
-            "type": "sports"
-          },
-          {
-            "subject": "Primary EVS & Science Discovery",
-            "teacher": "Smt. N. Sirisha",
-            "room": "Room 002",
-            "type": "science"
-          },
-          {
-            "subject": "Primary Mathematics & Tables",
-            "teacher": "Smt. K. Anitha",
-            "room": "Room 002",
-            "type": "maths"
-          },
-          {
-            "subject": "Chemistry Fundamentals",
-            "teacher": "Sri B. Narayana",
-            "room": "Room 002",
-            "type": "science"
-          },
-          {
-            "subject": "Social Studies & Civics",
-            "teacher": "Sri R. Venkata Ramana",
-            "room": "Room 002",
-            "type": "social"
-          },
-          {
-            "subject": "Telugu Language & Grammar",
-            "teacher": "Smt. T. Padmavathi",
-            "room": "Room 002",
-            "type": "telugu"
-          }
-        ]
-      },
-      {
-        "period": "Period 2",
-        "time": "09:30 – 10:20 AM",
-        "slots": [
-          {
-            "subject": "English Grammar & Composition",
-            "teacher": "Smt. V. Jyothsna",
-            "room": "Room 002",
-            "type": "english"
-          },
-          {
-            "subject": "Social Studies & Living World",
-            "teacher": "Sri S. Gopal",
-            "room": "Room 002",
-            "type": "social"
-          },
-          {
-            "subject": "Drawing, Painting & Crafts",
-            "teacher": "Smt. P. Swapna",
-            "room": "Art & Culture Hall",
-            "type": "remedial"
-          },
-          {
-            "subject": "Biological Science",
-            "teacher": "Smt. S. Lakshmi",
-            "room": "Room 002",
-            "type": "biology"
-          },
-          {
-            "subject": "Hindi Second Language",
-            "teacher": "Smt. B. Meenakshi",
-            "room": "Room 002",
-            "type": "hindi"
-          },
-          {
-            "subject": "General Science & Environment",
-            "teacher": "Sri CH. Venkateswara Rao",
-            "room": "Room 002",
-            "type": "science"
-          }
-        ]
-      },
-      {
-        "period": "Short Recess",
-        "time": "10:20 – 10:35 AM",
-        "isBreak": true,
-        "title": "☕ Morning Recess & Refreshment Break"
-      },
-      {
-        "period": "Period 3",
-        "time": "10:35 – 11:20 AM",
-        "slots": [
-          {
-            "subject": "Primary Mathematics & Logic",
-            "teacher": "Sri A. Prasad",
-            "room": "Room 002",
-            "type": "maths"
-          },
-          {
-            "subject": "Kindergarten Rhymes & Alphabet Play",
-            "teacher": "Smt. D. Meena",
-            "room": "Room 002",
-            "type": "english"
-          },
-          {
-            "subject": "Mathematics (Geometry & Calculus)",
-            "teacher": "Sri P. Satyanarayana",
-            "room": "Room 002",
-            "type": "maths"
-          },
-          {
-            "subject": "Computer Applications & Coding",
-            "teacher": "Sri D. Srinivas",
-            "room": "Computer Lab 108",
-            "type": "computer"
-          },
-          {
-            "subject": "Mathematics & Mental Maths",
-            "teacher": "Sri M. Raju",
-            "room": "Room 002",
-            "type": "maths"
-          },
-          {
-            "subject": "English Reading & Creative Writing",
-            "teacher": "Smt. R. Kavitha",
-            "room": "Room 002",
-            "type": "english"
-          }
-        ]
-      },
-      {
-        "period": "Period 4",
-        "time": "11:20 – 12:05 PM",
-        "slots": [
-          {
-            "subject": "English Phonics & Handwriting",
-            "teacher": "Smt. Y. Anusha",
-            "room": "Room 002",
-            "type": "english"
-          },
-          {
-            "subject": "Physical Science",
-            "teacher": "Sri Navva Anand",
-            "room": "Room 002",
-            "type": "science"
-          },
-          {
-            "subject": "English Communication & Debate",
-            "teacher": "Smt. M. Sunitha",
-            "room": "Digital Audio-Visual Lab",
-            "type": "english"
-          },
-          {
-            "subject": "Physical Education & Games",
-            "teacher": "Sri V. Ramesh Babu",
-            "room": "Sports Ground",
-            "type": "sports"
-          },
-          {
-            "subject": "Primary EVS & Science Discovery",
-            "teacher": "Smt. N. Sirisha",
-            "room": "Room 002",
-            "type": "science"
-          },
-          {
-            "subject": "Primary Mathematics & Tables",
-            "teacher": "Smt. K. Anitha",
-            "room": "Room 002",
-            "type": "maths"
-          }
-        ]
-      },
-      {
-        "period": "Lunch Break",
-        "time": "12:05 – 12:50 PM",
-        "isBreak": true,
-        "title": "🍱 Mid-day Meal & Campus Lunch Interval"
-      },
-      {
-        "period": "Period 5",
-        "time": "12:50 – 01:35 PM",
-        "slots": [
-          {
-            "subject": "Number Fun & Motor Skills",
-            "teacher": "Sri K. Srinath",
-            "room": "Room 002",
-            "type": "maths"
-          },
-          {
-            "subject": "Physics & Chemistry",
-            "teacher": "Sri K. Rajesh",
-            "room": "Room 002",
-            "type": "science"
-          },
-          {
-            "subject": "First Language (Telugu Lit)",
-            "teacher": "Smt. G. Sarada",
-            "room": "Room 002",
-            "type": "telugu"
-          },
-          {
-            "subject": "English Grammar & Composition",
-            "teacher": "Smt. V. Jyothsna",
-            "room": "Room 002",
-            "type": "english"
-          },
-          {
-            "subject": "Social Studies & Living World",
-            "teacher": "Sri S. Gopal",
-            "room": "Room 002",
-            "type": "social"
-          },
-          {
-            "subject": "Drawing, Painting & Crafts",
-            "teacher": "Smt. P. Swapna",
-            "room": "Art & Culture Hall",
-            "type": "remedial"
-          }
-        ]
-      },
-      {
-        "period": "Period 6",
-        "time": "01:35 – 02:45 PM",
-        "slots": [
-          {
-            "subject": "Chemistry Fundamentals",
-            "teacher": "Sri B. Narayana",
-            "room": "Room 002",
-            "type": "science"
-          },
-          {
-            "subject": "Social Studies & Civics",
-            "teacher": "Sri R. Venkata Ramana",
-            "room": "Room 002",
-            "type": "social"
-          },
-          {
-            "subject": "Telugu Language & Grammar",
-            "teacher": "Smt. T. Padmavathi",
-            "room": "Room 002",
-            "type": "telugu"
-          },
-          {
-            "subject": "Primary Mathematics & Logic",
-            "teacher": "Sri A. Prasad",
-            "room": "Room 002",
-            "type": "maths"
-          },
-          {
-            "subject": "Kindergarten Rhymes & Alphabet Play",
-            "teacher": "Smt. D. Meena",
-            "room": "Room 002",
-            "type": "english"
-          },
-          {
-            "subject": "Mathematics (Geometry & Calculus)",
-            "teacher": "Sri P. Satyanarayana",
-            "room": "Room 002",
-            "type": "maths"
-          }
-        ]
-      },
-      {
-        "period": "Afternoon Recess",
-        "time": "02:45 – 02:55 PM",
-        "isBreak": true,
-        "title": "🍎 Afternoon Recess & Water Interval"
-      },
-      {
-        "period": "Period 7",
-        "time": "02:55 – 03:40 PM",
-        "slots": [
-          {
-            "subject": "Biological Science",
-            "teacher": "Smt. S. Lakshmi",
-            "room": "Room 002",
-            "type": "biology"
-          },
-          {
-            "subject": "Hindi Second Language",
-            "teacher": "Smt. B. Meenakshi",
-            "room": "Room 002",
-            "type": "hindi"
-          },
-          {
-            "subject": "General Science & Environment",
-            "teacher": "Sri CH. Venkateswara Rao",
-            "room": "Room 002",
-            "type": "science"
-          },
-          {
-            "subject": "English Phonics & Handwriting",
-            "teacher": "Smt. Y. Anusha",
-            "room": "Room 002",
-            "type": "english"
-          },
-          {
-            "subject": "Physical Science",
-            "teacher": "Sri Navva Anand",
-            "room": "Room 002",
-            "type": "science"
-          },
-          {
-            "subject": "English Language & Lit",
-            "teacher": "Smt. M. Sunitha",
-            "room": "Room 002",
-            "type": "english"
-          }
-        ]
-      },
-      {
-        "period": "Period 8",
-        "time": "03:40 – 04:30 PM",
-        "slots": [
-          {
-            "subject": "Computer Applications & Coding",
-            "teacher": "Sri D. Srinivas",
-            "room": "Computer Lab 108",
-            "type": "computer"
-          },
-          {
-            "subject": "Mathematics & Mental Maths",
-            "teacher": "Sri M. Raju",
-            "room": "Room 002",
-            "type": "maths"
-          },
-          {
-            "subject": "English Reading & Creative Writing",
-            "teacher": "Smt. R. Kavitha",
-            "room": "Room 002",
-            "type": "english"
-          },
-          {
-            "subject": "Number Fun & Motor Skills",
-            "teacher": "Sri K. Srinath",
-            "room": "Room 002",
-            "type": "maths"
-          },
-          {
-            "subject": "Physics & Chemistry",
-            "teacher": "Sri K. Rajesh",
-            "room": "Room 002",
-            "type": "science"
-          },
-          {
-            "subject": "First Language (Telugu Lit)",
-            "teacher": "Smt. G. Sarada",
-            "room": "Room 002",
-            "type": "telugu"
-          }
-        ]
-      }
-    ]
-  },
-  "LKG": {
-    "classTeacher": "Sri K. Srinath (B.Ed)",
-    "room": "Room 001 (Foundational Wing)",
-    "strength": 25,
-    "wing": "Pre-Primary",
-    "periods": [
-      {
-        "period": "Morning Assembly",
-        "time": "08:30 – 08:45 AM",
-        "isBreak": true,
-        "title": "🔔 Morning Assembly, Universal Prayer, Thought for the Day & Pledge"
-      },
-      {
-        "period": "Period 1",
-        "time": "08:45 – 09:30 AM",
-        "slots": [
-          {
-            "subject": "Telugu Language & Grammar",
-            "teacher": "Smt. T. Padmavathi",
-            "room": "Room 001",
-            "type": "telugu"
-          },
-          {
-            "subject": "Primary Mathematics & Logic",
-            "teacher": "Sri A. Prasad",
-            "room": "Room 001",
-            "type": "maths"
-          },
-          {
-            "subject": "Kindergarten Rhymes & Alphabet Play",
-            "teacher": "Smt. D. Meena",
-            "room": "Room 001",
-            "type": "english"
-          },
-          {
-            "subject": "Mathematics (Geometry & Calculus)",
-            "teacher": "Sri P. Satyanarayana",
-            "room": "Room 001",
-            "type": "maths"
-          },
-          {
-            "subject": "Computer Applications & Coding",
-            "teacher": "Sri D. Srinivas",
-            "room": "Computer Lab 108",
-            "type": "computer"
-          },
-          {
-            "subject": "Mathematics & Mental Maths",
-            "teacher": "Sri M. Raju",
-            "room": "Room 001",
-            "type": "maths"
-          }
-        ]
-      },
-      {
-        "period": "Period 2",
-        "time": "09:30 – 10:20 AM",
-        "slots": [
-          {
-            "subject": "General Science & Environment",
-            "teacher": "Sri CH. Venkateswara Rao",
-            "room": "Room 001",
-            "type": "science"
-          },
-          {
-            "subject": "English Phonics & Handwriting",
-            "teacher": "Smt. Y. Anusha",
-            "room": "Room 001",
-            "type": "english"
-          },
-          {
-            "subject": "Physical Science",
-            "teacher": "Sri Navva Anand",
-            "room": "Room 001",
-            "type": "science"
-          },
-          {
-            "subject": "English Language & Lit",
-            "teacher": "Smt. M. Sunitha",
-            "room": "Room 001",
-            "type": "english"
-          },
-          {
-            "subject": "Physical Education & Games",
-            "teacher": "Sri V. Ramesh Babu",
-            "room": "Sports Ground",
-            "type": "sports"
-          },
-          {
-            "subject": "Primary EVS & Science Discovery",
-            "teacher": "Smt. N. Sirisha",
-            "room": "Room 001",
-            "type": "science"
-          }
-        ]
-      },
-      {
-        "period": "Short Recess",
-        "time": "10:20 – 10:35 AM",
-        "isBreak": true,
-        "title": "☕ Morning Recess & Refreshment Break"
-      },
-      {
-        "period": "Period 3",
-        "time": "10:35 – 11:20 AM",
-        "slots": [
-          {
-            "subject": "English Reading & Creative Writing",
-            "teacher": "Smt. R. Kavitha",
-            "room": "Room 001",
-            "type": "english"
-          },
-          {
-            "subject": "Number Fun & Motor Skills",
-            "teacher": "Sri K. Srinath",
-            "room": "Room 001",
-            "type": "maths"
-          },
-          {
-            "subject": "Physics & Chemistry",
-            "teacher": "Sri K. Rajesh",
-            "room": "Room 001",
-            "type": "science"
-          },
-          {
-            "subject": "First Language (Telugu Lit)",
-            "teacher": "Smt. G. Sarada",
-            "room": "Room 001",
-            "type": "telugu"
-          },
-          {
-            "subject": "English Grammar & Composition",
-            "teacher": "Smt. V. Jyothsna",
-            "room": "Room 001",
-            "type": "english"
-          },
-          {
-            "subject": "Social Studies & Living World",
-            "teacher": "Sri S. Gopal",
-            "room": "Room 001",
-            "type": "social"
-          }
-        ]
-      },
-      {
-        "period": "Period 4",
-        "time": "11:20 – 12:05 PM",
-        "slots": [
-          {
-            "subject": "Primary Mathematics & Tables",
-            "teacher": "Smt. K. Anitha",
-            "room": "Room 001",
-            "type": "maths"
-          },
-          {
-            "subject": "Chemistry Fundamentals",
-            "teacher": "Sri B. Narayana",
-            "room": "Room 001",
-            "type": "science"
-          },
-          {
-            "subject": "Social Studies & Civics",
-            "teacher": "Sri R. Venkata Ramana",
-            "room": "Room 001",
-            "type": "social"
-          },
-          {
-            "subject": "Telugu Language & Grammar",
-            "teacher": "Smt. T. Padmavathi",
-            "room": "Room 001",
-            "type": "telugu"
-          },
-          {
-            "subject": "Primary Mathematics & Logic",
-            "teacher": "Sri A. Prasad",
-            "room": "Room 001",
-            "type": "maths"
-          },
-          {
-            "subject": "Kindergarten Rhymes & Alphabet Play",
-            "teacher": "Smt. D. Meena",
-            "room": "Room 001",
-            "type": "english"
-          }
-        ]
-      },
-      {
-        "period": "Lunch Break",
-        "time": "12:05 – 12:50 PM",
-        "isBreak": true,
-        "title": "🍱 Mid-day Meal & Campus Lunch Interval"
-      },
-      {
-        "period": "Period 5",
-        "time": "12:50 – 01:35 PM",
-        "slots": [
-          {
-            "subject": "Drawing, Painting & Crafts",
-            "teacher": "Smt. P. Swapna",
-            "room": "Art & Culture Hall",
-            "type": "remedial"
-          },
-          {
-            "subject": "Biological Science",
-            "teacher": "Smt. S. Lakshmi",
-            "room": "Room 001",
-            "type": "biology"
-          },
-          {
-            "subject": "Hindi Second Language",
-            "teacher": "Smt. B. Meenakshi",
-            "room": "Room 001",
-            "type": "hindi"
-          },
-          {
-            "subject": "General Science & Environment",
-            "teacher": "Sri CH. Venkateswara Rao",
-            "room": "Room 001",
-            "type": "science"
-          },
-          {
-            "subject": "English Phonics & Handwriting",
-            "teacher": "Smt. Y. Anusha",
-            "room": "Room 001",
-            "type": "english"
-          },
-          {
-            "subject": "Physical Science",
-            "teacher": "Sri Navva Anand",
-            "room": "Room 001",
-            "type": "science"
-          }
-        ]
-      },
-      {
-        "period": "Period 6",
-        "time": "01:35 – 02:45 PM",
-        "slots": [
-          {
-            "subject": "Mathematics (Geometry & Calculus)",
-            "teacher": "Sri P. Satyanarayana",
-            "room": "Room 001",
-            "type": "maths"
-          },
-          {
-            "subject": "Computer Applications & Coding",
-            "teacher": "Sri D. Srinivas",
-            "room": "Computer Lab 108",
-            "type": "computer"
-          },
-          {
-            "subject": "Mathematics & Mental Maths",
-            "teacher": "Sri M. Raju",
-            "room": "Room 001",
-            "type": "maths"
-          },
-          {
-            "subject": "English Reading & Creative Writing",
-            "teacher": "Smt. R. Kavitha",
-            "room": "Room 001",
-            "type": "english"
-          },
-          {
-            "subject": "Number Fun & Motor Skills",
-            "teacher": "Sri K. Srinath",
-            "room": "Room 001",
-            "type": "maths"
-          },
-          {
-            "subject": "Physics & Chemistry",
-            "teacher": "Sri K. Rajesh",
-            "room": "Room 001",
-            "type": "science"
-          }
-        ]
-      },
-      {
-        "period": "Afternoon Recess",
-        "time": "02:45 – 02:55 PM",
-        "isBreak": true,
-        "title": "🍎 Afternoon Recess & Water Interval"
-      },
-      {
-        "period": "Period 7",
-        "time": "02:55 – 03:40 PM",
-        "slots": [
-          {
-            "subject": "English Language & Lit",
-            "teacher": "Smt. M. Sunitha",
-            "room": "Room 001",
-            "type": "english"
-          },
-          {
-            "subject": "Physical Education & Games",
-            "teacher": "Sri V. Ramesh Babu",
-            "room": "Sports Ground",
-            "type": "sports"
-          },
-          {
-            "subject": "Primary EVS & Science Discovery",
-            "teacher": "Smt. N. Sirisha",
-            "room": "Room 001",
-            "type": "science"
-          },
-          {
-            "subject": "Primary Mathematics & Tables",
-            "teacher": "Smt. K. Anitha",
-            "room": "Room 001",
-            "type": "maths"
-          },
-          {
-            "subject": "Chemistry Fundamentals",
-            "teacher": "Sri B. Narayana",
-            "room": "Room 001",
-            "type": "science"
-          },
-          {
-            "subject": "Social Studies & Civics",
-            "teacher": "Sri R. Venkata Ramana",
-            "room": "Room 001",
-            "type": "social"
-          }
-        ]
-      },
-      {
-        "period": "Period 8",
-        "time": "03:40 – 04:30 PM",
-        "slots": [
-          {
-            "subject": "First Language (Telugu Lit)",
-            "teacher": "Smt. G. Sarada",
-            "room": "Room 001",
-            "type": "telugu"
-          },
-          {
-            "subject": "English Grammar & Composition",
-            "teacher": "Smt. V. Jyothsna",
-            "room": "Room 001",
-            "type": "english"
-          },
-          {
-            "subject": "Social Studies & Living World",
-            "teacher": "Sri S. Gopal",
-            "room": "Room 001",
-            "type": "social"
-          },
-          {
-            "subject": "Drawing, Painting & Crafts",
-            "teacher": "Smt. P. Swapna",
-            "room": "Art & Culture Hall",
-            "type": "remedial"
-          },
-          {
-            "subject": "Biological Science",
-            "teacher": "Smt. S. Lakshmi",
-            "room": "Room 001",
-            "type": "biology"
-          },
-          {
-            "subject": "Hindi Second Language",
-            "teacher": "Smt. B. Meenakshi",
-            "room": "Room 001",
-            "type": "hindi"
-          }
-        ]
-      }
-    ]
+      return TIMETABLE_CLASS_DATA;
+    })();
+    return liveTimetablePromise;
   }
-};
 
   const LAB_HALL_ALLOCATIONS_DATA = [
     {
@@ -46144,7 +43082,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       availBadge: 'badge-success',
       capacity: '45 Workstations • 12 Fume Hoods',
       currentBooking: 'Scheduled: Class IX-A • Period 5 (12:50 – 01:35 PM)',
-      inCharge: 'Sri B. Narayana (M.Sc Chemistry)',
+      inCharge: 'Unassigned (Chemistry Faculty)',
       equipment: 'Chemical Exhaust, Borosilicate Glassware, Safety Shower Ready',
       conflicts: 'Clean (0 Conflicts)',
       conflictBadge: 'conflict-badge-clean'
@@ -46157,7 +43095,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       availBadge: 'badge-warning',
       capacity: '40 Workstations • 20 Microscopes',
       currentBooking: 'Class VIII-A • Period 4 (11:20 AM – 12:05 PM)',
-      inCharge: 'Smt. S. Lakshmi (M.Sc Biology)',
+      inCharge: 'Unassigned (Biology Faculty)',
       equipment: 'Preserved Specimen Jars, Human Torso Model, Microtome',
       conflicts: 'Clean (0 Conflicts)',
       conflictBadge: 'conflict-badge-clean'
@@ -46258,7 +43196,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     }
   ];
 
-  currentTimetableClass = currentTimetableClass || 'Class X-A';
+  currentTimetableClass = currentTimetableClass || 'Class 10-A';
   currentTimetableDay = currentTimetableDay || 'Monday';
   currentTimetableCalendarView = currentTimetableCalendarView || 'weekly';
   ttIsDraftMode = false;
@@ -46431,7 +43369,19 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
   }
 
   function renderTimetableClassSchedules() {
-    const classData = TIMETABLE_CLASS_DATA[currentTimetableClass] || TIMETABLE_CLASS_DATA['Class X-A'];
+    if (!liveTimetableLoaded) {
+      const tbody = document.getElementById('timetableWeeklyTableBody');
+      if (tbody) {
+        tbody.innerHTML = '<tr><td colspan="7" class="text-center py-4 text-muted"><i class="fa-solid fa-circle-notch fa-spin me-1"></i> Loading live classes &amp; timetable from database...</td></tr>';
+      }
+      loadLiveTimetableOverview().then(() => {
+        renderTimetableClassSchedules();
+      });
+      return;
+    }
+    const firstKey = Object.keys(TIMETABLE_CLASS_DATA)[0];
+    const classData = TIMETABLE_CLASS_DATA[currentTimetableClass] || (firstKey ? TIMETABLE_CLASS_DATA[firstKey] : null);
+    if (!classData) return;
 
     const nameEl = document.getElementById('ttSummaryClassName');
     if (nameEl) nameEl.textContent = currentTimetableClass;
@@ -46444,6 +43394,12 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
 
     const badgeEl = document.getElementById('ttHeaderBadge');
     if (badgeEl) badgeEl.textContent = currentTimetableClass + ' • ' + classData.room;
+    const pCountEl = document.getElementById('ttSummaryPeriodCount');
+    if (pCountEl) pCountEl.textContent = `${classData.periodCount || 8} Periods`;
+    const pTimingEl = document.getElementById('ttSummaryTimingSub');
+    if (pTimingEl) pTimingEl.innerHTML = `<i class="fa-regular fa-clock"></i> ${classData.timingLabel || '08:30 AM – 04:00 PM (Mon–Sat)'}`;
+    const dispEl = document.getElementById('ttSummaryDispersal');
+    if (dispEl) dispEl.textContent = classData.dispersal || '04:00 PM';
 
     if (currentTimetableCalendarView === 'weekly') {
       renderTimetableWeeklyView();
@@ -46472,7 +43428,9 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     const tbody = document.getElementById('timetableWeeklyTableBody');
     if (!tbody) return;
 
-    const classData = TIMETABLE_CLASS_DATA[currentTimetableClass] || TIMETABLE_CLASS_DATA['Class X-A'];
+    const firstKey = Object.keys(TIMETABLE_CLASS_DATA)[0];
+    const classData = TIMETABLE_CLASS_DATA[currentTimetableClass] || (firstKey ? TIMETABLE_CLASS_DATA[firstKey] : null);
+    if (!classData) return;
     const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
     tbody.innerHTML = classData.periods.map((p, pIdx) => {
@@ -46535,7 +43493,9 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     const container = document.getElementById('timetableDailyTimeline');
     if (!container) return;
 
-    const classData = TIMETABLE_CLASS_DATA[currentTimetableClass] || TIMETABLE_CLASS_DATA['Class X-A'];
+    const firstKey = Object.keys(TIMETABLE_CLASS_DATA)[0];
+    const classData = TIMETABLE_CLASS_DATA[currentTimetableClass] || (firstKey ? TIMETABLE_CLASS_DATA[firstKey] : null);
+    if (!classData) return;
     const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
     const dayIdx = Math.max(0, days.indexOf(currentTimetableDay));
     const badgeEl = document.getElementById('ttHeaderBadge');
@@ -46632,18 +43592,39 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
   }
 
   function switchTimetableClass(className) {
-    currentTimetableClass = className || 'Class X-A';
+    const romanToNum = { X: '10', IX: '9', VIII: '8', VII: '7', VI: '6', V: '5', IV: '4', III: '3', II: '2', I: '1' };
+    let normalized = className || 'Class 10-A';
+    normalized = normalized.replace(/^Class\s+(X|IX|VIII|VII|VI|V|IV|III|II|I)(-[A-Z0-9]+)$/i, (_, r, s) => `Class ${romanToNum[r.toUpperCase()]}${s}`);
+    if (/^(UKG|LKG|Nursery)$/i.test(normalized)) normalized = `${normalized}-A`;
+
+    currentTimetableClass = normalized;
+    state.currentTimetableClass = normalized;
+
     const selectEl = document.getElementById('ttClassSelect');
     if (selectEl && selectEl.value !== currentTimetableClass) {
       selectEl.value = currentTimetableClass;
     }
+    const filterSelectEl = document.getElementById('ttClassFilterSelect');
+    if (filterSelectEl && filterSelectEl.value !== currentTimetableClass) {
+      filterSelectEl.value = currentTimetableClass;
+    }
+    const classBadge = document.getElementById('activeTimetableClassBadge');
+    if (classBadge) classBadge.textContent = currentTimetableClass;
+
     renderTimetableClassSchedules();
+    if (typeof renderClassWiseTimetable === 'function') {
+      renderClassWiseTimetable();
+    }
     showToast('Loaded schedule for ' + currentTimetableClass + ' (0 Clashes Verified)', 'success');
   }
 
   function switchTimetableDay(dayName) {
     currentTimetableDay = dayName || 'Monday';
+    state.currentTimetableDay = currentTimetableDay;
     renderTimetableClassSchedules();
+    if (typeof renderClassWiseTimetable === 'function') {
+      renderClassWiseTimetable();
+    }
     showToast('Switched timetable schedule to ' + currentTimetableDay, 'info');
   }
 
@@ -47583,8 +44564,8 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       capacity: '45 Workstations',
       capacityFull: '45 Student Workstations • 9 Heavy Optical Benches • Darkroom Enclosure',
       seatsCount: 45,
-      inCharge: 'Sri Navva Anand (VP & Physics HOD)',
-      inChargeShort: 'Sri Navva Anand',
+      inCharge: 'K. Ramesh (M.Sc Physics, B.Ed)',
+      inChargeShort: 'K. Ramesh',
       equipmentInventory: 'Spectrometers, Galvanometers, Laser Reflection Kits, Optical Slabs, Rheostats, Digital Multimeters',
       maintenanceRestriction: 'Bi-Weekly Friday Optical Collimation (03:00 – 04:30 PM)',
       maintenanceStatus: 'Active Window',
@@ -47601,8 +44582,8 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       capacity: '45 Workstations',
       capacityFull: '45 Workstations • 12 Fume Hoods • Acid-Proof Sinks • Emergency Eye-Wash',
       seatsCount: 45,
-      inCharge: 'Sri B. Narayana (M.Sc Chemistry)',
-      inChargeShort: 'Sri B. Narayana',
+      inCharge: 'Unassigned (Chemistry Faculty)',
+      inChargeShort: 'Unassigned',
       equipmentInventory: 'Digital Analytical Balances, Borosilicate Burettes, Pipettes, Fume Scrubbers, Acid Neutralization Station',
       maintenanceRestriction: 'Weekly Thursday Chemical Scrub & Fume Hood Inspection (02:45 – 04:15 PM)',
       maintenanceStatus: 'Upcoming Tomorrow',
@@ -47619,8 +44600,8 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       capacity: '40 Workstations',
       capacityFull: '40 Workstations • 20 Compound Monocular Microscopes • Specimen Gallery',
       seatsCount: 40,
-      inCharge: 'Smt. S. Lakshmi (M.Sc Biology)',
-      inChargeShort: 'Smt. S. Lakshmi',
+      inCharge: 'Unassigned (Biology Faculty)',
+      inChargeShort: 'Unassigned',
       equipmentInventory: 'Compound Microscopes, Binocular Lens Sets, Dissection Trays, Preserved Biospecimen Jars, Human Torso 3D Model',
       maintenanceRestriction: 'Fortnightly Wednesday Formalin Replacement & Lens Ultrasonic Cleaning',
       maintenanceStatus: 'Operational',
@@ -47637,8 +44618,8 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       capacity: '50 Terminals',
       capacityFull: '50 Dell OptiPlex Core-i5 Workstations • Gigabit Managed LAN • 10KVA Central UPS',
       seatsCount: 50,
-      inCharge: 'Sri D. Srinivas (MCA Computers)',
-      inChargeShort: 'Sri D. Srinivas',
+      inCharge: 'Unassigned (IT Faculty)',
+      inChargeShort: 'Unassigned',
       equipmentInventory: '50 Dual-Boot PCs (Ubuntu / Windows 11), Python 3.12, Turbo C++, Scratch, Managed 48-Port Switch, 100Mbps Fiber',
       maintenanceRestriction: 'Weekly Saturday Server OS & Cybersecurity Firewall Patching (01:00 – 03:00 PM)',
       maintenanceStatus: 'Operational',
@@ -47655,8 +44636,8 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       capacity: '120 Tiered Seats',
       capacityFull: '120 Cushioned Push-back Theater Seats • Smart Touch Interactive Podium',
       seatsCount: 120,
-      inCharge: 'Sri P. Satyanarayana & Smt. M. Sunitha',
-      inChargeShort: 'Sri P. Satyanarayana',
+      inCharge: 'M. Sunitha (Coordinator)',
+      inChargeShort: 'M. Sunitha',
       equipmentInventory: 'EPSON 4K Laser Projection, Dolby 5.1 Surround, 2 Shure Wireless Lapel Mics, Smart Touch Lectern, Air-Conditioned',
       maintenanceRestriction: 'Monthly Projector Lamp Lux Calibration & Audio Acoustic Sweep',
       maintenanceStatus: 'Operational',
@@ -47673,8 +44654,8 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       capacity: '350 Fixed Seats',
       capacityFull: '350 Fixed Theater Seats • Central Elevated Proscenium Stage • Dual Green Rooms',
       seatsCount: 350,
-      inCharge: 'Sri V. Ramesh Babu & Sri K. Rajesh',
-      inChargeShort: 'Sri V. Ramesh Babu',
+      inCharge: 'Unassigned (Cultural Coordinator)',
+      inChargeShort: 'Unassigned',
       equipmentInventory: 'Full Stage Theatrical Spotlight Rig, Yamaha 16-Channel Mixer, Dual Cordless Microphones, PA Acoustic Line Arrays',
       maintenanceRestriction: 'Monthly Rigging Cable Safety Check & Fire Suppression Drill',
       maintenanceStatus: 'Operational',
@@ -47684,92 +44665,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     }
   ];
 
-  let LAB_HALL_BOOKINGS = [
-    {
-      id: 'BK-2026-001',
-      facilityId: 'FAC-01',
-      facilityName: 'Advanced Physics Laboratory',
-      class: 'Class X-A',
-      periods: [2, 3],
-      periodText: 'Period 2 & 3 (09:30 – 11:20 AM)',
-      date: 'Today (Nov 01)',
-      faculty: 'Sri Navva Anand & Sri K. Rajesh',
-      topic: 'Verification of Snell\'s Law & Refractive Index with Glass Slab',
-      equipment: '15 Optical Glass Slabs, Drawing Boards, 60 Optical Pins, Laser Pointer',
-      status: 'In-Use',
-      bookedAt: '2026-10-30 09:15 AM'
-    },
-    {
-      id: 'BK-2026-002',
-      facilityId: 'FAC-02',
-      facilityName: 'Chemistry & Analytical Reagent Lab',
-      class: 'Class IX-A',
-      periods: [5],
-      periodText: 'Period 5 (12:50 – 01:35 PM)',
-      date: 'Today (Nov 01)',
-      faculty: 'Sri B. Narayana (M.Sc Chemistry)',
-      topic: 'Acid-Base Titration (HCl vs NaOH using Phenolphthalein Indicator)',
-      equipment: 'Burettes, Pipettes, Conical Flasks, 0.1M HCl Solution, NaOH Pellets, Safety Goggles',
-      status: 'Confirmed',
-      bookedAt: '2026-10-30 11:40 AM'
-    },
-    {
-      id: 'BK-2026-003',
-      facilityId: 'FAC-03',
-      facilityName: 'Botany & Zoology Biosphere Lab',
-      class: 'Class VIII-A',
-      periods: [4],
-      periodText: 'Period 4 (11:20 – 12:05 PM)',
-      date: 'Today (Nov 01)',
-      faculty: 'Smt. S. Lakshmi (M.Sc Biology)',
-      topic: 'Plant Cell Observation: Onion Peel Epidermal Cells under 40x High Power',
-      equipment: 'Compound Microscopes, Glass Slides, Coverslips, Safranin Stain, Glycerin',
-      status: 'In-Use',
-      bookedAt: '2026-10-29 02:20 PM'
-    },
-    {
-      id: 'BK-2026-004',
-      facilityId: 'FAC-04',
-      facilityName: 'High-Tech IT & Computer Lab',
-      class: 'Class VII-A',
-      periods: [1],
-      periodText: 'Period 1 (08:45 – 09:30 AM)',
-      date: 'Today (Nov 01)',
-      faculty: 'Sri D. Srinivas (MCA Computers)',
-      topic: 'Python Programming: Loops and Conditional Branching Constructs',
-      equipment: '50 Core-i5 PCs, IDLE Python Environment, Projector Screen',
-      status: 'Completed',
-      bookedAt: '2026-10-29 08:30 AM'
-    },
-    {
-      id: 'BK-2026-005',
-      facilityId: 'FAC-05',
-      facilityName: 'Interactive Smart AV Seminar Hall',
-      class: 'High School Wing',
-      periods: [6, 7],
-      periodText: 'Period 6 & 7 (01:35 – 03:05 PM)',
-      date: 'Today (Nov 01)',
-      faculty: 'Sri P. Satyanarayana & Smt. M. Sunitha',
-      topic: 'State Science Fair 2026: District Project Proposal Screening & Briefing',
-      equipment: '4K Laser Projector, Smart Podium, 2 Wireless Microphones, Presentation Clicker',
-      status: 'Confirmed',
-      bookedAt: '2026-10-30 04:00 PM'
-    },
-    {
-      id: 'BK-2026-006',
-      facilityId: 'FAC-06',
-      facilityName: 'Rabindranath Tagore Memorial Auditorium',
-      class: 'Cultural Club',
-      periods: [7, 8],
-      periodText: 'Period 7 & 8 (02:20 – 03:50 PM)',
-      date: 'Friday Allotment',
-      faculty: 'Sri V. Ramesh Babu & Smt. G. Sarada',
-      topic: 'Annual Day Celebrations 2026: Classical Kuchipudi Drama Stage Rehearsal',
-      equipment: 'Main Stage Lighting, Acoustic PA Speaker Array, 4 Collar Wireless Mics',
-      status: 'Confirmed',
-      bookedAt: '2026-10-28 10:15 AM'
-    }
-  ];
+  let LAB_HALL_BOOKINGS = [];
 
   let LAB_MAINTENANCE_SCHEDULE = [
     {
@@ -48687,7 +45583,9 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
   function printTimetable(type) {
     if (typeof type === "string" && typeof TIMETABLE_CLASS_DATA !== "undefined" && TIMETABLE_CLASS_DATA[type]) { currentTimetableClass = type; }
     type = (type && type !== currentTimetableClass) ? type : "weekly";
-    const classData = TIMETABLE_CLASS_DATA[currentTimetableClass] || TIMETABLE_CLASS_DATA['Class X-A'];
+    const firstKey = Object.keys(TIMETABLE_CLASS_DATA)[0];
+    const classData = TIMETABLE_CLASS_DATA[currentTimetableClass] || (firstKey ? TIMETABLE_CLASS_DATA[firstKey] : null);
+    if (!classData) return;
     const modalBody = document.getElementById('printableTimetableModalBody');
     if (!modalBody) return;
 
@@ -48773,7 +45671,9 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
   }
 
   function exportTimetableCSV() {
-    const classData = TIMETABLE_CLASS_DATA[currentTimetableClass] || TIMETABLE_CLASS_DATA['Class X-A'];
+    const firstKey = Object.keys(TIMETABLE_CLASS_DATA)[0];
+    const classData = TIMETABLE_CLASS_DATA[currentTimetableClass] || (firstKey ? TIMETABLE_CLASS_DATA[firstKey] : null);
+    if (!classData) return;
     let csv = `Class,Period,Time,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday\n`;
 
     classData.periods.forEach(p => {
@@ -49181,6 +46081,35 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
   let attendanceCurrentFilterDate = null;
   let parsedAttendanceImportRows = [];
 
+  function getStaffAttendancePersonKey(staff) {
+    const rawName = String(staff.employeeName || staff.name || staff.fullName || '').trim();
+    const normalizedName = rawName
+      .normalize('NFKD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/\([^)]*\)/g, ' ')
+      .replace(/^(?:(?:smt|sri|shri|mr|mrs|ms|miss|dr)\.?\s*)+/i, '')
+      .replace(/[^a-z0-9]/gi, '')
+      .toLowerCase();
+
+    if (normalizedName && normalizedName !== 'staffmember') {
+      return 'name:' + normalizedName;
+    }
+
+    const employeeId = String(staff.employeeId || staff.id || '').trim().toLowerCase();
+    return employeeId ? 'id:' + employeeId : '';
+  }
+
+  function dedupeStaffAttendanceRecords(records) {
+    const seenPeople = new Set();
+    return records.filter(record => {
+      const personKey = getStaffAttendancePersonKey(record);
+      if (!personKey) return true;
+      if (seenPeople.has(personKey)) return false;
+      seenPeople.add(personKey);
+      return true;
+    });
+  }
+
   function ensureStaffAttendanceState() {
     ensureTeachersEnriched();
     if (!state.staffAttendanceRecords) {
@@ -49193,183 +46122,77 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     const todayStr = new Date().toISOString().split('T')[0];
     const targetDate = attendanceCurrentFilterDate || todayStr;
 
-    if (!state.staffAttendanceRecords[targetDate]) {
-      const facultyList = (state.faculty || []).map(f => ({
+    const facultyList = (state.faculty || []).map(f => {
+      const isExec = Boolean(f.isExecutiveLeadership || String(f.role || f.designation || '').toLowerCase().includes('principal'));
+      const dept = f.department || (isExec ? 'Administration' : (f.subject || f.subjects || 'Academic Instruction'));
+      return {
         id: f.employeeId || f.id,
         employeeId: f.employeeId || f.id,
-        name: f.name,
-        department: f.department || 'Academic Instruction',
-        designation: f.designation || 'Faculty Member',
+        name: f.name || f.fullName,
+        department: dept,
+        designation: f.role || f.designation || 'Teaching Faculty',
         isTeaching: true
-      }));
+      };
+    });
 
-      const nonTeachingList = (state.nonTeachingStaff || NON_TEACHING_STAFF_DATA || []).map(nt => ({
-        id: nt.employeeId || nt.id,
-        employeeId: nt.employeeId || nt.id,
-        name: nt.name,
-        department: nt.dept || nt.department || 'Administrative Office',
-        designation: nt.role || nt.designation || 'Staff Member',
-        isTeaching: false
-      }));
+    const ntSource = Array.isArray(state.nonTeachingStaff) ? state.nonTeachingStaff : (NON_TEACHING_STAFF_DATA || []);
+    const nonTeachingList = ntSource.map(nt => ({
+      id: nt.employeeId || nt.id,
+      employeeId: nt.employeeId || nt.id,
+      name: nt.name || nt.fullName,
+      department: nt.dept || nt.department || 'Administrative Office',
+      designation: nt.role || nt.designation || 'Staff Member',
+      isTeaching: false
+    }));
 
-      const fullCadre = [...facultyList, ...nonTeachingList];
+    const fullCadre = dedupeStaffAttendanceRecords([...facultyList, ...nonTeachingList]);
+    const existingRecords = Array.isArray(state.staffAttendanceRecords[targetDate]) ? state.staffAttendanceRecords[targetDate] : [];
 
-      const records = [];
-      fullCadre.forEach((staff, idx) => {
-        let checkIn = '08:15 AM';
-        let checkOut = '04:30 PM';
-        let status = 'Present';
-        let lateDuration = '-';
-        let source = 'Biometric Device (BIO-049)';
-        let notes = 'Normal biometric check-in';
-        let auditHistory = [
-          {
-            action: 'Biometric Punch Recorded',
-            timestamp: targetDate + 'T08:15:12Z',
-            recordedBy: 'Biometric Machine #BIO-049 (Main Entrance)',
-            details: 'Initial arrival punch recorded and verified.',
-            values: { checkIn: '08:15 AM', checkOut: '04:30 PM', status: 'Present' }
-          }
-        ];
+    const existingById = new Map();
+    const existingByPersonKey = new Map();
+    existingRecords.forEach(rec => {
+      if (rec && rec.employeeId) existingById.set(String(rec.employeeId).trim().toLowerCase(), rec);
+      const pKey = getStaffAttendancePersonKey(rec);
+      if (pKey) existingByPersonKey.set(pKey, rec);
+    });
 
-        if (staff.employeeId === 'SV-FAC-0105') {
-          checkIn = '08:52 AM';
-          checkOut = '04:30 PM';
-          status = 'Late Arrival';
-          lateDuration = '12 mins';
-          source = 'Biometric Device (BIO-012)';
-          notes = 'Flagged late arrival past 08:40 AM grace buffer.';
-          auditHistory = [
-            {
-              action: 'Biometric Arrival Punch',
-              timestamp: targetDate + 'T08:52:04Z',
-              recordedBy: 'Biometric Machine #BIO-012',
-              details: 'Arrival punch registered after 08:40 AM grace period.',
-              values: { checkIn: '08:52 AM', checkOut: '04:30 PM', status: 'Late Arrival', lateDuration: '12 mins' }
-            }
-          ];
-        } else if (staff.employeeId === 'SV-STF-0210') {
-          checkIn = '08:58 AM';
-          checkOut = '04:30 PM';
-          status = 'Late Arrival';
-          lateDuration = '18 mins';
-          source = 'Biometric Device (BIO-089)';
-          notes = 'Late arrival recorded.';
-        } else if (staff.employeeId === 'SV-STF-0211') {
-          checkIn = '07:15 AM';
-          checkOut = '05:30 PM';
-          status = 'Late Arrival';
-          lateDuration = '20 mins';
-          source = 'Gate Register Entry';
-          notes = 'Transport shift delay due to route traffic.';
-        } else if (staff.employeeId === 'SV-STF-0212') {
-          checkIn = '08:25 AM';
-          checkOut = '12:30 PM';
-          status = 'Half Day';
-          lateDuration = '-';
-          source = 'Manual Entry';
-          notes = 'Approved half-day medical leave for afternoon.';
-        } else if (staff.employeeId === 'SV-STF-0205') {
-          checkIn = '-';
-          checkOut = '-';
-          status = 'On Duty / Leave';
-          lateDuration = '-';
-          source = 'Sanctioned Duty Deputation';
-          notes = 'Deputed for District Child Welfare & Counseling Meet.';
-        } else if (staff.employeeId === 'SV-STF-0203') {
-          checkIn = '08:15 AM';
-          checkOut = null;
-          status = 'Present';
-          lateDuration = '-';
-          source = 'Biometric Device (BIO-061)';
-          notes = 'Check-in recorded; check-out punch pending.';
-        } else if (staff.employeeId === 'SV-STF-0201') {
-          checkIn = '07:54 AM';
-          checkOut = '04:35 PM';
-          status = 'Present';
-          lateDuration = '-';
-          source = 'Correction Override';
-          notes = 'Approved correction: Gate sensor offline during morning entry.';
-          auditHistory = [
-            {
-              action: 'Manual Fallback Recorded',
-              timestamp: targetDate + 'T08:45:00Z',
-              recordedBy: 'Admin Desk Register',
-              details: 'Manual check-in marked at 08:45 AM.',
-              values: { checkIn: '08:45 AM', checkOut: '04:35 PM', status: 'Late Arrival' }
-            },
-            {
-              action: 'Correction Submitted',
-              timestamp: targetDate + 'T09:10:00Z',
-              recordedBy: 'Smt. M. Vijaya (Employee)',
-              details: 'Reason: Gate 1 biometric sensor offline. Arrived at campus at 07:54 AM.',
-              values: { checkIn: '07:54 AM', checkOut: '04:35 PM', status: 'Present' }
-            },
-            {
-              action: 'Correction Approved',
-              timestamp: targetDate + 'T09:30:00Z',
-              recordedBy: 'Principal Smt. Gorle Varalakshmi',
-              details: 'Verified gate entry register. Correction approved and updated.',
-              values: { checkIn: '07:54 AM', checkOut: '04:35 PM', status: 'Present', source: 'Correction Override' }
-            }
-          ];
-        } else {
-          const min = (idx * 3) % 25;
-          const minStr = min < 10 ? '0' + min : '' + min;
-          checkIn = '08:' + minStr + ' AM';
-          if (idx % 4 === 0) source = 'Biometric RFID (Gate 1)';
-        }
+    const reconciled = fullCadre.map(staff => {
+      const idKey = String(staff.employeeId || '').trim().toLowerCase();
+      const pKey = getStaffAttendancePersonKey(staff);
+      const prev = existingById.get(idKey) || (pKey ? existingByPersonKey.get(pKey) : null);
 
-        records.push({
+      if (prev) {
+        return {
+          ...prev,
           id: 'ATT-' + targetDate.replace(/-/g, '') + '-' + staff.employeeId,
           employeeId: staff.employeeId,
           employeeName: staff.name,
           department: staff.department,
           designation: staff.designation,
           isTeaching: staff.isTeaching,
-          date: targetDate,
-          checkIn: checkIn,
-          checkOut: checkOut,
-          status: status,
-          lateDuration: lateDuration,
-          source: source,
-          notes: notes,
-          auditHistory: auditHistory
-        });
-      });
+          date: targetDate
+        };
+      }
 
-      state.staffAttendanceRecords[targetDate] = records;
-    }
-
-    if (state.attendanceCorrections.length === 0) {
-      state.attendanceCorrections.push({
-        id: 'CORR-2026-001',
-        attendanceRecordId: 'ATT-' + targetDate.replace(/-/g, '') + '-SV-FAC-0105',
-        employeeId: 'SV-FAC-0105',
-        employeeName: 'Sri M. Srinivas',
-        department: 'Social Studies',
+      return {
+        id: 'ATT-' + targetDate.replace(/-/g, '') + '-' + staff.employeeId,
+        employeeId: staff.employeeId,
+        employeeName: staff.name,
+        department: staff.department,
+        designation: staff.designation,
+        isTeaching: staff.isTeaching,
         date: targetDate,
-        originalValues: {
-          checkIn: '08:52 AM',
-          checkOut: '04:30 PM',
-          status: 'Late Arrival',
-          lateDuration: '12 mins',
-          source: 'Biometric Device (BIO-012)'
-        },
-        revisedValues: {
-          checkIn: '08:10 AM',
-          checkOut: '04:30 PM',
-          status: 'Present',
-          lateDuration: '-',
-          source: 'Correction Override'
-        },
-        reason: 'Deputed to CBSE Regional Office for board affiliation documents collection between 07:45 AM and 08:35 AM before campus entry.',
-        supportingDoc: 'CBSE Regional Office Movement Slip Ref #CBSE-2026-09',
-        submittedBy: 'Sri M. Srinivas (Faculty)',
-        submittedAt: targetDate + 'T10:15:00Z',
-        approvalStatus: 'Pending Review'
-      });
-    }
+        checkIn: null,
+        checkOut: null,
+        status: 'Not Recorded',
+        lateDuration: '-',
+        source: 'Awaiting Reception Entry',
+        notes: '',
+        auditHistory: []
+      };
+    });
+
+    state.staffAttendanceRecords[targetDate] = dedupeStaffAttendanceRecords(reconciled);
   }
 
   function updateStaffAttendanceKPIs(dataList) {
@@ -49379,7 +46202,10 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     const list = dataList || all;
 
     const totalCadre = all.length;
+    const facultyCount = all.filter(r => r.isTeaching !== false).length;
+    const staffCount = all.filter(r => r.isTeaching === false).length;
     const presentToday = all.filter(r => r.status === 'Present' || r.status === 'Late Arrival' || r.status === 'Half Day').length;
+    const presentRate = totalCadre > 0 ? Math.round((presentToday / totalCadre) * 1000) / 10 : 0;
     const lateArrivals = all.filter(r => r.status === 'Late Arrival').length;
     const missingCheckOut = all.filter(r => r.checkIn && r.checkIn !== '-' && !r.checkOut).length;
     
@@ -49391,7 +46217,12 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     };
 
     setEl('attTotalStaffCadre', totalCadre);
+    setEl('attCadreBreakdownLabel', facultyCount + ' Faculty + ' + staffCount + ' Staff');
     setEl('attPresentTodayCount', presentToday);
+    const rateEl = document.getElementById('attPresentRateLabel');
+    if (rateEl) {
+      rateEl.innerHTML = '<i class="fa-solid fa-fingerprint mr-1"></i>' + presentRate + '% Present';
+    }
     setEl('attLateArrivalsCount', lateArrivals);
     setEl('attMissingCheckOutCount', missingCheckOut);
     setEl('attPendingCorrectionsCount', pendingCorrections);
@@ -49450,6 +46281,8 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         statusBadge = '<span class="badge badge-danger" style="font-size:0.78rem; padding:4px 8px;"><i class="fa-solid fa-circle-xmark mr-1"></i> Absent</span>';
       } else if (status === 'On Duty / Leave') {
         statusBadge = '<span class="badge" style="background:#FBF3DB; color:#0C1B33; font-size:0.78rem; padding:4px 8px;"><i class="fa-solid fa-briefcase mr-1"></i> On Duty</span>';
+      } else if (status === 'Not Recorded') {
+        statusBadge = '<span class="badge badge-secondary" style="font-size:0.78rem; padding:4px 8px;"><i class="fa-solid fa-hourglass-half mr-1"></i> Not Recorded</span>';
       }
 
       let checkOutDisplay = checkOut || '-';
@@ -49763,6 +46596,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       showToast('Attendance Recorded', 'Attendance logged for ' + staffName + ' (' + empId + ').', 'success');
     }
 
+    persistAttendanceSummaryRecord(date, empId, status, formattedIn, formattedOut, source);
     closeModal('recordStaffAttendanceModal');
     renderStaffAttendanceTable();
   }
@@ -49782,6 +46616,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     const formattedOut = (h12 < 10 ? '0' + h12 : h12) + ':' + (mm < 10 ? '0' + mm : mm) + ' ' + suffix;
 
     record.checkOut = formattedOut;
+    persistAttendanceSummaryRecord(targetDate, record.employeeId, record.status, record.checkIn, formattedOut, record.source);
     if (!record.auditHistory) record.auditHistory = [];
     record.auditHistory.push({
       action: 'Quick Check-Out Recorded',
@@ -49811,8 +46646,8 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     const sample = 'SV-FAC-0101, 2026-10-30, 07:50, 16:30, BIO-049\n' +
       'SV-FAC-0102, 2026-10-30, 08:05, 16:35, BIO-049\n' +
       'SV-FAC-0103, 2026-10-30, 08:55, 16:30, BIO-012\n' +
-      'SV-STF-0202, 2026-10-30, 08:15, 16:30, BIO-052\n' +
-      'SV-STF-0204, 2026-10-30, 08:20, 16:30, BIO-043';
+      'SV-STF-0002, 2026-10-30, 08:15, 16:30, BIO-052\n' +
+      'SV-STF-0004, 2026-10-30, 08:20, 16:30, BIO-043';
     const textarea = document.getElementById('importAttTextarea');
     if (textarea) textarea.value = sample;
   }
@@ -50519,7 +47354,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         },
         {
           id: 'APP-2026-002',
-          employeeId: 'SV-STF-0201',
+          employeeId: 'SV-STF-0001',
           employeeName: 'Smt. M. Vijaya',
           department: 'Administrative Office',
           designation: 'Office Administrator & Head Clerk',
@@ -50574,7 +47409,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         },
         {
           id: 'APP-2026-004',
-          employeeId: 'SV-STF-0202',
+          employeeId: 'SV-STF-0002',
           employeeName: 'Sri B. Kishore',
           department: 'Finance & Accounts',
           designation: 'Senior Accounts Officer & Cashier',
@@ -53321,16 +50156,16 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
   }
 
   const ACADEMIC_CLASSES_SECTIONS_DATA = [
-    { className: 'Class X', section: 'Section A', teacher: 'Sri B. Narayana (M.Sc)', capacity: 50, enrolled: 44, year: '2026–27', wing: 'High School', room: 'Room 204' },
-    { className: 'Class IX', section: 'Section A', teacher: 'Smt. T. Padmavathi (M.A)', capacity: 50, enrolled: 42, year: '2026–27', wing: 'High School', room: 'Room 203' },
-    { className: 'Class VIII', section: 'Section A', teacher: 'Sri M. Raju (M.Sc)', capacity: 50, enrolled: 42, year: '2026–27', wing: 'High School', room: 'Room 202' },
-    { className: 'Class VII', section: 'Section A', teacher: 'Smt. V. Jyothsna (M.A)', capacity: 45, enrolled: 40, year: '2026–27', wing: 'High School', room: 'Room 201' },
-    { className: 'Class VI', section: 'Section A', teacher: 'Sri CH. Venkateswara Rao (M.Sc)', capacity: 45, enrolled: 38, year: '2026–27', wing: 'High School', room: 'Room 105' },
-    { className: 'Class V', section: 'Section A', teacher: 'Smt. N. Sirisha (B.Sc)', capacity: 45, enrolled: 35, year: '2026–27', wing: 'Primary', room: 'Room 104' },
-    { className: 'Class IV', section: 'Section A', teacher: 'Sri A. Prasad (B.Sc)', capacity: 45, enrolled: 44, year: '2026–27', wing: 'Primary', room: 'Room 103' },
-    { className: 'Class III', section: 'Section A', teacher: 'Smt. R. Kavitha (B.A)', capacity: 45, enrolled: 43, year: '2026–27', wing: 'Primary', room: 'Room 102' },
-    { className: 'Class II', section: 'Section A', teacher: 'Sri S. Gopal (B.Sc)', capacity: 45, enrolled: 46, year: '2026–27', wing: 'Primary', room: 'Room 101' },
-    { className: 'Class I', section: 'Section A', teacher: 'Smt. Y. Anusha (B.A)', capacity: 40, enrolled: 48, year: '2026–27', wing: 'Primary', room: 'Room 004' }
+    { className: 'Class 10', section: 'Section A', teacher: 'Sri B. Narayana (M.Sc)', capacity: 50, enrolled: 44, year: '2026–27', wing: 'High School', room: 'Room 204' },
+    { className: 'Class 9', section: 'Section A', teacher: 'Smt. T. Padmavathi (M.A)', capacity: 50, enrolled: 42, year: '2026–27', wing: 'High School', room: 'Room 203' },
+    { className: 'Class 8', section: 'Section A', teacher: 'Sri M. Raju (M.Sc)', capacity: 50, enrolled: 42, year: '2026–27', wing: 'High School', room: 'Room 202' },
+    { className: 'Class 7', section: 'Section A', teacher: 'Smt. V. Jyothsna (M.A)', capacity: 45, enrolled: 40, year: '2026–27', wing: 'High School', room: 'Room 201' },
+    { className: 'Class 6', section: 'Section A', teacher: 'Sri CH. Venkateswara Rao (M.Sc)', capacity: 45, enrolled: 38, year: '2026–27', wing: 'High School', room: 'Room 105' },
+    { className: 'Class 5', section: 'Section A', teacher: 'Smt. N. Sirisha (B.Sc)', capacity: 45, enrolled: 35, year: '2026–27', wing: 'Primary', room: 'Room 104' },
+    { className: 'Class 4', section: 'Section A', teacher: 'Sri A. Prasad (B.Sc)', capacity: 45, enrolled: 44, year: '2026–27', wing: 'Primary', room: 'Room 103' },
+    { className: 'Class 3', section: 'Section A', teacher: 'Smt. R. Kavitha (B.A)', capacity: 45, enrolled: 43, year: '2026–27', wing: 'Primary', room: 'Room 102' },
+    { className: 'Class 2', section: 'Section A', teacher: 'Sri S. Gopal (B.Sc)', capacity: 45, enrolled: 46, year: '2026–27', wing: 'Primary', room: 'Room 101' },
+    { className: 'Class 1', section: 'Section A', teacher: 'Smt. Y. Anusha (B.A)', capacity: 40, enrolled: 48, year: '2026–27', wing: 'Primary', room: 'Room 004' }
   ];
 
   const ACADEMIC_SUBJECTS_SYLLABUS_DATA = [
@@ -53567,6 +50402,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
 
   let academicClassesRegistry = null;
   let hasLoadedLiveStudents = false;
+  let hasLoadedLiveFaculty = false;
   let activeDetailClassId = 'CLS-2026-X-A';
   let activePromotionSourceClassId = 'CLS-2025-IX-A';
   let activePromotionStep = 1;
@@ -53579,7 +50415,18 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       if (cached) {
         const parsed = JSON.parse(cached);
         if (Array.isArray(parsed) && parsed.length >= 10) {
-          academicClassesRegistry = parsed;
+          let changed = false;
+          academicClassesRegistry = parsed.map(item => {
+            const normalized = formatNumericClassName(item.className);
+            if (normalized && normalized !== item.className) {
+              changed = true;
+              return { ...item, className: normalized };
+            }
+            return item;
+          });
+          if (changed) {
+            localStorage.setItem('sv_academic_classes_registry_v3', JSON.stringify(academicClassesRegistry));
+          }
           return academicClassesRegistry;
         }
       }
@@ -53589,7 +50436,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       {
         id: 'CLS-2026-X-A',
         year: '2026–27',
-        className: 'Class X',
+        className: 'Class 10',
         section: 'Section A',
         wing: 'High School',
         room: 'Room 204',
@@ -53657,7 +50504,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       {
         id: 'CLS-2026-IX-A',
         year: '2026–27',
-        className: 'Class IX',
+        className: 'Class 9',
         section: 'Section A',
         wing: 'High School',
         room: 'Room 202',
@@ -53676,7 +50523,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       {
         id: 'CLS-2026-VIII-A',
         year: '2026–27',
-        className: 'Class VIII',
+        className: 'Class 8',
         section: 'Section A',
         wing: 'High School',
         room: 'Room 105',
@@ -53695,7 +50542,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       {
         id: 'CLS-2026-VII-A',
         year: '2026–27',
-        className: 'Class VII',
+        className: 'Class 7',
         section: 'Section A',
         wing: 'High School',
         room: 'Room 104',
@@ -53714,7 +50561,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       {
         id: 'CLS-2026-VI-A',
         year: '2026–27',
-        className: 'Class VI',
+        className: 'Class 6',
         section: 'Section A',
         wing: 'High School',
         room: 'Room 103',
@@ -53733,7 +50580,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       {
         id: 'CLS-2026-V-A',
         year: '2026–27',
-        className: 'Class V',
+        className: 'Class 5',
         section: 'Section A',
         wing: 'Primary',
         room: 'Room 102',
@@ -53752,7 +50599,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       {
         id: 'CLS-2026-IV-A',
         year: '2026–27',
-        className: 'Class IV',
+        className: 'Class 4',
         section: 'Section A',
         wing: 'Primary',
         room: 'Room 101',
@@ -53771,7 +50618,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       {
         id: 'CLS-2026-III-A',
         year: '2026–27',
-        className: 'Class III',
+        className: 'Class 3',
         section: 'Section A',
         wing: 'Primary',
         room: 'Room 004',
@@ -53790,7 +50637,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       {
         id: 'CLS-2026-II-A',
         year: '2026–27',
-        className: 'Class II',
+        className: 'Class 2',
         section: 'Section A',
         wing: 'Primary',
         room: 'Room 003',
@@ -53809,7 +50656,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       {
         id: 'CLS-2026-I-A',
         year: '2026–27',
-        className: 'Class I',
+        className: 'Class 1',
         section: 'Section A',
         wing: 'Primary',
         room: 'Room 002',
@@ -53885,7 +50732,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       {
         id: 'CLS-2025-X-A',
         year: '2025–26',
-        className: 'Class X',
+        className: 'Class 10',
         section: 'Section A',
         wing: 'High School',
         room: 'Room 204',
@@ -53912,7 +50759,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       {
         id: 'CLS-2025-IX-A',
         year: '2025–26',
-        className: 'Class IX',
+        className: 'Class 9',
         section: 'Section A',
         wing: 'High School',
         room: 'Room 202',
@@ -53952,6 +50799,15 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     ];
 
     return academicClassesRegistry;
+  }
+
+  function formatNumericClassName(val) {
+    const str = String(val || '').trim();
+    const romanToNum = {
+      'X': '10', 'IX': '9', 'VIII': '8', 'VII': '7', 'VI': '6',
+      'V': '5', 'IV': '4', 'III': '3', 'II': '2', 'I': '1'
+    };
+    return str.replace(/\bClass\s+(X|IX|VIII|VII|VI|V|IV|III|II|I)\b/gi, (_, r) => `Class ${romanToNum[r.toUpperCase()]}`);
   }
 
   function normalizeClassKey(val) {
@@ -54111,6 +50967,9 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
                   <i class="fa-solid fa-box-archive text-warning"></i>
                 </button>
               `}
+              <button type="button" class="btn btn-secondary btn-sm" style="width:30px; height:30px; padding:0; display:inline-flex; align-items:center; justify-content:center;" onclick="portalApp.deleteClass('${c.id}')" title="Delete Class / Section">
+                <i class="fa-solid fa-trash text-danger"></i>
+              </button>
             </div>
           </td>
         </tr>
@@ -54496,7 +51355,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
 
     const year = document.getElementById('newClassYear')?.value || '2026–27';
     const wing = document.getElementById('newClassWing')?.value || 'High School';
-    const className = document.getElementById('newClassName')?.value || 'Class';
+    const className = formatNumericClassName(document.getElementById('newClassName')?.value || 'Class');
     const section = document.getElementById('newClassSection')?.value || 'Section A';
     const teacher = (document.getElementById('newClassTeacher')?.value || '').trim();
     const room = document.getElementById('newClassRoom')?.value || 'Room 205';
@@ -54697,13 +51556,20 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     showToast('Saved subject and faculty allocations successfully!', 'success');
   }
 
+  function saveAcademicClassesRegistry(list) {
+    try {
+      localStorage.setItem('sv_academic_classes_registry_v3', JSON.stringify(list));
+    } catch (e) {}
+  }
+
   function archiveClass(classId) {
     const list = ensureAcademicClassesState();
     const cls = list.find(c => c.id === classId);
     if (!cls) return;
 
     cls.status = 'Archived / Completed';
-    renderAcademicClasses();
+    saveAcademicClassesRegistry(list);
+    filterAcademicClasses();
     showToast(`Closed and archived ${cls.className} ${cls.section} for completed academic term`, 'info');
   }
 
@@ -54713,8 +51579,26 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     if (!cls) return;
 
     cls.status = 'Active';
-    renderAcademicClasses();
+    saveAcademicClassesRegistry(list);
+    filterAcademicClasses();
     showToast(`Restored ${cls.className} ${cls.section} to Active status`, 'success');
+  }
+
+  function deleteClass(classId) {
+    const list = ensureAcademicClassesState();
+    const idx = list.findIndex(c => c.id === classId);
+    if (idx === -1) return;
+
+    const cls = list[idx];
+    const warning = cls.enrolled > 0
+      ? `${cls.className} ${cls.section} (${cls.year}) currently has ${cls.enrolled} enrolled student(s). Are you sure you want to delete this class/section?`
+      : `Delete ${cls.className} ${cls.section} (${cls.year})? This action cannot be undone.`;
+    if (!confirm(warning)) return;
+
+    list.splice(idx, 1);
+    saveAcademicClassesRegistry(list);
+    filterAcademicClasses();
+    showToast(`Deleted ${cls.className} ${cls.section} (${cls.year})`, 'success');
   }
 
   function openPromoteStudentsModal(sourceClassId = null) {
@@ -55517,9 +52401,36 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     return academicSubjectsRegistry;
   }
 
+  function matchLiveTeacherForSubject(subjectItem, facultyList) {
+    if (!Array.isArray(facultyList) || facultyList.length === 0) return null;
+    const subjName = String(subjectItem.name || '').toLowerCase();
+    const subjClassKey = normalizeClassKey(subjectItem.className);
+    const keywords = [];
+    if (subjName.includes('math')) keywords.push('math');
+    if (subjName.includes('physical science') || subjName.includes('physics') || subjName.includes('chemistry')) keywords.push('physical', 'physics', 'chemistry', 'science');
+    if (subjName.includes('bio')) keywords.push('bio', 'botany', 'zoology');
+    if (subjName.includes('english')) keywords.push('english');
+    if (subjName.includes('telugu')) keywords.push('telugu');
+    if (subjName.includes('hindi')) keywords.push('hindi');
+    if (subjName.includes('social') || subjName.includes('civics')) keywords.push('social', 'history', 'geography', 'civics');
+    if (subjName.includes('computer') || subjName.includes('robotics')) keywords.push('computer', 'ict', 'robotics');
+    if (subjName.includes('primary') || subjName.includes('environmental')) keywords.push('primary', 'evs', 'environmental');
+
+    return facultyList.find(f => {
+      if (!f || f.isExecutiveLeadership) return false;
+      const fSub = String(f.subject || f.subjects || '').toLowerCase();
+      const subMatch = keywords.length > 0 && keywords.some(k => fSub.includes(k));
+      if (!subMatch) return false;
+      if (Array.isArray(f.assignedClasses) && f.assignedClasses.length > 0) {
+        return f.assignedClasses.some(c => normalizeClassKey(c) === subjClassKey);
+      }
+      return true;
+    }) || null;
+  }
+
   function syncSubjectsFromTeacherDashboard(list) {
     if (!Array.isArray(list)) return;
-    let teacherProgress = null;
+    let teacherProgress = [];
     try {
       const raw = localStorage.getItem('sv_teacher_syllabus_progress_v1');
       if (raw) {
@@ -55527,20 +52438,6 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         if (Array.isArray(parsed) && parsed.length > 0) teacherProgress = parsed;
       }
     } catch (e) {}
-
-    if (!teacherProgress) {
-      teacherProgress = [
-        { adminSubjectId: 'SUBJ-TEL-105-X', completed: 3, total: 4 },
-        { adminSubjectId: 'SUBJ-HIN-107-X', completed: 0, total: 14 },
-        { adminSubjectId: 'SUBJ-ENG-104-X', completed: 3, total: 4 },
-        { adminSubjectId: 'SUBJ-MTH-101-X', completed: 12, total: 14 },
-        { adminSubjectId: 'SUBJ-SCI-102-X', completed: 10, total: 14 },
-        { adminSubjectId: 'SUBJ-SCI-102-X', completed: 4, total: 5 },
-        { adminSubjectId: 'SUBJ-BIO-103-X', completed: 8, total: 10 },
-        { adminSubjectId: 'SUBJ-SOC-106-X', completed: 3, total: 4 },
-        { adminSubjectId: 'SUBJ-MTH-201-IX', completed: 4, total: 5 }
-      ];
-    }
 
     const grouped = {};
     teacherProgress.forEach(item => {
@@ -55550,16 +52447,45 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       grouped[item.adminSubjectId].total += Number(item.total || 0);
     });
 
+    const liveFaculty = hasLoadedLiveFaculty && Array.isArray(state.faculty) ? state.faculty : null;
+
     list.forEach(s => {
+      if (liveFaculty && !s.manuallyAssignedTeacher && s.status !== 'Archived / Inactive') {
+        const matched = matchLiveTeacherForSubject(s, liveFaculty);
+        if (matched) {
+          s.teacher = `${matched.name}${matched.qualification ? ` (${matched.qualification})` : ''}`;
+          s.teacherDetails = {
+            name: matched.name,
+            empId: matched.employeeId || matched.id || '',
+            designation: matched.designation || matched.role || 'Teaching Faculty',
+            qualification: matched.qualification || '',
+            phone: matched.phone || '',
+            email: matched.email || '',
+            experience: ''
+          };
+        } else {
+          s.teacher = '';
+          s.teacherDetails = null;
+        }
+      }
+
+      if (s.status === 'Archived / Inactive') return;
+
       const entry = grouped[s.id];
-      if (!entry || entry.total <= 0) return;
-      s.teacherUnitsCompleted = entry.completed;
-      s.teacherUnitsTotal = entry.total;
-      s.completionPct = Math.round((entry.completed / entry.total) * 100);
-      if (s.status !== 'Archived / Inactive') {
+      const hasPunchedSyllabus = Boolean(s.teacher && entry && entry.total > 0);
+      if (hasPunchedSyllabus) {
+        s.teacherUnitsCompleted = entry.completed;
+        s.teacherUnitsTotal = entry.total;
+        s.completionPct = Math.round((entry.completed / entry.total) * 100);
         if (s.completionPct >= 85) s.status = 'Ahead of Schedule';
         else if (s.completionPct >= 75) s.status = 'On Track';
-        else s.status = 'Behind Target';
+        else if (s.completionPct > 0) s.status = 'Behind Target';
+        else s.status = 'Not Started';
+      } else if (!s.chaptersManuallyUpdated) {
+        s.teacherUnitsCompleted = 0;
+        s.teacherUnitsTotal = Array.isArray(s.chapters) ? s.chapters.length : 0;
+        s.completionPct = 0;
+        s.status = s.teacher ? 'Not Started' : 'Teacher Unassigned';
       }
     });
   }
@@ -55604,7 +52530,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       let statusBadgeClass = 'subj-status-ontrack';
       if (s.status === 'Ahead of Schedule') statusBadgeClass = 'subj-status-ahead';
       else if (s.status === 'Behind Target') statusBadgeClass = 'subj-status-behind';
-      else if (s.status === 'Archived / Inactive') statusBadgeClass = 'subj-status-archived';
+      else if (s.status === 'Archived / Inactive' || s.status === 'Teacher Unassigned' || s.status === 'Not Started') statusBadgeClass = 'subj-status-archived';
 
       const barClass = s.completionPct >= 85 ? 'high' : (s.completionPct >= 70 ? '' : 'low');
 
@@ -55627,7 +52553,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
 
           <!-- 3. Class -->
           <td>
-            <span class="portal-badge badge-neutral font-weight-bold" style="border:1px solid #EAE2D3;">${s.className}</span>
+            <span class="portal-badge badge-neutral font-weight-bold" style="border:1px solid #EAE2D3;">${formatNumericClassName(s.className)}</span>
           </td>
 
           <!-- 4. Academic Year -->
@@ -55641,7 +52567,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
           <td>
             ${s.teacher ? `<div style="font-weight:700; color:var(--color-text-dark, #13294B);">
               <i class="fa-solid fa-chalkboard-user text-muted mr-1"></i>${s.teacher}
-            </div>` : ''}
+            </div>` : `<span class="portal-badge badge-neutral text-muted"><i class="fa-solid fa-user-slash mr-1"></i>Unassigned</span>`}
           </td>
 
           <!-- 6. Syllabus Version -->
@@ -56223,6 +53149,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     const subj = list.find(s => s.id === subjId);
     if (subj) {
       subj.teacher = (newTeacher || '').trim();
+      subj.manuallyAssignedTeacher = true;
       subj.className = newClass;
       subj.teacherDetails = subj.teacher ? {
         name: subj.teacher.split(' (')[0],
@@ -58446,77 +55373,96 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
   };
 
   const TIMETABLE_DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-  const TIMETABLE_CLASSES = ['Class X-A', 'Class IX-A', 'Class VIII-A', 'Class VII-A', 'Class VI-A', 'Class V-A'];
+  const TIMETABLE_CLASSES = ['Class 10-A', 'Class 9-A', 'Class 8-A', 'Class 7-A', 'Class 6-A', 'Class 5-A', 'Class 4-A', 'Class 3-A', 'Class 2-A', 'Class 1-A', 'UKG-A', 'LKG-A', 'Nursery-A'];
+
+  function normalizeTimetableClassKey(val) {
+    const romanToNum = { X: '10', IX: '9', VIII: '8', VII: '7', VI: '6', V: '5', IV: '4', III: '3', II: '2', I: '1' };
+    let out = String(val || '').trim();
+    out = out.replace(/^Class\s+(X|IX|VIII|VII|VI|V|IV|III|II|I)(-[A-Z0-9]+)$/i, (_, r, s) => `Class ${romanToNum[r.toUpperCase()]}${s}`);
+    if (/^(UKG|LKG|Nursery)$/i.test(out)) out = `${out}-A`;
+    return out;
+  }
+
+  function getSchoolTimetableClasses() {
+    const list = (typeof ensureAcademicClassesState === 'function') ? ensureAcademicClassesState() : [];
+    const seen = new Set();
+    const result = [];
+    list.forEach(c => {
+      if (!c || c.status === 'Archived / Completed') return;
+      const sec = String(c.section || 'A').trim().replace(/^Section\s+/i, '') || 'A';
+      const base = (typeof formatNumericClassName === 'function') ? formatNumericClassName(c.className) : String(c.className || '');
+      const key = normalizeTimetableClassKey(`${base}-${sec}`);
+      if (key && !seen.has(key)) {
+        seen.add(key);
+        result.push({ key, label: `${base} - Section ${sec}`, wing: c.wing || '', room: c.room || 'Room 101', teacher: c.teacher || '' });
+      }
+    });
+    if (result.length === 0) {
+      return TIMETABLE_CLASSES.map(k => ({ key: k, label: k, wing: '', room: 'Room 101', teacher: '' }));
+    }
+    return result;
+  }
 
   function generateInitialMasterTimetableData() {
     const allocations = [];
     // 8-slot cyclic rotation per class with distinct offsets (0..5) guarantees
     // zero teacher clashes, zero room collisions, and <= 24 periods/week per teacher.
-    const subjectsMap = {
-      'Class X-A': [
-        { subject: 'Mathematics', teacher: 'Sri B. Narayana', room: 'Room 204' },
-        { subject: 'Physical Science', teacher: 'Sri M. Raju', room: 'Physics & Chemistry Lab' },
-        { subject: 'Biological Science', teacher: 'Smt. N. Sirisha', room: 'Room 204' },
-        { subject: 'English', teacher: 'Smt. T. Padmavathi', room: 'Room 204' },
-        { subject: 'Telugu', teacher: 'Sri CH. Venkateswara Rao', room: 'Room 204' },
-        { subject: 'Social Studies', teacher: 'Smt. V. Jyothsna', room: 'Room 204' },
-        { subject: 'Computer Science', teacher: 'Sri D. Suresh', room: 'Computer Science Lab' },
-        { subject: 'Physical Education', teacher: 'Sri B. Raman', room: 'Sports Ground' }
-      ],
-      'Class IX-A': [
-        { subject: 'Mathematics', teacher: 'Sri B. Narayana', room: 'Room 202' },
-        { subject: 'Physical Science', teacher: 'Sri M. Raju', room: 'Physics & Chemistry Lab' },
-        { subject: 'Biological Science', teacher: 'Smt. N. Sirisha', room: 'Room 202' },
-        { subject: 'English', teacher: 'Smt. T. Padmavathi', room: 'Room 202' },
-        { subject: 'Telugu', teacher: 'Sri CH. Venkateswara Rao', room: 'Room 202' },
-        { subject: 'Social Studies', teacher: 'Smt. V. Jyothsna', room: 'Room 202' },
-        { subject: 'Computer Science', teacher: 'Sri D. Suresh', room: 'Computer Science Lab' },
-        { subject: 'Physical Education', teacher: 'Sri B. Raman', room: 'Sports Ground' }
-      ],
-      'Class VIII-A': [
-        { subject: 'Mathematics', teacher: 'Sri B. Narayana', room: 'Room 105' },
-        { subject: 'Physical Science', teacher: 'Sri M. Raju', room: 'Physics & Chemistry Lab' },
-        { subject: 'Biological Science', teacher: 'Smt. N. Sirisha', room: 'Room 105' },
-        { subject: 'English', teacher: 'Smt. T. Padmavathi', room: 'Room 105' },
-        { subject: 'Telugu', teacher: 'Sri CH. Venkateswara Rao', room: 'Room 105' },
-        { subject: 'Social Studies', teacher: 'Smt. V. Jyothsna', room: 'Room 105' },
-        { subject: 'Computer Science', teacher: 'Sri D. Suresh', room: 'Computer Science Lab' },
-        { subject: 'Physical Education', teacher: 'Sri B. Raman', room: 'Sports Ground' }
-      ],
-      'Class VII-A': [
-        { subject: 'Mathematics', teacher: 'Sri S. Gopal', room: 'Room 104' },
-        { subject: 'General Science', teacher: 'Sri A. Prasad', room: 'Physics & Chemistry Lab' },
-        { subject: 'Biological Science', teacher: 'Smt. N. Sirisha', room: 'Room 104' },
-        { subject: 'English', teacher: 'Smt. T. Padmavathi', room: 'Room 104' },
-        { subject: 'Telugu', teacher: 'Sri CH. Venkateswara Rao', room: 'Room 104' },
-        { subject: 'Social Studies', teacher: 'Smt. V. Jyothsna', room: 'Room 104' },
-        { subject: 'Computer Science', teacher: 'Sri D. Suresh', room: 'Computer Science Lab' },
-        { subject: 'Physical Education', teacher: 'Sri B. Raman', room: 'Sports Ground' }
-      ],
-      'Class VI-A': [
-        { subject: 'Mathematics', teacher: 'Sri S. Gopal', room: 'Room 103' },
-        { subject: 'General Science', teacher: 'Sri A. Prasad', room: 'Physics & Chemistry Lab' },
-        { subject: 'Environmental Science', teacher: 'Smt. G. Lakshmi', room: 'Room 103' },
-        { subject: 'English', teacher: 'Smt. Y. Anusha', room: 'Room 103' },
-        { subject: 'Telugu', teacher: 'Smt. P. Sunitha', room: 'Room 103' },
-        { subject: 'Social Studies', teacher: 'Smt. R. Kavitha', room: 'Room 103' },
-        { subject: 'Hindi', teacher: 'Smt. P. Sunitha', room: 'Room 103' },
-        { subject: 'Library / Study Hour', teacher: 'Smt. G. Lakshmi', room: 'Library & Resource Center' }
-      ],
-      'Class V-A': [
-        { subject: 'Mathematics', teacher: 'Sri S. Gopal', room: 'Room 102' },
-        { subject: 'General Science', teacher: 'Sri A. Prasad', room: 'Room 102' },
-        { subject: 'Environmental Science', teacher: 'Smt. G. Lakshmi', room: 'Room 102' },
-        { subject: 'English', teacher: 'Smt. Y. Anusha', room: 'Room 102' },
-        { subject: 'Telugu', teacher: 'Smt. P. Sunitha', room: 'Room 102' },
-        { subject: 'Social Studies', teacher: 'Smt. R. Kavitha', room: 'Room 102' },
-        { subject: 'Hindi', teacher: 'Smt. P. Sunitha', room: 'Room 102' },
-        { subject: 'Library / Study Hour', teacher: 'Smt. G. Lakshmi', room: 'Library & Resource Center' }
-      ]
-    };
+    const highSchoolTemplate = (room) => [
+      { subject: 'Mathematics', teacher: 'Sri B. Narayana', room },
+      { subject: 'Physical Science', teacher: 'Sri M. Raju', room: 'Physics & Chemistry Lab' },
+      { subject: 'Biological Science', teacher: 'Smt. N. Sirisha', room },
+      { subject: 'English', teacher: 'Smt. T. Padmavathi', room },
+      { subject: 'Telugu', teacher: 'Sri CH. Venkateswara Rao', room },
+      { subject: 'Social Studies', teacher: 'Smt. V. Jyothsna', room },
+      { subject: 'Computer Science', teacher: 'Sri D. Suresh', room: 'Computer Science Lab' },
+      { subject: 'Physical Education', teacher: 'Sri B. Raman', room: 'Sports Ground' }
+    ];
+    const middleTemplate = (room) => [
+      { subject: 'Mathematics', teacher: 'Sri S. Gopal', room },
+      { subject: 'General Science', teacher: 'Sri A. Prasad', room },
+      { subject: 'Biological Science', teacher: 'Smt. N. Sirisha', room },
+      { subject: 'English', teacher: 'Smt. T. Padmavathi', room },
+      { subject: 'Telugu', teacher: 'Sri CH. Venkateswara Rao', room },
+      { subject: 'Social Studies', teacher: 'Smt. V. Jyothsna', room },
+      { subject: 'Hindi', teacher: 'Smt. R. Kavitha', room },
+      { subject: 'Physical Education', teacher: 'Sri B. Raman', room: 'Sports Ground' }
+    ];
+    const primaryTemplate = (room) => [
+      { subject: 'Mathematics', teacher: 'Sri S. Gopal', room },
+      { subject: 'Environmental Science', teacher: 'Sri A. Prasad', room },
+      { subject: 'English', teacher: 'Smt. Y. Anusha', room },
+      { subject: 'Telugu', teacher: 'Smt. R. Kavitha', room },
+      { subject: 'Hindi', teacher: 'Smt. N. Sirisha', room },
+      { subject: 'General Knowledge', teacher: 'Smt. R. Kavitha', room },
+      { subject: 'Art & Craft', teacher: 'Smt. Y. Anusha', room },
+      { subject: 'Games & Activity', teacher: 'Sri B. Raman', room: 'Sports Ground' }
+    ];
+    const prePrimaryTemplate = (room, leadTeacher) => [
+      { subject: 'Phonics & Rhymes', teacher: leadTeacher, room },
+      { subject: 'Number Fun', teacher: leadTeacher, room },
+      { subject: 'Story Telling', teacher: leadTeacher, room },
+      { subject: 'Drawing & Colouring', teacher: leadTeacher, room },
+      { subject: 'Picture Recognition', teacher: leadTeacher, room },
+      { subject: 'Sensory Play', teacher: leadTeacher, room },
+      { subject: 'Music & Movement', teacher: leadTeacher, room },
+      { subject: 'Free Play', teacher: leadTeacher, room: 'Activity Zone' }
+    ];
 
-    TIMETABLE_CLASSES.forEach((className, classIndex) => {
-      const classSubjs = subjectsMap[className] || subjectsMap['Class X-A'];
+    const schoolClasses = getSchoolTimetableClasses();
+    schoolClasses.forEach((clsObj, classIndex) => {
+      const className = clsObj.key;
+      const room = clsObj.room || 'Room 101';
+      let classSubjs;
+      if (/^(UKG|LKG|Nursery)/i.test(className)) {
+        const lead = (clsObj.teacher || 'Smt. K. Bhavani').split(' (')[0];
+        classSubjs = prePrimaryTemplate(room, lead);
+      } else if (/Class\s+(10|9|8)/i.test(className)) {
+        classSubjs = highSchoolTemplate(room);
+      } else if (/Class\s+(7|6)/i.test(className)) {
+        classSubjs = middleTemplate(room);
+      } else {
+        classSubjs = primaryTemplate(room);
+      }
       TIMETABLE_DAYS.forEach((day, dayIndex) => {
         for (let p = 1; p <= 8; p++) {
           const periodName = 'Period ' + p;
@@ -58609,9 +55555,19 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     }
   ];
 
+  function syncTimetableWithLiveFaculty() {
+    if (!hasLoadedLiveFaculty || !Array.isArray(state.faculty) || !Array.isArray(state.masterTimetableAllocations)) return;
+    state.masterTimetableAllocations.forEach(slot => {
+      if (slot.manuallyAssignedTeacher) return;
+      const matched = matchLiveTeacherForSubject({ name: slot.subject, className: slot.className }, state.faculty);
+      slot.teacher = matched ? matched.name : '';
+    });
+  }
+
   function ensureMasterTimetableState() {
     if (!state.masterTimetableAllocations) {
       state.masterTimetableAllocations = generateInitialMasterTimetableData();
+      syncTimetableWithLiveFaculty();
     }
     if (!state.teacherWorkloads) {
       state.teacherWorkloads = JSON.parse(JSON.stringify(INITIAL_TEACHER_WORKLOADS));
@@ -58626,7 +55582,9 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       state.activeTimetableMasterView = 'class';
     }
     if (!state.currentTimetableClass) {
-      state.currentTimetableClass = 'Class X-A';
+      state.currentTimetableClass = 'Class 10-A';
+    } else {
+      state.currentTimetableClass = normalizeTimetableClassKey(state.currentTimetableClass);
     }
     if (!state.currentTimetableDay) {
       state.currentTimetableDay = 'Monday';
@@ -58654,6 +55612,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     allocations.forEach(slot => {
       const keyDayPeriod = slot.day + '|' + slot.period;
 
+      if (slot.teacher) {
       const tKey = slot.teacher + '|' + keyDayPeriod;
       if (teacherMap[tKey]) {
         conflicts.push({
@@ -58669,6 +55628,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         teacherMap[tKey].hasClash = true;
       } else {
         teacherMap[tKey] = slot;
+      }
       }
 
       if (slot.room && !slot.room.includes('Ground')) {
@@ -58706,7 +55666,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         classMap[cKey] = slot;
       }
 
-      teacherWeeklyCounts[slot.teacher] = (teacherWeeklyCounts[slot.teacher] || 0) + 1;
+      if (slot.teacher) teacherWeeklyCounts[slot.teacher] = (teacherWeeklyCounts[slot.teacher] || 0) + 1;
     });
 
     Object.keys(teacherWeeklyCounts).forEach(teacherName => {
@@ -58869,44 +55829,33 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     switchTimetableMasterView(state.activeTimetableMasterView || 'class');
   }
 
-  function switchTimetableClass(className) {
-    ensureMasterTimetableState();
-    state.currentTimetableClass = className;
-    const teacherDisplay = document.getElementById('ttClassTeacherDisplay');
-    if (teacherDisplay) {
-      let ct = 'Sri B. Narayana';
-      try {
-        const reg = typeof ensureAcademicClassesState === 'function' ? ensureAcademicClassesState() : [];
-        const matched = reg.find(c => `${c.className}-${String(c.section || '').replace(/^Section\s+/i, '')}` === className && c.status !== 'Archived / Completed');
-        if (matched && matched.teacher) {
-          ct = matched.teacher.split(' (')[0];
-        } else if (className === 'Class IX-A') ct = 'Sri M. Raju';
-        else if (className === 'Class VIII-A') ct = 'Sri CH. Venkateswara Rao';
-        else if (className === 'Class VII-A') ct = 'Smt. N. Sirisha';
-        else if (className === 'Class VI-A') ct = 'Sri A. Prasad';
-        else if (className === 'Class V-A') ct = 'Smt. R. Kavitha';
-      } catch (e) {}
-      teacherDisplay.innerHTML = '<i class="bi bi-person-fill me-1"></i>Class Teacher: ' + ct;
-    }
-    renderClassWiseTimetable();
-  }
-
-  function switchTimetableDay(dayName) {
-    ensureMasterTimetableState();
-    state.currentTimetableDay = dayName;
-    renderClassWiseTimetable();
-  }
-
   function renderClassWiseTimetable() {
     ensureMasterTimetableState();
     const tbody = document.getElementById('ttClassPeriodsTableBody');
     const footerCount = document.getElementById('ttClassPeriodsFooterCount');
     if (!tbody) return;
 
-    const currentClass = state.currentTimetableClass || 'Class X-A';
+    const schoolClasses = getSchoolTimetableClasses();
+    const filterSel = document.getElementById('ttClassFilterSelect');
+    if (filterSel) {
+      const prev = normalizeTimetableClassKey(state.currentTimetableClass || filterSel.value || 'Class 10-A');
+      filterSel.innerHTML = schoolClasses.map(c => `<option value="${c.key}"${c.key === prev ? ' selected' : ''}>${c.label}</option>`).join('');
+      if (!schoolClasses.some(c => c.key === prev) && schoolClasses[0]) {
+        state.currentTimetableClass = schoolClasses[0].key;
+      }
+    }
+
+    const currentClass = normalizeTimetableClassKey(state.currentTimetableClass || 'Class 10-A');
     const currentDay = state.currentTimetableDay || 'Monday';
 
-    const slots = state.masterTimetableAllocations.filter(s => s.className === currentClass && s.day === currentDay);
+    const clsMeta = schoolClasses.find(c => c.key === currentClass);
+    const teacherDisplayEl = document.getElementById('ttClassTeacherDisplay');
+    if (teacherDisplayEl) {
+      const cTeacher = (clsMeta && clsMeta.teacher) ? clsMeta.teacher.split(' (')[0] : 'Unassigned';
+      teacherDisplayEl.innerHTML = `<i class="bi bi-person-fill me-1"></i>Class Teacher: ${cTeacher}`;
+    }
+
+    const slots = state.masterTimetableAllocations.filter(s => normalizeTimetableClassKey(s.className) === currentClass && s.day === currentDay);
 
     if (footerCount) {
       footerCount.textContent = slots.length + ' Periods Allocated for ' + currentClass + ' (' + currentDay + ')';
@@ -58939,8 +55888,12 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       html += '  </td>';
       html += '  <td>' + subjBadge + '</td>';
       html += '  <td>';
-      html += '    <div class="fw-semibold text-dark"><i class="bi bi-person-video3 me-1 text-primary"></i>' + slot.teacher + '</div>';
-      html += '    <div class="small text-muted">Sri Vidya Faculty</div>';
+      if (slot.teacher) {
+        html += '    <div class="fw-semibold text-dark"><i class="bi bi-person-video3 me-1 text-primary"></i>' + slot.teacher + '</div>';
+        html += '    <div class="small text-muted">Sri Vidya Faculty</div>';
+      } else {
+        html += '    <span class="badge bg-light text-muted border"><i class="bi bi-person-slash me-1"></i>Unassigned</span>';
+      }
       html += '  </td>';
       html += '  <td>';
       html += '    <span class="badge bg-light text-dark border"><i class="bi bi-building me-1"></i>' + slot.room + '</span>';
@@ -58971,16 +55924,39 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     const badgeContainer = document.getElementById('ttTeacherWorkloadBadgeContainer');
     if (!container) return;
 
-    const teacherName = state.currentTimetableTeacher || 'Sri Navva Anand';
-    const workloads = state.teacherWorkloads.find(w => w.teacher === teacherName) || {
-      teacher: teacherName,
-      subject: 'Teaching Faculty',
-      maxWeekly: 28,
-      assignedWeekly: 24,
-      classes: ['Class X-A', 'Class IX-A']
-    };
+    const teacherSel = document.getElementById('ttTeacherFilterSelect');
+    const liveTeachers = (hasLoadedLiveFaculty && Array.isArray(state.faculty))
+      ? state.faculty.filter(f => f && !f.isExecutiveLeadership && f.name).map(f => f.name)
+      : [];
+    const allocatedTeachers = Array.from(new Set([
+      ...liveTeachers,
+      ...state.masterTimetableAllocations.map(s => s.teacher).filter(Boolean)
+    ])).sort();
+    if (teacherSel) {
+      if (allocatedTeachers.length > 0) {
+        const curT = allocatedTeachers.includes(state.currentTimetableTeacher) ? state.currentTimetableTeacher : allocatedTeachers[0];
+        state.currentTimetableTeacher = curT;
+        teacherSel.innerHTML = allocatedTeachers.map(t => {
+          const subjs = Array.from(new Set(state.masterTimetableAllocations.filter(s => s.teacher === t).map(s => s.subject))).slice(0, 2).join(', ');
+          return `<option value="${t}"${t === curT ? ' selected' : ''}>${t}${subjs ? ` (${subjs})` : ''}</option>`;
+        }).join('');
+      } else {
+        state.currentTimetableTeacher = '';
+        teacherSel.innerHTML = '<option value="">No teaching faculty assigned</option>';
+      }
+    }
 
+    const teacherName = state.currentTimetableTeacher || allocatedTeachers[0] || '';
     const slots = state.masterTimetableAllocations.filter(s => s.teacher === teacherName);
+    const assignedClasses = Array.from(new Set(slots.map(s => s.className)));
+    const assignedSubjects = Array.from(new Set(slots.map(s => s.subject)));
+    const workloads = {
+      teacher: teacherName,
+      subject: assignedSubjects.join(', ') || 'Teaching Faculty',
+      maxWeekly: 28,
+      assignedWeekly: slots.length,
+      classes: assignedClasses
+    };
     const assignedCount = slots.length;
     const freeCount = (workloads.maxWeekly - assignedCount);
     const pct = Math.min(100, Math.round((assignedCount / workloads.maxWeekly) * 100));
@@ -59013,7 +55989,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     html += '  <div class="col-md-4">';
     html += '    <div class="workload-gauge-card h-100 shadow-sm">';
     html += '      <div class="text-muted small fw-bold text-uppercase">Assigned Classes</div>';
-    html += '      <div class="fw-bold text-dark my-1">' + workloads.classes.join(', ') + '</div>';
+    html += '      <div class="fw-bold text-dark my-1">' + (workloads.classes.length > 0 ? workloads.classes.join(', ') : 'No classes assigned') + '</div>';
     html += '      <div class="small text-muted mt-2">Lead subject: <strong>' + workloads.subject + '</strong></div>';
     html += '    </div>';
     html += '  </div>';
@@ -59039,7 +56015,8 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         if (slot) {
           html += '    <td class="p-2">';
           html += '      <div class="fw-bold text-primary">' + slot.className + '</div>';
-          html += '      <div class="text-muted" style="font-size:0.7rem;">' + slot.room + '</div>';
+          html += '      <div class="text-dark" style="font-size:0.72rem; font-weight:600;">' + slot.subject + '</div>';
+          html += '      <div class="text-muted" style="font-size:0.68rem;">' + slot.room + '</div>';
           html += '    </td>';
         } else {
           html += '    <td class="text-center text-muted bg-light p-2" style="font-size:0.75rem;"><span class="badge bg-light text-secondary border">Free</span></td>';
@@ -59364,7 +56341,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       }
     } else {
       if (idInput) idInput.value = '';
-      if (classInput) classInput.value = state.currentTimetableClass || 'Class X-A';
+      if (classInput) classInput.value = state.currentTimetableClass || 'Class 10-A';
       if (dayInput) dayInput.value = state.currentTimetableDay || 'Monday';
       if (periodInput) periodInput.value = 'Period 1';
       if (timingInput) timingInput.value = TIMETABLE_PERIOD_TIMINGS['Period 1'];
@@ -68555,22 +65532,25 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
   
   function loadMyProfileData() {
     const details = resolveAuthenticatedUserDetails();
-    let stored = null;
-    try {
-      stored = JSON.parse(sessionStorage.getItem('sv_user_profile') || localStorage.getItem('sv_user_profile') || 'null');
-    } catch (e) {}
+    let stored = state.authenticatedUser || null;
+    if (!stored) {
+      try {
+        stored = JSON.parse(sessionStorage.getItem('sv_user_profile') || localStorage.getItem('sv_user_profile') || 'null');
+      } catch (e) {}
+    }
 
     const isVP = (state.currentRole === 'vice-principal');
     const isClerk = (state.currentRole === 'admin');
 
     const officialEmail = (stored && stored.officialEmail) || (stored && stored.email) || (isVP ? 'vp@srividyaschool.edu.in' : isClerk ? 'clerk@srividyaschool.edu.in' : 'principal@srividyaschool.edu.in');
-    const empId = (stored && stored.empId) || (isVP ? 'SV-EMP-201702' : isClerk ? 'SV-EMP-201805' : 'SV-EMP-201701');
+    const rawEmpId = (stored && (stored.employeeId || stored.empId)) || '';
+    const empId = (!rawEmpId || rawEmpId === 'SV-EMP-201701' || rawEmpId === 'SV-EMP-201702') ? (isVP ? 'SV-EXEC-002' : isClerk ? 'SV-EMP-201805' : 'SV-EXEC-001') : rawEmpId;
     const designation = details.designation;
     const fullName = (stored && stored.fullName) || details.fullName;
     const phone = (stored && stored.phone) || (isVP ? '+91 98480 11223' : isClerk ? '+91 98480 33445' : '+91 93985 78584');
-    const personalEmail = (stored && stored.personalEmail) || (isVP ? 'anand.navva@gmail.com' : isClerk ? 'venkat.ch@gmail.com' : 'varalakshmi.gorle@gmail.com');
+    const personalEmail = (stored && (stored.alternateEmail || stored.personalEmail)) || (isVP ? 'anand.navva@gmail.com' : isClerk ? 'venkat.ch@gmail.com' : 'varalakshmi.gorle@gmail.com');
     const bloodGroup = (stored && stored.bloodGroup) || 'B+';
-    const emergencyName = (stored && stored.emergencyName) || (isVP ? 'Smt. N. Lakshmi' : isClerk ? 'Ch. Ramesh' : 'G. Koteswara Rao');
+    const emergencyName = (stored && (stored.emergencyContact || stored.emergencyName)) || (isVP ? 'Smt. N. Lakshmi' : isClerk ? 'Ch. Ramesh' : 'G. Koteswara Rao');
     const emergencyPhone = (stored && stored.emergencyPhone) || (isVP ? '+91 98480 55667' : isClerk ? '+91 98480 77889' : '+91 98480 06228');
     const address = (stored && stored.address) || 'Door No: 12-4-15, Main Road, Gajuwaka';
     const city = (stored && stored.city) || 'Visakhapatnam';
@@ -68637,7 +65617,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     if (bioInp) bioInp.value = bio;
   }
 
-  function saveMyProfile() {
+  async function saveMyProfile() {
     const fullName = (document.getElementById('myProfileFullName')?.value || '').trim();
     const phone = (document.getElementById('myProfilePhone')?.value || '').trim();
     const personalEmail = (document.getElementById('myProfilePersonalEmail')?.value || '').trim();
@@ -68671,14 +65651,16 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     }
 
     const fixedSchoolEmail = document.getElementById('myProfileSchoolEmail')?.value || user.email || 'principal@srividyaschool.edu.in';
-    const fixedEmpId = document.getElementById('myProfileEmpId')?.value || user.empId || 'SV-EMP-201701';
+    const fixedEmpId = document.getElementById('myProfileEmpId')?.value || user.employeeId || user.empId || (state.currentRole === 'vice-principal' ? 'SV-EXEC-002' : 'SV-EXEC-001');
     const fixedRole = document.getElementById('myProfileRole')?.value || user.designation || 'Principal';
 
     user.fullName = fullName;
     user.phone = phone;
     user.personalEmail = personalEmail;
+    user.alternateEmail = personalEmail;
     user.bloodGroup = bloodGroup;
     user.emergencyName = emergencyName;
+    user.emergencyContact = emergencyName;
     user.emergencyPhone = emergencyPhone;
     user.address = address;
     user.city = city;
@@ -68702,22 +65684,37 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     syncUserProfileDOM();
     loadMyProfileData();
 
-    if (window.ApiClient && typeof window.ApiClient.put === 'function') {
-      window.ApiClient.put('/auth/me', {
-        fullName,
-        phone,
-        alternateEmail: personalEmail,
-        address,
-        city,
-        pincode,
-        bloodGroup,
-        emergencyContact: emergencyName,
-        emergencyPhone,
-        qualification,
-        bio
-      }).catch(err => {
-        console.warn('Backend profile update note:', err?.message || err);
-      });
+    const payload = {
+      fullName,
+      phone,
+      alternateEmail: personalEmail,
+      address,
+      city,
+      state: stateVal,
+      pincode,
+      bloodGroup,
+      emergencyContact: emergencyName,
+      emergencyPhone,
+      qualification,
+      bio
+    };
+    try {
+      if (window.ApiClient && typeof window.ApiClient.request === 'function') {
+        const res = await window.ApiClient.request('/auth/me', { method: 'PUT', body: payload });
+        if (res && res.data && res.data.user) {
+          const merged = Object.assign({}, user, res.data.user);
+          state.authenticatedUser = merged;
+          state.currentUser = merged;
+          sessionStorage.setItem('sv_user_profile', JSON.stringify(merged));
+          localStorage.setItem('sv_user_profile', JSON.stringify(merged));
+          syncUserProfileDOM();
+          loadMyProfileData();
+        }
+      }
+    } catch (err) {
+      console.warn('Backend profile update note:', err?.message || err);
+      showToast(err?.message || 'Saved locally, but server profile sync failed.', 'warning');
+      return;
     }
 
     showToast('Personal profile details saved successfully! Official school email and credentials remain locked.', 'success');
@@ -72937,8 +69934,40 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     return true;
   }
 
-  function submitMarksForApproval() {
+  async function persistTabulationMarksToBackend(statusLabel) {
+    if (!window.ApiClient || !window.ApiClient.isAuthenticated()) return;
+    const reports = (TABULATION_RECORDS || []).map(r => ({
+      reportNumber: `REP-${r.admNo || r.rollNo || '000'}`,
+      admissionNo: r.admNo || '',
+      studentName: r.student || '',
+      class: r.class || 'Class X - A',
+      examCycle: r.exam || 'Unit Test / Terminal',
+      score: `${r.marksObtained || 0} / ${r.maxMarks || 100}`,
+      grade: r.grade || 'A',
+      status: statusLabel === 'Approved' ? 'APPROVED' : 'DRAFT',
+      issuedDate: new Date().toISOString().split('T')[0],
+    }));
+    const res = await window.ApiClient.post('/report-cards/save', {
+      academicYear: '2026-2027',
+      examName: 'Institutional Marks Tabulation',
+      class: '10',
+      section: 'A',
+      reports,
+    });
+    if (!res || res.success === false) {
+      throw new Error((res && res.message) || 'Failed to persist marks batch to MongoDB');
+    }
+  }
+
+  async function submitMarksForApproval() {
     if (!validateTabulationMarks()) return;
+
+    try {
+      await persistTabulationMarksToBackend('Submitted for Review');
+    } catch (err) {
+      showToast(err.message || 'Failed to save marks batch to MongoDB.', 'danger');
+      return;
+    }
 
     currentMarksBatchSubmissionStatus = 'Submitted for Review';
     isTabulationMarksLocked = true;
@@ -72947,12 +69976,12 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     const targetSub = RESULT_APPROVAL_DATA.find(s => s.id === 'APR-2026-X-MATH');
     if (targetSub) {
       targetSub.status = 'Pending Review';
-      targetSub.remarks = 'Batch submitted by Subject Teacher Sri B. Narayana on ' + new Date().toLocaleDateString('en-GB') + '. Awaiting Vice Principal review.';
+      targetSub.remarks = 'Batch submitted on ' + new Date().toLocaleDateString('en-GB') + '. Awaiting Principal/VP review.';
     }
 
     renderTabulationAndMarks();
     if (typeof renderResultApprovalQueue === 'function') renderResultApprovalQueue();
-    showToast('Class X-A Mathematics marks locked and submitted to Designated Reviewer (Sri Navva Anand, Vice Principal)!', 'success');
+    showToast('Marks locked, saved to MongoDB, and submitted for review!', 'success');
   }
 
   function openReturnForCorrectionModal() {
@@ -72979,7 +70008,14 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     showToast('Marks batch returned to Subject Teacher with revision notes: ' + reason, 'warning');
   }
 
-  function approveCurrentMarksBatch() {
+  async function approveCurrentMarksBatch() {
+    try {
+      await persistTabulationMarksToBackend('Approved');
+    } catch (err) {
+      showToast(err.message || 'Failed to approve and persist marks batch to MongoDB.', 'danger');
+      return;
+    }
+
     currentMarksBatchSubmissionStatus = 'Approved';
     isTabulationMarksLocked = true;
     TABULATION_RECORDS.forEach(r => r.submissionStatus = 'Approved');
@@ -72987,12 +70023,12 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     const targetSub = RESULT_APPROVAL_DATA.find(s => s.id === 'APR-2026-X-MATH');
     if (targetSub) {
       targetSub.status = 'Approved';
-      targetSub.remarks = 'Verified against physical scripts. Final approval granted by Controller Sri Navva Anand on ' + new Date().toLocaleDateString('en-GB');
+      targetSub.remarks = 'Verified and approved in MongoDB on ' + new Date().toLocaleDateString('en-GB');
     }
 
     renderTabulationAndMarks();
     if (typeof renderResultApprovalQueue === 'function') renderResultApprovalQueue();
-    showToast('Designated Reviewer Sign-Off Complete: Class X-A Mathematics approved for results compilation!', 'success');
+    showToast('Designated Reviewer Sign-Off Complete: Marks approved and saved to MongoDB!', 'success');
   }
 
   function lockApprovedMarks() {
@@ -75041,7 +72077,16 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         ).join('');
     }
 
-    const circulars = Array.isArray(comp.circulars) ? comp.circulars : [];
+    const ALLOWED_CIRCULAR_TYPES = new Set(['CIRCULAR', 'NOTICE', 'ANNOUNCEMENT', 'GENERAL', 'EVENT']);
+    const rawCirculars = Array.isArray(comp.circulars) ? comp.circulars : [];
+    const circulars = rawCirculars.filter(c => {
+      if (!c) return false;
+      if (c.scope === 'PRIVATE') return false;
+      if (c.applicationNumber || (c.metadata && (c.metadata.applicationId || c.metadata.event === 'ADMISSION_APPROVED'))) return false;
+      if (/^(Admission Offer Issued|Application Submitted|Document Resubmission Required|Payment Receipt Issued|New Student Enrolled):/i.test(c.title || '')) return false;
+      if (c.type && !ALLOWED_CIRCULAR_TYPES.has(String(c.type).toUpperCase())) return false;
+      return true;
+    });
     const noticesEl = document.getElementById('dashNoticesList');
     if (noticesEl) {
       noticesEl.innerHTML = circulars.length === 0
@@ -75103,7 +72148,15 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         ).join('');
     }
 
-    const queue = (data.approvals && Array.isArray(data.approvals.queue)) ? data.approvals.queue : [];
+    const todayIST = getTodayISTDateISO();
+    const rawQueue = (data.approvals && Array.isArray(data.approvals.queue)) ? data.approvals.queue : [];
+    const queue = rawQueue.filter(q => {
+      if (q && q.category === 'LEAVE' && q.endDate) {
+        const endIso = new Date(q.endDate).toISOString().split('T')[0];
+        if (endIso < todayIST) return false;
+      }
+      return true;
+    });
     const totalPendingCount = data.approvals && typeof data.approvals.totalPending === 'number'
       ? data.approvals.totalPending
       : queue.length;
@@ -75655,6 +72708,7 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     handleAssignClassSubjectsSubmit: handleAssignClassSubjectsSubmit,
     archiveClass: archiveClass,
     restoreClass: restoreClass,
+    deleteClass: deleteClass,
     openPromoteStudentsModal: openPromoteStudentsModal,
     switchPromotionStep: switchPromotionStep,
     onPromoSourceYearChange: onPromoSourceYearChange,
@@ -76124,6 +73178,10 @@ exportInventoryAssetsCSV,
     init,
     navigateTo,
     toggleSubmenu,
+    drillDownSidebar,
+    drillUpSidebar,
+    filterSidebarMenu,
+    clearSidebarSearch,
     toggleSidebarCollapse,
     switchRole,
     switchSubTab,
@@ -76167,6 +73225,7 @@ exportInventoryAssetsCSV,
     switchAdmDetailTab,
     renderAdmissionDetailPanes,
     openScheduleAssessmentModal,
+    populatePresentEvaluators,
     submitScheduleAssessment,
     openRecordAssessmentModal,
     submitRecordAssessment,
@@ -76359,6 +73418,8 @@ exportInventoryAssetsCSV,
     renderWithdrawnStudentsPage,
     openStudentIdCard,
     printStudentIdCard,
+    openTeacherIdCard,
+    printTeacherIdCard,
     _onPaginate,
     setProfileViewMode,
     setProfilePageSize,
@@ -76382,6 +73443,8 @@ exportInventoryAssetsCSV,
     viewStudentProfile,
     switchDossierTab,
     renderDossierTabs,
+    selectDossierExamYear,
+    selectDossierExam,
     printStudentDossier,
     generateStudentDossierPrintHTML,
     openStudentTransferModal,
@@ -76455,6 +73518,7 @@ exportInventoryAssetsCSV,
     onVerifyGuardianSelectChange,
     submitVerifyContact,
     openParentCorrectionModal,
+    approveParentCorrectionRequest,
     onCorrectionFieldChange,
     submitParentCorrectionRequest,
     openLinkStudentModal,
@@ -76633,6 +73697,7 @@ exportInventoryAssetsCSV,
     handleCsvFileUpload,
     handleAddTeacher,
     handleStaffCategoryChange,
+    handleNonTeachingCategoryChange,
     handleSaveStaffAttendance,
     handleSaveSingleStaffAttendance,
     closeStaffAttendanceModal: () => closeModal('changeStaffAttendanceModal'),

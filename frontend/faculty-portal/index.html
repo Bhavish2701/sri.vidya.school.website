@@ -34,6 +34,11 @@
   <link rel="stylesheet" href="/css/modern-inputs.css?v=20261122-v12">
   <link rel="stylesheet" href="/css/modern-popovers.css?v=20261122-v12">
   <link rel="stylesheet" href="/css/liquid-toggles.css?v=20261122-v18">
+  <meta name="theme-color" content="#13294B">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/assets/icons/icon-192.png">
 </head>
 
 <body>
@@ -251,38 +256,25 @@
         </div>
 
         <div class="header-right">
-          <div style="font-size: 0.85rem; color: var(--color-text-muted);">
-            Active: <strong class="text-primary" id="tdHeaderActiveTeacher">Synchronizing...</strong>
+          <div class="role-indicator-badge" id="teacherRoleBadgeWrap" title="Authenticated Faculty Profile">
+            <span class="role-indicator-dot"></span>
+            <span class="role-icon-medallion"><i class="fa-solid fa-chalkboard-user"></i></span>
+            <span class="role-indicator-text" id="tdHeaderActiveTeacher">Synchronizing...</span>
+            <span class="role-executive-pill">Faculty</span>
           </div>
 
-          <button type="button" class="header-action-btn" id="teacherDatePickerBtn" data-datepicker="true"
-            data-tooltip="Academic Calendar" aria-label="Academic Calendar">
-            <i class="fa-solid fa-calendar-days"></i>
+          <button type="button" class="header-action-btn mobile-search-btn" id="teacherMobileSearchBtn" title="Search"
+            aria-label="Open Search">
+            <i class="fa-solid fa-magnifying-glass"></i>
           </button>
-          <button type="button" class="header-action-btn sv-share-btn" id="teacherShareBtn" data-share-sheet="true"
-            data-share-title="Sri Vidya Faculty Portal" data-share-url="http://localhost:5000/teacher"
-            data-tooltip="Share Portal / Records" aria-label="Share">
-            <i class="fa-solid fa-share-nodes"></i>
-          </button>
-          <button type="button" class="header-action-btn" id="teacherInfoCardBtn" data-info-card="true"
-            data-info-title="Faculty Workspace"
-            data-info-content="Authorized Faculty Portal for attendance submission, syllabus progress tracking, homework posting, and CBSE term examination evaluation."
-            data-info-badge="Faculty Active Session" data-tooltip="Workspace Info" aria-label="Info">
-            <i class="fa-solid fa-circle-info"></i>
-          </button>
-          <div style="display:inline-flex; align-items:center;">
-            <button type="button" class="header-action-btn sv-reactions-trigger" id="teacherReactionsBtn"
-              data-reactions="true" data-tooltip="React / Kudos" aria-label="Quick Reactions">
-              <i class="fa-regular fa-face-smile"></i>
-            </button>
-          </div>
+
           <button class="theme-toggle-btn" id="themeToggleBtn" data-tooltip="Toggle Dark / Light Mode"
-            title="Toggle Dark/Light Mode">
+            title="Toggle Dark/Light Mode" aria-label="Toggle Theme">
             <i class="fa-solid fa-moon theme-icon" id="themeIcon"></i>
           </button>
 
           <button class="header-action-btn" onclick="teacherApp.navigateTo('communication', 'notifications')"
-            title="Notifications">
+            title="Notifications" aria-label="Notifications">
             <i class="fa-regular fa-bell"></i>
             <span class="notif-badge">3</span>
           </button>
@@ -299,46 +291,44 @@
 
         <section class="portal-view active" id="view-dashboard">
 
-          <div class="teacher-welcome-banner">
-            <div>
+          <div class="teacher-welcome-banner" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1.25rem;">
+            <div style="flex:1 1 320px; min-width:0;">
               <div class="tw-badge" id="tdBannerDeptBadge"><i class="fa-solid fa-award"></i> Faculty Workspace</div>
               <h1 class="tw-title">Welcome, Faculty</h1>
               <div class="tw-subtitle" id="tdBannerSub">Synchronizing profile &amp; allocated classes...</div>
-              <div class="tw-meta-pills">
+            </div>
+            <div style="display:flex; flex-direction:column; align-items:flex-end; gap:0.75rem; flex:1 1 360px;">
+              <div class="tw-meta-pills" style="justify-content:flex-end;">
                 <span class="tw-pill live-clock-pill" id="teacherClockPill"
                   title="Indian Standard Time (IST, UTC+5:30)">
                   <i class="fa-regular fa-clock"></i>
                   <span id="teacherTimeText">--:--:-- -- IST</span>
                 </span>
                 <span class="tw-pill"><i class="fa-regular fa-calendar"></i> <span id="teacherDateText">--</span></span>
-                <span class="tw-pill"><i class="fa-solid fa-school"></i> <span id="tdAcademicYearPill">Academic
-                    Year</span></span>
+                <span class="tw-pill"><i class="fa-solid fa-school"></i> <span id="tdAcademicYearPill">AY 2026–2027</span></span>
                 <span class="tw-pill active" id="tdNextClassPill" style="cursor:pointer;"
                   onclick="teacherApp.refreshDashboardData()" title="Click to synchronize live data"><i
                     class="fa-solid fa-arrows-rotate" id="tdSyncIcon"></i> <span
                     id="tdLastUpdatedText">Syncing...</span></span>
               </div>
-            </div>
-            <div>
-              <button class="btn btn-primary" onclick="teacherApp.openModal('markAttendanceModal')"
-                style="background: rgba(255, 255, 255, 0.2); border: 1.5px solid #FFFFFF;">
-                <i class="fa-solid fa-clipboard-user"></i> Quick Mark 8A Attendance
+              <button class="btn btn-primary" id="tdQuickMarkAttBtn" onclick="teacherApp.openModal('markAttendanceModal')"
+                style="background: rgba(255, 255, 255, 0.2); border: 1.5px solid #FFFFFF; display:inline-flex; align-items:center; gap:0.5rem; padding:0.5rem 1.1rem;">
+                <i class="fa-solid fa-clipboard-user"></i>
+                <span>Quick Mark Attendance</span>
               </button>
             </div>
           </div>
 
           <div class="alert alert-info d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4"
-            style="background:#F4EFE6; border:1px solid #FBF3DB; border-radius:10px; padding:0.75rem 1.25rem;">
-            <div class="d-flex align-items-center gap-2">
-              <i class="fa-solid fa-shield-halved text-primary" style="font-size:1.15rem;"></i>
+            style="background:#F4EFE6; border:1px solid #EAE2D3; border-radius:10px; padding:0.75rem 1.25rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.75rem;">
+            <div style="display:flex; align-items:center; gap:0.65rem;">
+              <i class="fa-solid fa-shield-halved text-primary" style="font-size:1.15rem; flex-shrink:0;"></i>
               <span style="font-size:0.83rem; color:#13294B;">
-                <strong>Institutional Faculty Access Scope:</strong> Every card should open the teacher's own permitted
-                records. Authorized Classes: <strong>Grade 8A (Class Teacher), 9B, 7C, 10A Remedial</strong>.
+                <strong>Institutional Faculty Access Scope:</strong> Every card opens your permitted records. Authorized Classes: <strong id="tdAccessScopeClasses">Loading assigned classes...</strong>.
               </span>
             </div>
-            <span class="badge"
-              style="background:#FBF3DB; color:#13294B; font-weight:700; font-size:0.75rem; padding:4px 10px;">Role:
-              Senior Faculty</span>
+            <span class="badge" id="tdAccessScopeRole"
+              style="background:#FBF3DB; color:#13294B; border:1px solid #E5D4A1; font-weight:700; font-size:0.75rem; padding:4px 10px; border-radius:999px; white-space:nowrap;">Role: Faculty</span>
           </div>
 
           <div class="card p-3 mb-4 border rounded-3 bg-white shadow-sm">
@@ -356,7 +346,7 @@
                   <i class="fa-solid fa-file-circle-plus mr-1"></i> Create Assignment
                 </button>
                 <button type="button" class="btn btn-sm btn-outline-secondary"
-                  onclick="teacherApp.openModal('uploadMaterialModal')">
+                  onclick="teacherApp.navigateTo('academics', 'materials')">
                   <i class="fa-solid fa-cloud-arrow-up mr-1"></i> Upload Study Material
                 </button>
                 <button type="button" class="btn btn-sm btn-outline-primary"
@@ -398,17 +388,17 @@
             <div class="metric-card" onclick="teacherApp.navigateTo('attendance')" style="cursor:pointer;">
               <span class="metric-label">Today's Attendance</span>
               <div class="metric-value text-amber" id="tdMetricAttVal">--</div>
-              <span class="metric-sub" id="tdMetricAttSub">Daily register status</span>
+              <span class="metric-sub" id="tdMetricAttSub">Attendance pending</span>
             </div>
             <div class="metric-card" onclick="teacherApp.navigateTo('assignments')" style="cursor:pointer;">
               <span class="metric-label">Active Assignments</span>
               <div class="metric-value" style="color:#13294B;" id="tdMetricHwVal">--</div>
-              <span class="metric-sub" id="tdMetricHwSub">Published homework tasks</span>
+              <span class="metric-sub" id="tdMetricHwSub">Assignments to grade</span>
             </div>
             <div class="metric-card" onclick="teacherApp.navigateTo('examinations')" style="cursor:pointer;">
               <span class="metric-label">Marks Status</span>
               <div class="metric-value text-danger" id="tdMetricMarksVal">--</div>
-              <span class="metric-sub" id="tdMetricMarksSub">Assessment ledger</span>
+              <span class="metric-sub" id="tdMetricMarksSub">Marks pending submission</span>
             </div>
             <div class="metric-card" onclick="teacherApp.navigateTo('examinations')" style="cursor:pointer;">
               <span class="metric-label">Upcoming Exams</span>
@@ -443,6 +433,14 @@
                 <i class="fa-solid fa-circle-notch fa-spin mr-1"></i> Synchronizing today's timetable...
               </div>
             </div>
+          </div>
+
+          <div class="today-classes-card mb-4" id="tdAssignedAssessmentsCard" style="display:none;">
+            <div class="card-header-bar">
+              <h2><i class="fa-solid fa-user-check text-primary"></i> Assigned Admission Assessments</h2>
+              <span class="portal-badge badge-warning" id="tdAssignedAssessmentsBadge">0 Pending</span>
+            </div>
+            <div id="tdAssignedAssessmentsDashboardList" style="padding: 0.75rem 1rem;"></div>
           </div>
 
           <div class="teacher-two-col" id="dashboardTwoCol">
@@ -545,15 +543,15 @@
 
           <div class="tab-strip mb-4" id="myClassesTabStrip">
             <button type="button" class="tab-btn active" data-sub="classes"
-              onclick="teacherApp.switchSubTab('my-classes', 'classes'); return false;">
+              onclick="teacherApp.navigateTo('my-classes', 'classes'); return false;">
               <i class="fa-solid fa-table-list mr-1"></i> Allocated Classes Table
             </button>
             <button type="button" class="tab-btn" data-sub="roster"
-              onclick="teacherApp.switchSubTab('my-classes', 'roster'); return false;">
+              onclick="teacherApp.navigateTo('my-classes', 'roster'); return false;">
               <i class="fa-solid fa-users mr-1"></i> View roster
             </button>
             <button type="button" class="tab-btn" data-sub="profiles"
-              onclick="teacherApp.switchSubTab('my-classes', 'profiles'); return false;">
+              onclick="teacherApp.navigateTo('my-classes', 'profiles'); return false;">
               <i class="fa-solid fa-id-card mr-1"></i> Student Profiles
             </button>
           </div>
@@ -575,164 +573,9 @@
                           class="fa-solid fa-sliders me-1 text-muted"></i> Actions</th>
                     </tr>
                   </thead>
-                  <tbody>
+                  <tbody id="tdAllocatedClassesTableBody">
                     <tr>
-                      <td><strong style="color: #13294B;">Class VIII</strong></td>
-                      <td><span class="badge" style="background:#EAE2D3; color:#13294B; font-weight:700;">Section
-                          A</span></td>
-                      <td><span style="font-weight:600; color:#1A202C;">Mathematics</span></td>
-                      <td><span class="badge" style="background:#F4EFE6; color:#4A5568; font-weight:700;">42
-                          Students</span></td>
-                      <td>
-                        <span class="badge"
-                          style="background:#FBF3DB; color:#8A6116; border:1px solid #FBF3DB; font-weight:700;">
-                          <i class="fa-solid fa-crown me-1"></i> Class Teacher (Lead)
-                        </span>
-                      </td>
-                      <td>
-                        <div style="font-size:0.83rem; font-weight:600; color:#13294B;"><i
-                            class="fa-regular fa-clock me-1 text-primary"></i> Today, 09:00 AM</div>
-                        <small class="text-muted">Room 204 &bull; Linear Equations Ex. 2.3</small>
-                      </td>
-                      <td class="text-end pe-3">
-                        <div class="d-flex align-items-center justify-content-end gap-1 flex-wrap">
-                          <button type="button" class="btn btn-sm btn-outline-primary"
-                            onclick="teacherApp.openClassDetail('8A')" title="Open class">
-                            <i class="fa-solid fa-folder-open me-1"></i> Open class
-                          </button>
-                          <button type="button" class="btn btn-sm btn-outline-secondary"
-                            onclick="teacherApp.viewClassRoster('8A')" title="View roster">
-                            <i class="fa-solid fa-users me-1"></i> View roster
-                          </button>
-                          <button type="button" class="btn btn-sm btn-outline-success"
-                            onclick="teacherApp.openClassAttendance('8A')" title="Open attendance">
-                            <i class="fa-solid fa-clipboard-user me-1"></i> Open attendance
-                          </button>
-                          <button type="button" class="btn btn-sm btn-outline-info"
-                            onclick="teacherApp.viewClassAssignments('8A')" title="View assignments">
-                            <i class="fa-solid fa-file-pen me-1"></i> View assignments
-                          </button>
-                          <button type="button" class="btn btn-sm btn-outline-secondary"
-                            onclick="teacherApp.viewClassPerformance('8A')" title="View permitted performance data">
-                            <i class="fa-solid fa-chart-line me-1"></i> View permitted performance data
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td><strong style="color: #13294B;">Class IX</strong></td>
-                      <td><span class="badge" style="background:#EAE2D3; color:#13294B; font-weight:700;">Section
-                          B</span></td>
-                      <td><span style="font-weight:600; color:#1A202C;">Mathematics</span></td>
-                      <td><span class="badge" style="background:#F4EFE6; color:#4A5568; font-weight:700;">38
-                          Students</span></td>
-                      <td>
-                        <span class="badge"
-                          style="background:#F4EFE6; color:#4A5568; border:1px solid #EAE2D3; font-weight:600;">
-                          Subject Teacher
-                        </span>
-                      </td>
-                      <td>
-                        <div style="font-size:0.83rem; font-weight:600; color:#13294B;"><i
-                            class="fa-regular fa-clock me-1 text-primary"></i> Today, 10:00 AM</div>
-                        <small class="text-muted">Room 208 &bull; Polynomials &amp; Factor Theorem</small>
-                      </td>
-                      <td class="text-end pe-3">
-                        <div class="d-flex align-items-center justify-content-end gap-1 flex-wrap">
-                          <button type="button" class="btn btn-sm btn-outline-primary"
-                            onclick="teacherApp.openClassDetail('9B')"><i class="fa-solid fa-folder-open me-1"></i> Open
-                            class</button>
-                          <button type="button" class="btn btn-sm btn-outline-secondary"
-                            onclick="teacherApp.viewClassRoster('9B')"><i class="fa-solid fa-users me-1"></i> View
-                            roster</button>
-                          <button type="button" class="btn btn-sm btn-outline-success"
-                            onclick="teacherApp.openClassAttendance('9B')"><i
-                              class="fa-solid fa-clipboard-user me-1"></i> Open attendance</button>
-                          <button type="button" class="btn btn-sm btn-outline-info"
-                            onclick="teacherApp.viewClassAssignments('9B')"><i class="fa-solid fa-file-pen me-1"></i>
-                            View assignments</button>
-                          <button type="button" class="btn btn-sm btn-outline-secondary"
-                            onclick="teacherApp.viewClassPerformance('9B')"><i class="fa-solid fa-chart-line me-1"></i>
-                            View permitted performance data</button>
-                        </div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td><strong style="color: #13294B;">Class VII</strong></td>
-                      <td><span class="badge" style="background:#EAE2D3; color:#13294B; font-weight:700;">Section
-                          C</span></td>
-                      <td><span style="font-weight:600; color:#1A202C;">Mathematics</span></td>
-                      <td><span class="badge" style="background:#F4EFE6; color:#4A5568; font-weight:700;">40
-                          Students</span></td>
-                      <td>
-                        <span class="badge"
-                          style="background:#F4EFE6; color:#4A5568; border:1px solid #EAE2D3; font-weight:600;">
-                          Subject Teacher
-                        </span>
-                      </td>
-                      <td>
-                        <div style="font-size:0.83rem; font-weight:600; color:#13294B;"><i
-                            class="fa-regular fa-clock me-1 text-primary"></i> Today, 12:00 PM</div>
-                        <small class="text-muted">Room 112 &bull; Fractions &amp; Decimals Drills</small>
-                      </td>
-                      <td class="text-end pe-3">
-                        <div class="d-flex align-items-center justify-content-end gap-1 flex-wrap">
-                          <button type="button" class="btn btn-sm btn-outline-primary"
-                            onclick="teacherApp.openClassDetail('7C')"><i class="fa-solid fa-folder-open me-1"></i> Open
-                            class</button>
-                          <button type="button" class="btn btn-sm btn-outline-secondary"
-                            onclick="teacherApp.viewClassRoster('7C')"><i class="fa-solid fa-users me-1"></i> View
-                            roster</button>
-                          <button type="button" class="btn btn-sm btn-outline-success"
-                            onclick="teacherApp.openClassAttendance('7C')"><i
-                              class="fa-solid fa-clipboard-user me-1"></i> Open attendance</button>
-                          <button type="button" class="btn btn-sm btn-outline-info"
-                            onclick="teacherApp.viewClassAssignments('7C')"><i class="fa-solid fa-file-pen me-1"></i>
-                            View assignments</button>
-                          <button type="button" class="btn btn-sm btn-outline-secondary"
-                            onclick="teacherApp.viewClassPerformance('7C')"><i class="fa-solid fa-chart-line me-1"></i>
-                            View permitted performance data</button>
-                        </div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td><strong style="color: #13294B;">Class X</strong></td>
-                      <td><span class="badge" style="background:#EAE2D3; color:#13294B; font-weight:700;">Section
-                          A</span></td>
-                      <td><span style="font-weight:600; color:#1A202C;">Mathematics (Remedial &amp; Olympiad)</span>
-                      </td>
-                      <td><span class="badge" style="background:#F4EFE6; color:#4A5568; font-weight:700;">32
-                          Students</span></td>
-                      <td>
-                        <span class="badge"
-                          style="background:#FBF3DB; color:#8A6116; border:1px solid #FBF3DB; font-weight:600;">
-                          Special Mentor
-                        </span>
-                      </td>
-                      <td>
-                        <div style="font-size:0.83rem; font-weight:600; color:#13294B;"><i
-                            class="fa-regular fa-clock me-1 text-primary"></i> Tomorrow, 02:30 PM</div>
-                        <small class="text-muted">Room 302 &bull; Quadratic Equations Olympiad Drills</small>
-                      </td>
-                      <td class="text-end pe-3">
-                        <div class="d-flex align-items-center justify-content-end gap-1 flex-wrap">
-                          <button type="button" class="btn btn-sm btn-outline-primary"
-                            onclick="teacherApp.openClassDetail('10A')"><i class="fa-solid fa-folder-open me-1"></i>
-                            Open class</button>
-                          <button type="button" class="btn btn-sm btn-outline-secondary"
-                            onclick="teacherApp.viewClassRoster('10A')"><i class="fa-solid fa-users me-1"></i> View
-                            roster</button>
-                          <button type="button" class="btn btn-sm btn-outline-success"
-                            onclick="teacherApp.openClassAttendance('10A')"><i
-                              class="fa-solid fa-clipboard-user me-1"></i> Open attendance</button>
-                          <button type="button" class="btn btn-sm btn-outline-info"
-                            onclick="teacherApp.viewClassAssignments('10A')"><i class="fa-solid fa-file-pen me-1"></i>
-                            View assignments</button>
-                          <button type="button" class="btn btn-sm btn-outline-secondary"
-                            onclick="teacherApp.viewClassPerformance('10A')"><i class="fa-solid fa-chart-line me-1"></i>
-                            View permitted performance data</button>
-                        </div>
-                      </td>
+                      <td colspan="7" class="text-center py-4 text-muted">Loading allocated classes...</td>
                     </tr>
                   </tbody>
                 </table>
@@ -1053,8 +896,7 @@
                         <label class="btn btn-outline-warning" for="att_l_03">Late</label>
                       </div>
                     </td>
-                    <td><input type="text" class="form-control form-control-sm"
-                        value="Leave letter submitted (viral fever)"></td>
+                    <td><input type="text" class="form-control form-control-sm" placeholder="e.g. Leave letter submitted (viral fever)"></td>
                   </tr>
                 </tbody>
               </table>
@@ -1187,6 +1029,33 @@
               <button class="btn btn-outline-success btn-sm" onclick="teacherApp.submitMarksForReview()">
                 <i class="fa-solid fa-paper-plane mr-1"></i> Submit for review
               </button>
+            </div>
+          </div>
+
+          <div class="card p-0 border rounded-3 bg-white shadow-sm overflow-hidden mb-4" id="assignedAdmissionAssessmentsSection">
+            <div class="d-flex align-items-center justify-content-between px-3 py-2 border-bottom" style="background:#F8F6F0;">
+              <div>
+                <strong style="color:#13294B; font-size:0.92rem;"><i class="fa-solid fa-clipboard-check text-primary me-1"></i> Assigned Student Admission Assessments</strong>
+                <div style="font-size:0.76rem; color:#4A5568;">Conduct the scheduled exam and submit marks for Principal &amp; Vice Principal admission review.</div>
+              </div>
+              <span class="badge" id="facultyAssessmentsCountBadge" style="background:#EAE2D3; color:#13294B; font-weight:700;">0 Assigned</span>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0" style="font-size: 0.85rem;">
+                <thead class="table-light">
+                  <tr>
+                    <th>Application #</th>
+                    <th>Student &amp; Class</th>
+                    <th>Assessment Type</th>
+                    <th>Schedule &amp; Venue</th>
+                    <th>Marks / Status</th>
+                    <th class="text-end pe-3">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="assignedAdmissionAssessmentsBody">
+                  <tr><td colspan="6" class="text-center py-3 text-muted">Loading assigned admission assessments...</td></tr>
+                </tbody>
+              </table>
             </div>
           </div>
 
@@ -1368,8 +1237,7 @@
           <div class="row g-3 mb-4">
             <div class="col-md-6">
               <div class="card p-3 border rounded-3 bg-white shadow-sm h-100">
-                <h5 class="font-bold text-dark mb-2"><i class="fa-solid fa-bullhorn text-primary me-2"></i> Assigned
-                  class announcements</h5>
+                <h5 class="font-bold text-dark mb-2"><i class="fa-solid fa-bullhorn text-primary me-2"></i> Assigned class announcements</h5>
                 <p class="text-xs text-muted mb-3">Bulletins issued directly to your assigned class parents and
                   students.</p>
                 <div class="p-2 border rounded mb-2" style="background:#F4EFE6;">
@@ -1390,8 +1258,7 @@
 
             <div class="col-md-6">
               <div class="card p-3 border rounded-3 bg-white shadow-sm h-100">
-                <h5 class="font-bold text-dark mb-2"><i class="fa-solid fa-comments text-emerald me-2"></i> Parent
-                  messages &amp; Meeting requests</h5>
+                <h5 class="font-bold text-dark mb-2"><i class="fa-solid fa-comments text-emerald me-2"></i> Parent messages &amp; Meeting requests</h5>
                 <p class="text-xs text-muted mb-3">Parent messages within permitted scope &bull; Scheduled consultation
                   docket.</p>
 
@@ -1735,7 +1602,7 @@
           <div class="card-header-bar mb-3">
             <div>
               <h2><i class="fa-solid fa-calendar-check text-primary"></i> Appointments &amp; Parent Meetings</h2>
-              <p class="text-muted text-sm mt-1">Manage parent consultation slots (Visiting Hours: 03:30 PM - 04:30 PM)
+              <p class="text-muted text-sm mt-1">Manage parent consultation slots (Visiting Hours: 04:00 PM - 05:00 PM)
                 and track parent-teacher conference minutes.</p>
             </div>
             <button class="btn btn-primary"
@@ -1916,8 +1783,7 @@
             <div class="row g-3">
               <div class="col-md-6">
                 <div class="card p-3 border rounded-3 bg-white shadow-sm h-100">
-                  <h5 class="font-bold text-dark mb-2"><i class="fa-solid fa-id-card text-primary me-2"></i> Personal
-                    information &amp; Employment details</h5>
+                  <h5 class="font-bold text-dark mb-2"><i class="fa-solid fa-id-card text-primary me-2"></i> Personal information &amp; Employment details</h5>
                   <div style="font-size:0.84rem; line-height:1.7; color:#4A5568;">
                     <div><strong>Employee ID:</strong> EMP-T-042</div>
                     <div><strong>Employment details:</strong> Full-Time Regular Faculty &bull; Mathematics Department
@@ -1931,8 +1797,7 @@
 
               <div class="col-md-6">
                 <div class="card p-3 border rounded-3 bg-white shadow-sm h-100">
-                  <h5 class="font-bold text-dark mb-2"><i class="fa-solid fa-phone text-emerald me-2"></i> Contact
-                    details &amp; Authorized documents</h5>
+                  <h5 class="font-bold text-dark mb-2"><i class="fa-solid fa-phone text-emerald me-2"></i> Contact details &amp; Authorized documents</h5>
                   <div style="font-size:0.84rem; line-height:1.7; color:#4A5568;">
                     <div><strong>Contact details:</strong> anjali.math@srividyaschool.edu.in &bull; +91 98480 22334
                     </div>
@@ -2321,7 +2186,7 @@
 
   <script src="/js/api-client.js?v=20261122-v12"></script>
   <script src="/js/student-roster.js?v=20261122-v12"></script>
-  <script src="/js/teacher.js?v=20261122-v12"></script>
+  <script src="/js/teacher.js?v=20261213-v1"></script>
   <script src="/js/portal-auth.js?v=20261122-v12"></script>
   <script src="/js/portal-production-suite.js?v=20261122-v12"></script>
   <script>
@@ -2395,6 +2260,40 @@
     }
   </script>
 
+  <div class="modal-backdrop" id="assignAdmissionMarksModal" style="display:none; position:fixed; inset:0; background:rgba(12,27,51,0.65); z-index:99999; align-items:center; justify-content:center; padding:16px;">
+    <div class="portal-modal" style="max-width:500px; width:100%; background:#FFFFFF; border-radius:14px; overflow:hidden; box-shadow:0 24px 48px rgba(12,27,51,0.35); border:1px solid #EAE2D3;">
+      <div style="padding:16px 20px; background:#13294B; color:#FFFFFF; display:flex; align-items:center; justify-content:space-between;">
+        <div>
+          <div style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.05em; color:#FBF3DB; font-weight:700;">Admission Evaluation</div>
+          <h4 style="margin:2px 0 0; font-size:1.05rem; font-weight:800;">Assign Assessment Marks</h4>
+        </div>
+        <button type="button" onclick="document.getElementById('assignAdmissionMarksModal').style.display='none'" style="background:transparent; border:none; color:#FFFFFF; font-size:1.2rem; cursor:pointer;">&times;</button>
+      </div>
+      <form onsubmit="teacherApp.submitAdmissionAssessmentMarks(event)" style="padding:18px 20px;">
+        <input type="hidden" id="evalAdmTargetId">
+        <div id="evalAdmStudentInfo" style="background:#F4EFE6; border:1px solid #EAE2D3; border-radius:8px; padding:10px 12px; margin-bottom:14px; font-size:0.84rem; color:#13294B;"></div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
+          <div>
+            <label style="display:block; font-size:0.8rem; font-weight:700; color:#13294B; margin-bottom:4px;">Marks Obtained *</label>
+            <input type="number" id="evalAdmMarksObtained" class="form-control" min="0" step="0.5" required placeholder="e.g. 85">
+          </div>
+          <div>
+            <label style="display:block; font-size:0.8rem; font-weight:700; color:#13294B; margin-bottom:4px;">Maximum Marks *</label>
+            <input type="number" id="evalAdmMaxMarks" class="form-control" min="1" value="100" required>
+          </div>
+        </div>
+        <div style="margin-bottom:16px;">
+          <label style="display:block; font-size:0.8rem; font-weight:700; color:#13294B; margin-bottom:4px;">Evaluator Remarks</label>
+          <textarea id="evalAdmRemarks" class="form-control" rows="2" placeholder="Enter performance observations and recommendation..."></textarea>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:10px;">
+          <button type="button" class="btn btn-outline-secondary btn-sm" onclick="document.getElementById('assignAdmissionMarksModal').style.display='none'">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm" id="btnSubmitAdmMarks"><i class="fa-solid fa-check me-1"></i> Submit Marks to Principal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <nav class="floating-bottom-nav" id="floatingBottomNav" aria-label="Faculty Mobile Bottom Navigation">
     <div class="bottom-nav-inner">
       <a href="#dashboard" class="bottom-nav-item active" data-nav="dashboard"
@@ -2430,6 +2329,7 @@
   <script src="/js/modern-inputs.js?v=20261122-v12"></script>
   <script src="/js/modern-popovers.js?v=20261122-v12"></script>
   <script src="/js/liquid-toggles.js?v=20261122-v18"></script>
+  <script src="/js/pwa-init.js" defer></script>
 </body>
 
 </html>

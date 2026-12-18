@@ -2,12 +2,25 @@
 var teacherApp = (function () {
   'use strict';
 
+  function escapeHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
   (function installTeacherFetchInterceptor() {
     if (typeof window === 'undefined' || typeof window.fetch !== 'function' || window.__svTeacherFetchPatched) return;
     window.__svTeacherFetchPatched = true;
     const rawFetch = window.fetch.bind(window);
     window.fetch = async function (input, init) {
-      const url = typeof input === 'string' ? input : (input && input.url) || '';
+      let url = typeof input === 'string' ? input : (input && input.url) || '';
+      if (typeof window.API_BASE_URL === 'string' && window.API_BASE_URL && url.startsWith('/api/v1')) {
+        url = window.API_BASE_URL.replace(/\/$/, '') + url.slice('/api/v1'.length);
+        if (typeof input === 'string') input = url;
+      }
       if (!url.includes('/api/v1/') || url.includes('/api/v1/dashboard/stream')) return rawFetch(input, init);
       const opts = Object.assign({}, init || {});
       const headers = new Headers(opts.headers || (typeof input !== 'string' && input.headers) || {});
@@ -191,6 +204,13 @@ var teacherApp = (function () {
     updateISTClock();
     if (!window.__sv_teacher_clock) window.__sv_teacher_clock = setInterval(updateISTClock, 1000);
     loadSavedProfile();
+    if (window.PortalAuth && typeof window.PortalAuth.getCurrentUser === 'function') {
+      const authUser = window.PortalAuth.getCurrentUser();
+      if (authUser && authUser.fullName) {
+        state.teacher.name = authUser.fullName;
+        if (authUser.username) state.teacher.role = 'Employee ID ' + authUser.username.toUpperCase();
+      }
+    }
     bindEvents();
     renderAll();
     setupHashRouting();
@@ -225,12 +245,13 @@ var teacherApp = (function () {
       const safe = async (fn) => { try { return await fn(); } catch (e) { return null; } };
       const fetcher = async () => {
         const dashRes = await window.ApiClient.dashboard.getTeacherDashboard();
-        const [studRes, leavesRes, circularsRes] = await Promise.all([
+        const [studRes, leavesRes, circularsRes, admAssessRes] = await Promise.all([
           safe(() => window.ApiClient.students.getStudents({ limit: 200 })),
           safe(() => window.ApiClient.teachers.getMyLeaves()),
-          safe(() => window.ApiClient.request('/modules/communication/circulars'))
+          safe(() => window.ApiClient.request('/modules/communication/circulars')),
+          safe(() => window.ApiClient.request('/admissions/assigned-assessments'))
         ]);
-        return { dashRes, studRes, leavesRes, circularsRes };
+        return { dashRes, studRes, leavesRes, circularsRes, admAssessRes };
       };
 
       const bundle = (window.ApiClient && window.ApiClient.sync && typeof window.ApiClient.sync.fetchLatest === 'function')
@@ -243,6 +264,10 @@ var teacherApp = (function () {
 
       if (errBanner) errBanner.style.display = 'none';
       state.latestDashboard = dash;
+      state.assignedAdmissionAssessments = (bundle.admAssessRes && bundle.admAssessRes.data && Array.isArray(bundle.admAssessRes.data.assessments))
+        ? bundle.admAssessRes.data.assessments
+        : [];
+      renderAssignedAdmissionAssessments();
 
       const prof = dash.teacherProfile;
       state.teacher.name = prof.fullName || 'Faculty Member';
@@ -275,6 +300,40 @@ var teacherApp = (function () {
           avgScore: '--'
         }));
       }
+
+      const scopeClassesEl = document.getElementById('tdAccessScopeClasses');
+      if (scopeClassesEl) {
+        scopeClassesEl.textContent = state.classes.length > 0
+          ? state.classes.map(c => c.isClassTeacher ? `${c.name} (Class Teacher)` : c.name).join(', ')
+          : 'No classes assigned yet';
+      }
+      const scopeRoleEl = document.getElementById('tdAccessScopeRole');
+      if (scopeRoleEl) {
+        scopeRoleEl.textContent = 'Role: ' + (prof.designation || state.teacher.subject + ' Faculty');
+      }
+      const quickAttBtn = document.getElementById('tdQuickMarkAttBtn');
+      const quickAttBtnSpan = document.querySelector('#tdQuickMarkAttBtn span');
+      const ctClasses = state.classes.filter(c => c.isClassTeacher);
+      const primaryCtClass = ctClasses[0] || null;
+      if (quickAttBtn) {
+        quickAttBtn.style.display = primaryCtClass ? 'inline-flex' : 'none';
+      }
+      if (quickAttBtnSpan && primaryCtClass) {
+        quickAttBtnSpan.textContent = `Quick Mark ${primaryCtClass.code} Attendance`;
+      }
+      const attClassSel = document.getElementById('attendanceClassSelect');
+      if (attClassSel) {
+        attClassSel.innerHTML = ctClasses.length > 0
+          ? ctClasses.map(c => `<option value="${c.code}">${c.name} (Class Teacher)</option>`).join('')
+          : '<option value="">No Class Teacher Assignment</option>';
+      }
+      const rosterSel = document.getElementById('classRosterSelect');
+      if (rosterSel) {
+        rosterSel.innerHTML = state.classes.length > 0
+          ? state.classes.map(c => `<option value="${c.code}">${c.name}${c.isClassTeacher ? ' (Class Teacher)' : ' (' + c.subject + ')'}</option>`).join('')
+          : '<option value="">No Classes Assigned</option>';
+      }
+      if (typeof renderAllocatedClassesTable === 'function') renderAllocatedClassesTable();
 
       if (Array.isArray(dash.assignments && dash.assignments.list)) {
         state.homework = dash.assignments.list.map(h => ({
@@ -351,14 +410,24 @@ var teacherApp = (function () {
             : state.classes.map(c =>
               '<div class="schedule-item"><div class="schedule-time-block"><div class="schedule-time-badge">' + c.code + '</div>' +
               '<div class="schedule-details"><h4>' + c.subject + ' – ' + c.name + '</h4><p>' + c.room + ' • ' + c.strength + ' Students</p></div></div>' +
-              '<div class="schedule-actions"><button type="button" class="btn btn-primary btn-sm" onclick="teacherApp.navigateTo(\'attendance\')">Mark Attendance</button></div></div>'
+              '<div class="schedule-actions">' +
+              (c.isClassTeacher
+                ? '<button type="button" class="btn btn-primary btn-sm" onclick="teacherApp.openClassAttendance(\'' + c.code + '\')">Mark Attendance</button>'
+                : '<span class="badge bg-light text-muted border">Subject Teacher Only</span>') +
+              '</div></div>'
             ).join('');
         } else {
-          tcListEl.innerHTML = periods.map(p =>
-            '<div class="schedule-item"><div class="schedule-time-block"><div class="schedule-time-badge">' + (p.startTime || ('P' + p.periodNumber)) + '</div>' +
-            '<div class="schedule-details"><h4>' + (p.subject || state.teacher.subject) + ' – Class ' + (p.className || '') + '</h4><p>Room: ' + (p.room || '--') + '</p></div></div>' +
-            '<div class="schedule-actions"><button type="button" class="btn btn-primary btn-sm" onclick="teacherApp.navigateTo(\'attendance\')">Mark Attendance</button></div></div>'
-          ).join('');
+          tcListEl.innerHTML = periods.map(p => {
+            const pCode = String((p.className || '')).replace(/^Class\s+/i, '').replace(/[-\s]/g, '').toUpperCase();
+            const isCt = state.classes.some(c => c.isClassTeacher && c.code.toUpperCase() === pCode);
+            return '<div class="schedule-item"><div class="schedule-time-block"><div class="schedule-time-badge">' + (p.startTime || ('P' + p.periodNumber)) + '</div>' +
+              '<div class="schedule-details"><h4>' + (p.subject || state.teacher.subject) + ' – Class ' + (p.className || '') + '</h4><p>Room: ' + (p.room || '--') + '</p></div></div>' +
+              '<div class="schedule-actions">' +
+              (isCt
+                ? '<button type="button" class="btn btn-primary btn-sm" onclick="teacherApp.openClassAttendance(\'' + pCode + '\')">Mark Attendance</button>'
+                : '<span class="badge bg-light text-muted border">Subject Teacher Only</span>') +
+              '</div></div>';
+          }).join('');
         }
       }
 
@@ -528,6 +597,29 @@ var teacherApp = (function () {
       }
     });
   }
+
+    const teacherMobileSearchBtn = document.getElementById('teacherMobileSearchBtn');
+    const teacherHeaderSearch = document.querySelector('.portal-header .header-search');
+    const teacherSearchInput = document.getElementById('teacherSearchInput');
+    if (teacherMobileSearchBtn && teacherHeaderSearch) {
+      teacherMobileSearchBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        const isOpen = teacherHeaderSearch.classList.toggle('mobile-search-open');
+        if (isOpen && teacherSearchInput) {
+          setTimeout(() => teacherSearchInput.focus(), 50);
+        }
+      });
+      document.addEventListener('click', function (e) {
+        if (teacherHeaderSearch.classList.contains('mobile-search-open') && !teacherHeaderSearch.contains(e.target) && !teacherMobileSearchBtn.contains(e.target)) {
+          teacherHeaderSearch.classList.remove('mobile-search-open');
+        }
+      });
+      window.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          teacherHeaderSearch.classList.remove('mobile-search-open');
+        }
+      });
+    }
 
     const sidebar = document.getElementById('portalSidebar');
     const mobileBtn = document.getElementById('mobileSidebarToggle');
@@ -1351,22 +1443,6 @@ var teacherApp = (function () {
       }
       return;
     }
-    if (moduleKey === 'my-classes') {
-      document.querySelectorAll('.my-classes-subview').forEach(p => p.style.display = 'none');
-      if (subKey === 'classes') {
-        const p = document.getElementById('subtab-classes-panel');
-        if (p) p.style.display = 'block';
-        if (typeof renderClassesGrid === 'function') renderClassesGrid();
-      } else if (subKey === 'roster') {
-        const p = document.getElementById('subtab-roster-panel');
-        if (p) p.style.display = 'block';
-        if (typeof renderClassListRoster === 'function') renderClassListRoster('8A');
-      } else if (subKey === 'profiles') {
-        const p = document.getElementById('subtab-profiles-panel');
-        if (p) p.style.display = 'block';
-        if (typeof searchStudentProfile === 'function') searchStudentProfile('804');
-      }
-    }
     if (moduleKey === 'attendance') {
       const corrPanel = document.getElementById('subview-attendance-corrections');
       if (corrPanel) corrPanel.style.display = (subKey === 'corrections') ? 'block' : 'none';
@@ -1411,7 +1487,9 @@ var teacherApp = (function () {
     }
 
     if (moduleKey === 'my-classes') {
-      switchClassTab(subKey);
+      if (!['classes', 'roster', 'profiles', 'parents'].includes(subKey)) {
+        switchClassTab(subKey);
+      }
     } else if (moduleKey === 'academics') {
       renderAcademicsSubTab(subKey);
     } else if (moduleKey === 'assignments') {
@@ -3151,7 +3229,13 @@ var teacherApp = (function () {
   }
 
   async function saveDailyAttendance() {
-    const selCls = (document.getElementById('attendanceClassSelect')?.value || (state.classes[0] && state.classes[0].code) || '8A').toUpperCase();
+    const ctClasses = state.classes.filter(c => c.isClassTeacher);
+    const selCls = (document.getElementById('attendanceClassSelect')?.value || (ctClasses[0] && ctClasses[0].code) || '').toUpperCase();
+    const isAuthorizedCt = ctClasses.some(c => c.code.toUpperCase() === selCls);
+    if (!selCls || !isAuthorizedCt) {
+      showToast('Unauthorized: Only the assigned Class Teacher can mark attendance for this class.', 'error');
+      return;
+    }
     const classStudents = state.students.filter(s => (s.class || '').toUpperCase() === selCls);
     if (classStudents.length === 0) {
       showToast('No enrolled students loaded for Class ' + selCls + '.', 'warning');
@@ -3188,11 +3272,18 @@ var teacherApp = (function () {
   }
 
   function confirmQuickAttendance() {
+    const ctClass = state.classes.find(c => c.isClassTeacher);
+    if (!ctClass) {
+      showToast('Only an assigned Class Teacher can mark daily attendance.', 'warning');
+      closeModal('markAttendanceModal');
+      return;
+    }
+    const targetCode = ctClass.code.toUpperCase();
     const inputVal = (document.getElementById('modalAbsentRolls')?.value || '').trim();
     const absentRolls = inputVal ? inputVal.split(',').map(r => r.replace('#', '').trim()) : [];
 
     state.students.forEach(s => {
-      if (s.class === '8A') {
+      if ((s.class || '').toUpperCase() === targetCode) {
         if (absentRolls.includes(String(s.roll))) {
           s.att = 'A';
           s.remarks = 'Absent today (Quick Register Entry)';
@@ -3204,9 +3295,9 @@ var teacherApp = (function () {
 
     renderAttendanceMarkingTable();
     closeModal('markAttendanceModal');
-    const class8A = state.students.filter(s => s.class === '8A');
-    const present = class8A.filter(s => s.att === 'P').length;
-    showToast(`Quick attendance logged: ${present} Present, ${absentRolls.length} Absent of ${class8A.length} students.`, 'success');
+    const classStudents = state.students.filter(s => (s.class || '').toUpperCase() === targetCode);
+    const present = classStudents.filter(s => s.att === 'P').length;
+    showToast(`Quick attendance logged for ${ctClass.name}: ${present} Present, ${absentRolls.length} Absent of ${classStudents.length} students.`, 'success');
   }
 
   function syncAllTeacherStudentMarks() {
@@ -3353,8 +3444,38 @@ var teacherApp = (function () {
     }
   }
 
-  function saveMarks() {
+  async function saveMarks() {
     try {
+      const marksEntries = (state.students || [])
+        .filter(st => (st._id || st.id) && st.marks !== undefined && st.marks !== '')
+        .map(st => ({
+          studentId: st._id || st.id,
+          marksObtained: Number(st.marks) || 0,
+          isAbsent: false,
+          remarks: st.remarks || '',
+        }));
+
+      if (window.ApiClient && window.ApiClient.isAuthenticated() && marksEntries.length > 0) {
+        let targetExamId = (state.upcomingExams && state.upcomingExams[0] && (state.upcomingExams[0]._id || state.upcomingExams[0].id)) || null;
+        if (!targetExamId) {
+          const exRes = await window.ApiClient.exams.getExams({ limit: 1 });
+          const exList = (exRes && exRes.data && exRes.data.exams) || [];
+          if (exList[0]) targetExamId = exList[0]._id || exList[0].id;
+        }
+        if (targetExamId) {
+          const firstStu = state.students[0] || {};
+          const res = await window.ApiClient.exams.enterMarks(targetExamId, {
+            class: firstStu.class || '10',
+            section: firstStu.section || 'A',
+            subject: (state.teacher && state.teacher.subject && state.teacher.subject !== '--') ? state.teacher.subject : 'Mathematics',
+            marks: marksEntries,
+          });
+          if (!res || res.success === false) {
+            throw new Error((res && res.message) || 'Failed to save marks to MongoDB');
+          }
+        }
+      }
+
       const stored = JSON.parse(localStorage.getItem('srividya_teacher_marks_math_ut2') || '{}');
       (state.students || []).forEach(st => {
         if (st.roll && st.marks !== undefined) {
@@ -3364,8 +3485,11 @@ var teacherApp = (function () {
       });
       localStorage.setItem('srividya_teacher_marks_math_ut2', JSON.stringify(stored));
       localStorage.setItem('srividya_teacher_marks_math_ut2_timestamp', new Date().toISOString());
-    } catch (err) {}
-    showToast('Mathematics Unit Test 2 marks locked and published to student grade reports!', 'success');
+      showToast('Marks saved to MongoDB and published to student grade reports!', 'success');
+    } catch (err) {
+      console.error('[Teacher Save Marks Error]:', err);
+      showToast(err.message || 'Failed to save marks to MongoDB.', 'danger');
+    }
   }
 
   function renderHomeworkFeed() {
@@ -4664,6 +4788,55 @@ var teacherApp = (function () {
 
   
 
+  function renderAllocatedClassesTable() {
+    const tbody = document.getElementById('tdAllocatedClassesTableBody');
+    if (!tbody) return;
+    const classes = Array.isArray(state.classes) ? state.classes : [];
+    if (classes.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="7" class="text-center py-4 text-muted">No classes allocated to your faculty profile yet.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = classes.map(c => {
+      const classLabel = c.classOnly ? `Class ${c.classOnly}` : c.name;
+      const sectionLabel = `Section ${c.section || 'A'}`;
+      const statusBadge = c.isClassTeacher
+        ? `<span class="badge" style="background:#FBF3DB; color:#8A6116; border:1px solid #E5D4A1; font-weight:700;"><i class="fa-solid fa-crown me-1"></i> Class Teacher (Lead)</span>`
+        : `<span class="badge" style="background:#F4EFE6; color:#4A5568; border:1px solid #EAE2D3; font-weight:600;">Subject Teacher</span>`;
+      return `
+        <tr>
+          <td><strong style="color:#13294B;">${escapeHtml(classLabel)}</strong></td>
+          <td><span class="badge" style="background:#EAE2D3; color:#13294B; font-weight:700;">${escapeHtml(sectionLabel)}</span></td>
+          <td><span style="font-weight:600; color:#1A202C;">${escapeHtml(c.subject || state.teacher.subject || 'General')}</span></td>
+          <td><span class="badge" style="background:#F4EFE6; color:#4A5568; font-weight:700;">${Number(c.strength) || 0} Students</span></td>
+          <td>${statusBadge}</td>
+          <td>
+            <div style="font-size:0.83rem; font-weight:600; color:#13294B;"><i class="fa-solid fa-location-dot me-1 text-primary"></i> ${escapeHtml(c.room || 'Campus Room')}</div>
+            <small class="text-muted">${escapeHtml(c.timing || 'Scheduled Period')}</small>
+          </td>
+          <td class="text-end pe-3">
+            <div class="d-flex align-items-center justify-content-end gap-1 flex-wrap">
+              <button type="button" class="btn btn-sm btn-outline-primary" style="white-space:nowrap;" onclick="teacherApp.openClassDetail('${escapeHtml(c.code)}')" title="Open class">
+                <i class="fa-solid fa-folder-open me-1"></i> Open
+              </button>
+              <button type="button" class="btn btn-sm btn-outline-secondary" style="white-space:nowrap;" onclick="teacherApp.viewClassRoster('${escapeHtml(c.code)}')" title="View roster">
+                <i class="fa-solid fa-users me-1"></i> Roster
+              </button>
+              ${c.isClassTeacher ? `
+              <button type="button" class="btn btn-sm btn-outline-success" style="white-space:nowrap;" onclick="teacherApp.openClassAttendance('${escapeHtml(c.code)}')" title="Open attendance">
+                <i class="fa-solid fa-clipboard-user me-1"></i> Attendance
+              </button>` : ''}
+              <button type="button" class="btn btn-sm btn-outline-info" style="white-space:nowrap;" onclick="teacherApp.viewClassAssignments('${escapeHtml(c.code)}')" title="View assignments">
+                <i class="fa-solid fa-file-pen me-1"></i> Assignments
+              </button>
+              <button type="button" class="btn btn-sm btn-outline-secondary" style="white-space:nowrap;" onclick="teacherApp.viewClassPerformance('${escapeHtml(c.code)}')" title="View performance">
+                <i class="fa-solid fa-chart-line me-1"></i> Performance
+              </button>
+            </div>
+          </td>
+        </tr>`;
+    }).join('');
+  }
+
   function renderMyClassesSubTab(subKey) {
     document.querySelectorAll('.my-classes-subview').forEach(p => p.style.display = 'none');
     
@@ -4677,15 +4850,18 @@ var teacherApp = (function () {
     if (subKey === 'classes') {
       const p = document.getElementById('subtab-classes-panel');
       if (p) p.style.display = 'block';
+      renderAllocatedClassesTable();
       renderClassesGrid();
     } else if (subKey === 'roster') {
       const p = document.getElementById('subtab-roster-panel');
       if (p) p.style.display = 'block';
-      renderClassListRoster('8A');
+      const selCode = document.getElementById('classRosterSelect')?.value || (state.classes[0] && state.classes[0].code) || '';
+      renderClassListRoster(selCode);
     } else if (subKey === 'profiles') {
       const p = document.getElementById('subtab-profiles-panel');
       if (p) p.style.display = 'block';
-      searchStudentProfile('804');
+      const firstRoll = (state.students[0] && String(state.students[0].roll)) || '';
+      searchStudentProfile(firstRoll);
     } else if (subKey === 'parents') {
       const p = document.getElementById('subtab-parents-panel');
       if (p) p.style.display = 'block';
@@ -4713,9 +4889,10 @@ var teacherApp = (function () {
             <button class="btn btn-primary btn-xs flex-fill" onclick="teacherApp.switchSubTab('my-classes', 'roster')">
               <i class="fa-solid fa-users"></i> Roster
             </button>
-            <button class="btn btn-secondary btn-xs flex-fill" onclick="teacherApp.openModal('markAttendanceModal')">
+            ${c.isClassTeacher ? `
+            <button class="btn btn-secondary btn-xs flex-fill" onclick="teacherApp.openClassAttendance('${c.code}')">
               <i class="fa-solid fa-clipboard-check"></i> Attendance
-            </button>
+            </button>` : ''}
           </div>
         </div>
       </div>
@@ -4725,16 +4902,21 @@ var teacherApp = (function () {
   function renderClassListRoster(classCode) {
     const tbody = document.getElementById('classListTableBody');
     if (!tbody) return;
-    const list = state.students.filter(s => s.class === classCode);
+    const code = String(classCode || '').toUpperCase();
+    const list = code ? state.students.filter(s => String(s.class || '').toUpperCase() === code) : state.students;
+    if (list.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="6" class="text-center py-4 text-muted">No enrolled students found for ${code ? 'Class ' + escapeHtml(code) : 'your assigned classes'}.</td></tr>`;
+      return;
+    }
     tbody.innerHTML = list.map(s => `
       <tr>
-        <td><strong>${s.roll}</strong></td>
-        <td><strong>${s.name}</strong></td>
-        <td><span class="badge badge-info">Class ${s.class}</span></td>
+        <td><strong>${escapeHtml(s.roll)}</strong></td>
+        <td><strong>${escapeHtml(s.name)}</strong></td>
+        <td><span class="badge badge-info">Class ${escapeHtml(s.class)}</span></td>
         <td><strong style="color: #8A6116;">96.5%</strong></td>
         <td><span class="badge badge-success">Good Progress</span></td>
         <td>
-          <button class="btn btn-secondary btn-xs" onclick="teacherApp.searchStudentProfile('${s.roll}')">
+          <button class="btn btn-secondary btn-xs" onclick="teacherApp.switchSubTab('my-classes', 'profiles'); teacherApp.searchStudentProfile('${escapeHtml(s.roll)}')">
             <i class="fa-solid fa-user"></i> Profile
           </button>
         </td>
@@ -4765,21 +4947,27 @@ var teacherApp = (function () {
   function searchStudentProfile(query) {
     const card = document.getElementById('studentProfilePreviewCard');
     if (!card) return;
-    query = String(query).toLowerCase();
-    const s = state.students.find(st => String(st.roll).toLowerCase().includes(query) || st.name.toLowerCase().includes(query)) || state.students[3];
+    query = String(query || '').toLowerCase().trim();
+    const s = (query
+      ? state.students.find(st => String(st.roll).toLowerCase().includes(query) || String(st.name || '').toLowerCase().includes(query))
+      : state.students[0]) || state.students[0];
+    if (!s) {
+      card.innerHTML = '<div class="text-center py-4 text-muted">No student profiles found in your assigned classes.</div>';
+      return;
+    }
     card.innerHTML = `
       <div style="background: var(--color-bg-surface, #F4EFE6); border: 1px solid var(--color-border, #EAE2D3); border-radius: 10px; padding: 1.25rem;">
         <div class="d-flex justify-content-between align-items-center mb-3">
           <div class="d-flex align-items-center gap-3">
             <div style="width: 52px; height: 52px; background: #13294B; color: #FFFFFF; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 700;">
-              ${s.name.charAt(0)}
+              ${escapeHtml((s.name || 'S').charAt(0))}
             </div>
             <div>
-              <h4 style="margin: 0; font-size: 1.15rem; font-weight: 700;">${s.name}</h4>
-              <p style="margin: 0; font-size: 0.85rem; color: var(--color-text-muted);">Roll Number: ${s.roll} • Class ${s.class} (Mathematics)</p>
+              <h4 style="margin: 0; font-size: 1.15rem; font-weight: 700;">${escapeHtml(s.name)}</h4>
+              <p style="margin: 0; font-size: 0.85rem; color: var(--color-text-muted);">Roll Number: ${escapeHtml(s.roll)} • Class ${escapeHtml(s.class)} (${escapeHtml(state.teacher.subject || 'Academics')})</p>
             </div>
           </div>
-          <span class="badge badge-success" style="font-size: 0.85rem;"><i class="fa-solid fa-star"></i> Rank #1 in Math</span>
+          <span class="badge badge-success" style="font-size: 0.85rem;"><i class="fa-solid fa-star"></i> Active Student</span>
         </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; margin-bottom: 1rem; text-align: center;">
           <div class="p-2" style="background:#FFFFFF; border-radius:6px; border:1px solid #EAE2D3;">
@@ -4859,9 +5047,15 @@ var teacherApp = (function () {
   }
 
   function openClassAttendance(classId) {
+    const isCt = state.classes.some(c => c.isClassTeacher && c.code.toUpperCase() === String(classId || '').toUpperCase());
+    if (!isCt) {
+      showToast('Only the assigned Class Teacher can mark attendance for Class ' + classId + '.', 'warning');
+      return;
+    }
     navigateTo('attendance');
     const sel = document.getElementById('attendanceClassSelect');
     if (sel) sel.value = classId;
+    if (typeof renderAttendanceMarkingTable === 'function') renderAttendanceMarkingTable();
     showToast('Opened daily attendance register for Class ' + classId, 'info');
   }
 
@@ -5250,6 +5444,116 @@ var teacherApp = (function () {
     showToast('Displaying active devices and 2FA authentication settings.', 'info');
   }
 
+  function renderAssignedAdmissionAssessments() {
+    const list = Array.isArray(state.assignedAdmissionAssessments) ? state.assignedAdmissionAssessments : [];
+    const tbody = document.getElementById('assignedAdmissionAssessmentsBody');
+    const countBadge = document.getElementById('facultyAssessmentsCountBadge');
+    const dashCard = document.getElementById('tdAssignedAssessmentsCard');
+    const dashBadge = document.getElementById('tdAssignedAssessmentsBadge');
+    const dashList = document.getElementById('tdAssignedAssessmentsDashboardList');
+
+    const pendingCount = list.filter(item => item.assessment && item.assessment.status === 'SCHEDULED').length;
+    if (countBadge) countBadge.textContent = `${list.length} Assigned`;
+
+    if (dashCard && dashList) {
+      if (list.length > 0) {
+        dashCard.style.display = 'block';
+        if (dashBadge) dashBadge.textContent = `${pendingCount} Pending Marks`;
+        dashList.innerHTML = list.slice(0, 4).map(item => {
+          const a = item.assessment || {};
+          const done = a.status === 'COMPLETED';
+          const statusTxt = done ? `Marks: ${a.marksObtained}/${a.maxMarks} (${a.percentage}%)` : `${a.scheduledDate} at ${a.scheduledTime} • ${a.venue}`;
+          return `<div style="display:flex; align-items:center; justify-content:space-between; padding:8px 10px; border:1px solid #EAE2D3; border-radius:8px; margin-bottom:8px; background:#FBF9F4;">
+            <div>
+              <strong style="color:#13294B; font-size:0.86rem;">${escapeHtml(item.studentName)} (${escapeHtml(item.applicationNumber)}) • Class ${escapeHtml(item.applyingClass)}</strong>
+              <div style="font-size:0.76rem; color:#4A5568;">${escapeHtml(a.assessmentType || 'Admission Assessment')} • ${escapeHtml(statusTxt)}</div>
+            </div>
+            <button type="button" class="btn btn-sm ${done ? 'btn-outline-secondary' : 'btn-primary'}" onclick="teacherApp.openAssignAdmissionMarksModal('${escapeHtml(item._id)}')">
+              <i class="fa-solid fa-pen-to-square me-1"></i> ${done ? 'Update Marks' : 'Assign Marks'}
+            </button>
+          </div>`;
+        }).join('');
+      } else {
+        dashCard.style.display = 'none';
+      }
+    }
+
+    if (!tbody) return;
+    if (list.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="6" class="text-center py-3 text-muted">No admission assessments are currently assigned to you.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = list.map(item => {
+      const a = item.assessment || {};
+      const done = a.status === 'COMPLETED';
+      const marksBadge = done
+        ? `<span class="badge bg-success text-white">${a.marksObtained}/${a.maxMarks} (${a.percentage}%)</span>`
+        : '<span class="badge bg-warning text-dark">Scheduled • Marks Pending</span>';
+      return `<tr>
+        <td><strong>${escapeHtml(item.applicationNumber || '--')}</strong></td>
+        <td><strong>${escapeHtml(item.studentName || '--')}</strong><div class="text-muted" style="font-size:0.74rem;">Class ${escapeHtml(item.applyingClass || '-')}</div></td>
+        <td>${escapeHtml(a.assessmentType || '--')}${a.attemptCount > 1 ? `<div style="font-size:0.72rem;color:#8A6116;">Attempt #${a.attemptCount}</div>` : ''}</td>
+        <td>${escapeHtml(a.scheduledDate || '--')} • ${escapeHtml(a.scheduledTime || '--')}<div class="text-muted" style="font-size:0.74rem;">${escapeHtml(a.venue || '')}</div></td>
+        <td>${marksBadge}</td>
+        <td class="text-end pe-3">
+          <button type="button" class="btn btn-sm ${done ? 'btn-outline-secondary' : 'btn-primary'}" onclick="teacherApp.openAssignAdmissionMarksModal('${escapeHtml(item._id)}')">
+            <i class="fa-solid fa-pen-to-square me-1"></i> ${done ? 'Edit Marks' : 'Assign Marks'}
+          </button>
+        </td>
+      </tr>`;
+    }).join('');
+  }
+
+  function openAssignAdmissionMarksModal(admissionId) {
+    const list = Array.isArray(state.assignedAdmissionAssessments) ? state.assignedAdmissionAssessments : [];
+    const item = list.find(x => String(x._id) === String(admissionId) || x.applicationNumber === admissionId);
+    if (!item) return;
+
+    const modal = document.getElementById('assignAdmissionMarksModal');
+    if (!modal) return;
+    const a = item.assessment || {};
+    document.getElementById('evalAdmTargetId').value = item._id;
+    document.getElementById('evalAdmStudentInfo').innerHTML = `<strong>${escapeHtml(item.studentName)}</strong> (${escapeHtml(item.applicationNumber)}) • Class ${escapeHtml(item.applyingClass)}<div style="font-size:0.76rem;color:#4A5568;margin-top:2px;">${escapeHtml(a.assessmentType || '')} • ${escapeHtml(a.scheduledDate || '')} ${escapeHtml(a.scheduledTime || '')}</div>`;
+    document.getElementById('evalAdmMarksObtained').value = a.marksObtained !== undefined && a.marksObtained !== null ? a.marksObtained : '';
+    document.getElementById('evalAdmMaxMarks').value = a.maxMarks || 100;
+    document.getElementById('evalAdmRemarks').value = a.evaluatorRemarks || '';
+    modal.style.display = 'flex';
+  }
+
+  async function submitAdmissionAssessmentMarks(event) {
+    if (event) event.preventDefault();
+    const id = document.getElementById('evalAdmTargetId')?.value;
+    const marksObtained = Number(document.getElementById('evalAdmMarksObtained')?.value);
+    const maxMarks = Number(document.getElementById('evalAdmMaxMarks')?.value) || 100;
+    const evaluatorRemarks = (document.getElementById('evalAdmRemarks')?.value || '').trim();
+
+    if (!id || Number.isNaN(marksObtained) || marksObtained < 0 || marksObtained > maxMarks) {
+      showToast(`Please enter valid marks between 0 and ${maxMarks}.`, 'error');
+      return;
+    }
+
+    const btn = document.getElementById('btnSubmitAdmMarks');
+    if (btn) btn.disabled = true;
+    try {
+      const res = await window.ApiClient.request(`/admissions/${encodeURIComponent(id)}/assessment-marks`, {
+        method: 'PATCH',
+        body: { marksObtained, maxMarks, evaluatorRemarks },
+      });
+      if (res && res.success) {
+        document.getElementById('assignAdmissionMarksModal').style.display = 'none';
+        showToast('Assessment marks submitted to Principal & Vice Principal for admission decision.', 'success');
+        await loadLiveData(true);
+      } else {
+        showToast((res && res.message) || 'Failed to save assessment marks.', 'error');
+      }
+    } catch (err) {
+      showToast(err.message || 'Unable to submit assessment marks.', 'error');
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+
 
   return {
     openClassDetail,
@@ -5320,6 +5624,8 @@ var teacherApp = (function () {
     saveProfile,
     init,
     loadLiveData,
+    openAssignAdmissionMarksModal,
+    submitAdmissionAssessmentMarks,
     navigateTo,
     toggleSubmenu,
     toggleSidebarCollapse,

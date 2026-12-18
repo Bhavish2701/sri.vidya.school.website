@@ -491,65 +491,75 @@ function initAdmissionForm() {
       await new Promise(resolve => requestAnimationFrame(resolve));
 
       const currentYear = new Date().getFullYear();
-      const yearPrefix = `SV${currentYear}`;
-      const yearSeqKey = `sv_admission_seq_${currentYear}`;
-      
-      let maxYearSeq = 0;
 
-      INITIAL_ADMISSIONS_REGISTER.forEach(item => {
-        const id = item.appId || item.applicationNumber || '';
-        if (typeof id === 'string' && id.startsWith(yearPrefix)) {
-          const numPart = parseInt(id.slice(yearPrefix.length), 10);
-          if (!isNaN(numPart) && numPart > maxYearSeq) {
-            maxYearSeq = numPart;
-          }
+      if (!window.ApiClient || !window.ApiClient.admissions || typeof window.ApiClient.admissions.submitApplication !== 'function') {
+        showToast('Admission service is unavailable. Please refresh and try again.', 'error');
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Submit Admission Enquiry';
         }
-      });
+        return;
+      }
 
+      let apiRes;
       try {
-        const storedApps = JSON.parse(localStorage.getItem('sv_applications') || '[]');
-        if (Array.isArray(storedApps)) {
-          storedApps.forEach(item => {
-            const id = item.appId || item.applicationNumber || '';
-            if (typeof id === 'string' && id.startsWith(yearPrefix)) {
-              const numPart = parseInt(id.slice(yearPrefix.length), 10);
-              if (!isNaN(numPart) && numPart > maxYearSeq) {
-                maxYearSeq = numPart;
-              }
-            }
-          });
+        apiRes = await window.ApiClient.admissions.submitApplication({
+          studentName,
+          dob: dob || '2015-05-15',
+          gender: gender || 'Male',
+          applyingClass: grade.replace(/\D/g, '') || '1',
+          academicYear: `${currentYear}-${currentYear + 1}`,
+          parentName,
+          phone,
+          email,
+          prevSchool,
+          address
+        });
+      } catch (err) {
+        console.error('[submitApplication API error]:', err);
+        showToast(err.message || 'Could not submit admission application. Please try again.', 'error');
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Submit Admission Enquiry';
         }
-      } catch (err) {}
+        return;
+      }
 
-      const storedSeq = parseInt(localStorage.getItem(yearSeqKey) || '0', 10);
-      const nextSeq = Math.max(maxYearSeq, storedSeq) + 1;
-      localStorage.setItem(yearSeqKey, nextSeq.toString());
-
-      const paddedSeq = String(nextSeq).padStart(5, '0');
-      const generatedAppId = `SV${currentYear}${paddedSeq}`;
+      const savedApp = (apiRes && apiRes.data && (apiRes.data.application || apiRes.data)) || {};
+      const authoritativeAppId = (apiRes && apiRes.data && apiRes.data.applicationNumber) || savedApp.applicationNumber;
+      if (!authoritativeAppId) {
+        showToast('Server did not return an Application Reference Number. Please contact the school office.', 'error');
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Submit Admission Enquiry';
+        }
+        return;
+      }
 
       const newRecord = {
-        appId: generatedAppId,
-        studentName,
-        name: studentName,
+        _id: savedApp._id,
+        appId: authoritativeAppId,
+        applicationNumber: authoritativeAppId,
+        studentName: savedApp.studentName || studentName,
+        name: savedApp.studentName || studentName,
         dob: dob || '2015-05-15',
-        gender: gender || 'Male',
+        gender: savedApp.gender || gender || 'Male',
         grade,
-        class: grade.replace(/class/i, '').trim(),
-        parentName,
-        parent: parentName,
-        phone,
-        email: email || '—',
-        prevSchool: prevSchool || 'Fresh Admission',
-        address: address || '—',
+        class: savedApp.applyingClass || grade.replace(/class/i, '').trim(),
+        parentName: savedApp.parentName || parentName,
+        parent: savedApp.parentName || parentName,
+        phone: savedApp.phone || phone,
+        email: savedApp.email || email || '—',
+        prevSchool: savedApp.prevSchool || prevSchool || 'Fresh Admission',
+        address: savedApp.address || address || '—',
         score: 'Awaiting Entrance / Direct Admission',
         docStatus: 'Documents Submitted Online',
-        status: 'Pending Principal / VP Verification',
+        status: savedApp.status || 'SUBMITTED',
         statusStep: 2,
-        interviewDate: 'To be scheduled within 3 working days',
+        interviewDate: savedApp.reviewerRemarks || 'To be scheduled within 3 working days',
         submissionDate: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }),
         submissionTime: new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }),
-        submittedAt: new Date().toISOString()
+        submittedAt: savedApp.createdAt || new Date().toISOString()
       };
 
       sampleApplications.unshift(newRecord);
@@ -563,55 +573,43 @@ function initAdmissionForm() {
         allApps.unshift(newRecord);
         localStorage.setItem('sv_applications', JSON.stringify(allApps));
         localStorage.setItem('sv_new_admission_alert', JSON.stringify({
-          appId: generatedAppId,
-          studentName,
+          appId: authoritativeAppId,
+          applicationNumber: authoritativeAppId,
+          studentName: newRecord.studentName,
           grade,
           timestamp: Date.now()
         }));
-        
+
         window.dispatchEvent(new Event('storage'));
       } catch (err) {
         console.warn('LocalStorage save error:', err);
       }
 
       const rcAppId = document.getElementById('receiptAppId');
-      if (rcAppId) rcAppId.textContent = generatedAppId;
+      if (rcAppId) {
+        rcAppId.textContent = authoritativeAppId;
+        rcAppId.dataset.applicationNumber = authoritativeAppId;
+      }
 
       const copyBtn = document.getElementById('copyAppIdBtn');
       const copyText = document.getElementById('copyAppIdText');
       if (copyBtn) {
         copyBtn.onclick = () => {
+          const textToCopy = (rcAppId && rcAppId.dataset.applicationNumber) || authoritativeAppId;
           if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(generatedAppId).then(() => {
+            navigator.clipboard.writeText(textToCopy).then(() => {
               if (copyText) copyText.textContent = 'Copied!';
-              showToast(`Copied Application Number: ${generatedAppId}`, 'info');
+              showToast(`Copied Application Number: ${textToCopy}`, 'info');
               setTimeout(() => {
                 if (copyText) copyText.textContent = 'Copy Application Number';
               }, 2500);
             }).catch(() => {
-              showToast(`Application Number: ${generatedAppId}`, 'info');
+              showToast(`Application Number: ${textToCopy}`, 'info');
             });
           } else {
-            showToast(`Application Number: ${generatedAppId}`, 'info');
+            showToast(`Application Number: ${textToCopy}`, 'info');
           }
         };
-      }
-
-      if (window.ApiClient && window.ApiClient.admissions && typeof window.ApiClient.admissions.submitApplication === 'function') {
-        window.ApiClient.admissions.submitApplication({
-          studentName,
-          dob: dob || '2015-05-15',
-          gender: gender || 'Male',
-          applyingClass: grade.replace(/\D/g, '') || '1',
-          academicYear: `${currentYear}-${currentYear + 1}`,
-          parentName,
-          phone,
-          email,
-          prevSchool,
-          address
-        }).catch(err => {
-          console.warn('[submitApplication API note]:', err.message);
-        });
       }
 
       if (isMultiStep) {
@@ -619,16 +617,18 @@ function initAdmissionForm() {
         setAdmissionStep(currentStep);
       }
       const inlineReference = document.getElementById('inlineAdmissionReference');
-      if (inlineReference) inlineReference.textContent = generatedAppId;
+      if (inlineReference) inlineReference.textContent = authoritativeAppId;
       if (openReceiptBtn) openReceiptBtn.onclick = () => {
+        if (rcAppId) rcAppId.textContent = authoritativeAppId;
         if (receiptModal) receiptModal.classList.add('active');
       };
-      
+
       if (receiptModal) {
+        if (rcAppId) rcAppId.textContent = authoritativeAppId;
         receiptModal.classList.add('active');
       }
 
-      showToast(`Application successfully registered! Reference Number: ${generatedAppId}`, 'success');
+      showToast(`Application successfully registered! Reference Number: ${authoritativeAppId}`, 'success');
 
       form.reset();
       if (submitBtn) {

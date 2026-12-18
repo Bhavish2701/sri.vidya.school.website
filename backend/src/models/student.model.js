@@ -4,13 +4,71 @@ const STATUS_VALUES = ['ACTIVE', 'INACTIVE', 'SUSPENDED', 'ALUMNI', 'TRANSFERRED
 const GENDER_VALUES = ['male', 'female', 'other'];
 const BLOOD_GROUPS = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
 const FEE_STATUSES = ['Paid', 'Partial', 'Pending'];
+const VALID_CLASSES = ['Nursery', 'LKG', 'UKG', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'];
+
+const ROMAN_TO_NUMERIC_CLASS = {
+  I: '1',
+  II: '2',
+  III: '3',
+  IV: '4',
+  V: '5',
+  VI: '6',
+  VII: '7',
+  VIII: '8',
+  IX: '9',
+  X: '10',
+  XI: '11',
+  XII: '12',
+};
+
+function normalizeClassName(val) {
+  if (val === null || val === undefined) return val;
+  let cleaned = String(val).trim().replace(/^(class|grade|std)\.?\s*/i, '').trim();
+  if (!cleaned) return cleaned;
+  const upper = cleaned.toUpperCase();
+  if (ROMAN_TO_NUMERIC_CLASS[upper]) return ROMAN_TO_NUMERIC_CLASS[upper];
+  if (upper === 'NURSERY' || upper === 'PP' || upper === 'PRE-PRIMARY') return 'Nursery';
+  if (upper === 'LKG' || upper === 'UKG') return upper;
+  if (/^\d+$/.test(cleaned)) {
+    const num = parseInt(cleaned, 10);
+    if (num >= 1 && num <= 12) return String(num);
+  }
+  return cleaned;
+}
+
+function normalizeSectionName(val) {
+  if (val === null || val === undefined) return val;
+  const cleaned = String(val).trim().replace(/^(sec|section)\.?\s*/i, '').trim().toUpperCase();
+  return cleaned;
+}
 
 const studentSchema = new mongoose.Schema(
   {
+    schoolId: {
+      type: String,
+      required: true,
+      default: () => process.env.DEFAULT_SCHOOL_ID || 'SCH-SRIVIDYA-001',
+      trim: true,
+      uppercase: true,
+      index: true,
+    },
     admissionNo: {
       type: String,
       required: [true, 'Admission number is required'],
-      unique: true,
+      trim: true,
+      uppercase: true,
+      immutable: true,
+      index: true,
+    },
+    studentId: {
+      type: String,
+      trim: true,
+      uppercase: true,
+      immutable: true,
+      index: true,
+    },
+    applicationNumber: {
+      type: String,
       trim: true,
       uppercase: true,
       index: true,
@@ -33,12 +91,19 @@ const studentSchema = new mongoose.Schema(
       type: String,
       required: [true, 'Class is required'],
       trim: true,
+      set: normalizeClassName,
+      enum: {
+        values: VALID_CLASSES,
+        message: '{VALUE} is not a valid class (use 1-12 or Nursery/LKG/UKG)',
+      },
       index: true,
     },
     section: {
       type: String,
       required: [true, 'Section is required'],
       trim: true,
+      set: normalizeSectionName,
+      match: [/^[A-Z]$/, 'Section must be a single alphabetical letter (A-Z)'],
       default: 'A',
       index: true,
     },
@@ -52,6 +117,29 @@ const studentSchema = new mongoose.Schema(
       default: '2026-2027',
       trim: true,
     },
+    admissionAcademicYear: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+    admissionClass: {
+      type: String,
+      trim: true,
+      set: normalizeClassName,
+      default: '',
+    },
+    enrolmentHistory: [
+      {
+        academicYear: { type: String, required: true, trim: true },
+        class: { type: String, required: true, trim: true, set: normalizeClassName },
+        section: { type: String, required: true, trim: true, set: normalizeSectionName, default: 'A' },
+        classTeacher: { type: String, trim: true, default: '' },
+        attendancePercentage: { type: Number, default: null },
+        finalStanding: { type: String, trim: true, default: 'Current Active' },
+        clearance: { type: String, trim: true, default: 'Pending' },
+        isCurrent: { type: Boolean, default: false },
+      },
+    ],
     status: {
       type: String,
       enum: {
@@ -103,7 +191,7 @@ const studentSchema = new mongoose.Schema(
     address: {
       type: String,
       trim: true,
-      default: 'Visakhapatnam, Andhra Pradesh',
+      default: '',
     },
     parentName: {
       type: String,
@@ -127,13 +215,13 @@ const studentSchema = new mongoose.Schema(
     },
     attendancePercentage: {
       type: Number,
-      default: 90,
+      default: null,
       min: 0,
       max: 100,
     },
     gpa: {
       type: Number,
-      default: 8.5,
+      default: null,
       min: 0,
       max: 10,
     },
@@ -143,7 +231,7 @@ const studentSchema = new mongoose.Schema(
         values: FEE_STATUSES,
         message: '{VALUE} is not a valid fee status',
       },
-      default: 'Paid',
+      default: 'Pending',
       index: true,
     },
     emergencyContact: {
@@ -175,14 +263,14 @@ const studentSchema = new mongoose.Schema(
       activatedAt: { type: Date },
     },
     transportDetails: {
-      isApplicable: { type: Boolean, default: true },
-      assignedRoute: { type: String, default: 'Route 4 (Maddilapalem - School)' },
-      busNumber: { type: String, default: 'AP 31 TZ 4042' },
-      pickupStop: { type: String, default: 'Maddilapalem Junction' },
-      pickupTime: { type: String, default: '07:45 AM' },
-      dropTime: { type: String, default: '04:30 PM' },
-      driverName: { type: String, default: 'B. Appa Rao' },
-      driverPhone: { type: String, default: '9848123456' },
+      isApplicable: { type: Boolean, default: false },
+      assignedRoute: { type: String, default: '' },
+      busNumber: { type: String, default: '' },
+      pickupStop: { type: String, default: '' },
+      pickupTime: { type: String, default: '' },
+      dropTime: { type: String, default: '' },
+      driverName: { type: String, default: '' },
+      driverPhone: { type: String, default: '' },
     },
     libraryDetails: {
       isImplemented: { type: Boolean, default: true },
@@ -203,9 +291,23 @@ const studentSchema = new mongoose.Schema(
   }
 );
 
+studentSchema.pre('validate', function (next) {
+  if (!this.studentId && this.admissionNo) {
+    this.studentId = `STU-${this.admissionNo}`;
+  }
+  next();
+});
+
 studentSchema.virtual('classSection').get(function () {
   return `${this.class}-${this.section}`;
 });
+
+// Shard Key: { schoolId: 1, admissionNo: 1 }
+studentSchema.index({ schoolId: 1, admissionNo: 1 }, { unique: true });
+studentSchema.index({ schoolId: 1, academicYear: 1, class: 1, section: 1, status: 1 });
+studentSchema.index({ schoolId: 1, parentUser: 1 });
+studentSchema.index({ schoolId: 1, user: 1 });
+studentSchema.index({ schoolId: 1, feeStatus: 1, academicYear: 1 });
 
 studentSchema.set('toJSON', { virtuals: true });
 studentSchema.set('toObject', { virtuals: true });
@@ -218,4 +320,7 @@ module.exports = {
   GENDER_VALUES,
   BLOOD_GROUPS,
   FEE_STATUSES,
+  VALID_CLASSES,
+  normalizeClassName,
+  normalizeSectionName,
 };

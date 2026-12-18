@@ -1,21 +1,48 @@
 const StudentExit = require('../models/studentExit.model');
 const { Student } = require('../models/student.model');
 const { AttendanceRecord } = require('../models/attendance.model');
+const { Notification } = require('../models/notification.model');
+const ApiError = require('../utils/apiError');
 const liveSyncBus = require('../utils/liveSyncBus');
 
 class StudentExitService {
-  async getExitRequests(query = {}) {
+  async getExitRequests(query = {}, user = null) {
     const filter = {};
+    if (user && user.role === 'PARENT') {
+      const childConds = [];
+      if (Array.isArray(user.children) && user.children.length > 0) {
+        childConds.push({ _id: { $in: user.children } });
+      }
+      if (user.phone) {
+        childConds.push({ parentPhone: user.phone });
+      }
+      const parentStudents = childConds.length > 0
+        ? await Student.find({ $or: childConds }).select('_id admissionNo').lean()
+        : [];
+      const admNos = parentStudents.map(s => s.admissionNo).filter(Boolean);
+      const stuIds = parentStudents.map(s => s._id);
+      if (admNos.length === 0 && stuIds.length === 0) return [];
+      filter.$or = [
+        ...(admNos.length ? [{ admissionNo: { $in: admNos } }] : []),
+        ...(stuIds.length ? [{ studentRef: { $in: stuIds } }] : []),
+      ];
+    }
     if (query.status) filter.status = query.status;
     if (query.exitType) filter.exitType = query.exitType;
     if (query.class) filter.class = query.class;
     if (query.search) {
-      filter.$or = [
+      const searchConds = [
         { studentName: { $regex: query.search, $options: 'i' } },
         { admissionNo: { $regex: query.search, $options: 'i' } },
         { exitRequestId: { $regex: query.search, $options: 'i' } },
         { 'transferCertificate.tcNumber': { $regex: query.search, $options: 'i' } }
       ];
+      if (filter.$or) {
+        filter.$and = [{ $or: filter.$or }, { $or: searchConds }];
+        delete filter.$or;
+      } else {
+        filter.$or = searchConds;
+      }
     }
     return await StudentExit.find(filter).sort({ createdAt: -1 });
   }
@@ -28,27 +55,95 @@ class StudentExitService {
   }
 
   async createExitRequest(data, user) {
+    const admKey = String(data.admissionNo || data.admNo || '').trim();
+    const stuIdKey = String(data.studentRef || data.studentId || '').trim();
+    const lookupConds = [];
+    if (admKey) lookupConds.push({ admissionNo: admKey.toUpperCase() });
+    if (stuIdKey && /^[0-9a-fA-F]{24}$/.test(stuIdKey)) lookupConds.push({ _id: stuIdKey });
+    if (stuIdKey) lookupConds.push({ studentId: stuIdKey });
+
+    const student = lookupConds.length > 0
+      ? await Student.findOne({ $or: lookupConds, status: { $ne: 'DELETED' } }).lean()
+      : null;
+
+    if (!student) {
+      throw ApiError.badRequest(
+        `Student '${admKey || data.studentName || 'Unknown'}' is not present in the school register. TC/Transfer can only be requested for current or old school students.`
+      );
+    }
+
+    if (user && user.role === 'PARENT') {
+      const isChild = (Array.isArray(user.children) && user.children.some(c => String(c) === String(student._id)))
+        || (user.phone && student.parentPhone && student.parentPhone.slice(-10) === String(user.phone).slice(-10));
+      if (!isChild) {
+        throw ApiError.forbidden('Parents can only apply for Transfer Certificate for their own registered ward.');
+      }
+    }
+
+    const existingIssued = await StudentExit.findOne({
+      admissionNo: student.admissionNo,
+      status: { $in: ['TC Issued & Archived', 'Withdrawn & Archived'] }
+    }).lean();
+    if (existingIssued) {
+      throw ApiError.badRequest(`Transfer Certificate (${existingIssued.exitRequestId}) has already been issued for ${student.fullName} (${student.admissionNo}).`);
+    }
+
+    const existingPending = await StudentExit.findOne({
+      admissionNo: student.admissionNo,
+      status: { $nin: ['Rejected', 'Cancelled', 'TC Issued & Archived', 'Withdrawn & Archived'] }
+    }).lean();
+    if (existingPending) {
+      throw ApiError.badRequest(`An active TC/Transfer request (${existingPending.exitRequestId}) is already in progress for ${student.fullName}.`);
+    }
+
+    const isOldStudent = ['ALUMNI', 'TRANSFERRED', 'WITHDRAWN', 'ARCHIVED', 'INACTIVE'].includes(String(student.status || '').toUpperCase());
+    const studentStatusCategory = isOldStudent
+      ? `Old Student (${student.status})`
+      : 'Present Student (Active)';
+
     const count = await StudentExit.countDocuments();
     const exitRequestId = data.exitRequestId || `EXT-2026-${String(count + 1).padStart(4, '0')}`;
 
     const exitRec = new StudentExit({
       ...data,
+      studentRef: student._id,
+      admissionNo: student.admissionNo,
+      studentName: student.fullName,
+      class: student.class,
+      section: student.section || 'A',
+      rollNo: student.rollNo || '',
       exitRequestId,
-      status: 'Request Submitted',
+      status: 'Awaiting Principal Approval',
+      academicProfile: {
+        ...(data.academicProfile || {}),
+        studentStatusCategory,
+      },
       auditHistory: [
         {
           timestamp: new Date().toLocaleString(),
-          actor: user?.fullName || 'Sri Ch. Venkat (Office Admin)',
+          actor: user?.fullName || (user?.role === 'PARENT' ? 'Parent / Guardian' : 'Office Staff'),
           role: user?.role || 'OFFICE',
           field: 'Exit Request Initiation',
           oldValue: 'None',
-          newValue: 'Request Submitted',
-          reason: `Statutory ${data.exitType} request registered for ${data.studentName} (${data.admissionNo}).`
+          newValue: 'Awaiting Principal Approval',
+          reason: `${studentStatusCategory} — ${data.exitType || 'Transfer Certificate'} requested by ${user?.role === 'PARENT' ? 'Parent' : 'Office Staff'} for ${student.fullName} (${student.admissionNo}).`
         }
       ]
     });
 
-    return await exitRec.save();
+    const saved = await exitRec.save();
+
+    try {
+      await Notification.create({
+        title: `TC / Transfer Approval Required - ${student.fullName}`,
+        message: `${user?.role === 'PARENT' ? 'Parent' : 'Office Staff'} applied for ${data.exitType || 'Transfer Certificate'} for ${student.fullName} (${student.admissionNo}, Class ${student.class}-${student.section || 'A'} • ${studentStatusCategory}). Pending Principal / Vice Principal approval.`,
+        type: 'GENERAL',
+        recipientRole: 'MANAGEMENT',
+        senderUser: user ? user._id : undefined,
+      });
+    } catch (_) {}
+
+    return saved;
   }
 
   async verifyParentRequest(id, verificationData, user) {
@@ -273,8 +368,8 @@ class StudentExitService {
 
     exitRec.auditHistory.unshift({
       timestamp: new Date().toLocaleString(),
-      actor: user?.fullName || 'Smt. Gorle Varalakshmi (Executive Principal)',
-      role: 'PRINCIPAL',
+      actor: user?.fullName || 'Principal / Vice Principal',
+      role: user?.role || 'PRINCIPAL',
       field: 'Executive Principal Exit Decision',
       oldValue: 'Awaiting Principal Approval',
       newValue: decisionData.decision,
@@ -391,7 +486,7 @@ class StudentExitService {
       exitRec.status = 'TC Generated';
 
       const targetStatus = exitRec.exitType === 'Withdrawal' ? 'WITHDRAWN' : 'TRANSFERRED';
-      await Student.findOneAndUpdate(
+      const updatedStu = await Student.findOneAndUpdate(
         { admissionNo: exitRec.admissionNo },
         {
           $set: {
@@ -400,8 +495,18 @@ class StudentExitService {
             tcNumber: tcNo,
             updatedAt: new Date()
           }
-        }
+        },
+        { new: true }
       );
+      if (updatedStu) {
+        const studentService = require('./student.service');
+        await studentService.recalculateSectionRollNumbers({
+          academicYear: updatedStu.academicYear,
+          className: updatedStu.class,
+          section: updatedStu.section,
+          schoolId: updatedStu.schoolId,
+        });
+      }
 
       exitRec.auditHistory.unshift({
         timestamp: new Date().toLocaleString(),
@@ -466,15 +571,25 @@ class StudentExitService {
 
     const isWithdrawal = ['Withdrawal', 'Mid-Year Withdrawal', 'Medical Withdrawal'].includes(exitRec.exitType);
     const targetStatus = isWithdrawal ? 'WITHDRAWN' : 'TRANSFERRED';
-    await Student.findOneAndUpdate(
+    const updatedStu = await Student.findOneAndUpdate(
       { admissionNo: exitRec.admissionNo },
       {
         $set: {
           status: targetStatus,
           updatedAt: new Date()
         }
-      }
+      },
+      { new: true }
     );
+    if (updatedStu) {
+      const studentService = require('./student.service');
+      await studentService.recalculateSectionRollNumbers({
+        academicYear: updatedStu.academicYear,
+        className: updatedStu.class,
+        section: updatedStu.section,
+        schoolId: updatedStu.schoolId,
+      });
+    }
 
     liveSyncBus.emitSync('TRANSFERS', 'COMPLETED', { entityId: exitRec._id });
     liveSyncBus.emitSync('STUDENTS', 'UPDATED', { entityId: exitRec.student });

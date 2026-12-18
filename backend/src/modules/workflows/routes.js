@@ -50,6 +50,7 @@ router.get(
       { id: 'WF-F', code: 'Workflow F', title: 'Staff leave', category: 'Leave Approvals', activeCount: pendingLeaves, status: pendingLeaves > 0 ? 'ACTIVE' : 'IDLE' },
       { id: 'WF-G', code: 'Workflow G', title: 'Principal appointments', category: 'Governance', activeCount: pendingAppointments, status: pendingAppointments > 0 ? 'ACTIVE' : 'IDLE' },
       { id: 'WF-H', code: 'Workflow H', title: 'Student transfer & exit', category: 'Admissions & Records', activeCount: pendingExits, status: pendingExits > 0 ? 'ACTIVE' : 'IDLE' },
+      { id: 'WF-I', code: 'Workflow I', title: 'Purchase request', category: 'Procurement & Assets', activeCount: 0, status: 'IDLE' },
       { id: 'WF-J', code: 'Workflow J', title: 'School announcements & circulars', category: 'Communication', activeCount: noticesCount, status: noticesCount > 0 ? 'ACTIVE' : 'IDLE' },
     ];
     return sendSuccess(res, workflows, 'Live institutional workflows summary retrieved');

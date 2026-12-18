@@ -1,7 +1,7 @@
 (function (global) {
   'use strict';
 
-  const DEFAULT_API_BASE = 'http://localhost:5000/api/v1';
+  const DEFAULT_API_BASE = '/api/v1';
 
   const STORAGE_ACCESS_TOKEN = 'sv_token_access';
   const STORAGE_REFRESH_TOKEN = 'sv_token_refresh';
@@ -319,6 +319,9 @@
       }
 
       options.headers = headers;
+      if (!options.cache) {
+        options.cache = 'no-store';
+      }
 
       this.setLoading(true);
 
@@ -372,6 +375,30 @@
       } finally {
         this.setLoading(false);
       }
+    }
+
+    async refreshSession() {
+      return await this.silentRefreshToken();
+    }
+
+    async get(endpoint, options = {}) {
+      return await this.request(endpoint, { ...options, method: 'GET' });
+    }
+
+    async post(endpoint, body, options = {}) {
+      return await this.request(endpoint, { ...options, method: 'POST', body });
+    }
+
+    async put(endpoint, body, options = {}) {
+      return await this.request(endpoint, { ...options, method: 'PUT', body });
+    }
+
+    async patch(endpoint, body, options = {}) {
+      return await this.request(endpoint, { ...options, method: 'PATCH', body });
+    }
+
+    async delete(endpoint, options = {}) {
+      return await this.request(endpoint, { ...options, method: 'DELETE' });
     }
 
     async silentRefreshToken() {
@@ -592,6 +619,30 @@
             method: 'DELETE',
           });
         },
+        getDocuments: async (params = {}) => {
+          const q = new URLSearchParams(params).toString();
+          return await this.request(`/students/documents${q ? '?' + q : ''}`);
+        },
+        getStudentDocuments: async (studentId) => {
+          return await this.request(`/students/${encodeURIComponent(studentId)}/documents`);
+        },
+        uploadDocument: async (studentId, docData) => {
+          return await this.request(`/students/${encodeURIComponent(studentId)}/documents`, {
+            method: 'POST',
+            body: docData,
+          });
+        },
+        updateDocumentStatus: async (docId, payload) => {
+          return await this.request(`/students/documents/${encodeURIComponent(docId)}/status`, {
+            method: 'PATCH',
+            body: payload,
+          });
+        },
+        deleteDocument: async (docId) => {
+          return await this.request(`/students/documents/${encodeURIComponent(docId)}`, {
+            method: 'DELETE',
+          });
+        },
       };
     }
 
@@ -604,10 +655,21 @@
         getTeacher: async (id) => {
           return await this.request(`/teachers/${id}`);
         },
+        createTeacher: async (data) => {
+          return await this.request('/teachers', {
+            method: 'POST',
+            body: data,
+          });
+        },
         updateTeacher: async (id, data) => {
           return await this.request(`/teachers/${id}`, {
             method: 'PATCH',
             body: data,
+          });
+        },
+        deleteTeacher: async (id) => {
+          return await this.request(`/teachers/${id}`, {
+            method: 'DELETE',
           });
         },
         applyLeave: async (leaveData) => {

@@ -2,6 +2,7 @@
 const mongoose = require('mongoose');
 const { SupportTicket } = require('../models/supportTicket.model');
 const { PlatformAudit } = require('../models/platformAudit.model');
+const PlatformAuditService = require('./platformAudit.service');
 
 const DEFAULT_SUPPORT_TICKETS_SEED = [
   {
@@ -1331,34 +1332,30 @@ class SupportTicketService {
   }
 
   static async _logSupportAudit(action, recordRef, targetName, actor, details) {
-    if (this.isMongoReady()) {
-      try {
-        const now = Date.now();
-        await PlatformAudit.create({
-          eventId: `AUD-SUP-${now.toString().slice(-6)}-${Math.floor(10 + Math.random() * 89)}`,
-          correlationId: `req-sup-${now}`,
-          timestamp: new Date(),
-          category: 'ADMIN_SUPPORT',
-          action,
-          actor: {
-            userId: 'USR-OP-ADMIN',
-            name: actor || 'Platform Administrator',
-            email: 'admin@srividya.edu.in',
-            role: 'SUPER_ADMIN',
-            scope: 'Platform',
-          },
-          institutionId: 'TRUST-ALL',
-          targetEntity: {
-            entityType: 'SupportTicket',
-            entityId: String(recordRef || 'TICKET'),
-            displayName: String(targetName || action),
-          },
-          result: 'SUCCESS',
-          severity: 'INFO',
-          reason: details || `Support ticket action: ${action}`,
-        });
-      } catch (e) {
-      }
+    try {
+      await PlatformAuditService.logEvent({
+        category: 'ADMIN_SUPPORT',
+        action,
+        actor: {
+          userId: 'USR-OP-ADMIN',
+          name: actor || 'Platform Administrator',
+          email: 'admin@srividya.edu.in',
+          role: 'SUPER_ADMIN',
+          scope: 'Platform',
+        },
+        institutionId: 'TRUST-ALL',
+        institutionName: 'Sri Vidya Educational Trust',
+        targetEntity: {
+          entityType: 'SupportTicket',
+          entityId: String(recordRef || 'TICKET'),
+          displayName: String(targetName || action),
+        },
+        result: 'SUCCESS',
+        severity: 'INFO',
+        reason: details || `Support ticket action: ${action}`,
+      });
+    } catch (e) {
+      console.warn('[SupportTicketService] Audit log warning:', e.message);
     }
   }
 }

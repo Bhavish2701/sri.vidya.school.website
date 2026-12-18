@@ -133,6 +133,27 @@ router.get(
   attendanceController.getManagementReports
 );
 
+router.get(
+  '/management/monthly-summary',
+  authenticateUser,
+  authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE'),
+  attendanceController.getManagementMonthlySummary
+);
+
+router.get(
+  '/management/corrections',
+  authenticateUser,
+  authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE'),
+  attendanceController.getManagementCorrections
+);
+
+router.get(
+  '/management/alerts',
+  authenticateUser,
+  authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE'),
+  attendanceController.getManagementAlerts
+);
+
 router.post(
   '/absentees/dispatch',
   authenticateUser,

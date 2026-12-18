@@ -1764,6 +1764,69 @@ tbody td {
   border-bottom-color: #233654;
 }
 
+.skeuo-skeleton-kpi {
+  display: inline-block;
+  width: 72px;
+  height: 26px;
+  border-radius: 6px;
+  vertical-align: middle;
+}
+
+.skeuo-skeleton-line {
+  display: inline-block;
+  width: 120px;
+  height: 12px;
+  border-radius: 4px;
+  vertical-align: middle;
+}
+
+.skeuo-skeleton-line-lg {
+  display: inline-block;
+  width: 170px;
+  height: 12px;
+  border-radius: 4px;
+  vertical-align: middle;
+}
+
+.chart-skeleton-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 18px 20px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.92);
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+[data-theme="dark"] .chart-skeleton-overlay {
+  background: rgba(15, 29, 50, 0.92);
+}
+
+.chart-skeleton-bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  height: 75%;
+  width: 100%;
+}
+
+.chart-skeleton-bar {
+  flex: 1;
+  border-radius: 6px 6px 2px 2px;
+}
+
+.chart-skeleton-axis {
+  height: 12px;
+  width: 100%;
+  border-radius: 4px;
+}
+
 .skeuo-spinner {
   display: inline-block;
   width: 28px;
@@ -2042,6 +2105,147 @@ textarea.is-invalid:focus {
   .portal-header-actions {
     flex-wrap: wrap;
     gap: 8px;
+  }
+}
+
+/* Mobile-First Top Navbar & Responsive Header Layout (< 768px) */
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+.portal-main {
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+.mobile-search-btn {
+  display: none !important;
+}
+
+.sidebar-role-pill {
+  font-size: 0.62rem;
+  padding: 2px 7px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 991px) {
+  .role-indicator-badge {
+    display: none !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .portal-header {
+    height: 56px !important;
+    min-height: 56px !important;
+    padding: 0 12px !important;
+    gap: 8px !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1000 !important;
+  }
+
+  .header-left {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+    overflow: hidden !important;
+  }
+
+  .mobile-toggle-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 38px !important;
+    height: 38px !important;
+    padding: 0 !important;
+    flex-shrink: 0 !important;
+    border-radius: 10px !important;
+  }
+
+  .header-breadcrumb {
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+    overflow: hidden !important;
+  }
+
+  .header-breadcrumb .crumb-school,
+  .header-breadcrumb .crumb-sep {
+    display: none !important;
+  }
+
+  .header-breadcrumb .crumb-page {
+    display: block !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    font-size: 0.95rem !important;
+  }
+
+  .header-search {
+    display: none !important;
+  }
+
+  .header-search.mobile-search-open {
+    display: flex !important;
+    align-items: center !important;
+    position: fixed !important;
+    top: 56px !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding: 10px 12px !important;
+    background: #FFFFFF !important;
+    border-bottom: 1px solid #EAE2D3 !important;
+    box-shadow: 0 10px 25px rgba(12, 27, 51, 0.14) !important;
+    z-index: 999 !important;
+    box-sizing: border-box !important;
+  }
+
+  [data-theme="dark"] .header-search.mobile-search-open {
+    background: #0B1526 !important;
+    border-bottom-color: #233654 !important;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45) !important;
+  }
+
+  .header-search.mobile-search-open .search-icon {
+    left: 24px !important;
+  }
+
+  .header-search.mobile-search-open .search-shortcut {
+    display: none !important;
+  }
+
+  .header-right {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    flex-shrink: 0 !important;
+    margin-left: auto !important;
+  }
+
+  .mobile-search-btn,
+  .theme-toggle-btn,
+  .header-action-btn,
+  .btn-header-signout {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 38px !important;
+    height: 38px !important;
+    padding: 0 !important;
+    flex-shrink: 0 !important;
+  }
+
+  .teacher-active-pill {
+    display: none !important;
   }
 }
 

@@ -18,6 +18,11 @@ const assignFee = asyncHandler(async (req, res) => {
   return sendSuccess(res, { fee }, 'Fee assigned to student successfully', 201);
 });
 
+const recordStaffPayment = asyncHandler(async (req, res) => {
+  const result = await feeService.recordStaffPayment(req.body, req.user);
+  return sendSuccess(res, result, `Payment of ₹${result.amountPaid} recorded successfully (${result.receiptNumber})`, 201);
+});
+
 const getStudentFees = asyncHandler(async (req, res) => {
   const { studentId } = req.params;
   const result = await feeService.getStudentFees(studentId, req.user);
@@ -58,6 +63,7 @@ module.exports = {
   createStructure,
   getStructures,
   assignFee,
+  recordStaffPayment,
   getStudentFees,
   getPendingFees,
   getFeeDashboardOverview,

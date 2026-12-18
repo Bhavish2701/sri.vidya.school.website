@@ -70,6 +70,13 @@ const getSubstitutions = asyncHandler(async (req, res) => {
   );
 });
 
+const getManagementOverview = asyncHandler(async (req, res) => {
+  const result = await timetableService.getManagementTimetableOverview();
+  return res.status(200).json(
+    formatSuccess(result, 'Retrieved management timetable overview')
+  );
+});
+
 module.exports = {
   getClassTimetable,
   validateConflict,
@@ -77,4 +84,5 @@ module.exports = {
   getTodayTimetable,
   createSubstitution,
   getSubstitutions,
+  getManagementOverview,
 };
