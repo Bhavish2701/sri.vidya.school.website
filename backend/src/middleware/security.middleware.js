@@ -14,6 +14,7 @@ const securityHeaders = helmet({
           fontSrc: ["'self'", 'https://fonts.gstatic.com', 'https://cdnjs.cloudflare.com', 'data:'],
           imgSrc: ["'self'", 'data:', 'blob:', 'https:'],
           connectSrc: ["'self'", 'https:', 'wss:', 'ws:'],
+          frameSrc: ["'self'", 'https://www.google.com', 'https://maps.google.com', 'https://www.openstreetmap.org'],
           frameAncestors: ["'self'"],
           objectSrc: ["'none'"],
         },
