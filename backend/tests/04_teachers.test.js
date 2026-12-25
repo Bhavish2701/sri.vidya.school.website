@@ -149,4 +149,135 @@ describe('04 - Teachers Module API Test Suite', () => {
       expect(res.body.success).toBe(false);
     });
   });
+
+  describe('Sub Admin (OFFICE) Faculty & Staff Operations & Account/Permission RBAC', () => {
+    it('should allow Sub Admin to preview/check employee ID, create faculty without account, update profile, allocations, employee ID, and status', async () => {
+      const nextRes = await request(app)
+        .get('/api/v1/teachers/employee-ids/next')
+        .set('Authorization', `Bearer ${fixtures.tokens.office}`);
+
+      expect(nextRes.status).toBe(200);
+      expect(nextRes.body.data.nextEmployeeId).toMatch(/^SV-TEA-\d{3,}$/);
+
+      const createRes = await request(app)
+        .post('/api/v1/teachers')
+        .set('Authorization', `Bearer ${fixtures.tokens.office}`)
+        .send({
+          employeeId: 'SV-TEA-701',
+          fullName: 'K. Hymavathi',
+          gender: 'female',
+          designation: 'Senior PGT Faculty',
+          department: 'Mathematics',
+          employmentType: 'Permanent',
+          qualification: 'M.Sc, B.Ed',
+          experienceYears: 8,
+          specialization: 'Mathematics',
+          assignedSubjects: ['Mathematics', 'Vedic Math'],
+          email: 'hymavathi.subadmin@srividya.edu.in',
+          phone: '9848077701',
+        });
+
+      expect(createRes.status).toBe(201);
+      const teacher = createRes.body.data.teacher;
+      expect(teacher.employeeId).toBe('SV-TEA-701');
+      expect(teacher.accountStatus).toBe('PENDING_PROVISIONING');
+      expect(teacher.user).toBeUndefined();
+
+      const empRes = await request(app)
+        .patch(`/api/v1/teachers/${teacher._id}/employee-id`)
+        .set('Authorization', `Bearer ${fixtures.tokens.office}`)
+        .send({ employeeId: 'SV-TEA-702', reason: 'Corrected HR serial' });
+
+      expect(empRes.status).toBe(200);
+      expect(empRes.body.data.teacher.employeeId).toBe('SV-TEA-702');
+
+      const allocRes = await request(app)
+        .patch(`/api/v1/teachers/${teacher._id}/allocations`)
+        .set('Authorization', `Bearer ${fixtures.tokens.office}`)
+        .send({
+          assignedSubjects: ['Mathematics', 'Statistics'],
+          assignedClasses: [{ class: '9', section: 'A', subject: 'Mathematics', isClassTeacher: true }],
+          reason: 'Class 9-A Class Teacher allocation',
+        });
+
+      expect(allocRes.status).toBe(200);
+      expect(allocRes.body.data.teacher.assignedSubjects).toContain('Statistics');
+      expect(allocRes.body.data.teacher.assignedClasses[0].isClassTeacher).toBe(true);
+
+      const editRes = await request(app)
+        .patch(`/api/v1/teachers/${teacher._id}`)
+        .set('Authorization', `Bearer ${fixtures.tokens.office}`)
+        .send({
+          designation: 'Head of Department (HOD)',
+          department: 'Mathematics',
+          phone: '9848077702',
+          emergencyContact: { name: 'K. Rao', relation: 'Spouse', phone: '9848099900' },
+          auditReason: 'Updated HOD designation and emergency contact',
+        });
+
+      expect(editRes.status).toBe(200);
+      expect(editRes.body.data.teacher.designation).toBe('Head of Department (HOD)');
+
+      const statusRes = await request(app)
+        .patch(`/api/v1/teachers/${teacher._id}/status`)
+        .set('Authorization', `Bearer ${fixtures.tokens.office}`)
+        .send({ status: 'ON_LEAVE', reason: 'Approved maternity leave' });
+
+      expect(statusRes.status).toBe(200);
+      expect(statusRes.body.data.teacher.status).toBe('ON_LEAVE');
+    });
+
+    it('should forbid Sub Admin (OFFICE) from account creation and permission assignment (403)', async () => {
+      const targetId = fixtures.teachers.teacherDoc1._id.toString();
+
+      const createWithAcc = await request(app)
+        .post('/api/v1/teachers')
+        .set('Authorization', `Bearer ${fixtures.tokens.office}`)
+        .send({
+          employeeId: 'SV-TEA-799',
+          fullName: 'Restricted Account Attempt',
+          gender: 'male',
+          email: 'restricted.attempt@srividya.edu.in',
+          phone: '9848077799',
+          createAccount: true,
+        });
+      expect(createWithAcc.status).toBe(403);
+
+      const provRes = await request(app)
+        .post(`/api/v1/teachers/${targetId}/account`)
+        .set('Authorization', `Bearer ${fixtures.tokens.office}`)
+        .send({ isActive: true });
+      expect(provRes.status).toBe(403);
+
+      const permRes = await request(app)
+        .patch(`/api/v1/teachers/${targetId}/permissions`)
+        .set('Authorization', `Bearer ${fixtures.tokens.office}`)
+        .send({ permissions: { canCreateExams: true } });
+      expect(permRes.status).toBe(403);
+
+      const patchPermsRes = await request(app)
+        .patch(`/api/v1/teachers/${targetId}`)
+        .set('Authorization', `Bearer ${fixtures.tokens.office}`)
+        .send({ permissions: { canCreateExams: true } });
+      expect(patchPermsRes.status).toBe(403);
+    });
+
+    it('should allow Principal to provision account and assign permissions (200)', async () => {
+      const targetId = fixtures.teachers.teacherDoc1._id.toString();
+
+      const provRes = await request(app)
+        .post(`/api/v1/teachers/${targetId}/account`)
+        .set('Authorization', `Bearer ${fixtures.tokens.principal}`)
+        .send({ isActive: true });
+      expect(provRes.status).toBe(200);
+      expect(provRes.body.data.teacher.accountStatus).toBe('ACTIVE');
+
+      const permRes = await request(app)
+        .patch(`/api/v1/teachers/${targetId}/permissions`)
+        .set('Authorization', `Bearer ${fixtures.tokens.principal}`)
+        .send({ permissions: { canCreateExams: true, canEnterMarks: true }, reason: 'Exam coordinator duty' });
+      expect(permRes.status).toBe(200);
+      expect(permRes.body.data.teacher.permissions.canCreateExams).toBe(true);
+    });
+  });
 });

@@ -72,6 +72,16 @@ const getTransport = asyncHandler(async (req, res) => {
   sendSuccess(res, data, 'Transport details retrieved successfully', 200);
 });
 
+const getFees = asyncHandler(async (req, res) => {
+  const data = await studentPortalService.getFees(req.user);
+  sendSuccess(res, data, 'Student fee ledger and receipts retrieved successfully', 200);
+});
+
+const getCertificates = asyncHandler(async (req, res) => {
+  const data = await studentPortalService.getCertificates(req.user);
+  sendSuccess(res, data, 'Student certificates and achievements retrieved successfully', 200);
+});
+
 const getHelpSupport = asyncHandler(async (req, res) => {
   const data = await studentPortalService.getHelpSupport(req.user);
   sendSuccess(res, data, 'Help & Support FAQs retrieved successfully', 200);
@@ -97,6 +107,8 @@ module.exports = {
   getEvents,
   getLibrary,
   getTransport,
+  getFees,
+  getCertificates,
   getHelpSupport,
   submitHelpSupportQuery,
 };

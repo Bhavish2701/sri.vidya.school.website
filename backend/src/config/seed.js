@@ -1,44 +1,5 @@
 const { User } = require('../models/user.model');
-const { Teacher } = require('../models/teacher.model');
 const StudentRecord = require('../models/studentRecord.model');
-
-const ensureSeededTeacherProfile = async () => {
-  const teacherUser = await User.findOne({ username: 'teacher1' });
-  if (!teacherUser) return;
-  const existingTeacher = await Teacher.findOne({
-    $or: [{ user: teacherUser._id }, { email: teacherUser.email }],
-  });
-  if (!existingTeacher) {
-    await Teacher.create({
-      employeeId: 'EMP-2025-001',
-      fullName: teacherUser.fullName || 'P. Sunitha (Senior Teacher)',
-      gender: 'female',
-      qualification: 'M.Sc, B.Ed',
-      experienceYears: 8,
-      specialization: 'Mathematics',
-      email: teacherUser.email,
-      phone: teacherUser.phone || '9876543214',
-      status: 'ACTIVE',
-      user: teacherUser._id,
-      assignedClasses:
-        Array.isArray(teacherUser.assignedClasses) && teacherUser.assignedClasses.length > 0
-          ? teacherUser.assignedClasses.map((ac, idx) => ({
-              class: ac.class,
-              section: ac.section || 'A',
-              subject: ac.subject || 'Mathematics',
-              isClassTeacher: idx === 0,
-            }))
-          : [
-              { class: '10', section: 'A', subject: 'Mathematics', isClassTeacher: true },
-              { class: '9', section: 'B', subject: 'Mathematics', isClassTeacher: false },
-            ],
-      assignedSubjects: ['Mathematics'],
-    });
-  } else if (!existingTeacher.user) {
-    existingTeacher.user = teacherUser._id;
-    await existingTeacher.save({ validateBeforeSave: false });
-  }
-};
 
 const seedData = async () => {
   try {
@@ -48,142 +9,81 @@ const seedData = async () => {
       if (recordCount === 0) {
         await seedRecords();
       }
-      await ensureSeededTeacherProfile();
       return;
     }
 
-    console.log('[Seed] Seeding initial role accounts and relationship mappings...');
+    console.log('[Seed] Seeding authorized testing accounts...');
 
     await User.create({
-      username: 'superadmin',
-      email: 'superadmin@srividya.edu.in',
-      password: 'SuperAdmin@123',
-      fullName: 'System Super Administrator',
+      username: 'superadmin@srividyaschools.in',
+      email: 'superadmin@srividyaschools.in',
+      password: 'SuperAdmin@2027',
+      fullName: 'Super Admin (Principal)',
       role: 'SUPER_ADMIN',
-      phone: '9876543210',
     });
 
     await User.create({
-      username: 'principal',
-      email: 'principal@srividya.edu.in',
-      password: 'Principal@123',
-      fullName: 'Smt. Gorle Varalakshmi',
-      role: 'PRINCIPAL',
-      phone: '9876543211',
-    });
-
-    await User.create({
-      username: 'viceprincipal',
-      email: 'viceprincipal@srividya.edu.in',
-      password: 'VicePrincipal@123',
-      fullName: 'Sri Navva Anand',
+      username: 'subsuperadmin@srividyaschools.in',
+      email: 'subsuperadmin@srividyaschools.in',
+      password: 'SubSuperAdmin@2027',
+      fullName: 'Sub Super Admin (Vice Principal)',
       role: 'VICE_PRINCIPAL',
-      phone: '9876543212',
     });
 
     await User.create({
-      username: 'officestaff',
-      email: 'office@srividya.edu.in',
-      password: 'Office@123',
-      fullName: 'M. Ramesh (Office Head)',
+      username: 'subadmin@srividyaschools.in',
+      email: 'subadmin@srividyaschools.in',
+      password: 'SubAdmin@2027',
+      fullName: 'Sub Admin (Management & Staff)',
       role: 'OFFICE',
-      phone: '9876543213',
     });
 
-    await User.create({
-      username: 'teacher1',
-      email: 'teacher@srividya.edu.in',
-      password: 'Teacher@123',
-      fullName: 'P. Sunitha (Senior Teacher)',
-      role: 'TEACHER',
-      phone: '9876543214',
-      assignedClasses: [
-        { class: '10', section: 'A', subject: 'Mathematics' },
-        { class: '9', section: 'B', subject: 'Mathematics' },
-      ],
-    });
-
-    const parent1 = await User.create({
-      username: 'parent1',
-      email: 'parent1@srividya.edu.in',
-      password: 'Parent@123',
-      fullName: 'A. Srinivasa Rao (Parent of Rahul)',
+    const parent = await User.create({
+      username: 'parents@srividyaschools.in',
+      email: 'parents@srividyaschools.in',
+      password: 'Parents@2027',
+      fullName: 'Parents (Parent Portal)',
       role: 'PARENT',
-      phone: '9876543216',
       children: [],
     });
 
-    const parent2 = await User.create({
-      username: 'parent2',
-      email: 'parent2@srividya.edu.in',
-      password: 'Parent@123',
-      fullName: 'B. Venkat (Parent of Priya)',
-      role: 'PARENT',
-      phone: '9876543217',
-      children: [],
-    });
-
-    const student1 = await User.create({
-      username: 'student1',
-      email: 'student1@srividya.edu.in',
-      password: 'Student@123',
-      fullName: 'A. Rahul (Class 10-A)',
+    const student = await User.create({
+      username: 'students@srividyaschools.in',
+      email: 'students@srividyaschools.in',
+      password: 'Students@2027',
+      fullName: 'Students (Student Portal)',
       role: 'STUDENT',
-      phone: '9876543215',
       studentProfile: {
         class: '10',
         section: 'A',
         rollNumber: '1001',
-        admissionNo: 'ADM-2025-001',
-        parentUser: parent1._id,
+        admissionNo: 'SV-STU-2027',
+        parentUser: parent._id,
       },
     });
 
-    const student2 = await User.create({
-      username: 'student2',
-      email: 'student2@srividya.edu.in',
-      password: 'Student@123',
-      fullName: 'B. Priya (Class 8-C)',
-      role: 'STUDENT',
-      phone: '9876543218',
-      studentProfile: {
-        class: '8',
-        section: 'C',
-        rollNumber: '8024',
-        admissionNo: 'ADM-2025-045',
-        parentUser: parent2._id,
-      },
-    });
+    parent.children = [student._id];
+    await parent.save({ validateBeforeSave: false });
 
-    parent1.children = [student1._id];
-    await parent1.save({ validateBeforeSave: false });
-
-    parent2.children = [student2._id];
-    await parent2.save({ validateBeforeSave: false });
-
-    console.log('[Seed] Users seeded successfully with role relationships.');
-
-    await ensureSeededTeacherProfile();
-    await seedRecords(student1, student2);
+    console.log('[Seed] Authorized testing accounts seeded successfully.');
+    await seedRecords(student);
   } catch (error) {
     console.error(`[Seed Error] Could not seed data: ${error.message}`);
   }
 };
 
-const seedRecords = async (s1, s2) => {
+const seedRecords = async (s1) => {
   try {
-    const student1 = s1 || (await User.findOne({ username: 'student1' }));
-    const student2 = s2 || (await User.findOne({ username: 'student2' }));
-
-    if (!student1 || !student2) return;
+    const student = s1 || (await User.findOne({ username: 'students@srividyaschools.in' }));
+    if (!student) return;
 
     await StudentRecord.deleteMany({});
 
     await StudentRecord.create({
-      student: student1._id,
+      student: student._id,
       class: '10',
       section: 'A',
-      academicYear: '2025-2026',
+      academicYear: '2026-2027',
       term: 'Term-1',
       attendancePercentage: 96,
       subjects: [
@@ -192,25 +92,8 @@ const seedRecords = async (s1, s2) => {
         { subject: 'Social Studies', score: 90, maxScore: 100, grade: 'A+' },
         { subject: 'English', score: 92, maxScore: 100, grade: 'A+' },
       ],
-      teacherRemarks: 'Excellent analytical aptitude in Mathematics and Science.',
+      teacherRemarks: 'Consistent analytical progress across core subjects.',
     });
-
-    await StudentRecord.create({
-      student: student2._id,
-      class: '8',
-      section: 'C',
-      academicYear: '2025-2026',
-      term: 'Term-1',
-      attendancePercentage: 92,
-      subjects: [
-        { subject: 'Mathematics', score: 78, maxScore: 100, grade: 'B+' },
-        { subject: 'Science', score: 85, maxScore: 100, grade: 'A' },
-        { subject: 'English', score: 88, maxScore: 100, grade: 'A' },
-      ],
-      teacherRemarks: 'Consistent effort shown across all subjects.',
-    });
-
-    console.log('[Seed] Seeded academic records for object-level RBAC testing.');
   } catch (err) {
     console.error(`[Seed Error] Could not seed records: ${err.message}`);
   }

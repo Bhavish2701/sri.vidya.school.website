@@ -11,7 +11,7 @@ const paymentController = require('../controllers/payment.controller');
 router.post(
   '/create',
   authenticateUser,
-  authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'STUDENT', 'PARENT'),
+  authorizeRoles('SUPER_ADMIN', 'PLATFORM_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'SUB_ADMIN', 'ADMIN', 'STUDENT', 'PARENT'),
   validateCreatePaymentOrder,
   paymentController.createPayment
 );
@@ -19,7 +19,7 @@ router.post(
 router.post(
   '/verify',
   authenticateUser,
-  authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'STUDENT', 'PARENT'),
+  authorizeRoles('SUPER_ADMIN', 'PLATFORM_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'SUB_ADMIN', 'ADMIN', 'STUDENT', 'PARENT'),
   validateVerifyPayment,
   paymentController.verifyPayment
 );
@@ -27,14 +27,14 @@ router.post(
 router.get(
   '/history',
   authenticateUser,
-  authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'STUDENT', 'PARENT'),
+  authorizeRoles('SUPER_ADMIN', 'PLATFORM_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'SUB_ADMIN', 'ADMIN', 'STUDENT', 'PARENT'),
   paymentController.getHistory
 );
 
 router.get(
   '/receipts/:receiptNumber',
   authenticateUser,
-  authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'STUDENT', 'PARENT'),
+  authorizeRoles('SUPER_ADMIN', 'PLATFORM_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'SUB_ADMIN', 'ADMIN', 'STUDENT', 'PARENT'),
   paymentController.getReceipt
 );
 

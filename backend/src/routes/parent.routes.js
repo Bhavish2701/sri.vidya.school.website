@@ -14,7 +14,7 @@ const {
 const ApiError = require('../utils/apiError');
 
 router.use(authenticateUser);
-router.use(authorizeRoles('PARENT', 'SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL'));
+router.use(authorizeRoles('PARENT', 'SUPER_ADMIN', 'PLATFORM_ADMIN', 'PRINCIPAL', 'SUB_SUPER_ADMIN', 'VICE_PRINCIPAL'));
 
 router
   .route('/profile')
@@ -88,6 +88,30 @@ router.get(
   parentController.getChildDocuments
 );
 
+router.post(
+  '/children/:childId/documents/requests',
+  verifyParentChildAccess('childId'),
+  parentController.requestChildCertificate
+);
+
+router.get(
+  '/children/:childId/timetable',
+  verifyParentChildAccess('childId'),
+  parentController.getChildTimetable
+);
+
+router.get(
+  '/children/:childId/study-materials',
+  verifyParentChildAccess('childId'),
+  parentController.getChildStudyMaterials
+);
+
+router.get(
+  '/children/:childId/transport',
+  verifyParentChildAccess('childId'),
+  parentController.getChildTransport
+);
+
 router
   .route('/children/:childId/correction-requests')
   .get(verifyParentChildAccess('childId'), parentController.getCorrectionRequests)
@@ -95,6 +119,7 @@ router
 
 router.all(
   [
+    '/children/:childId/profile',
     '/children/:childId/attendance',
     '/children/:childId/results',
     '/children/:childId/fees',
@@ -122,11 +147,19 @@ router
   .get(parentController.getMessages)
   .post(validateParentMessage, parentController.sendMessage);
 
+router.patch('/messages/read-all', parentController.markAllMessagesRead);
+router.patch('/messages/:messageId/read', parentController.markMessageRead);
+
 router.get('/notifications', parentController.getNotifications);
 
 router
   .route('/help-support')
   .get(parentController.getHelpSupport)
   .post(parentController.submitHelpSupportTicket);
+
+router
+  .route('/settings')
+  .get(parentController.getSettings)
+  .patch(parentController.updateSettings);
 
 module.exports = router;

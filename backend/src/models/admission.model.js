@@ -101,6 +101,15 @@ const admissionSchema = new mongoose.Schema(
       required: [true, 'Parent/Guardian full name is required'],
       trim: true,
     },
+    parentRelationship: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+    declarationAccepted: {
+      type: Boolean,
+      default: false,
+    },
     phone: {
       type: String,
       required: [true, 'Contact mobile number is required'],
@@ -176,6 +185,12 @@ const admissionSchema = new mongoose.Schema(
       type: String,
       enum: ['ONLINE', 'OFFLINE_WALKIN', 'REFERRAL', 'TRANSFER_IN'],
       default: 'ONLINE',
+      index: true,
+    },
+    quotaCategory: {
+      type: String,
+      enum: ['GENERAL', 'RTE_25'],
+      default: 'GENERAL',
       index: true,
     },
     documentVerification: {

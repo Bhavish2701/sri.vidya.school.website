@@ -44,11 +44,14 @@ const submitApplication = async (applicationData) => {
     applyingClass,
     academicYear = '2025-2026',
     parentName,
+    parentRelationship = '',
+    declarationAccepted = false,
     phone,
     email,
     prevSchool,
     address,
     bloodGroup,
+    quotaCategory = 'GENERAL',
     documents = [],
   } = applicationData;
 
@@ -68,6 +71,8 @@ const submitApplication = async (applicationData) => {
     applyingClass,
     academicYear,
     parentName,
+    parentRelationship: parentRelationship ? String(parentRelationship).trim() : '',
+    declarationAccepted: Boolean(declarationAccepted),
     phone: phone.trim(),
     email: email ? email.toLowerCase().trim() : '',
     prevSchool: prevSchool || '',
@@ -77,6 +82,7 @@ const submitApplication = async (applicationData) => {
     reviewerRemarks: 'After filling this form, please visit the school and contact the Principal or Vice Principal for the confirmation of your admission.',
     documents: documents || [],
     admissionSource: applicationData.admissionSource || 'ONLINE',
+    quotaCategory: quotaCategory === 'RTE_25' ? 'RTE_25' : 'GENERAL',
   });
 
   try {
@@ -268,7 +274,11 @@ const updateApplicationStatus = async (applicationId, updateData, user) => {
   }
 
   try {
-    const { dispatchAdmissionApproved, dispatchDocumentRejected } = require('./notificationDispatcher.service');
+    const {
+      dispatchAdmissionApproved,
+      dispatchDocumentRejected,
+      dispatchAdmissionStatusUpdated,
+    } = require('./notificationDispatcher.service');
     if (status === 'APPROVED') {
       await dispatchAdmissionApproved({
         application,
@@ -281,6 +291,12 @@ const updateApplicationStatus = async (applicationId, updateData, user) => {
         documentName: 'Admission Eligibility / Application Dossier',
         rejectionReason: rejectionReason || reviewerRemarks || 'Academic criteria or age eligibility threshold not satisfied',
         reviewer: user.fullName || 'Admissions Review Board',
+      });
+    } else {
+      await dispatchAdmissionStatusUpdated({
+        application,
+        status,
+        remarks: reviewerRemarks,
       });
     }
   } catch (e) {

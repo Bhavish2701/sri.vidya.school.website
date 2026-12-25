@@ -3,9 +3,13 @@ const mongoose = require('mongoose');
 const EXAM_TYPES = [
   'FORMATIVE_1',
   'FORMATIVE_2',
+  'FORMATIVE_3',
+  'FORMATIVE_4',
   'SUMMATIVE_1',
   'SUMMATIVE_2',
   'UNIT_TEST',
+  'HALF_YEARLY',
+  'PRE_FINAL',
   'ANNUAL',
   'MID_TERM',
   'OTHER',
@@ -13,6 +17,18 @@ const EXAM_TYPES = [
 
 const EXAM_STATUS = ['UPCOMING', 'ONGOING', 'COMPLETED', 'CANCELLED', 'POSTPONED'];
 const RESULT_STATUS = ['PASSED', 'FAILED', 'WITHHELD', 'PENDING'];
+const MARKS_VERIFICATION_STATUS = ['DRAFT', 'SUBMITTED', 'VERIFIED', 'RETURNED'];
+
+const classExamConfigSchema = new mongoose.Schema(
+  {
+    className: { type: String, required: true, trim: true },
+    section: { type: String, default: 'ALL', trim: true, uppercase: true },
+    maxMarks: { type: Number, default: 100, min: 1 },
+    passMarks: { type: Number, default: 35, min: 0 },
+    subjects: [{ type: String, trim: true }],
+  },
+  { _id: false }
+);
 
 const examSchema = new mongoose.Schema(
   {
@@ -59,6 +75,18 @@ const examSchema = new mongoose.Schema(
         trim: true,
       },
     ],
+    category: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+    weightage: {
+      type: Number,
+      default: 100,
+      min: 1,
+      max: 100,
+    },
+    classConfigs: [classExamConfigSchema],
     description: {
       type: String,
       trim: true,
@@ -322,6 +350,29 @@ const examMarkSchema = new mongoose.Schema(
       trim: true,
       default: '',
     },
+    verificationStatus: {
+      type: String,
+      enum: MARKS_VERIFICATION_STATUS,
+      default: 'SUBMITTED',
+      index: true,
+    },
+    verifiedBy: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+    },
+    verifiedByName: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+    verifiedAt: {
+      type: Date,
+    },
+    verificationRemarks: {
+      type: String,
+      trim: true,
+      default: '',
+    },
     isPublished: {
       type: Boolean,
       default: false,
@@ -374,6 +425,7 @@ module.exports = {
   EXAM_TYPES,
   EXAM_STATUS,
   RESULT_STATUS,
+  MARKS_VERIFICATION_STATUS,
   calculateSubjectGrade,
   calculateOverallGrade,
 };

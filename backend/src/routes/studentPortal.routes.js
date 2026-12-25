@@ -36,6 +36,10 @@ router.get('/library', studentPortalController.getLibrary);
 
 router.get('/transport', studentPortalController.getTransport);
 
+router.get('/fees', studentPortalController.getFees);
+
+router.get('/certificates', studentPortalController.getCertificates);
+
 router.get('/help-support', studentPortalController.getHelpSupport);
 router.post('/help-support', studentPortalController.submitHelpSupportQuery);
 

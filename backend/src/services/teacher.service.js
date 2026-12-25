@@ -1,10 +1,13 @@
 const mongoose = require('mongoose');
-const { Teacher } = require('../models/teacher.model');
+const { Teacher, TEACHER_STATUS } = require('../models/teacher.model');
 const { Student } = require('../models/student.model');
+const ClassSection = require('../models/classSection.model');
 const { Leave } = require('../models/leave.model');
 const { Notification } = require('../models/notification.model');
 const QueryFeatures = require('../utils/queryFeatures');
 const ApiError = require('../utils/apiError');
+
+const ACCOUNT_PROVISIONING_ROLES = new Set(['SUPER_ADMIN', 'PLATFORM_ADMIN', 'PRINCIPAL']);
 
 class TeacherService {
   async getTeacherDocByUser(userId) {
@@ -18,12 +21,14 @@ class TeacherService {
       baseFilter.status = 'ACTIVE';
     }
 
-    const mongooseQuery = Teacher.find(baseFilter).select(
-      'employeeId fullName gender qualification specialization email phone status assignedClasses joiningDate'
-    );
+    const mongooseQuery = Teacher.find(baseFilter)
+      .select(
+        'employeeId fullName gender staffCategory designation department employmentType qualification experienceYears specialization email phone address emergencyContact bloodGroup status accountStatus assignedClasses assignedSubjects permissions joiningDate academicYear user'
+      )
+      .populate('user', 'username email isActive accountStatus role lastLogin');
 
     const queryFeatures = new QueryFeatures(mongooseQuery, queryString)
-      .search(['fullName', 'employeeId', 'specialization', 'qualification', 'email', 'phone'])
+      .search(['fullName', 'employeeId', 'designation', 'department', 'specialization', 'qualification', 'email', 'phone'])
       .filter()
       .sort('fullName:asc')
       .paginate(50, 500);
@@ -207,6 +212,22 @@ class TeacherService {
   }
 
   async createTeacher(teacherData, currentUser = null) {
+    const canProvisionAccount = Boolean(
+      currentUser && ACCOUNT_PROVISIONING_ROLES.has(String(currentUser.role || '').toUpperCase())
+    );
+
+    if (
+      !canProvisionAccount &&
+      (teacherData.createAccount === true ||
+        teacherData.provisionAccount === true ||
+        teacherData.defaultPassword ||
+        teacherData.permissions !== undefined)
+    ) {
+      throw ApiError.forbidden(
+        'Account creation and permission assignment are restricted to the Super Admin.'
+      );
+    }
+
     let employeeId = (teacherData.employeeId || '').trim().toUpperCase();
     if (!employeeId) {
       employeeId = await this.generateNextTeacherEmployeeId();
@@ -224,34 +245,51 @@ class TeacherService {
       throw ApiError.conflict(`Teacher with employee ID '${employeeId}' already exists`, 'DUPLICATE_EMPLOYEE_ID');
     }
 
-    const existingEmail = await Teacher.findOne({ email: teacherData.email.trim().toLowerCase() });
+    const cleanEmail = teacherData.email.trim().toLowerCase();
+    const existingEmail = await Teacher.findOne({ email: cleanEmail });
     if (existingEmail) {
       throw ApiError.conflict(`Teacher with email '${teacherData.email}' already exists`, 'DUPLICATE_EMAIL');
     }
 
-    const cleanEmail = teacherData.email.trim().toLowerCase();
     const { User } = require('../models/user.model');
-    let linkedUser = await User.findOne({
-      $or: [{ username: employeeId.toLowerCase() }, { email: cleanEmail }],
-    });
-    if (!linkedUser) {
-      linkedUser = await User.create({
-        username: employeeId.toLowerCase(),
-        email: cleanEmail,
-        password: teacherData.defaultPassword || 'Srividya@2026',
-        fullName: teacherData.fullName,
-        phone: teacherData.phone || '',
-        role: 'TEACHER',
-        isActive: (teacherData.status || 'ACTIVE') !== 'INACTIVE',
+    let linkedUser = null;
+    if (canProvisionAccount && teacherData.createAccount !== false) {
+      linkedUser = await User.findOne({
+        $or: [{ username: employeeId.toLowerCase() }, { email: cleanEmail }],
       });
+      if (!linkedUser) {
+        const crypto = require('crypto');
+        linkedUser = await User.create({
+          username: employeeId.toLowerCase(),
+          email: cleanEmail,
+          password: teacherData.defaultPassword || crypto.randomBytes(12).toString('base64url'),
+          fullName: teacherData.fullName,
+          phone: teacherData.phone || '',
+          role: 'TEACHER',
+          isActive: (teacherData.status || 'ACTIVE') !== 'INACTIVE',
+          assignedClasses: Array.isArray(teacherData.assignedClasses) ? teacherData.assignedClasses : [],
+        });
+      }
+    }
+
+    const cleanPayload = { ...teacherData };
+    delete cleanPayload.createAccount;
+    delete cleanPayload.provisionAccount;
+    delete cleanPayload.defaultPassword;
+    if (!cleanPayload.bloodGroup) delete cleanPayload.bloodGroup;
+    if (!canProvisionAccount) {
+      delete cleanPayload.permissions;
+      delete cleanPayload.accountStatus;
+      delete cleanPayload.user;
     }
 
     const newTeacher = await Teacher.create({
-      ...teacherData,
+      ...cleanPayload,
       gender: (teacherData.gender || 'other').toLowerCase(),
       employeeId,
       email: cleanEmail,
-      user: linkedUser._id,
+      user: linkedUser ? linkedUser._id : undefined,
+      accountStatus: linkedUser ? (linkedUser.isActive === false ? 'DISABLED' : 'ACTIVE') : 'PENDING_PROVISIONING',
     });
 
     const match = employeeId.match(/^SV-TEA-(\d+)$/);
@@ -277,6 +315,10 @@ class TeacherService {
       throw ApiError.notFound(`Teacher with ID '${id}' not found`);
     }
 
+    const canProvisionAccount = Boolean(
+      currentUser && ACCOUNT_PROVISIONING_ROLES.has(String(currentUser.role || '').toUpperCase())
+    );
+
     if (currentUser && currentUser.role === 'TEACHER') {
       const isOwnProfile =
         teacher.user && teacher.user.toString() === currentUser._id.toString();
@@ -292,21 +334,63 @@ class TeacherService {
       });
     }
 
-    if (updateData.employeeId) {
-      const normalizedEmp = updateData.employeeId.trim().toUpperCase();
+    if (!canProvisionAccount && (updateData.permissions !== undefined || updateData.accountStatus !== undefined || updateData.user !== undefined)) {
+      throw ApiError.forbidden(
+        'Account creation and permission assignment are restricted to the Super Admin.'
+      );
+    }
+
+    const cleanUpdate = { ...updateData };
+    if (cleanUpdate.bloodGroup === '') delete cleanUpdate.bloodGroup;
+    const auditReason = cleanUpdate.auditReason || cleanUpdate.reason || '';
+    delete cleanUpdate.auditReason;
+    delete cleanUpdate.reason;
+
+    if (cleanUpdate.employeeId) {
+      const normalizedEmp = cleanUpdate.employeeId.trim().toUpperCase();
       if (normalizedEmp !== teacher.employeeId) {
-        const dup = await Teacher.findOne({ employeeId: normalizedEmp });
+        if (await this.isEmployeeIdRetired(normalizedEmp)) {
+          throw ApiError.conflict(
+            `Employee ID '${normalizedEmp}' was permanently retired and cannot be reused`,
+            'RETIRED_EMPLOYEE_ID'
+          );
+        }
+        const dup = await Teacher.findOne({ employeeId: normalizedEmp, _id: { $ne: teacher._id } });
         if (dup) {
           throw ApiError.conflict(`Employee ID '${normalizedEmp}' is already registered`, 'DUPLICATE_EMPLOYEE_ID');
         }
-        updateData.employeeId = normalizedEmp;
+        cleanUpdate.employeeId = normalizedEmp;
       }
     }
 
-    Object.assign(teacher, updateData);
+    Object.assign(teacher, cleanUpdate);
     await teacher.save();
 
-    return teacher;
+    if (teacher.user && Array.isArray(cleanUpdate.assignedClasses)) {
+      const { User } = require('../models/user.model');
+      await User.findByIdAndUpdate(teacher.user, {
+        $set: { assignedClasses: teacher.assignedClasses },
+      });
+    }
+
+    if (auditReason && currentUser) {
+      try {
+        const auditLogService = require('./auditLog.service');
+        await auditLogService.logSensitiveChange({
+          user: currentUser.fullName || currentUser.username || 'Staff',
+          userId: currentUser._id,
+          role: currentUser.role || 'OFFICE',
+          action: 'TEACHER_PROFILE_UPDATED',
+          module: 'TEACHERS',
+          recordReference: `${teacher.employeeId} (${teacher.fullName})`,
+          reason: auditReason,
+          changedFields: Object.keys(cleanUpdate).map((k) => ({ field: k, oldValue: 'Previous', newValue: String(cleanUpdate[k] ?? '') })),
+          result: 'SUCCESS',
+        });
+      } catch (_) {}
+    }
+
+    return await Teacher.findById(teacher._id).populate('user', 'username email isActive accountStatus role lastLogin');
   }
 
   async deleteTeacher(id, currentUser = null) {
@@ -502,66 +586,8 @@ class TeacherService {
   }
 
   async reviewLeave(leaveId, currentUser, { status, reviewRemarks = '' }) {
-    if (!mongoose.Types.ObjectId.isValid(leaveId)) {
-      throw ApiError.badRequest(`Invalid leave ID: '${leaveId}'`);
-    }
-
-    const leave = await Leave.findById(leaveId).populate('teacher');
-    if (!leave) {
-      throw ApiError.notFound(`Leave request '${leaveId}' not found`);
-    }
-
-    if (leave.status !== 'PENDING' && leave.status !== 'APPLIED') {
-      throw ApiError.badRequest(`This leave request has already been ${leave.status.toLowerCase()}`);
-    }
-
-    const { User } = require('../models/user.model');
-    const reviewer = currentUser || (await User.findOne({ role: 'PRINCIPAL' })) || { _id: null, fullName: 'Principal Smt. Gorle Varalakshmi' };
-
-    leave.status = status;
-    leave.reviewedBy = reviewer._id;
-    leave.reviewRemarks = reviewRemarks;
-    await leave.save();
-
-    if (leave.teacher) {
-      const teacher = await Teacher.findById(leave.teacher._id);
-      if (teacher) {
-        if (status === 'APPROVED') {
-          teacher.status = 'ON_LEAVE';
-          if (teacher.leaveBalance) {
-            const typeKey = leave.leaveType.toLowerCase();
-            if (teacher.leaveBalance[typeKey] !== undefined) {
-              teacher.leaveBalance[typeKey] = Math.max(0, teacher.leaveBalance[typeKey] - leave.daysCount);
-            }
-          }
-        } else if (status === 'REJECTED') {
-          const otherActiveLeaves = await Leave.countDocuments({
-            _id: { $ne: leave._id },
-            teacher: teacher._id,
-            status: 'APPROVED',
-            startDate: { $lte: new Date() },
-            endDate: { $gte: new Date() }
-          });
-          if (otherActiveLeaves === 0) {
-            teacher.status = 'ACTIVE';
-          }
-        }
-        await teacher.save();
-      }
-    }
-
-    if (leave.user) {
-      await Notification.create({
-        title: `Leave Application ${status}`,
-        message: `Your leave request for ${leave.daysCount} day(s) has been ${status.toLowerCase()} by ${reviewer.fullName || 'Principal Smt. Gorle Varalakshmi'}. Remarks: ${reviewRemarks || 'None'}`,
-        type: 'LEAVE_STATUS',
-        recipientUser: leave.user,
-        recipientRole: 'TEACHER',
-        senderUser: reviewer._id || leave.user,
-      });
-    }
-
-    return leave;
+    const leaveService = require('./leave.service');
+    return leaveService.reviewLeave(leaveId, currentUser, { status, reviewRemarks });
   }
 
   async getNotifications(currentUser) {
@@ -616,6 +642,364 @@ class TeacherService {
     });
 
     return notification;
+  }
+
+  async previewNextTeacherEmployeeId(category = 'Teaching') {
+    const prefix = String(category).toLowerCase().includes('non') ? 'SV-STF-' : 'SV-TEA-';
+    const existing = await Teacher.find({}, 'employeeId').lean();
+    let maxSeq = 0;
+    const escaped = prefix.replace(/[-/\\^$*+?.()|[\]{}]/g, '\\$&');
+    const rx = new RegExp(`^${escaped}(\\d+)$`, 'i');
+    existing.forEach((t) => {
+      const m = rx.exec(t.employeeId || '');
+      if (m) maxSeq = Math.max(maxSeq, parseInt(m[1], 10));
+    });
+    if (mongoose.connection.db && prefix === 'SV-TEA-') {
+      const retiredCol = await this.getRetiredEmployeeIdsCollection();
+      const retiredDocs = await retiredCol.find({}).toArray();
+      retiredDocs.forEach((r) => {
+        const m = rx.exec(r.employeeId || '');
+        if (m) maxSeq = Math.max(maxSeq, parseInt(m[1], 10));
+      });
+      const seqCol = await this.getEmployeeSequenceCollection();
+      const seqDoc = await seqCol.findOne({ _id: 'TEACHER_EMP_ID' });
+      if (seqDoc && typeof seqDoc.seq === 'number') {
+        maxSeq = Math.max(maxSeq, seqDoc.seq);
+      }
+    }
+    return {
+      nextEmployeeId: `${prefix}${String(maxSeq + 1).padStart(prefix === 'SV-STF-' ? 4 : 3, '0')}`,
+      prefix,
+      highestSequence: maxSeq,
+      totalFaculty: existing.length,
+    };
+  }
+
+  async checkEmployeeIdAvailability(employeeId, excludeTeacherId = null) {
+    const cleaned = String(employeeId || '').trim().toUpperCase();
+    if (!cleaned || cleaned.length < 3) {
+      throw ApiError.badRequest('Employee ID must be at least 3 characters.');
+    }
+    if (await this.isEmployeeIdRetired(cleaned)) {
+      return { employeeId: cleaned, available: false, retired: true, conflict: null };
+    }
+    const query = { employeeId: cleaned };
+    if (excludeTeacherId && mongoose.Types.ObjectId.isValid(excludeTeacherId)) {
+      query._id = { $ne: excludeTeacherId };
+    }
+    const conflict = await Teacher.findOne(query)
+      .select('_id employeeId fullName designation department status')
+      .lean();
+    return {
+      employeeId: cleaned,
+      available: !conflict,
+      retired: false,
+      conflict: conflict || null,
+    };
+  }
+
+  async updateEmployeeId(id, { employeeId, reason = '' } = {}, currentUser = null) {
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      throw ApiError.badRequest(`Invalid teacher ID format: '${id}'`);
+    }
+    const nextEmpId = String(employeeId || '').trim().toUpperCase();
+    if (!nextEmpId || nextEmpId.length < 3) {
+      throw ApiError.badRequest('New Employee ID must be at least 3 characters.');
+    }
+    const teacher = await Teacher.findById(id);
+    if (!teacher) {
+      throw ApiError.notFound(`Teacher with ID '${id}' not found`);
+    }
+    const oldEmpId = teacher.employeeId;
+    if (oldEmpId === nextEmpId) return teacher;
+
+    if (await this.isEmployeeIdRetired(nextEmpId)) {
+      throw ApiError.conflict(`Employee ID '${nextEmpId}' was permanently retired and cannot be reused.`, 'RETIRED_EMPLOYEE_ID');
+    }
+    const dup = await Teacher.findOne({ employeeId: nextEmpId, _id: { $ne: teacher._id } }).lean();
+    if (dup) {
+      throw ApiError.conflict(`Employee ID '${nextEmpId}' is already assigned to ${dup.fullName}.`, 'DUPLICATE_EMPLOYEE_ID');
+    }
+
+    teacher.employeeId = nextEmpId;
+    await teacher.save();
+
+    try {
+      const auditLogService = require('./auditLog.service');
+      await auditLogService.logSensitiveChange({
+        user: currentUser?.fullName || currentUser?.username || 'Sub Admin',
+        userId: currentUser?._id,
+        role: currentUser?.role || 'OFFICE',
+        action: 'TEACHER_EMPLOYEE_ID_UPDATED',
+        module: 'TEACHERS',
+        recordReference: `${nextEmpId} (${teacher.fullName})`,
+        reason: reason || `Employee ID updated from ${oldEmpId} to ${nextEmpId}`,
+        changedFields: [{ field: 'employeeId', oldValue: oldEmpId, newValue: nextEmpId }],
+        result: 'SUCCESS',
+      });
+    } catch (_) {}
+
+    return await Teacher.findById(teacher._id).populate('user', 'username email isActive accountStatus role lastLogin');
+  }
+
+  async updateTeacherAllocations(id, { assignedSubjects, assignedClasses, reason = '' } = {}, currentUser = null) {
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      throw ApiError.badRequest(`Invalid teacher ID format: '${id}'`);
+    }
+    const teacher = await Teacher.findById(id);
+    if (!teacher) {
+      throw ApiError.notFound(`Teacher with ID '${id}' not found`);
+    }
+
+    if (Array.isArray(assignedSubjects)) {
+      teacher.assignedSubjects = assignedSubjects
+        .map((s) => String(s || '').trim())
+        .filter(Boolean);
+      if (teacher.assignedSubjects.length > 0 && !teacher.specialization) {
+        teacher.specialization = teacher.assignedSubjects[0];
+      }
+    }
+
+    if (Array.isArray(assignedClasses)) {
+      const normalizedClasses = assignedClasses
+        .filter((c) => c && c.class)
+        .map((c) => ({
+          class: String(c.class).trim(),
+          section: String(c.section || 'A').trim().toUpperCase(),
+          subject: String(c.subject || teacher.specialization || 'General').trim(),
+          isClassTeacher: Boolean(c.isClassTeacher),
+        }));
+
+      teacher.assignedClasses = normalizedClasses;
+
+      // Sync matching ClassSection classTeacher references
+      for (const alloc of normalizedClasses) {
+        if (alloc.isClassTeacher) {
+          await ClassSection.updateMany(
+            { className: alloc.class, section: alloc.section },
+            { $set: { classTeacher: teacher._id } }
+          );
+        }
+      }
+    }
+
+    await teacher.save();
+
+    if (teacher.user) {
+      const { User } = require('../models/user.model');
+      await User.findByIdAndUpdate(teacher.user, {
+        $set: { assignedClasses: teacher.assignedClasses },
+      });
+    }
+
+    try {
+      const auditLogService = require('./auditLog.service');
+      await auditLogService.logSensitiveChange({
+        user: currentUser?.fullName || currentUser?.username || 'Sub Admin',
+        userId: currentUser?._id,
+        role: currentUser?.role || 'OFFICE',
+        action: 'TEACHER_ALLOCATIONS_UPDATED',
+        module: 'TEACHERS',
+        recordReference: `${teacher.employeeId} (${teacher.fullName})`,
+        reason: reason || 'Updated subject and class teacher allocations',
+        changedFields: [
+          { field: 'assignedSubjects', oldValue: 'Previous', newValue: (teacher.assignedSubjects || []).join(', ') },
+          {
+            field: 'assignedClasses',
+            oldValue: 'Previous',
+            newValue: (teacher.assignedClasses || []).map((c) => `${c.class}-${c.section}:${c.subject}${c.isClassTeacher ? '(CT)' : ''}`).join('; '),
+          },
+        ],
+        result: 'SUCCESS',
+      });
+    } catch (_) {}
+
+    return await Teacher.findById(teacher._id).populate('user', 'username email isActive accountStatus role lastLogin');
+  }
+
+  async updateTeacherStatus(id, { status, reason = '' } = {}, currentUser = null) {
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      throw ApiError.badRequest(`Invalid teacher ID format: '${id}'`);
+    }
+    const nextStatus = String(status || '').trim().toUpperCase();
+    if (!TEACHER_STATUS.includes(nextStatus)) {
+      throw ApiError.badRequest(`Invalid status '${status}'. Allowed: ${TEACHER_STATUS.join(', ')}`);
+    }
+    const teacher = await Teacher.findById(id);
+    if (!teacher) {
+      throw ApiError.notFound(`Teacher with ID '${id}' not found`);
+    }
+    const prevStatus = teacher.status;
+    teacher.status = nextStatus;
+    await teacher.save();
+
+    try {
+      const auditLogService = require('./auditLog.service');
+      await auditLogService.logSensitiveChange({
+        user: currentUser?.fullName || currentUser?.username || 'Sub Admin',
+        userId: currentUser?._id,
+        role: currentUser?.role || 'OFFICE',
+        action: 'TEACHER_STATUS_CHANGED',
+        module: 'TEACHERS',
+        recordReference: `${teacher.employeeId} (${teacher.fullName})`,
+        reason: reason || `Employment status updated from ${prevStatus} to ${nextStatus}`,
+        changedFields: [{ field: 'status', oldValue: prevStatus, newValue: nextStatus }],
+        result: 'SUCCESS',
+      });
+    } catch (_) {}
+
+    return await Teacher.findById(teacher._id).populate('user', 'username email isActive accountStatus role lastLogin');
+  }
+
+  async provisionTeacherAccount(id, { username, password, isActive = true, role } = {}, currentUser = null) {
+    if (!currentUser || !ACCOUNT_PROVISIONING_ROLES.has(String(currentUser.role || '').toUpperCase())) {
+      throw ApiError.forbidden(
+        'Account creation is restricted to the Super Admin.'
+      );
+    }
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      throw ApiError.badRequest(`Invalid teacher ID format: '${id}'`);
+    }
+    const teacher = await Teacher.findById(id);
+    if (!teacher) {
+      throw ApiError.notFound(`Teacher with ID '${id}' not found`);
+    }
+
+    const ALLOWED_EMPLOYEE_ROLES = new Set([
+      'TEACHER',
+      'SUB_ADMIN',
+      'OFFICE',
+      'ADMIN',
+      'FINANCE',
+      'TRANSPORT',
+      'VICE_PRINCIPAL',
+      'SUB_SUPER_ADMIN',
+    ]);
+    const normalizedRequestedRole = role ? String(role).trim().toUpperCase() : null;
+    if (normalizedRequestedRole && !ALLOWED_EMPLOYEE_ROLES.has(normalizedRequestedRole)) {
+      throw ApiError.badRequest(`Invalid employee role assignment: '${normalizedRequestedRole}'`);
+    }
+    const callerRole = String(currentUser.role || '').toUpperCase();
+    const isPrincipalLevel = ['SUPER_ADMIN', 'PLATFORM_ADMIN', 'PRINCIPAL'].includes(callerRole);
+    const resolvedRole =
+      normalizedRequestedRole && (isPrincipalLevel || !['VICE_PRINCIPAL', 'SUB_SUPER_ADMIN'].includes(normalizedRequestedRole))
+        ? normalizedRequestedRole
+        : null;
+
+    const { User } = require('../models/user.model');
+    let linkedUser = teacher.user ? await User.findById(teacher.user) : null;
+    const prevRole = linkedUser?.role || 'NONE';
+    const prevStatus = teacher.accountStatus || 'PENDING_PROVISIONING';
+
+    if (!linkedUser) {
+      const targetUsername = (username || teacher.employeeId).trim().toLowerCase();
+      linkedUser = await User.findOne({ $or: [{ username: targetUsername }, { email: teacher.email }] });
+      if (!linkedUser) {
+        const crypto = require('crypto');
+        linkedUser = await User.create({
+          username: targetUsername,
+          email: teacher.email,
+          password: password || crypto.randomBytes(12).toString('base64url'),
+          fullName: teacher.fullName,
+          phone: teacher.phone || '',
+          role: resolvedRole || 'TEACHER',
+          employeeId: teacher.employeeId,
+          designation: teacher.designation || '',
+          department: teacher.department || '',
+          isActive: Boolean(isActive),
+          assignedClasses: teacher.assignedClasses || [],
+        });
+      } else {
+        linkedUser.isActive = Boolean(isActive);
+        if (resolvedRole) linkedUser.role = resolvedRole;
+        if (password && String(password).length >= 6) {
+          linkedUser.password = password;
+        }
+        await linkedUser.save();
+      }
+    } else {
+      linkedUser.isActive = Boolean(isActive);
+      if (resolvedRole) linkedUser.role = resolvedRole;
+      if (password && String(password).length >= 6) {
+        linkedUser.password = password;
+      }
+      await linkedUser.save();
+    }
+
+    teacher.user = linkedUser._id;
+    teacher.accountStatus = linkedUser.isActive ? 'ACTIVE' : 'DISABLED';
+    await teacher.save();
+
+    try {
+      const auditLogService = require('./auditLog.service');
+      const changedFields = [
+        { field: 'accountStatus', oldValue: prevStatus, newValue: teacher.accountStatus },
+      ];
+      if (resolvedRole && prevRole !== linkedUser.role) {
+        changedFields.push({ field: 'role', oldValue: prevRole, newValue: linkedUser.role });
+      }
+      await auditLogService.logSensitiveChange({
+        user: currentUser.fullName || currentUser.username || 'Executive Admin',
+        userId: currentUser._id,
+        role: currentUser.role,
+        action: resolvedRole && prevRole !== linkedUser.role ? 'TEACHER_ACCOUNT_ROLE_ASSIGNED' : 'TEACHER_ACCOUNT_PROVISIONED',
+        module: 'TEACHERS',
+        recordReference: `${teacher.employeeId} (${teacher.fullName})`,
+        reason: `Login account ${linkedUser.username} (Role: ${linkedUser.role}) set to ${teacher.accountStatus}`,
+        changedFields,
+        result: 'SUCCESS',
+      });
+    } catch (_) {}
+
+    return await Teacher.findById(teacher._id).populate('user', 'username email isActive accountStatus role lastLogin');
+  }
+
+  async updateTeacherPermissions(id, { permissions = {}, reason = '' } = {}, currentUser = null) {
+    if (!currentUser || !ACCOUNT_PROVISIONING_ROLES.has(String(currentUser.role || '').toUpperCase())) {
+      throw ApiError.forbidden(
+        'Privileged account permission assignment is restricted to the Super Admin.'
+      );
+    }
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      throw ApiError.badRequest(`Invalid teacher ID format: '${id}'`);
+    }
+    const teacher = await Teacher.findById(id);
+    if (!teacher) {
+      throw ApiError.notFound(`Teacher with ID '${id}' not found`);
+    }
+
+    const allowedKeys = [
+      'canMarkAttendance',
+      'canEnterMarks',
+      'canCreateExams',
+      'canViewAllStudents',
+      'canManageMaterials',
+      'canSendAnnouncements',
+      'canViewReports',
+    ];
+    const nextPerms = { ...(teacher.permissions ? teacher.permissions.toObject ? teacher.permissions.toObject() : teacher.permissions : {}) };
+    allowedKeys.forEach((k) => {
+      if (permissions[k] !== undefined) nextPerms[k] = Boolean(permissions[k]);
+    });
+    teacher.permissions = nextPerms;
+    await teacher.save();
+
+    try {
+      const auditLogService = require('./auditLog.service');
+      await auditLogService.logSensitiveChange({
+        user: currentUser.fullName || currentUser.username || 'Executive Admin',
+        userId: currentUser._id,
+        role: currentUser.role,
+        action: 'TEACHER_PERMISSIONS_UPDATED',
+        module: 'TEACHERS',
+        recordReference: `${teacher.employeeId} (${teacher.fullName})`,
+        reason: reason || 'Faculty workspace permissions updated by authorized leadership',
+        changedFields: [{ field: 'permissions', oldValue: 'Previous', newValue: JSON.stringify(nextPerms) }],
+        result: 'SUCCESS',
+      });
+    } catch (_) {}
+
+    return await Teacher.findById(teacher._id).populate('user', 'username email isActive accountStatus role lastLogin');
   }
 }
 

@@ -47,6 +47,38 @@ const assignmentSchema = new mongoose.Schema(
       type: mongoose.Schema.Types.ObjectId,
       ref: 'Teacher',
     },
+    teacherName: {
+      type: String,
+      trim: true,
+    },
+    attachments: [
+      {
+        title: { type: String, trim: true },
+        fileType: { type: String, default: 'PDF' },
+        fileSize: { type: String },
+        url: { type: String },
+      },
+    ],
+    submissions: [
+      {
+        student: { type: mongoose.Schema.Types.ObjectId, ref: 'Student' },
+        admissionNo: { type: String, trim: true },
+        studentName: { type: String, trim: true },
+        content: { type: String, trim: true },
+        fileName: { type: String, trim: true },
+        fileSize: { type: String, trim: true },
+        fileUrl: { type: String, trim: true },
+        submittedAt: { type: Date, default: Date.now },
+        status: {
+          type: String,
+          enum: ['Pending', 'Submitted', 'Late', 'Reviewed', 'Returned'],
+          default: 'Submitted',
+        },
+        marksObtained: { type: Number },
+        teacherFeedback: { type: String, trim: true },
+        reviewedAt: { type: Date },
+      },
+    ],
     status: {
       type: String,
       enum: ['ACTIVE', 'COMPLETED', 'ARCHIVED'],

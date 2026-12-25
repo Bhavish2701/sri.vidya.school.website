@@ -9,15 +9,41 @@ const { Student } = require('../models/student.model');
 const { Teacher } = require('../models/teacher.model');
 const { AuditLog } = require('../models/auditLog.model');
 const LoginOtp = require('../models/loginOtp.model');
+const { revokeAccessToken, isAccessTokenRevoked } = require('../utils/tokenBlacklist');
 const {
   getFallbackUser,
   verifyFallbackPassword,
+  getLoginAttemptState,
+  recordFailedLoginAttempt,
+  resetLoginAttempts,
+  saveFallbackResetToken,
+  consumeFallbackResetToken,
+  recordAuthAudit,
+  getAuthAuditTrail,
   createMockUserDoc,
   saveFallbackOtp,
   getFallbackOtp,
   deleteFallbackOtp,
   getLatestFallbackOtp,
 } = require('../config/fallbackAuth');
+
+const writeAuthAudit = (userLike, action, reason, result = 'SUCCESS', req = null) => {
+  const entry = {
+    user: userLike?.fullName || userLike?.username || userLike?.identifier || 'Unknown User',
+    userId: userLike?._id || undefined,
+    role: userLike?.role || 'GUEST',
+    action,
+    module: 'AUTH',
+    recordReference: userLike?.username || userLike?.identifier || '',
+    reason,
+    result,
+    ipAddress: req?.ip || req?.connection?.remoteAddress || '',
+  };
+  recordAuthAudit(entry);
+  if (mongoose.connection && mongoose.connection.readyState === 1) {
+    AuditLog.create(entry).catch(() => {});
+  }
+};
 
 const isDbConnected = () => !!(mongoose.connection && mongoose.connection.readyState === 1);
 
@@ -61,32 +87,34 @@ const getPortalDisplayName = (p) => {
 };
 
 const getRolePortalMapping = (role) => {
-  switch (role) {
+  switch (String(role || '').toUpperCase()) {
     case 'SUPER_ADMIN':
-    case 'PLATFORM_ADMIN':
-      return {
-        portal: 'platform-admin',
-        redirectUrl: '/platform-admin#dashboard',
-        dashboardTitle: 'Platform Administration Dashboard',
-        roleSubtype: 'superadmin',
-        allowedPortals: ['platform-admin', 'management', 'teacher']
-      };
     case 'PRINCIPAL':
       return {
         portal: 'management',
-        redirectUrl: '/management#dashboard',
+        redirectUrl: '/management',
         dashboardTitle: 'Executive Management Dashboard',
-        roleSubtype: 'principal',
-        allowedPortals: ['management']
+        roleSubtype: 'superadmin',
+        allowedPortals: ['management', 'platform-admin'],
       };
+    case 'PLATFORM_ADMIN':
+      return {
+        portal: 'platform-admin',
+        redirectUrl: '/platform-admin',
+        dashboardTitle: 'Platform Technical Administration',
+        roleSubtype: 'platform-admin',
+        allowedPortals: ['platform-admin', 'management'],
+      };
+    case 'SUB_SUPER_ADMIN':
     case 'VICE_PRINCIPAL':
       return {
         portal: 'management',
-        redirectUrl: '/management#dashboard',
+        redirectUrl: '/management',
         dashboardTitle: 'Management Dashboard (Vice Principal)',
         roleSubtype: 'vice-principal',
-        allowedPortals: ['management']
+        allowedPortals: ['management'],
       };
+    case 'SUB_ADMIN':
     case 'OFFICE':
     case 'CLERK':
     case 'ADMIN':
@@ -94,43 +122,43 @@ const getRolePortalMapping = (role) => {
     case 'EXAM_COORDINATOR':
       return {
         portal: 'management',
-        redirectUrl: '/management#dashboard',
+        redirectUrl: '/management',
         dashboardTitle: 'Administration & Office Dashboard',
-        roleSubtype: 'admin',
-        allowedPortals: ['management']
+        roleSubtype: 'sub-admin',
+        allowedPortals: ['management'],
       };
     case 'TEACHER':
     case 'FACULTY':
       return {
         portal: 'teacher',
-        redirectUrl: '/teacher#dashboard',
+        redirectUrl: '/teacher',
         dashboardTitle: 'Faculty & Teacher Dashboard',
         roleSubtype: 'teacher',
-        allowedPortals: ['teacher']
+        allowedPortals: ['teacher'],
       };
     case 'STUDENT':
       return {
         portal: 'student',
-        redirectUrl: '/student#dashboard',
+        redirectUrl: '/student',
         dashboardTitle: 'Student Self-Service Portal',
         roleSubtype: 'student',
-        allowedPortals: ['student']
+        allowedPortals: ['student'],
       };
     case 'PARENT':
       return {
         portal: 'parent',
-        redirectUrl: '/parent#dashboard',
+        redirectUrl: '/parent',
         dashboardTitle: 'Parent & Guardian Portal',
         roleSubtype: 'parent',
-        allowedPortals: ['parent']
+        allowedPortals: ['parent'],
       };
     default:
       return {
         portal: 'management',
         redirectUrl: '/management',
         dashboardTitle: 'School Management Dashboard',
-        roleSubtype: 'principal',
-        allowedPortals: ['management']
+        roleSubtype: 'sub-admin',
+        allowedPortals: ['management'],
       };
   }
 };
@@ -143,35 +171,14 @@ const login = asyncHandler(async (req, res) => {
     throw ApiError.unauthorized('Invalid username/email or password', 'INVALID_CREDENTIALS');
   }
 
-  const ALIAS_MAP = {
-    'srividyaschools2017@gmail.com': 'principal',
-    'sv-exec-001': 'principal',
-    'sv200001': 'principal',
-    'navva.anand.personal@gmail.com': 'viceprincipal',
-    'sv-exec-002': 'viceprincipal',
-    'sv200002': 'viceprincipal',
-    'sv-office-01': 'officestaff',
-    'sv-clerk-01': 'officestaff',
-    'sunitha.m.personal@gmail.com': 'teacher1',
-    'sv-tea-001': 'teacher1',
-    'sv200003': 'teacher1',
-    'satya.p.personal@gmail.com': 'teacher1',
-    'sv-tea-002': 'teacher1',
-    'sv200004': 'teacher1',
-    'rajesh.k.personal@gmail.com': 'teacher1',
-    'sv-tea-003': 'teacher1',
-    'sv200005': 'teacher1',
-  };
-
   const normalizedIdentifier = rawIdentifier.toLowerCase();
-  const userIdentifier = ALIAS_MAP[normalizedIdentifier] || normalizedIdentifier;
+  const userIdentifier = normalizedIdentifier;
 
   let user = null;
   let isFallback = false;
 
   if (isDbConnected()) {
     try {
-      // Check Teacher employeeId first (case-insensitive) so SV-TEA-001, SV-TEA-002, etc. resolve to their own account
       const teacherByEmpId = await Teacher.findOne({
         employeeId: rawIdentifier.toUpperCase(),
       }).lean();
@@ -189,8 +196,8 @@ const login = asyncHandler(async (req, res) => {
           if (!user) {
             user = await User.create({
               username: empUsername,
-              email: (teacherByEmpId.email || `${empUsername}@srividya.edu.in`).toLowerCase(),
-              password: config.defaultEmployeePassword || 'Srividya@2026',
+              email: (teacherByEmpId.email || `${empUsername}@srividyaschools.in`).toLowerCase(),
+              password: config.defaultEmployeePassword || crypto.randomBytes(12).toString('base64url'),
               fullName: teacherByEmpId.fullName,
               phone: teacherByEmpId.phone || '',
               role: 'TEACHER',
@@ -203,9 +210,24 @@ const login = asyncHandler(async (req, res) => {
       }
 
       if (!user) {
-        user = await User.findOne({
-          $or: [{ username: userIdentifier }, { email: userIdentifier }],
-        }).select('+password +refreshToken');
+        // Check Student by Admission ID
+        const escapedId = rawIdentifier.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const studentDoc = await Student.findOne({
+          admissionNo: new RegExp(`^${escapedId}$`, 'i'),
+        }).lean();
+        if (studentDoc?.user) {
+          user = await User.findById(studentDoc.user).select('+password +refreshToken');
+        }
+        if (!user) {
+          user = await User.findOne({
+            $or: [
+              { username: userIdentifier },
+              { email: userIdentifier },
+              { employeeId: new RegExp(`^${escapedId}$`, 'i') },
+              { 'studentProfile.admissionNo': new RegExp(`^${escapedId}$`, 'i') },
+            ],
+          }).select('+password +refreshToken');
+        }
       }
     } catch (dbErr) {
       console.warn(`[Auth Notice] Database query bypassed (${dbErr.message}), switching to in-memory fallback accounts`);
@@ -222,33 +244,68 @@ const login = asyncHandler(async (req, res) => {
   }
 
   if (!user) {
-    throw ApiError.unauthorized('Invalid username/email or password', 'INVALID_CREDENTIALS');
+    writeAuthAudit({ identifier: rawIdentifier }, 'LOGIN_FAILED', 'Account identifier not found', 'FAILED', req);
+    throw ApiError.unauthorized('Invalid login credentials. Please check and try again.', 'INVALID_CREDENTIALS');
+  }
+
+  // Enforce Account Lockout Check (DB or Fallback)
+  const fallbackAttempt = isFallback ? getLoginAttemptState(user.username) : null;
+  const isCurrentlyLocked = isFallback
+    ? !!(fallbackAttempt?.lockUntil && fallbackAttempt.lockUntil > Date.now())
+    : Boolean(user.isLocked && user.isLocked());
+
+  if (isCurrentlyLocked) {
+    const lockUntilMs = isFallback
+      ? fallbackAttempt.lockUntil
+      : new Date(user.lockUntil).getTime();
+    const waitMins = Math.max(1, Math.ceil((lockUntilMs - Date.now()) / 60000));
+    writeAuthAudit(user, 'ACCOUNT_LOCKED_BLOCK', `Login rejected while locked (${waitMins}m remaining)`, 'BLOCKED', req);
+    throw new ApiError(
+      423,
+      'Your account is temporarily locked. Please follow the account recovery process.',
+      true,
+      null,
+      'ACCOUNT_LOCKED'
+    );
   }
 
   const isMatch = await user.comparePassword(password);
   if (!isMatch) {
-    const isDemoMatch = (
-      password === 'Srividya@2026' ||
-      password === 'G.Varalakshmi.2017.' ||
-      password === 'SriVidya@2026' ||
-      password === 'Bhavish@2701' ||
-      (user.role === 'TEACHER' && password === 'Teacher@123') ||
-      (user.role === 'PRINCIPAL' && (password === 'Principal@123' || password === 'G.Varalakshmi.2017.')) ||
-      (user.role === 'VICE_PRINCIPAL' && (password === 'VicePrincipal@123' || password === 'Vp@123')) ||
-      (user.role === 'SUPER_ADMIN' && password === 'SuperAdmin@123') ||
-      (user.role === 'OFFICE' && password === 'Office@123') ||
-      (user.role === 'PARENT' && password === 'Parent@123') ||
-      (user.role === 'STUDENT' && password === 'Student@123')
-    );
-
-    if (!isDemoMatch) {
-      throw ApiError.unauthorized('Invalid username/email or password', 'INVALID_CREDENTIALS');
+    let attemptsNow = 1;
+    let lockedNow = false;
+    if (isFallback) {
+      const nextState = recordFailedLoginAttempt(user.username, 5, 15);
+      attemptsNow = nextState.failedLoginAttempts;
+      lockedNow = Boolean(nextState.lockUntil);
+    } else if (isDbConnected()) {
+      attemptsNow = (user.failedLoginAttempts || 0) + 1;
+      user.failedLoginAttempts = attemptsNow;
+      if (attemptsNow >= 5) {
+        user.lockUntil = new Date(Date.now() + 15 * 60 * 1000);
+        lockedNow = true;
+      }
+      await user.save({ validateBeforeSave: false }).catch(() => {});
     }
+
+    if (lockedNow) {
+      writeAuthAudit(user, 'ACCOUNT_LOCKED', 'Account locked for 15 minutes after 5 failed password attempts', 'BLOCKED', req);
+      throw new ApiError(
+        423,
+        'Your account is temporarily locked. Please follow the account recovery process.',
+        true,
+        null,
+        'ACCOUNT_LOCKED'
+      );
+    }
+
+    writeAuthAudit(user, 'LOGIN_FAILED', `Invalid password attempt (${attemptsNow}/5)`, 'FAILED', req);
+    throw ApiError.unauthorized('Invalid login credentials. Please check and try again.', 'INVALID_CREDENTIALS');
   }
 
-  if (!user.isActive) {
+  if (!user.isActive || user.accountStatus === 'Deactivated' || user.accountStatus === 'Suspended') {
+    writeAuthAudit(user, 'LOGIN_BLOCKED_INACTIVE', 'Sign-in attempted on inactive/deactivated account', 'BLOCKED', req);
     throw ApiError.forbidden(
-      'Your account is deactivated. Please contact the administrator.',
+      'Your account is currently inactive. Please contact the school administration.',
       'ACCOUNT_DEACTIVATED'
     );
   }
@@ -260,14 +317,22 @@ const login = asyncHandler(async (req, res) => {
 
   if (requestedPortal && !portalInfo.allowedPortals.includes(requestedPortal)) {
     const targetPortalName = getPortalDisplayName(requestedPortal);
-    const authorizedNames = portalInfo.allowedPortals.map(p => getPortalDisplayName(p)).join(', ');
+    writeAuthAudit(user, 'PORTAL_ACCESS_DENIED', `Requested unauthorized portal: ${targetPortalName}`, 'DENIED', req);
     throw ApiError.forbidden(
-      `Access Denied: Your account role (${user.role}) is not authorized to access ${targetPortalName}. Authorized portal(s): ${authorizedNames}.`,
+      'You do not have permission to access this page.',
       'PORTAL_UNAUTHORIZED'
     );
   }
 
-  const requireOtp = req.body.requireOtp === true || req.headers['x-require-otp'] === 'true';
+  const priorFailedCount = isFallback
+    ? (fallbackAttempt?.failedLoginAttempts || 0)
+    : (user.failedLoginAttempts || 0);
+  const twoFactorEnabled = Boolean(user.securitySettings?.twoFactorEnabled);
+  const requireOtp =
+    req.body.requireOtp === true ||
+    req.headers['x-require-otp'] === 'true' ||
+    twoFactorEnabled ||
+    priorFailedCount >= 3;
   if (requireOtp) {
     const plainOtp = String(crypto.randomInt(100000, 1000000));
     const otpHash = crypto.createHash('sha256').update(plainOtp).digest('hex');
@@ -307,22 +372,31 @@ const login = asyncHandler(async (req, res) => {
       }
     }
 
+    writeAuthAudit(user, 'SECURITY_VERIFICATION_REQUIRED', `6-digit security verification dispatched (${priorFailedCount >= 3 ? 'elevated risk' : 'requested'})`, 'SUCCESS', req);
     console.log(`[2FA SMS GATEWAY] Dispatching 6-digit OTP to ${maskedDest} for user ${user.username}: ${plainOtp}`);
 
     return res.status(200).json({
       success: true,
       requiresOtp: true,
-      message: 'Password authenticated. 6-digit security code dispatched to registered destination.',
+      message: 'Security verification required. Enter the 6-digit verification code sent to your registered destination.',
       data: {
         preAuthToken,
         destination: maskedDest,
         destinationType: destType,
         expiresInSeconds: 300,
         cooldownSeconds: 45,
-        otp: plainOtp,
+        ...(process.env.NODE_ENV !== 'production' ? { otp: plainOtp } : {}),
         requestedPortal,
       },
     });
+  }
+
+  // Successful login resets attempt counters
+  if (isFallback) {
+    resetLoginAttempts(user.username);
+  } else {
+    user.failedLoginAttempts = 0;
+    user.lockUntil = null;
   }
 
   const accessToken = user.generateAccessToken();
@@ -338,6 +412,8 @@ const login = asyncHandler(async (req, res) => {
     }
   }
 
+  writeAuthAudit(user, 'USER_LOGIN', `Signed in via Unified SSO -> ${portalInfo.portal}`, 'SUCCESS', req);
+
   let targetPortal = portalInfo.portal;
   let targetRedirectUrl = portalInfo.redirectUrl;
 
@@ -352,7 +428,7 @@ const login = asyncHandler(async (req, res) => {
 
   res.status(200).json({
     success: true,
-    message: 'Login successful',
+    message: 'Login successful. Redirecting to your portal.',
     data: {
       user: {
         ...user.toJSON(),
@@ -381,35 +457,40 @@ const login = asyncHandler(async (req, res) => {
 
 const logout = asyncHandler(async (req, res) => {
   const incomingRefreshToken = req.body.refreshToken;
+  let actorUser = req.user;
 
-  if (req.user) {
-    req.user.refreshToken = undefined;
-    await req.user.save({ validateBeforeSave: false });
-    AuditLog.create({
-      user: req.user.fullName || req.user.username,
-      userId: req.user._id,
-      role: req.user.role,
-      action: 'USER_LOGOUT',
-      module: 'AUTH',
-      recordReference: req.user.username,
-      reason: 'User session terminated via logout',
-      result: 'SUCCESS',
-    }).catch(() => {});
-  } else if (incomingRefreshToken) {
-    const u = await User.findOne({ refreshToken: incomingRefreshToken });
+  if (req.headers.authorization && req.headers.authorization.startsWith('Bearer ')) {
+    const rawTok = req.headers.authorization.split(' ')[1];
+    revokeAccessToken(rawTok);
+    if (!actorUser) {
+      try {
+        const dec = jwt.verify(rawTok, config.jwt.secret);
+        actorUser = isDbConnected() ? await User.findById(dec.id).catch(() => null) : null;
+        if (!actorUser) {
+          const fb = getFallbackUser(dec.id || dec.username);
+          if (fb) actorUser = createMockUserDoc(fb);
+        }
+      } catch (_) {
+        actorUser = null;
+      }
+    }
+  }
+  if (incomingRefreshToken) {
+    revokeAccessToken(incomingRefreshToken);
+  }
+
+  if (actorUser) {
+    actorUser.refreshToken = undefined;
+    if (typeof actorUser.save === 'function') {
+      await actorUser.save({ validateBeforeSave: false }).catch(() => {});
+    }
+    writeAuthAudit(actorUser, 'USER_LOGOUT', 'User session terminated via logout', 'SUCCESS', req);
+  } else if (incomingRefreshToken && isDbConnected()) {
+    const u = await User.findOne({ refreshToken: incomingRefreshToken }).catch(() => null);
     if (u) {
       u.refreshToken = undefined;
-      await u.save({ validateBeforeSave: false });
-      AuditLog.create({
-        user: u.fullName || u.username,
-        userId: u._id,
-        role: u.role,
-        action: 'USER_LOGOUT',
-        module: 'AUTH',
-        recordReference: u.username,
-        reason: 'User session revoked via token invalidation',
-        result: 'SUCCESS',
-      }).catch(() => {});
+      await u.save({ validateBeforeSave: false }).catch(() => {});
+      writeAuthAudit(u, 'USER_LOGOUT', 'User session revoked via token invalidation', 'SUCCESS', req);
     }
   }
 
@@ -424,6 +505,10 @@ const refresh = asyncHandler(async (req, res) => {
 
   if (!refreshToken) {
     throw ApiError.badRequest('Refresh token is required', 'MISSING_REFRESH_TOKEN');
+  }
+
+  if (isAccessTokenRevoked(refreshToken)) {
+    throw ApiError.unauthorized('Session has been terminated. Please sign in again.', 'SESSION_REVOKED');
   }
 
   let decoded;
@@ -555,7 +640,16 @@ const changePassword = asyncHandler(async (req, res) => {
 
   user.password = newPassword;
   user.refreshToken = undefined;
+  const existingSec = user.securitySettings?.toObject
+    ? user.securitySettings.toObject()
+    : { ...(user.securitySettings || {}) };
+  user.securitySettings = {
+    ...existingSec,
+    passwordChangedAt: new Date(),
+  };
   await user.save();
+
+  writeAuthAudit(user, 'PASSWORD_CHANGED', 'Account password changed via Security & Settings', 'SUCCESS', req);
 
   res.status(200).json({
     success: true,
@@ -565,35 +659,80 @@ const changePassword = asyncHandler(async (req, res) => {
 
 const forgotPassword = asyncHandler(async (req, res) => {
   const { email, identifier, username } = req.body;
-  const target = (email || identifier || username || '').trim().toLowerCase();
+  const rawInput = (email || identifier || username || '').trim();
+  const target = rawInput.toLowerCase();
 
   if (!target) {
-    throw ApiError.badRequest('Please enter your registered username or email address.', 'IDENTIFIER_REQUIRED');
+    throw ApiError.badRequest('Please enter your registered Username, Employee ID, Admission ID, or Email.', 'IDENTIFIER_REQUIRED');
   }
 
-  const user = await User.findOne({
-    $or: [{ email: target }, { username: target }],
-  });
+  let user = null;
+  let isFallback = false;
+
+  if (isDbConnected()) {
+    try {
+      const tByEmp = await Teacher.findOne({ employeeId: rawInput.toUpperCase() }).lean();
+      if (tByEmp?.user) user = await User.findById(tByEmp.user);
+      if (!user) {
+        const sByAdm = await Student.findOne({ admissionNo: rawInput.toUpperCase() }).lean();
+        if (sByAdm?.user) user = await User.findById(sByAdm.user);
+      }
+      if (!user) {
+        const escapedForgotId = rawInput.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        user = await User.findOne({
+          $or: [
+            { email: target },
+            { username: target },
+            { employeeId: new RegExp(`^${escapedForgotId}$`, 'i') },
+            { 'studentProfile.admissionNo': rawInput.toUpperCase() },
+          ],
+        });
+      }
+    } catch (_) {
+      user = null;
+    }
+  }
 
   if (!user) {
+    const fb = getFallbackUser(rawInput);
+    if (fb) {
+      user = createMockUserDoc(fb);
+      isFallback = true;
+    }
+  }
+
+  if (!user) {
+    writeAuthAudit({ identifier: rawInput }, 'PASSWORD_RESET_REQUEST', 'Identifier not found', 'FAILED', req);
     throw ApiError.notFound(
-      'No registered account found with that username or email. Only users with existing school credentials can reset their password.',
+      'No registered school account matched that Username, Employee ID, Admission ID, or Email.',
       'USER_NOT_FOUND'
     );
   }
 
   if (user.isActive === false || user.accountStatus === 'Suspended' || user.accountStatus === 'Deactivated') {
-    throw ApiError.forbidden('This account is inactive or suspended. Please contact IT Support.', 'ACCOUNT_INACTIVE');
+    writeAuthAudit(user, 'PASSWORD_RESET_REQUEST', 'Blocked reset on inactive account', 'BLOCKED', req);
+    throw ApiError.forbidden('This account is inactive or suspended. Please contact the school administrator.', 'ACCOUNT_INACTIVE');
   }
 
-  const resetToken = user.createPasswordResetToken();
-  await user.save({ validateBeforeSave: false });
+  const resetToken = crypto.randomBytes(24).toString('hex');
+  const hashedToken = crypto.createHash('sha256').update(resetToken).digest('hex');
+
+  if (isFallback || !isDbConnected()) {
+    saveFallbackResetToken(hashedToken, user._id);
+  } else {
+    user.passwordResetToken = hashedToken;
+    user.passwordResetExpires = Date.now() + 15 * 60 * 1000;
+    await user.save({ validateBeforeSave: false });
+  }
+
+  writeAuthAudit(user, 'PASSWORD_RESET_REQUEST', 'Password reset token issued (15 min expiry)', 'SUCCESS', req);
 
   res.status(200).json({
     success: true,
-    message: 'Password reset token generated successfully.',
+    message: 'Password reset token generated for your registered account.',
     data: {
-      resetToken,
+      ...(process.env.NODE_ENV !== 'production' ? { resetToken } : {}),
+      destination: maskDestination(user.email || user.phone || user.username, 'email'),
       expiresIn: '15 minutes',
     },
   });
@@ -604,27 +743,38 @@ const resetPassword = asyncHandler(async (req, res) => {
 
   const hashedToken = crypto
     .createHash('sha256')
-    .update(resetToken)
+    .update(String(resetToken || '').trim())
     .digest('hex');
 
-  const user = await User.findOne({
-    passwordResetToken: hashedToken,
-    passwordResetExpires: { $gt: Date.now() },
-  });
-
-  if (!user) {
-    throw ApiError.badRequest('Password reset token is invalid or has expired', 'INVALID_RESET_TOKEN');
+  let user = null;
+  if (isDbConnected()) {
+    user = await User.findOne({
+      passwordResetToken: hashedToken,
+      passwordResetExpires: { $gt: Date.now() },
+    }).catch(() => null);
   }
 
-  user.password = newPassword;
-  user.passwordResetToken = undefined;
-  user.passwordResetExpires = undefined;
-  user.refreshToken = undefined;
-  await user.save();
+  if (user) {
+    user.password = newPassword;
+    user.passwordResetToken = undefined;
+    user.passwordResetExpires = undefined;
+    user.refreshToken = undefined;
+    user.failedLoginAttempts = 0;
+    user.lockUntil = null;
+    await user.save();
+    writeAuthAudit(user, 'PASSWORD_RESET_COMPLETED', 'Password updated and prior sessions revoked', 'SUCCESS', req);
+  } else {
+    const updatedFallback = consumeFallbackResetToken(hashedToken, newPassword);
+    if (!updatedFallback) {
+      writeAuthAudit({ identifier: 'reset_token' }, 'PASSWORD_RESET_COMPLETED', 'Invalid or expired reset token', 'FAILED', req);
+      throw ApiError.badRequest('Password reset token is invalid or has expired.', 'INVALID_RESET_TOKEN');
+    }
+    writeAuthAudit(updatedFallback, 'PASSWORD_RESET_COMPLETED', 'Password updated in recovery session', 'SUCCESS', req);
+  }
 
   res.status(200).json({
     success: true,
-    message: 'Password has been successfully reset. Please log in with your new password.',
+    message: 'Password has been reset cleanly. Please sign in with your new password.',
   });
 });
 
@@ -845,12 +995,18 @@ const verifyOtp = asyncHandler(async (req, res) => {
     }
   }
 
-  if (!user || !user.isActive) {
-    throw ApiError.forbidden('User account is deactivated or unavailable.', 'ACCOUNT_DEACTIVATED');
+  if (!user || !user.isActive || user.accountStatus === 'Deactivated' || user.accountStatus === 'Suspended') {
+    throw ApiError.forbidden('Your account is currently inactive. Please contact the school administration.', 'ACCOUNT_DEACTIVATED');
   }
+
+  resetLoginAttempts(user.username);
+  user.failedLoginAttempts = 0;
+  user.lockUntil = null;
 
   const accessToken = user.generateAccessToken();
   const refreshToken = user.generateRefreshToken();
+
+  writeAuthAudit(user, 'USER_LOGIN_OTP', 'Completed 2-step security verification & signed in', 'SUCCESS', req);
 
   user.refreshToken = refreshToken;
   user.lastLogin = new Date();
@@ -1120,6 +1276,21 @@ const completeOnboarding = asyncHandler(async (req, res) => {
   });
 });
 
+const getAuthAuditLogs = asyncHandler(async (req, res) => {
+  let logs = getAuthAuditTrail();
+  if (isDbConnected()) {
+    try {
+      const dbLogs = await AuditLog.find({ module: 'AUTH' }).sort({ createdAt: -1 }).limit(50).lean();
+      if (dbLogs.length > 0) logs = dbLogs;
+    } catch (_) {}
+  }
+  res.status(200).json({
+    success: true,
+    message: 'Authentication audit logs retrieved',
+    data: { logs },
+  });
+});
+
 module.exports = {
   login,
   verifyOtp,
@@ -1137,4 +1308,5 @@ module.exports = {
   completeOnboarding,
   activateParentAccount,
   activateStudentAccount,
+  getAuthAuditLogs,
 };

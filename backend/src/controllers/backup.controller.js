@@ -90,6 +90,13 @@ const getRecoveryRequest = async (req, res) => {
 
 const createRecoveryRequest = async (req, res) => {
   try {
+    const phrase = String(req.body.confirmationPhrase || '').trim().toUpperCase();
+    if (phrase !== 'CONFIRM RESTORE') {
+      return res.status(400).json({
+        success: false,
+        message: 'Security verification failed: confirmationPhrase "CONFIRM RESTORE" is required to initiate data restoration.',
+      });
+    }
     const operator = req.body.operator || req.user?.username || 'Platform Administrator';
     const result = await BackupService.createRecoveryRequest(req.body, operator);
     if (!result.success) {
@@ -103,10 +110,20 @@ const createRecoveryRequest = async (req, res) => {
 
 const approveRecoveryRequest = async (req, res) => {
   try {
+    const action = String(req.body.action || 'APPROVE').toUpperCase();
+    if (action !== 'REJECT') {
+      const phrase = String(req.body.confirmationPhrase || '').trim().toUpperCase();
+      if (phrase !== 'CONFIRM APPROVAL') {
+        return res.status(400).json({
+          success: false,
+          message: 'Security verification failed: confirmationPhrase "CONFIRM APPROVAL" is required to authorize recovery execution.',
+        });
+      }
+    }
     const approver = req.body.approver || {
-      userId: req.user?.userId || 'USR-PLAT-OWNER',
-      name: req.user?.username || 'Trust Secretary',
-      role: 'Platform Owner'
+      userId: String(req.user?._id || req.user?.userId || 'USR-PLAT-OWNER'),
+      name: req.user?.fullName || req.user?.username || 'Principal',
+      role: req.user?.role || 'PRINCIPAL'
     };
     const result = await BackupService.approveAndExecuteRecovery(req.params.recoveryId, req.body, approver);
     if (!result.success) {

@@ -10,6 +10,12 @@ router.use((req, res, next) => {
         const domainMap = {
           students: 'STUDENTS',
           documents: 'DOCUMENTS',
+          certificates: 'CERTIFICATES',
+          transport: 'TRANSPORT',
+          leaves: 'LEAVES',
+          inventory: 'INVENTORY',
+          tasks: 'TASKS',
+          notices: 'NOTICES',
           teachers: 'TEACHERS',
           academic: 'ACADEMICS',
           attendance: 'ATTENDANCE',
@@ -57,6 +63,9 @@ router.use('/students', studentRoutes);
 
 const documentRoutes = require('./document.routes');
 router.use('/documents', documentRoutes);
+
+const certificateRoutes = require('./certificate.routes');
+router.use('/certificates', certificateRoutes);
 
 const marksRoutes = require('./marks.routes');
 router.use('/marks', marksRoutes);
@@ -130,10 +139,10 @@ const schoolGatewayRoutes = require('./schoolGateway.routes');
 const globalActionPatternRoutes = require('./globalActionPattern.routes');
 const platformWorkflowRoutes = require('./platformWorkflow.routes');
 const { authenticateUser, authorizeRoles } = require('../middleware/rbac.middleware');
-const requirePlatformAdmin = [authenticateUser, authorizeRoles('SUPER_ADMIN')];
+const requirePlatformAdmin = [authenticateUser, authorizeRoles('SUPER_ADMIN', 'PLATFORM_ADMIN', 'PRINCIPAL')];
 
 const platformRouter = express.Router();
-platformRouter.use(authenticateUser, authorizeRoles('SUPER_ADMIN'));
+platformRouter.use(authenticateUser, authorizeRoles('SUPER_ADMIN', 'PLATFORM_ADMIN', 'PRINCIPAL'));
 platformRouter.get('/dashboard', dashboardController.getPlatformDashboard);
 platformRouter.use('/institutions', institutionRoutes);
 platformRouter.use('/config', schoolConfigRoutes);
@@ -164,7 +173,7 @@ router.use('/modules', masterModulesRouter);
 
 router.use('/platform', platformRouter);
 router.use('/institutions', ...requirePlatformAdmin, institutionRoutes);
-router.use('/schools/config', authenticateUser, authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL'), schoolConfigRoutes);
+router.use('/schools/config', authenticateUser, authorizeRoles('SUPER_ADMIN', 'PLATFORM_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'SUB_SUPER_ADMIN'), schoolConfigRoutes);
 router.use('/onboarding', ...requirePlatformAdmin, onboardingRoutes);
 router.use('/platform/users', ...requirePlatformAdmin, userAccountRoutes);
 router.use('/platform/roles', ...requirePlatformAdmin, roleTemplateRoutes);
@@ -199,9 +208,11 @@ router.use('/timetable', timetableRoutes);
 const disciplineRoutes = require('./discipline.routes');
 const eventRoutes = require('./event.routes');
 const appointmentRoutes = require('../modules/appointments/routes');
+const contactRoutes = require('./contact.routes');
 router.use('/discipline', disciplineRoutes);
 router.use('/events', eventRoutes);
 router.use('/appointments', appointmentRoutes);
+router.use('/contact', contactRoutes);
 
 const analyticsRoutes = require('./analytics.routes');
 router.use('/analytics', analyticsRoutes);
@@ -217,5 +228,20 @@ router.use('/backup', authenticateUser, authorizeRoles('SUPER_ADMIN', 'PRINCIPAL
 
 const complianceRoutes = require('./compliance.routes');
 router.use('/compliance', complianceRoutes);
+
+const transportRoutes = require('./transport.routes');
+router.use('/transport', transportRoutes);
+
+const leaveRoutes = require('./leave.routes');
+router.use('/leaves', leaveRoutes);
+
+const inventoryRoutes = require('./inventory.routes');
+router.use('/inventory', inventoryRoutes);
+
+const taskRoutes = require('./task.routes');
+router.use('/tasks', taskRoutes);
+
+const noticeRoutes = require('./notice.routes');
+router.use('/notices', noticeRoutes);
 
 module.exports = router;

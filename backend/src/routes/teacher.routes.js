@@ -41,7 +41,7 @@ router
   )
   .post(
     authenticateUser,
-    authorizeRoles('TEACHER', 'SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE'),
+    authorizeRoles('TEACHER', 'SUPER_ADMIN', 'PLATFORM_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'SUB_ADMIN', 'ADMIN'),
     validateApplyLeave,
     teacherController.applyLeave
   );
@@ -49,7 +49,7 @@ router
 router.patch(
   '/leaves/:id/status',
   authenticateUser,
-  authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE'),
+  authorizeRoles('SUPER_ADMIN', 'PLATFORM_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'SUB_ADMIN', 'ADMIN'),
   validateReviewLeave,
   teacherController.reviewLeave
 );
@@ -90,20 +90,34 @@ router
 router.get(
   '/non-teaching',
   authenticateUser,
-  authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE'),
+  authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'SUB_ADMIN', 'ADMIN'),
   teacherController.getNonTeachingStaff
+);
+
+router.get(
+  '/employee-ids/next',
+  authenticateUser,
+  authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'SUB_ADMIN', 'ADMIN'),
+  teacherController.getNextEmployeeId
+);
+
+router.get(
+  '/employee-ids/check',
+  authenticateUser,
+  authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'SUB_ADMIN', 'ADMIN'),
+  teacherController.checkEmployeeId
 );
 
 router
   .route('/')
   .get(
     authenticateUser,
-    authorizeRoles('TEACHER', 'SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE'),
+    authorizeRoles('TEACHER', 'SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'SUB_ADMIN', 'ADMIN'),
     teacherController.getTeachers
   )
   .post(
     authenticateUser,
-    authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE'),
+    authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'SUB_ADMIN', 'ADMIN'),
     validateCreateTeacher,
     teacherController.createTeacher
   );
@@ -112,12 +126,12 @@ router
   .route('/:id')
   .get(
     authenticateUser,
-    authorizeRoles('TEACHER', 'SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE'),
+    authorizeRoles('TEACHER', 'SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'SUB_ADMIN', 'ADMIN'),
     teacherController.getTeacherById
   )
   .patch(
     authenticateUser,
-    authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'TEACHER'),
+    authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'SUB_ADMIN', 'ADMIN', 'TEACHER'),
     validateUpdateTeacher,
     teacherController.updateTeacher
   )
@@ -126,5 +140,41 @@ router
     authorizeRoles('SUPER_ADMIN', 'PRINCIPAL'),
     teacherController.deleteTeacher
   );
+
+router.patch(
+  '/:id/employee-id',
+  authenticateUser,
+  authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'SUB_ADMIN', 'ADMIN'),
+  teacherController.updateEmployeeId
+);
+
+router.patch(
+  '/:id/allocations',
+  authenticateUser,
+  authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'SUB_ADMIN', 'ADMIN'),
+  teacherController.updateTeacherAllocations
+);
+
+router.patch(
+  '/:id/status',
+  authenticateUser,
+  authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'SUB_ADMIN', 'ADMIN'),
+  teacherController.updateTeacherStatus
+);
+
+// Strictly restricted to Super Admin / Principal for account creation and privileged permission assignment
+router.post(
+  '/:id/account',
+  authenticateUser,
+  authorizeRoles('SUPER_ADMIN', 'PLATFORM_ADMIN', 'PRINCIPAL'),
+  teacherController.provisionTeacherAccount
+);
+
+router.patch(
+  '/:id/permissions',
+  authenticateUser,
+  authorizeRoles('SUPER_ADMIN', 'PLATFORM_ADMIN', 'PRINCIPAL'),
+  teacherController.updateTeacherPermissions
+);
 
 module.exports = router;

@@ -146,4 +146,85 @@ describe('03 - Students Module API Test Suite', () => {
       expect(res.body.success).toBe(false);
     });
   });
+
+  describe('Sub Admin (OFFICE) Student Management Operations', () => {
+    it('should retrieve next admission number and check availability (200)', async () => {
+      const nextRes = await request(app)
+        .get('/api/v1/students/admission-numbers/next')
+        .set('Authorization', `Bearer ${fixtures.tokens.office}`);
+
+      expect(nextRes.status).toBe(200);
+      expect(nextRes.body.success).toBe(true);
+      expect(nextRes.body.data.nextAdmissionNo).toMatch(/^SV-\d{4,}$/);
+
+      const checkTaken = await request(app)
+        .get('/api/v1/students/admission-numbers/check?admissionNo=ADM-TEST-1001')
+        .set('Authorization', `Bearer ${fixtures.tokens.office}`);
+
+      expect(checkTaken.status).toBe(200);
+      expect(checkTaken.body.data.available).toBe(false);
+    });
+
+    it('should allow Sub Admin to update admission number, allocate class/section, update status, and edit guardian details', async () => {
+      const createRes = await request(app)
+        .post('/api/v1/students')
+        .set('Authorization', `Bearer ${fixtures.tokens.office}`)
+        .send({
+          admissionNo: 'SV-8801',
+          fullName: 'Aarav SubAdmin Test',
+          gender: 'male',
+          class: '8',
+          section: 'A',
+          parentName: 'Ramesh Rao',
+          parentPhone: '9848011111',
+        });
+
+      expect(createRes.status).toBe(201);
+      const stu = createRes.body.data.student;
+
+      const admRes = await request(app)
+        .patch(`/api/v1/students/${stu._id}/admission-number`)
+        .set('Authorization', `Bearer ${fixtures.tokens.office}`)
+        .send({ admissionNo: 'SV-8802', reason: 'Corrected intake serial' });
+
+      expect(admRes.status).toBe(200);
+      expect(admRes.body.data.student.admissionNo).toBe('SV-8802');
+
+      const allocRes = await request(app)
+        .patch('/api/v1/students/bulk/allocate-class')
+        .set('Authorization', `Bearer ${fixtures.tokens.office}`)
+        .send({
+          studentIds: [stu._id],
+          targetClass: '9',
+          targetSection: 'B',
+          reason: 'Section rebalancing',
+        });
+
+      expect(allocRes.status).toBe(200);
+      expect(allocRes.body.data.updatedCount).toBe(1);
+      expect(allocRes.body.data.students[0].class).toBe('9');
+      expect(allocRes.body.data.students[0].section).toBe('B');
+
+      const editRes = await request(app)
+        .patch(`/api/v1/students/${stu._id}`)
+        .set('Authorization', `Bearer ${fixtures.tokens.office}`)
+        .send({
+          parentName: 'Suresh Rao',
+          parentPhone: '9848022222',
+          guardianDetails: { name: 'Suresh Rao', relation: 'Father', phone: '9848022222', isVerified: true },
+          auditReason: 'Updated guardian phone',
+        });
+
+      expect(editRes.status).toBe(200);
+      expect(editRes.body.data.student.parentName).toBe('Suresh Rao');
+
+      const statusRes = await request(app)
+        .patch(`/api/v1/students/${stu._id}/status`)
+        .set('Authorization', `Bearer ${fixtures.tokens.office}`)
+        .send({ status: 'INACTIVE', reason: 'Long leave' });
+
+      expect(statusRes.status).toBe(200);
+      expect(statusRes.body.data.student.status).toBe('INACTIVE');
+    });
+  });
 });

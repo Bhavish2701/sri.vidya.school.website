@@ -1,8 +1,9 @@
 const mongoose = require('mongoose');
 
-const PAYMENT_METHODS = ['UPI', 'CARD', 'NETBANKING', 'CASH', 'DEMAND_DRAFT', 'CHEQUE', 'POS'];
+const PAYMENT_METHODS = ['UPI', 'CARD', 'NETBANKING', 'BANK_TRANSFER', 'CASH', 'DEMAND_DRAFT', 'CHEQUE', 'POS'];
 const PAYMENT_STATUSES = ['CREATED', 'SUCCESS', 'FAILED', 'REFUNDED'];
 const PAYMENT_CHANNELS = ['ONLINE_GATEWAY', 'OFFLINE_COUNTER', 'BANK_TRANSFER'];
+const VERIFICATION_STATUSES = ['PENDING_VERIFICATION', 'VERIFIED', 'DISPUTED'];
 
 const paymentSchema = new mongoose.Schema(
   {
@@ -102,6 +103,26 @@ const paymentSchema = new mongoose.Schema(
     verifiedAt: {
       type: Date,
     },
+    verifiedBy: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+    },
+    verificationStatus: {
+      type: String,
+      enum: VERIFICATION_STATUSES,
+      default: 'VERIFIED',
+      index: true,
+    },
+    verifiedByName: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+    verificationRemarks: {
+      type: String,
+      trim: true,
+      default: '',
+    },
     failureReason: {
       type: String,
       trim: true,
@@ -129,4 +150,5 @@ module.exports = {
   PAYMENT_METHODS,
   PAYMENT_STATUSES,
   PAYMENT_CHANNELS,
+  VERIFICATION_STATUSES,
 };

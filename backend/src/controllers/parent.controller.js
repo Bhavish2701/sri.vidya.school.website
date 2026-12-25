@@ -54,12 +54,24 @@ const applyChildLeave = asyncHandler(async (req, res) => {
 
 const getMessages = asyncHandler(async (req, res) => {
   const messages = await parentService.getMessages(req.user);
-  sendSuccess(res, { messages }, 'Messages retrieved successfully', 200);
+  const unreadCount = messages.filter((m) => !m.isRead).length;
+  sendSuccess(res, { messages, unreadCount }, 'Messages retrieved successfully', 200);
 });
 
 const sendMessage = asyncHandler(async (req, res) => {
   const message = await parentService.sendMessage(req.user, req.child || null, req.body);
-  sendSuccess(res, { message }, 'Message sent to teacher successfully', 201);
+  sendSuccess(res, { message }, 'Message sent to authorised school channel successfully', 201);
+});
+
+const markMessageRead = asyncHandler(async (req, res) => {
+  const isRead = req.body?.isRead !== undefined ? Boolean(req.body.isRead) : true;
+  const result = await parentService.markMessageRead(req.user, req.params.messageId, isRead);
+  sendSuccess(res, result, 'Message read status updated successfully', 200);
+});
+
+const markAllMessagesRead = asyncHandler(async (req, res) => {
+  const result = await parentService.markAllMessagesRead(req.user);
+  sendSuccess(res, result, 'All messages marked as read', 200);
 });
 
 const getNotifications = asyncHandler(async (req, res) => {
@@ -107,9 +119,24 @@ const getChildDocuments = asyncHandler(async (req, res) => {
   sendSuccess(res, data, 'Child documents retrieved successfully', 200);
 });
 
+const requestChildCertificate = asyncHandler(async (req, res) => {
+  const data = await parentService.requestChildCertificate(req.user, req.child, req.body);
+  sendSuccess(res, data, 'Certificate request submitted for administration approval', 201);
+});
+
 const getHelpSupport = asyncHandler(async (req, res) => {
   const data = await parentService.getHelpSupport(req.user);
   sendSuccess(res, data, 'Help & Support FAQs retrieved successfully', 200);
+});
+
+const getSettings = asyncHandler(async (req, res) => {
+  const data = await parentService.getSettings(req.user);
+  sendSuccess(res, data, 'Parent settings & security info retrieved successfully', 200);
+});
+
+const updateSettings = asyncHandler(async (req, res) => {
+  const data = await parentService.updateSettings(req.user, req.body);
+  sendSuccess(res, data, 'Parent preferences updated successfully', 200);
 });
 
 const submitHelpSupportTicket = asyncHandler(async (req, res) => {
@@ -127,6 +154,21 @@ const getCorrectionRequests = asyncHandler(async (req, res) => {
   sendSuccess(res, data, 'Correction requests retrieved successfully', 200);
 });
 
+const getChildTimetable = asyncHandler(async (req, res) => {
+  const data = await parentService.getChildTimetable(req.user, req.child);
+  sendSuccess(res, data, 'Child timetable retrieved successfully', 200);
+});
+
+const getChildStudyMaterials = asyncHandler(async (req, res) => {
+  const data = await parentService.getChildStudyMaterials(req.user, req.child);
+  sendSuccess(res, data, 'Child study materials retrieved successfully', 200);
+});
+
+const getChildTransport = asyncHandler(async (req, res) => {
+  const data = await parentService.getChildTransport(req.user, req.child);
+  sendSuccess(res, data, 'Child transport information retrieved successfully', 200);
+});
+
 module.exports = {
   getProfile,
   updateProfile,
@@ -140,6 +182,8 @@ module.exports = {
   applyChildLeave,
   getMessages,
   sendMessage,
+  markMessageRead,
+  markAllMessagesRead,
   getNotifications,
   getChildProfile,
   getChildAcademicProgress,
@@ -149,7 +193,13 @@ module.exports = {
   bookAppointment,
   getEvents,
   getChildDocuments,
+  requestChildCertificate,
+  getChildTimetable,
+  getChildStudyMaterials,
+  getChildTransport,
   getHelpSupport,
+  getSettings,
+  updateSettings,
   submitHelpSupportTicket,
   submitCorrectionRequest,
   getCorrectionRequests,

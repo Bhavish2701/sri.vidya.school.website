@@ -35,12 +35,13 @@
       } catch (e) { }
     })();
   </script>
-  <meta name="theme-color" content="#13294B">
+  <meta name="theme-color" content="#FDFBF7">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="manifest" href="/manifest.json">
   <link rel="apple-touch-icon" href="/assets/icons/icon-192.png">
   <link rel="stylesheet" href="/css/responsive-webapp.css">
+  <link rel="stylesheet" href="/css/atozenius-system.css">
 </head>
 
 <body>
@@ -1342,7 +1343,7 @@
 
             <div class="metrics-quad" style="grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));">
 
-              <div class="metric-card" onclick="portalApp.navigateTo('admissions')"
+              <div class="metric-card" onclick="portalApp.navigateTo('students', 'admissions')"
                 title="View Today's Admissions Queue" style="cursor: pointer;">
                 <div class="metric-icon-wrap icon-blue">
                   <i class="fa-solid fa-user-plus"></i>
@@ -1363,7 +1364,7 @@
                 </div>
               </div>
 
-              <div class="metric-card" onclick="portalApp.navigateTo('students', 'profiles')"
+              <div class="metric-card" onclick="portalApp.navigateTo('students', 'documents')"
                 title="View Pending Documents Checklist" style="cursor: pointer;">
                 <div class="metric-icon-wrap icon-amber">
                   <i class="fa-solid fa-folder-open"></i>
@@ -1487,7 +1488,7 @@
                           <td><span class="office-doc-badge badge-verified-doc"><i class="fa-solid fa-circle-check"></i>
                               Docs Verified</span></td>
                           <td>
-                            <button class="btn btn-secondary btn-xs" onclick="portalApp.navigateTo('admissions')"
+                            <button class="btn btn-secondary btn-xs" onclick="portalApp.navigateTo('students', 'admissions')"
                               title="Process Admission">
                               Process
                             </button>
@@ -1530,7 +1531,7 @@
                           <td><span class="office-doc-badge badge-auth-req"><i class="fa-solid fa-file-signature"></i>
                               Verification Slip</span></td>
                           <td>
-                            <button class="btn btn-secondary btn-xs" onclick="portalApp.navigateTo('admissions')">
+                            <button class="btn btn-secondary btn-xs" onclick="portalApp.navigateTo('students', 'admissions')">
                               Verify
                             </button>
                           </td>
@@ -1541,7 +1542,7 @@
                   <div
                     style="margin-top: 0.75rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: var(--color-text-muted);">
                     <span>Showing 4 active enquiries today</span>
-                    <a href="javascript:void(0)" onclick="portalApp.navigateTo('admissions')"
+                    <a href="javascript:void(0)" onclick="portalApp.navigateTo('students', 'admissions')"
                       style="color: #13294B; font-weight: 600; text-decoration: none;">
                       Open Full Admissions Desk <i class="fa-solid fa-arrow-right"></i>
                     </a>
@@ -1636,7 +1637,7 @@
                   <div
                     style="margin-top: 0.75rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: var(--color-text-muted);">
                     <span>14 total students have missing mandatory documents</span>
-                    <a href="javascript:void(0)" onclick="portalApp.navigateTo('students', 'profiles')"
+                    <a href="javascript:void(0)" onclick="portalApp.navigateTo('students', 'documents')"
                       style="color: #13294B; font-weight: 600; text-decoration: none;">
                       View Student Document Locker <i class="fa-solid fa-arrow-right"></i>
                     </a>
@@ -2103,6 +2104,11 @@
                     <select id="profileStatusFilter" class="filter-select" onchange="portalApp.filterStudentProfiles()">
                       <option value="">All Statuses</option>
                       <option value="Active">Active Enrolled</option>
+                      <option value="Inactive">Inactive</option>
+                      <option value="Suspended">Suspended</option>
+                      <option value="Transferred">Transferred (TC)</option>
+                      <option value="Withdrawn">Withdrawn</option>
+                      <option value="Alumni">Alumni</option>
                       <option value="Paid">Fee Paid</option>
                       <option value="Partial">Fee Partial</option>
                       <option value="Pending">Fee Pending</option>
@@ -17123,9 +17129,11 @@
               </label>
               <select class="form-select" id="editStudentStatus">
                 <option value="Active">Active</option>
-                <option value="Pending">Pending</option>
+                <option value="Inactive">Inactive</option>
+                <option value="Suspended">Suspended</option>
                 <option value="Transferred">Transferred</option>
                 <option value="Withdrawn">Withdrawn</option>
+                <option value="Alumni">Alumni</option>
               </select>
             </div>
 
@@ -27428,8 +27436,23 @@ Class X-A,Monday,2,09:35 AM - 10:20 AM,Physical Science,Sri Navva Anand,Room 201
               </div>
               <div class="col-md-6 mb-3">
                 <label class="form-label font-weight-bold" for="newClassName">Class / Grade Standard *</label>
-                <input type="text" id="newClassName" class="form-control" placeholder="e.g. Class 10 or Class 6"
+                <input type="text" id="newClassName" list="svGradeOptions" class="form-control" placeholder="e.g. Nursery, LKG, UKG, Class 1 - Class 10"
                   required>
+                <datalist id="svGradeOptions">
+                  <option value="Nursery"></option>
+                  <option value="LKG"></option>
+                  <option value="UKG"></option>
+                  <option value="Class 1"></option>
+                  <option value="Class 2"></option>
+                  <option value="Class 3"></option>
+                  <option value="Class 4"></option>
+                  <option value="Class 5"></option>
+                  <option value="Class 6"></option>
+                  <option value="Class 7"></option>
+                  <option value="Class 8"></option>
+                  <option value="Class 9"></option>
+                  <option value="Class 10"></option>
+                </datalist>
               </div>
               <div class="col-md-6 mb-3">
                 <label class="form-label font-weight-bold" for="newClassSection">Section Name *</label>
@@ -27466,6 +27489,7 @@ Class X-A,Monday,2,09:35 AM - 10:20 AM,Physical Science,Sri Navva Anand,Room 201
                 <label class="form-label font-weight-bold" for="newClassStatus">Operational Status *</label>
                 <select id="newClassStatus" class="form-control" required>
                   <option value="Active" selected>Active</option>
+                  <option value="Inactive">Inactive</option>
                   <option value="Enrolment Open">Enrolment Open</option>
                   <option value="Full / At Capacity">Full / At Capacity</option>
                 </select>
@@ -38259,6 +38283,7 @@ Class X-A,Monday,2,09:35 AM - 10:20 AM,Physical Science,Sri Navva Anand,Room 201
   <script src="/js/modern-popovers.js?v=20261122-v13"></script>
   <script src="/js/liquid-toggles.js?v=20261122-v18"></script>
   <script src="/js/pwa-init.js" defer></script>
+  <script src="/js/atozenius-ui.js" defer></script>
 </body>
 
 </html>

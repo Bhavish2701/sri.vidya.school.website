@@ -48,6 +48,11 @@ const studentRecordSchema = new mongoose.Schema(
       type: String,
       default: 'Good performance and active participation in class.',
     },
+    isPublished: {
+      type: Boolean,
+      default: false,
+      index: true,
+    },
   },
   {
     timestamps: true,

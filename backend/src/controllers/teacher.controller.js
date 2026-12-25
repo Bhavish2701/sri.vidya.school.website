@@ -82,6 +82,44 @@ const createNotification = asyncHandler(async (req, res) => {
   sendSuccess(res, { notification }, 'Notification published successfully', 201);
 });
 
+const getNextEmployeeId = asyncHandler(async (req, res) => {
+  const result = await teacherService.previewNextTeacherEmployeeId(req.query.category || 'Teaching');
+  sendSuccess(res, result, 'Next employee ID retrieved successfully', 200);
+});
+
+const checkEmployeeId = asyncHandler(async (req, res) => {
+  const result = await teacherService.checkEmployeeIdAvailability(
+    req.query.employeeId,
+    req.query.excludeTeacherId
+  );
+  sendSuccess(res, result, 'Employee ID availability checked', 200);
+});
+
+const updateEmployeeId = asyncHandler(async (req, res) => {
+  const teacher = await teacherService.updateEmployeeId(req.params.id, req.body, req.user);
+  sendSuccess(res, { teacher }, 'Employee ID updated successfully', 200);
+});
+
+const updateTeacherAllocations = asyncHandler(async (req, res) => {
+  const teacher = await teacherService.updateTeacherAllocations(req.params.id, req.body, req.user);
+  sendSuccess(res, { teacher }, 'Subject and class allocations updated successfully', 200);
+});
+
+const updateTeacherStatus = asyncHandler(async (req, res) => {
+  const teacher = await teacherService.updateTeacherStatus(req.params.id, req.body, req.user);
+  sendSuccess(res, { teacher }, `Employee status updated to ${teacher.status}`, 200);
+});
+
+const provisionTeacherAccount = asyncHandler(async (req, res) => {
+  const teacher = await teacherService.provisionTeacherAccount(req.params.id, req.body, req.user);
+  sendSuccess(res, { teacher }, 'Faculty login account updated successfully', 200);
+});
+
+const updateTeacherPermissions = asyncHandler(async (req, res) => {
+  const teacher = await teacherService.updateTeacherPermissions(req.params.id, req.body, req.user);
+  sendSuccess(res, { teacher }, 'Faculty permissions updated successfully', 200);
+});
+
 module.exports = {
   getTeachers,
   getNonTeachingStaff,
@@ -99,4 +137,11 @@ module.exports = {
   getNotifications,
   markNotificationRead,
   createNotification,
+  getNextEmployeeId,
+  checkEmployeeId,
+  updateEmployeeId,
+  updateTeacherAllocations,
+  updateTeacherStatus,
+  provisionTeacherAccount,
+  updateTeacherPermissions,
 };

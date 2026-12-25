@@ -2,15 +2,18 @@ FROM node:20-alpine
 
 WORKDIR /app
 
-# Install root and backend production dependencies
+# Install root, backend, and web-app build dependencies
 COPY package*.json ./
 COPY backend/package*.json ./backend/
-RUN npm ci --omit=dev && npm ci --prefix backend --omit=dev
+COPY web-app/package*.json ./web-app/
+RUN npm ci --omit=dev && npm ci --prefix backend --omit=dev && npm ci --prefix web-app
 
 # Copy application source
 COPY server.js ./
 COPY backend ./backend
 COPY frontend ./frontend
+COPY web-app ./web-app
+RUN npm run build --prefix web-app
 
 ENV NODE_ENV=production
 ENV PORT=5000

@@ -12,6 +12,7 @@ const AUDIT_MODULES = [
   'SETTINGS',
   'COMMUNICATION',
   'TRANSFERS',
+  'REPORTS',
   'SYSTEM',
 ];
 
