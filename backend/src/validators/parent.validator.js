@@ -12,9 +12,8 @@ const validateChildLeave = validate({
 });
 
 const validateParentMessage = validate({
-  recipient: { required: true, label: 'Recipient Teacher ID' },
   subject: { required: true, minLength: 3, label: 'Subject' },
-  body: { required: true, minLength: 5, label: 'Message Body' },
+  body: { required: false, label: 'Message Body' },
 });
 
 module.exports = {

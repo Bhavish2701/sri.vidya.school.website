@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
 
-const ATTENDANCE_STATUS = ['PRESENT', 'ABSENT', 'LATE', 'HALF_DAY', 'EXCUSED'];
+const ATTENDANCE_STATUS = ['PRESENT', 'ABSENT', 'LEAVE', 'LATE', 'HALF_DAY', 'EXCUSED'];
 const ATTENDANCE_SESSIONS = ['FULL_DAY', 'MORNING', 'AFTERNOON'];
 const REGISTER_STATUS = ['SUBMITTED', 'DRAFT', 'REOPENED'];
 
@@ -34,7 +34,7 @@ const attendanceRecordSchema = new mongoose.Schema(
     },
     academicYear: {
       type: String,
-      default: '2025-2026',
+      default: '2026-2027',
       trim: true,
       index: true,
     },
@@ -147,7 +147,7 @@ const attendanceRegisterSchema = new mongoose.Schema(
     },
     academicYear: {
       type: String,
-      default: '2025-2026',
+      default: '2026-2027',
       trim: true,
     },
     takenBy: {
@@ -167,6 +167,11 @@ const attendanceRegisterSchema = new mongoose.Schema(
       min: 0,
     },
     absentCount: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
+    leaveCount: {
       type: Number,
       default: 0,
       min: 0,

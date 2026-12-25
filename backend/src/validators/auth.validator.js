@@ -6,14 +6,14 @@ const validateLogin = (req, res, next) => {
 
   const errors = [];
   if (!userIdentifier || !userIdentifier.trim()) {
-    errors.push({ field: 'identifier', message: 'Username or email is required' });
+    errors.push({ field: 'identifier', message: 'Please enter your login ID.' });
   }
   if (!password || typeof password !== 'string' || !password.trim()) {
-    errors.push({ field: 'password', message: 'Password is required' });
+    errors.push({ field: 'password', message: 'Please enter your password.' });
   }
 
   if (errors.length > 0) {
-    throw ApiError.validation(errors, 'Validation error during login');
+    throw ApiError.validation(errors, errors[0].message);
   }
 
   next();

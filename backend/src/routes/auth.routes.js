@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const authController = require('../controllers/auth.controller');
-const { authenticate } = require('../middleware/auth.middleware');
+const { authenticate, authorize } = require('../middleware/auth.middleware');
 const {
   validateLogin,
   validateChangePassword,
@@ -37,5 +37,6 @@ router.put('/me', authenticate, authController.updateMe);
 router.patch('/me', authenticate, authController.updateMe);
 router.post('/change-password', authenticate, validateChangePassword, authController.changePassword);
 router.post('/complete-onboarding', authenticate, authController.completeOnboarding);
+router.get('/audit-logs', authenticate, authorize('SUPER_ADMIN', 'PRINCIPAL'), authController.getAuthAuditLogs);
 
 module.exports = router;

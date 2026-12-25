@@ -9,7 +9,7 @@ router.post('/track', analyticsController.trackEvent);
 router.get(
   '/summary',
   authenticate,
-  authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL'),
+  authorizeRoles('SUPER_ADMIN', 'PLATFORM_ADMIN', 'ADMIN', 'SUB_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE'),
   analyticsController.getAnalyticsSummary
 );
 

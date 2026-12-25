@@ -66,8 +66,44 @@ const calculateResults = asyncHandler(async (req, res) => {
 });
 
 const publishResults = asyncHandler(async (req, res) => {
-  const result = await examService.publishExamResults(req.params.id, req.user);
+  const publish = req.body?.publish !== undefined ? Boolean(req.body.publish) : true;
+  const result = await examService.publishExamResults(req.params.id, req.user, { publish });
   return sendSuccess(res, result, result.message, 200);
+});
+
+const updateClassSetup = asyncHandler(async (req, res) => {
+  const exam = await examService.updateClassExamSetup(req.params.id, req.body);
+  return sendSuccess(res, { exam }, 'Class-wise examination setup updated successfully', 200);
+});
+
+const getSubjectMarksSheet = asyncHandler(async (req, res) => {
+  const { class: className = '10', section = 'A', subject = 'Mathematics' } = req.query;
+  const result = await examService.getSubjectMarksSheet(req.params.id, className, section, subject);
+  return sendSuccess(res, result, 'Subject marks entry sheet retrieved successfully', 200);
+});
+
+const verifyMarks = asyncHandler(async (req, res) => {
+  const result = await examService.verifyExamMarks(req.params.id, req.body, req.user);
+  return sendSuccess(res, result, result.message, 200);
+});
+
+const generateExamReportCards = asyncHandler(async (req, res) => {
+  const result = await examService.generateExamReportCards(req.params.id, req.body, req.user);
+  return sendSuccess(res, result, `Generated ${result.totalGenerated} report card(s) cleanly`, 200);
+});
+
+const getPreviousExams = asyncHandler(async (req, res) => {
+  const result = await examService.getPreviousExamsArchive(req.query);
+  return sendSuccess(res, result, 'Previous examination records retrieved successfully', 200);
+});
+
+const updateExamPublishPermission = asyncHandler(async (req, res) => {
+  const updated = await examService.updateExamPublishPermission(
+    req.params.userId,
+    req.body?.canPublishResults,
+    req.user
+  );
+  return sendSuccess(res, { user: updated }, 'Result publication permission updated successfully', 200);
 });
 
 const resolveStudentForUser = async (user) => {
@@ -122,6 +158,12 @@ module.exports = {
   modifyMark,
   calculateResults,
   publishResults,
+  updateClassSetup,
+  getSubjectMarksSheet,
+  verifyMarks,
+  generateExamReportCards,
+  getPreviousExams,
+  updateExamPublishPermission,
   getStudentOwnResults,
   getStudentOwnExamResult,
   getChildResults,

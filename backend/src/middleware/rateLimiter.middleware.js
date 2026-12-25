@@ -19,8 +19,7 @@ const apiLimiter = rateLimit({
 
 const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  max: process.env.NODE_ENV === 'production' ? 15 : 50000,
-  skip: (req) => req.ip === '127.0.0.1' || req.ip === '::1' || req.ip === '::ffff:127.0.0.1' || req.hostname === 'localhost',
+  max: process.env.NODE_ENV === 'production' ? 20 : 60,
   standardHeaders: true,
   legacyHeaders: false,
   handler: (req, res) => {
@@ -35,8 +34,7 @@ const authLimiter = rateLimit({
 
 const otpLimiter = rateLimit({
   windowMs: 10 * 60 * 1000,
-  max: process.env.NODE_ENV === 'production' ? 5 : 50000,
-  skip: (req) => req.ip === '127.0.0.1' || req.ip === '::1' || req.ip === '::ffff:127.0.0.1' || req.hostname === 'localhost',
+  max: process.env.NODE_ENV === 'production' ? 8 : 30,
   standardHeaders: true,
   legacyHeaders: false,
   handler: (req, res) => {
@@ -51,8 +49,7 @@ const otpLimiter = rateLimit({
 
 const passwordResetLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  max: process.env.NODE_ENV === 'production' ? 5 : 50000,
-  skip: (req) => req.ip === '127.0.0.1' || req.ip === '::1' || req.ip === '::ffff:127.0.0.1' || req.hostname === 'localhost',
+  max: process.env.NODE_ENV === 'production' ? 8 : 30,
   standardHeaders: true,
   legacyHeaders: false,
   handler: (req, res) => {

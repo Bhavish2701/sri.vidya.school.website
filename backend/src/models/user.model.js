@@ -6,8 +6,12 @@ const config = require('../config/env');
 
 const ROLES = [
   'SUPER_ADMIN',
+  'PLATFORM_ADMIN',
   'PRINCIPAL',
+  'SUB_SUPER_ADMIN',
   'VICE_PRINCIPAL',
+  'SUB_ADMIN',
+  'ADMIN',
   'OFFICE',
   'TEACHER',
   'STUDENT',
@@ -23,7 +27,7 @@ const userSchema = new mongoose.Schema(
       trim: true,
       lowercase: true,
       minlength: [3, 'Username must be at least 3 characters'],
-      maxlength: [30, 'Username cannot exceed 30 characters'],
+      maxlength: [64, 'Username cannot exceed 64 characters'],
       index: true,
     },
     email: {
@@ -115,6 +119,31 @@ const userSchema = new mongoose.Schema(
       trim: true,
       default: '',
     },
+    employeeId: {
+      type: String,
+      trim: true,
+      uppercase: true,
+      default: '',
+      index: true,
+    },
+    designation: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+    department: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+    joiningDate: {
+      type: Date,
+      default: null,
+    },
+    responsibilities: {
+      type: [String],
+      default: [],
+    },
     studentProfile: {
       class: { type: String, trim: true },
       section: { type: String, trim: true },
@@ -172,14 +201,71 @@ const userSchema = new mongoose.Schema(
       type: Date,
       select: false,
     },
+    failedLoginAttempts: {
+      type: Number,
+      default: 0,
+    },
+    lockUntil: {
+      type: Date,
+      default: null,
+    },
     lastLogin: {
       type: Date,
     },
+    permissions: {
+      canPublishResults: {
+        type: Boolean,
+        default: false,
+      },
+      canVerifyMarks: {
+        type: Boolean,
+        default: true,
+      },
+    },
+    languagePreference: {
+      type: String,
+      enum: ['en-IN', 'te-IN', 'hi-IN', 'en-US'],
+      default: 'en-IN',
+    },
+    notificationPreferences: {
+      inApp: { type: Boolean, default: true },
+      email: { type: Boolean, default: true },
+      sms: { type: Boolean, default: false },
+      eventReminders: { type: Boolean, default: true },
+      leaveAlerts: { type: Boolean, default: true },
+      feeAlerts: { type: Boolean, default: true },
+      enquiryAlerts: { type: Boolean, default: true },
+      digestFrequency: {
+        type: String,
+        enum: ['IMMEDIATE', 'DAILY', 'WEEKLY'],
+        default: 'IMMEDIATE',
+      },
+    },
+    securitySettings: {
+      twoFactorEnabled: { type: Boolean, default: false },
+      loginAlerts: { type: Boolean, default: true },
+      sessionTimeoutMinutes: { type: Number, default: 240, min: 15, max: 1440 },
+      passwordChangedAt: { type: Date, default: null },
+    },
+    activeSessions: [
+      {
+        sessionId: { type: String, required: true, trim: true },
+        deviceLabel: { type: String, trim: true, default: 'Web Portal Browser' },
+        ipAddress: { type: String, trim: true, default: '127.0.0.1' },
+        userAgent: { type: String, trim: true, default: '' },
+        createdAt: { type: Date, default: Date.now },
+        lastActiveAt: { type: Date, default: Date.now },
+      },
+    ],
   },
   {
     timestamps: true,
   }
 );
+
+userSchema.methods.isLocked = function () {
+  return !!(this.lockUntil && new Date(this.lockUntil).getTime() > Date.now());
+};
 
 userSchema.pre('save', async function (next) {
   if (!this.isModified('password')) {

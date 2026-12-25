@@ -1,9 +1,31 @@
 const SmsLog = require('../models/smsLog.model');
 const mongoose = require('mongoose');
 const { AttendanceRecord, AttendanceRegister } = require('../models/attendance.model');
-const { Student } = require('../models/student.model');
+const {
+  StaffAttendance,
+  STAFF_ATTENDANCE_STATUS,
+  STAFF_AUTHORIZED_EDITOR_ROLES,
+} = require('../models/staffAttendance.model');
+const AUTHORIZED_ATTENDANCE_EDITORS = new Set(STAFF_AUTHORIZED_EDITOR_ROLES);
+
+const assertAuthorizedAttendanceEditor = (user) => {
+  if (!user || !AUTHORIZED_ATTENDANCE_EDITORS.has(user.role)) {
+    throw ApiError.forbidden('Only authorised personnel can edit or correct attendance records');
+  }
+};
+
+const computeLateMinutes = (checkInTime, schoolStartTime = '08:45') => {
+  const match = String(checkInTime || '').trim().match(/^(\d{1,2}):(\d{2})/);
+  const cutoffMatch = String(schoolStartTime || '08:45').trim().match(/^(\d{1,2}):(\d{2})/);
+  if (!match || !cutoffMatch) return 0;
+  const checkMins = parseInt(match[1], 10) * 60 + parseInt(match[2], 10);
+  const cutoffMins = parseInt(cutoffMatch[1], 10) * 60 + parseInt(cutoffMatch[2], 10);
+  return checkMins > cutoffMins ? checkMins - cutoffMins : 0;
+};
+const { Student, normalizeClassName, normalizeSectionName } = require('../models/student.model');
 const { Teacher } = require('../models/teacher.model');
 const { ClassSection } = require('../models/classSection.model');
+const { AcademicYear } = require('../models/academicYear.model');
 const { CorrectionRequest } = require('../models/correctionRequest.model');
 const ApiError = require('../utils/apiError');
 const { withSecondaryRead } = require('../utils/dbReadRouting');
@@ -93,6 +115,8 @@ const getTeacherAssignedClasses = async (user) => {
 };
 
 const getClassStudentsForAttendance = async (className, section, dateInput, user, sessionInput = 'FULL_DAY') => {
+  const normClass = normalizeClassName(className);
+  const normSec = normalizeSectionName(section || 'A');
   const targetDate = normalizeDate(dateInput);
   const session = sessionInput ? sessionInput.toUpperCase() : 'FULL_DAY';
 
@@ -102,16 +126,16 @@ const getClassStudentsForAttendance = async (className, section, dateInput, user
       throw ApiError.forbidden('Teacher profile not found');
     }
     const hasAccess = (teacher.assignedClasses || []).some(
-      (ac) => ac.class === className && ac.section === section
+      (ac) => normalizeClassName(ac.class) === normClass && normalizeSectionName(ac.section) === normSec
     );
     if (!hasAccess) {
-      throw ApiError.forbidden(`You are not assigned to Class ${className}-${section}`);
+      throw ApiError.forbidden(`You are not assigned to Class ${normClass}-${normSec}`);
     }
   }
 
   const students = await Student.find({
-    class: className,
-    section: section,
+    class: normClass,
+    section: normSec,
     status: 'ACTIVE',
   }).sort({ rollNo: 1, fullName: 1 });
 
@@ -130,6 +154,7 @@ const getClassStudentsForAttendance = async (className, section, dateInput, user
   const studentRoster = students.map((s) => {
     const record = recordMap.get(s._id.toString());
     return {
+      _id: s._id,
       studentId: s._id,
       admissionNo: s.admissionNo,
       rollNo: s.rollNo || '-',
@@ -145,15 +170,15 @@ const getClassStudentsForAttendance = async (className, section, dateInput, user
   });
 
   const register = await AttendanceRegister.findOne({
-    class: className,
-    section: section,
+    class: normClass,
+    section: normSec,
     date: targetDate,
     session,
   });
 
   return {
-    class: className,
-    section: section,
+    class: normClass,
+    section: normSec,
     date: targetDate,
     session,
     status: register ? register.status : 'PENDING',
@@ -164,6 +189,7 @@ const getClassStudentsForAttendance = async (className, section, dateInput, user
       ? {
           presentCount: register.presentCount,
           absentCount: register.absentCount,
+          leaveCount: register.leaveCount || 0,
           lateCount: register.lateCount,
           halfDayCount: register.halfDayCount,
           excusedCount: register.excusedCount,
@@ -176,6 +202,8 @@ const getClassStudentsForAttendance = async (className, section, dateInput, user
 };
 
 const markClassAttendance = async (className, section, dateInput, records, remarks, user, sessionInput = 'FULL_DAY', statusInput = 'SUBMITTED') => {
+  const normClass = normalizeClassName(className);
+  const normSec = normalizeSectionName(section || 'A');
   const normalizedDate = normalizeDate(dateInput);
   const session = sessionInput ? sessionInput.toUpperCase() : 'FULL_DAY';
   const registerStatus = statusInput === 'DRAFT' ? 'DRAFT' : 'SUBMITTED';
@@ -186,29 +214,34 @@ const markClassAttendance = async (className, section, dateInput, records, remar
       throw ApiError.forbidden('Teacher profile not found');
     }
     const isClassTeacherForSection = (teacher.assignedClasses || []).some(
-      (ac) => ac.class === className && ac.section === section && Boolean(ac.isClassTeacher)
+      (ac) => normalizeClassName(ac.class) === normClass && normalizeSectionName(ac.section) === normSec && Boolean(ac.isClassTeacher)
     );
     if (!isClassTeacherForSection) {
-      throw ApiError.forbidden(`Unauthorized: Only the assigned Class Teacher can mark attendance for Class ${className}-${section}`);
+      throw ApiError.forbidden(`Unauthorized: Only the assigned Class Teacher can mark attendance for Class ${normClass}-${normSec}`);
     }
   }
 
   const studentIds = records.map((r) => r.studentId);
-  const matchedStudents = await Student.find({
-    _id: { $in: studentIds },
-    class: className,
-    section: section,
-    status: 'ACTIVE',
-  });
+  const [matchedStudents, currentYearDoc] = await Promise.all([
+    Student.find({
+      _id: { $in: studentIds },
+      class: normClass,
+      section: normSec,
+      status: 'ACTIVE',
+    }),
+    AcademicYear.findOne({ isCurrent: true }).select('name').lean().catch(() => null),
+  ]);
+  const resolvedAcademicYear = currentYearDoc?.name || matchedStudents[0]?.academicYear || '2026-2027';
 
   if (matchedStudents.length !== records.length) {
     throw ApiError.badRequest(
-      `Frontend payload validation failed: Expected ${records.length} active students in Class ${className}-${section}, but found ${matchedStudents.length}. Unauthorized or tampered student IDs detected.`
+      `Frontend payload validation failed: Expected ${records.length} active students in Class ${normClass}-${normSec}, but found ${matchedStudents.length}. Unauthorized or tampered student IDs detected.`
     );
   }
 
   let presentCount = 0;
   let absentCount = 0;
+  let leaveCount = 0;
   let lateCount = 0;
   let halfDayCount = 0;
   let excusedCount = 0;
@@ -217,6 +250,7 @@ const markClassAttendance = async (className, section, dateInput, records, remar
     const status = rec.status.toUpperCase();
     if (status === 'PRESENT') presentCount++;
     else if (status === 'ABSENT') absentCount++;
+    else if (status === 'LEAVE') leaveCount++;
     else if (status === 'LATE') lateCount++;
     else if (status === 'HALF_DAY') halfDayCount++;
     else if (status === 'EXCUSED') excusedCount++;
@@ -227,14 +261,15 @@ const markClassAttendance = async (className, section, dateInput, records, remar
         update: {
           $set: {
             student: rec.studentId,
-            class: className,
-            section: section,
+            class: normClass,
+            section: normSec,
+            academicYear: resolvedAcademicYear,
             date: normalizedDate,
             session,
             status,
             arrivalTime: rec.arrivalTime || '',
             remarks: rec.remarks || '',
-            isPermitted: Boolean(rec.isPermitted),
+            isPermitted: Boolean(rec.isPermitted || status === 'LEAVE'),
             markedBy: user._id,
             updatedBy: user._id,
           },
@@ -251,16 +286,18 @@ const markClassAttendance = async (className, section, dateInput, records, remar
   const attendanceRate = totalStudents > 0 ? Math.round((weightedPresent / totalStudents) * 1000) / 10 : 100;
 
   const register = await AttendanceRegister.findOneAndUpdate(
-    { class: className, section, date: normalizedDate, session },
+    { class: normClass, section: normSec, date: normalizedDate, session },
     {
-      class: className,
-      section,
+      class: normClass,
+      section: normSec,
+      academicYear: resolvedAcademicYear,
       date: normalizedDate,
       session,
       takenBy: user._id,
       totalStudents,
       presentCount,
       absentCount,
+      leaveCount,
       lateCount,
       halfDayCount,
       excusedCount,
@@ -275,45 +312,47 @@ const markClassAttendance = async (className, section, dateInput, records, remar
     await recalculateStudentAttendance(studentId);
   }
 
+  try {
+    const { dispatchAttendanceRecorded } = require('./notificationDispatcher.service');
+    await dispatchAttendanceRecorded({
+      records,
+      matchedStudents,
+      className: normClass,
+      section: normSec,
+      date: normalizedDate,
+      session,
+    });
+  } catch (_) {}
+
   return {
     registerId: register._id,
-    class: className,
-    section,
+    class: normClass,
+    section: normSec,
     date: normalizedDate,
     session,
     status: registerStatus,
     totalStudents,
     presentCount,
     absentCount,
+    leaveCount,
     lateCount,
     halfDayCount,
     excusedCount,
     attendanceRate,
     message: registerStatus === 'DRAFT'
-      ? `Attendance draft for Class ${className}-${section} (${session}) saved successfully`
-      : `Attendance for Class ${className}-${section} (${session}) submitted successfully (${presentCount}/${totalStudents} present)`,
+      ? `Attendance draft for Class ${normClass}-${normSec} (${session}) saved successfully`
+      : `Attendance for Class ${normClass}-${normSec} (${session}) submitted successfully (${presentCount}/${totalStudents} present)`,
   };
 };
 
 const updatePermittedAttendance = async (recordId, updateData, user) => {
+  assertAuthorizedAttendanceEditor(user);
   const record = await AttendanceRecord.findById(recordId);
   if (!record) {
     throw ApiError.notFound('Attendance record not found');
   }
 
-  if (user.role === 'TEACHER') {
-    const teacher = await Teacher.findOne({ user: user._id });
-    if (!teacher) {
-      throw ApiError.forbidden('Teacher profile not found');
-    }
-    const isClassTeacherForSection = (teacher.assignedClasses || []).some(
-      (ac) => ac.class === record.class && ac.section === record.section && Boolean(ac.isClassTeacher)
-    );
-    if (!isClassTeacherForSection) {
-      throw ApiError.forbidden(`Unauthorized: Only the assigned Class Teacher can modify attendance for Class ${record.class}-${record.section}`);
-    }
-  }
-
+  const prevStatus = record.status;
   if (updateData.status) {
     record.status = updateData.status.toUpperCase();
   }
@@ -323,6 +362,15 @@ const updatePermittedAttendance = async (recordId, updateData, user) => {
   if (updateData.isPermitted !== undefined) {
     record.isPermitted = Boolean(updateData.isPermitted);
   }
+  if (!record.correctionHistory) record.correctionHistory = [];
+  record.correctionHistory.push({
+    previousStatus: prevStatus,
+    newStatus: record.status,
+    reason: updateData.remarks || 'Authorized attendance edit',
+    correctedBy: user._id,
+    correctedAt: new Date(),
+    approvedBy: user._id,
+  });
   record.updatedBy = user._id;
 
   await record.save();
@@ -338,6 +386,7 @@ const updatePermittedAttendance = async (recordId, updateData, user) => {
   const total = allRecords.length;
   const present = allRecords.filter((r) => r.status === 'PRESENT').length;
   const absent = allRecords.filter((r) => r.status === 'ABSENT').length;
+  const leave = allRecords.filter((r) => r.status === 'LEAVE').length;
   const late = allRecords.filter((r) => r.status === 'LATE').length;
   const halfDay = allRecords.filter((r) => r.status === 'HALF_DAY').length;
   const excused = allRecords.filter((r) => r.status === 'EXCUSED').length;
@@ -348,6 +397,7 @@ const updatePermittedAttendance = async (recordId, updateData, user) => {
     {
       presentCount: present,
       absentCount: absent,
+      leaveCount: leave,
       lateCount: late,
       halfDayCount: halfDay,
       excusedCount: excused,
@@ -759,6 +809,7 @@ const reopenAttendanceRegister = async (className, section, dateInput, sessionIn
 };
 
 const submitAttendanceCorrection = async (recordId, newStatus, reason, user) => {
+  assertAuthorizedAttendanceEditor(user);
   const record = await AttendanceRecord.findById(recordId);
   if (!record) {
     throw ApiError.notFound('Attendance record not found');
@@ -791,6 +842,7 @@ const submitAttendanceCorrection = async (recordId, newStatus, reason, user) => 
 
   let presentCount = 0;
   let absentCount = 0;
+  let leaveCount = 0;
   let lateCount = 0;
   let halfDayCount = 0;
   let excusedCount = 0;
@@ -799,6 +851,7 @@ const submitAttendanceCorrection = async (recordId, newStatus, reason, user) => 
     const s = r.status.toUpperCase();
     if (s === 'PRESENT') presentCount++;
     else if (s === 'ABSENT') absentCount++;
+    else if (s === 'LEAVE') leaveCount++;
     else if (s === 'LATE') lateCount++;
     else if (s === 'HALF_DAY') halfDayCount++;
     else if (s === 'EXCUSED') excusedCount++;
@@ -810,7 +863,7 @@ const submitAttendanceCorrection = async (recordId, newStatus, reason, user) => 
 
   await AttendanceRegister.findOneAndUpdate(
     { class: record.class, section: record.section, date: record.date, session: record.session || 'FULL_DAY' },
-    { presentCount, absentCount, lateCount, halfDayCount, excusedCount, attendanceRate: rate }
+    { presentCount, absentCount, leaveCount, lateCount, halfDayCount, excusedCount, attendanceRate: rate }
   );
 
   return {
@@ -951,13 +1004,16 @@ const getTodayAbsenteesList = async (dateInput) => {
   };
 };
 
-const getManagementMonthlySummary = async (monthInput) => {
+const getManagementMonthlySummary = async (monthInput, query = {}) => {
   const now = new Date();
   const istNow = new Date(now.getTime() + 5.5 * 60 * 60 * 1000);
   const defaultMonthKey = `${istNow.getUTCFullYear()}-${String(istNow.getUTCMonth() + 1).padStart(2, '0')}`;
   const rawKey = (monthInput && /^\d{4}-\d{2}$/.test(String(monthInput).trim()))
     ? String(monthInput).trim()
     : defaultMonthKey;
+
+  const filterClass = query.class && query.class !== 'ALL' ? normalizeClassName(query.class) : null;
+  const filterSection = query.section && query.section !== 'ALL' ? normalizeSectionName(query.section) : null;
 
   const [yearStr, monthStr] = rawKey.split('-');
   const selYear = parseInt(yearStr, 10);
@@ -970,9 +1026,22 @@ const getManagementMonthlySummary = async (monthInput) => {
   const acadStart = new Date(Date.UTC(acadStartYear, 5, 1, 0, 0, 0, 0));
   const acadEnd = new Date(Date.UTC(acadStartYear + 1, 5, 1, 0, 0, 0, 0));
 
-  const [registers, records, activeStudentGroups, classSections, teachers, acadRegisters] = await Promise.all([
-    AttendanceRegister.find({ date: { $gte: monthStart, $lt: monthEnd } }).lean(),
-    AttendanceRecord.find({ date: { $gte: monthStart, $lt: monthEnd } }).lean(),
+  const studentMatch = { status: 'ACTIVE' };
+  if (filterClass) studentMatch.class = filterClass;
+  if (filterSection) studentMatch.section = filterSection;
+
+  const recordFilter = { date: { $gte: monthStart, $lt: monthEnd } };
+  if (filterClass) recordFilter.class = filterClass;
+  if (filterSection) recordFilter.section = filterSection;
+
+  const regFilter = { date: { $gte: monthStart, $lt: monthEnd } };
+  if (filterClass) regFilter.class = filterClass;
+  if (filterSection) regFilter.section = filterSection;
+
+  const [registers, records, activeStudentsList, activeStudentGroups, classSections, teachers, acadRegisters] = await Promise.all([
+    AttendanceRegister.find(regFilter).lean(),
+    AttendanceRecord.find(recordFilter).lean(),
+    Student.find(studentMatch).select('admissionNo rollNo fullName class section').sort({ class: 1, section: 1, rollNo: 1, fullName: 1 }).lean(),
     Student.aggregate([
       { $match: { status: 'ACTIVE' } },
       { $group: { _id: { class: '$class', section: '$section' }, count: { $sum: 1 } } },
@@ -987,6 +1056,9 @@ const getManagementMonthlySummary = async (monthInput) => {
   registers.forEach((r) => {
     if (r.date) workingDaySet.add(new Date(r.date).toISOString().split('T')[0]);
   });
+  records.forEach((r) => {
+    if (r.date) workingDaySet.add(new Date(r.date).toISOString().split('T')[0]);
+  });
   const workingDays = workingDaySet.size;
 
   // Per-student attendance aggregation for selected month
@@ -994,13 +1066,52 @@ const getManagementMonthlySummary = async (monthInput) => {
   records.forEach((rec) => {
     const sid = String(rec.student);
     if (!studentStats.has(sid)) {
-      studentStats.set(sid, { class: rec.class, section: rec.section, total: 0, present: 0 });
+      studentStats.set(sid, {
+        class: rec.class,
+        section: rec.section,
+        total: 0,
+        present: 0,
+        absent: 0,
+        leave: 0,
+        late: 0,
+      });
     }
     const st = studentStats.get(sid);
     st.total += 1;
-    if (['PRESENT', 'LATE', 'HALF_DAY', 'EXCUSED'].includes(rec.status)) {
+    const upperStatus = String(rec.status || '').toUpperCase();
+    if (['PRESENT', 'LATE', 'HALF_DAY', 'EXCUSED'].includes(upperStatus)) {
       st.present += 1;
+      if (upperStatus === 'LATE') st.late += 1;
+    } else if (upperStatus === 'LEAVE') {
+      st.leave += 1;
+    } else if (upperStatus === 'ABSENT') {
+      st.absent += 1;
     }
+  });
+
+  const studentRows = activeStudentsList.map((stu) => {
+    const stat = studentStats.get(String(stu._id)) || {
+      total: 0,
+      present: 0,
+      absent: 0,
+      leave: 0,
+      late: 0,
+    };
+    const att = calculateAttendancePercentage(stat.present, stat.total);
+    return {
+      studentId: stu._id,
+      admissionNo: stu.admissionNo,
+      rollNo: stu.rollNo || '-',
+      fullName: stu.fullName,
+      class: normalizeClassName(stu.class),
+      section: normalizeSectionName(stu.section || 'A'),
+      presentDays: stat.present,
+      absentDays: stat.absent,
+      leaveDays: stat.leave,
+      lateDays: stat.late,
+      markedDays: stat.total,
+      attendancePercentage: att ? att.percentage : null,
+    };
   });
 
   let fullAttendanceStudents = 0;
@@ -1169,6 +1280,7 @@ const getManagementMonthlySummary = async (monthInput) => {
     availableMonths,
     monthTrends,
     classes,
+    studentRows,
     departments,
   };
 };
@@ -1176,33 +1288,42 @@ const getManagementMonthlySummary = async (monthInput) => {
 const getManagementCorrections = async () => {
   const [requests, correctedRecords] = await Promise.all([
     CorrectionRequest.find({ module: 'ATTENDANCE' })
-      .populate('student', 'studentName admissionNumber class section')
+      .populate('student', 'fullName admissionNo studentName admissionNumber class section')
       .populate('requesterUser', 'fullName role')
       .sort({ createdAt: -1 })
       .lean(),
     AttendanceRecord.find({ 'correctionHistory.0': { $exists: true } })
-      .populate('student', 'studentName admissionNumber class section')
+      .populate('student', 'fullName admissionNo studentName admissionNumber class section')
       .populate('correctionHistory.correctedBy correctionHistory.approvedBy', 'fullName')
       .sort({ updatedAt: -1 })
       .lean(),
   ]);
 
   const statusMap = {
-    SUBMITTED: 'Pending Principal Sign-off',
-    UNDER_REVIEW: 'Pending Principal Sign-off',
+    SUBMITTED: 'Pending Sign-off',
+    UNDER_REVIEW: 'Pending Sign-off',
     APPROVED: 'Approved',
-    REJECTED: 'Returned for Review',
+    REJECTED: 'Rejected',
   };
 
   const items = [];
 
   requests.forEach((req) => {
     const stu = req.student || {};
+    const stuName = stu.fullName || stu.studentName || req.requesterName || 'Student';
+    const adm = stu.admissionNo || stu.admissionNumber || '';
     const clsText = stu.class ? `Class ${stu.class}-${stu.section || 'A'}` : 'Attendance';
     items.push({
       id: req.requestId || String(req._id),
-      date: req.createdAt ? new Date(req.createdAt).toISOString().split('T')[0] : '',
-      individual: stu.studentName ? `${stu.studentName} (${stu.admissionNumber || ''})` : (req.requesterName || 'Student'),
+      requestObjectId: String(req._id),
+      source: 'REQUEST',
+      studentId: stu._id ? String(stu._id) : null,
+      date: req.recordReference && /^\d{4}-\d{2}-\d{2}$/.test(req.recordReference)
+        ? req.recordReference
+        : req.createdAt
+        ? new Date(req.createdAt).toISOString().split('T')[0]
+        : '',
+      individual: adm ? `${stuName} (${adm})` : stuName,
       class: clsText,
       originalValue: req.currentValue || 'Recorded',
       originalEntry: req.currentValue || 'Recorded',
@@ -1211,19 +1332,24 @@ const getManagementCorrections = async () => {
       reason: req.reason || '',
       proof: req.evidenceUrl || req.recordReference || 'Submitted Request',
       requestedBy: req.requesterName || req.requesterUser?.fullName || 'Parent / Staff',
-      authorizedBy: req.status === 'APPROVED' ? 'Principal / Admin' : 'Awaiting Review',
-      status: statusMap[req.status] || req.status || 'Pending Principal Sign-off',
+      authorizedBy: req.status === 'APPROVED' ? 'Sub Admin / Principal' : req.status === 'REJECTED' ? 'Rejected' : 'Awaiting Review',
+      rawStatus: req.status || 'SUBMITTED',
+      status: statusMap[req.status] || req.status || 'Pending Sign-off',
     });
   });
 
   correctedRecords.forEach((rec) => {
     const stu = rec.student || {};
+    const stuName = stu.fullName || stu.studentName || 'Student';
+    const adm = stu.admissionNo || stu.admissionNumber || '';
     const clsText = rec.class ? `Class ${rec.class}-${rec.section || 'A'}` : 'Attendance';
     (rec.correctionHistory || []).forEach((ch, idx) => {
       items.push({
         id: `COR-${String(rec._id).slice(-6).toUpperCase()}-${idx + 1}`,
-        date: ch.correctedAt ? new Date(ch.correctedAt).toISOString().split('T')[0] : '',
-        individual: stu.studentName ? `${stu.studentName} (${stu.admissionNumber || ''})` : 'Student',
+        source: 'AUDIT_LOG',
+        studentId: stu._id ? String(stu._id) : null,
+        date: rec.date ? new Date(rec.date).toISOString().split('T')[0] : ch.correctedAt ? new Date(ch.correctedAt).toISOString().split('T')[0] : '',
+        individual: adm ? `${stuName} (${adm})` : stuName,
         class: clsText,
         originalValue: ch.previousStatus || '—',
         originalEntry: ch.previousStatus || '—',
@@ -1232,7 +1358,8 @@ const getManagementCorrections = async () => {
         reason: ch.reason || 'Authorized status correction',
         proof: 'Register Audit Log',
         requestedBy: ch.correctedBy?.fullName || 'Faculty / Staff',
-        authorizedBy: ch.approvedBy?.fullName || 'Principal / Admin',
+        authorizedBy: ch.approvedBy?.fullName || 'Sub Admin / Principal',
+        rawStatus: 'APPROVED',
         status: 'Approved',
       });
     });
@@ -1241,6 +1368,132 @@ const getManagementCorrections = async () => {
   return {
     total: items.length,
     corrections: items,
+  };
+};
+
+const createAttendanceCorrectionRequest = async (payload = {}, user) => {
+  const { studentId, date, currentValue = '', requestedValue, reason } = payload;
+  if (!studentId || !mongoose.Types.ObjectId.isValid(studentId)) {
+    throw ApiError.badRequest('Valid studentId is required');
+  }
+  const student = await Student.findById(studentId);
+  if (!student) throw ApiError.notFound('Student not found');
+
+  const targetStatus = String(requestedValue || '').trim().toUpperCase();
+  if (!['PRESENT', 'ABSENT', 'LEAVE', 'LATE', 'HALF_DAY', 'EXCUSED'].includes(targetStatus)) {
+    throw ApiError.badRequest('Requested status must be PRESENT, ABSENT, LEAVE, LATE, HALF_DAY, or EXCUSED');
+  }
+  if (!reason || !String(reason).trim()) {
+    throw ApiError.badRequest('Reason for correction request is required');
+  }
+
+  const targetDateStr = date ? normalizeDate(date).toISOString().slice(0, 10) : normalizeDate().toISOString().slice(0, 10);
+  const existingRec = await AttendanceRecord.findOne({
+    student: student._id,
+    date: normalizeDate(targetDateStr),
+    session: 'FULL_DAY',
+  }).lean();
+
+  const requestId = `ATT-COR-${Date.now().toString().slice(-6)}${Math.floor(10 + Math.random() * 89)}`;
+  const doc = await CorrectionRequest.create({
+    requestId,
+    module: 'ATTENDANCE',
+    student: student._id,
+    requesterUser: user._id,
+    requesterRole: user.role,
+    requesterName: user.fullName || user.username || 'Staff',
+    recordReference: targetDateStr,
+    fieldToCorrect: 'status',
+    currentValue: currentValue || existingRec?.status || 'NOT_MARKED',
+    requestedValue: targetStatus,
+    reason: String(reason).trim(),
+    status: 'SUBMITTED',
+    history: [
+      {
+        stage: 'SUBMISSION',
+        action: 'CREATED',
+        performedBy: user._id,
+        performedByName: user.fullName || 'Staff',
+        remarks: String(reason).trim(),
+      },
+    ],
+  });
+
+  return doc;
+};
+
+const reviewAttendanceCorrectionRequest = async (id, { decision, remarks = '' } = {}, user) => {
+  assertAuthorizedAttendanceEditor(user);
+  const filter = mongoose.Types.ObjectId.isValid(id)
+    ? { $or: [{ _id: id }, { requestId: String(id).toUpperCase() }] }
+    : { requestId: String(id).toUpperCase() };
+
+  const corrReq = await CorrectionRequest.findOne(filter);
+  if (!corrReq) throw ApiError.notFound('Attendance correction request not found');
+
+  const normDecision = String(decision || '').trim().toUpperCase();
+  if (!['APPROVED', 'REJECTED'].includes(normDecision)) {
+    throw ApiError.badRequest('Decision must be APPROVED or REJECTED');
+  }
+
+  corrReq.status = normDecision;
+  corrReq.history.push({
+    stage: 'REVIEW',
+    action: normDecision,
+    performedBy: user._id,
+    performedByName: user.fullName || 'Sub Admin',
+    remarks: remarks || `Correction ${normDecision.toLowerCase()} by administration`,
+  });
+  await corrReq.save();
+
+  let updatedRecord = null;
+  if (normDecision === 'APPROVED') {
+    const student = await Student.findById(corrReq.student);
+    const targetDate = normalizeDate(
+      /^\d{4}-\d{2}-\d{2}$/.test(corrReq.recordReference) ? corrReq.recordReference : corrReq.createdAt
+    );
+    const newStatus = String(corrReq.requestedValue || 'PRESENT').trim().toUpperCase();
+
+    let rec = await AttendanceRecord.findOne({
+      student: corrReq.student,
+      date: targetDate,
+      session: 'FULL_DAY',
+    });
+
+    if (!rec && student) {
+      rec = await AttendanceRecord.create({
+        student: student._id,
+        class: normalizeClassName(student.class),
+        section: normalizeSectionName(student.section || 'A'),
+        date: targetDate,
+        session: 'FULL_DAY',
+        status: newStatus,
+        remarks: corrReq.reason,
+        isPermitted: newStatus === 'LEAVE' || newStatus === 'EXCUSED',
+        markedBy: user._id,
+        updatedBy: user._id,
+        correctionHistory: [
+          {
+            previousStatus: corrReq.currentValue || 'NOT_MARKED',
+            newStatus,
+            reason: corrReq.reason,
+            correctedBy: corrReq.requesterUser,
+            correctedAt: new Date(),
+            approvedBy: user._id,
+          },
+        ],
+      });
+      await recalculateStudentAttendance(student._id);
+      updatedRecord = rec;
+    } else if (rec) {
+      updatedRecord = await submitAttendanceCorrection(rec._id, newStatus, remarks || corrReq.reason, user);
+    }
+  }
+
+  return {
+    request: corrReq,
+    updatedRecord,
+    message: `Attendance correction request ${corrReq.requestId} ${normDecision.toLowerCase()}.`,
   };
 };
 
@@ -1373,6 +1626,457 @@ const getManagementAttendanceAlerts = async () => {
   };
 };
 
+// ==========================================
+// STAFF ATTENDANCE MANAGEMENT (AUTHORISED PERSONNEL ONLY)
+// ==========================================
+
+const getStaffDailyAttendance = async (query = {}, user) => {
+  assertAuthorizedAttendanceEditor(user);
+  const targetDate = normalizeDate(query.date);
+  const schoolId = process.env.DEFAULT_SCHOOL_ID || 'SCH-SRIVIDYA-001';
+
+  const teacherFilter = {
+    isActive: { $ne: false },
+    status: { $nin: ['RESIGNED', 'RETIRED', 'INACTIVE', 'SUSPENDED'] },
+  };
+  if (query.department && query.department !== 'ALL') {
+    teacherFilter.department = String(query.department).trim();
+  }
+
+  const staffList = await Teacher.find(teacherFilter)
+    .select('employeeId fullName department designation staffCategory phone email status')
+    .sort({ employeeId: 1, fullName: 1 })
+    .lean();
+
+  const staffIds = staffList.map((t) => t._id);
+  const existing = await StaffAttendance.find({
+    schoolId,
+    teacher: { $in: staffIds },
+    date: targetDate,
+  }).lean();
+
+  const recordMap = new Map(existing.map((r) => [String(r.teacher), r]));
+
+  const searchQ = String(query.search || '').trim().toLowerCase();
+  const roster = staffList
+    .filter((t) => {
+      if (!searchQ) return true;
+      const hay = `${t.fullName || ''} ${t.employeeId || ''} ${t.department || ''} ${t.designation || ''}`.toLowerCase();
+      return hay.includes(searchQ);
+    })
+    .map((t) => {
+      const rec = recordMap.get(String(t._id));
+      return {
+        _id: t._id,
+        teacherId: t._id,
+        employeeId: t.employeeId || 'EMP',
+        fullName: t.fullName,
+        department: t.department || 'General',
+        designation: t.designation || 'Teacher',
+        staffCategory: t.staffCategory || 'Teaching',
+        phone: t.phone || '',
+        currentStatus: rec ? rec.status : 'PRESENT',
+        checkInTime: rec ? rec.checkInTime : '08:30',
+        checkOutTime: rec ? rec.checkOutTime : '',
+        isLate: rec ? Boolean(rec.isLate || rec.status === 'LATE') : false,
+        lateMinutes: rec ? Number(rec.lateMinutes || 0) : 0,
+        remarks: rec ? rec.remarks : '',
+        recordId: rec ? rec._id : null,
+        alreadyMarked: Boolean(rec),
+        correctionCount: rec?.correctionHistory?.length || 0,
+      };
+    });
+
+  let presentCount = 0;
+  let absentCount = 0;
+  let leaveCount = 0;
+  let lateCount = 0;
+  let halfDayCount = 0;
+
+  roster.forEach((r) => {
+    const st = String(r.currentStatus || 'PRESENT').toUpperCase();
+    if (st === 'ABSENT') absentCount += 1;
+    else if (st === 'LEAVE') leaveCount += 1;
+    else if (st === 'HALF_DAY') halfDayCount += 1;
+    else if (st === 'LATE') lateCount += 1;
+    else presentCount += 1;
+  });
+
+  const totalStaff = roster.length;
+  const attendedCount = presentCount + lateCount + halfDayCount * 0.5;
+  const attendanceRate = totalStaff > 0 ? Math.round((attendedCount / totalStaff) * 1000) / 10 : 100;
+
+  return {
+    date: targetDate.toISOString().slice(0, 10),
+    isMarked: existing.length > 0,
+    summary: {
+      totalStaff,
+      presentCount,
+      absentCount,
+      leaveCount,
+      lateCount,
+      halfDayCount,
+      attendanceRate,
+    },
+    staff: roster,
+  };
+};
+
+const markStaffDailyAttendance = async (payload = {}, user) => {
+  assertAuthorizedAttendanceEditor(user);
+  const { date, records = [], schoolStartTime = '08:45' } = payload;
+  if (!Array.isArray(records) || records.length === 0) {
+    throw ApiError.badRequest('Staff attendance records array is required and cannot be empty');
+  }
+
+  const targetDate = normalizeDate(date);
+  const schoolId = process.env.DEFAULT_SCHOOL_ID || 'SCH-SRIVIDYA-001';
+
+  const teacherIds = records.map((r) => r.teacherId);
+  const matchedTeachers = await Teacher.find({ _id: { $in: teacherIds } })
+    .select('employeeId department designation')
+    .lean();
+  const teacherMap = new Map(matchedTeachers.map((t) => [String(t._id), t]));
+
+  if (teacherMap.size !== records.length) {
+    throw ApiError.badRequest('One or more staff member IDs are invalid or not found');
+  }
+
+  const existingRecords = await StaffAttendance.find({
+    schoolId,
+    teacher: { $in: teacherIds },
+    date: targetDate,
+  });
+  const existingMap = new Map(existingRecords.map((r) => [String(r.teacher), r]));
+
+  let presentCount = 0;
+  let absentCount = 0;
+  let leaveCount = 0;
+  let lateCount = 0;
+  let halfDayCount = 0;
+
+  for (const rec of records) {
+    const tInfo = teacherMap.get(String(rec.teacherId));
+    let status = String(rec.status || 'PRESENT').trim().toUpperCase();
+    if (!STAFF_ATTENDANCE_STATUS.includes(status)) {
+      throw ApiError.badRequest(`Invalid staff attendance status '${status}'`);
+    }
+
+    const checkInTime = String(rec.checkInTime || '').trim();
+    const checkOutTime = String(rec.checkOutTime || '').trim();
+    const autoLateMins = checkInTime ? computeLateMinutes(checkInTime, schoolStartTime) : 0;
+    const explicitLateMins = rec.lateMinutes !== undefined ? Math.max(0, Number(rec.lateMinutes) || 0) : autoLateMins;
+    const isLate = status === 'LATE' || Boolean(rec.isLate) || explicitLateMins > 0;
+    const finalLateMinutes = isLate ? Math.max(explicitLateMins, status === 'LATE' ? 1 : 0) : 0;
+    if (isLate && status === 'PRESENT') {
+      status = 'LATE';
+    }
+
+    if (status === 'PRESENT') presentCount += 1;
+    else if (status === 'ABSENT') absentCount += 1;
+    else if (status === 'LEAVE') leaveCount += 1;
+    else if (status === 'LATE') lateCount += 1;
+    else if (status === 'HALF_DAY') halfDayCount += 1;
+
+    const existing = existingMap.get(String(rec.teacherId));
+    if (existing) {
+      const changed = existing.status !== status || existing.checkInTime !== checkInTime;
+      if (changed) {
+        existing.correctionHistory.push({
+          previousStatus: existing.status,
+          newStatus: status,
+          previousCheckInTime: existing.checkInTime,
+          newCheckInTime: checkInTime,
+          reason: rec.remarks || 'Updated by authorised personnel',
+          correctedBy: user._id,
+          correctedByName: user.fullName || user.username || 'Authorised Officer',
+          correctedAt: new Date(),
+        });
+      }
+      existing.status = status;
+      existing.checkInTime = checkInTime;
+      existing.checkOutTime = checkOutTime;
+      existing.isLate = isLate;
+      existing.lateMinutes = finalLateMinutes;
+      existing.remarks = String(rec.remarks || '').trim();
+      existing.updatedBy = user._id;
+      await existing.save();
+    } else {
+      await StaffAttendance.create({
+        schoolId,
+        teacher: rec.teacherId,
+        employeeId: tInfo.employeeId || '',
+        department: tInfo.department || 'General',
+        designation: tInfo.designation || 'Teacher',
+        date: targetDate,
+        status,
+        checkInTime,
+        checkOutTime,
+        isLate,
+        lateMinutes: finalLateMinutes,
+        remarks: String(rec.remarks || '').trim(),
+        markedBy: user._id,
+        updatedBy: user._id,
+      });
+    }
+  }
+
+  return {
+    date: targetDate.toISOString().slice(0, 10),
+    totalStaff: records.length,
+    presentCount,
+    absentCount,
+    leaveCount,
+    lateCount,
+    halfDayCount,
+    message: `Staff attendance for ${targetDate.toISOString().slice(0, 10)} saved cleanly.`,
+  };
+};
+
+const correctStaffAttendanceRecord = async (recordId, payload = {}, user) => {
+  assertAuthorizedAttendanceEditor(user);
+  if (!mongoose.Types.ObjectId.isValid(recordId)) {
+    throw ApiError.badRequest('Invalid Staff Attendance record ID');
+  }
+  const record = await StaffAttendance.findById(recordId);
+  if (!record) throw ApiError.notFound('Staff attendance record not found');
+
+  const reason = String(payload.reason || payload.remarks || '').trim();
+  if (!reason) {
+    throw ApiError.badRequest('A correction reason is required when editing staff attendance');
+  }
+
+  const prevStatus = record.status;
+  const prevCheckIn = record.checkInTime;
+
+  const nextStatus = payload.status
+    ? String(payload.status).trim().toUpperCase()
+    : record.status;
+  if (!STAFF_ATTENDANCE_STATUS.includes(nextStatus)) {
+    throw ApiError.badRequest(`Status must be one of [${STAFF_ATTENDANCE_STATUS.join(', ')}]`);
+  }
+
+  const nextCheckIn = payload.checkInTime !== undefined ? String(payload.checkInTime).trim() : record.checkInTime;
+  const autoLateMins = nextCheckIn ? computeLateMinutes(nextCheckIn, '08:45') : 0;
+  const nextLateMins =
+    payload.lateMinutes !== undefined
+      ? Math.max(0, Number(payload.lateMinutes) || 0)
+      : nextStatus === 'PRESENT' || nextStatus === 'ABSENT' || nextStatus === 'LEAVE'
+      ? 0
+      : autoLateMins;
+  const nextIsLate = nextStatus === 'LATE' || Boolean(payload.isLate) || nextLateMins > 0;
+
+  record.correctionHistory.push({
+    previousStatus: prevStatus,
+    newStatus: nextStatus,
+    previousCheckInTime: prevCheckIn,
+    newCheckInTime: nextCheckIn,
+    reason,
+    correctedBy: user._id,
+    correctedByName: user.fullName || user.username || 'Authorised Officer',
+    correctedAt: new Date(),
+  });
+
+  record.status = nextStatus;
+  record.checkInTime = nextCheckIn;
+  if (payload.checkOutTime !== undefined) record.checkOutTime = String(payload.checkOutTime).trim();
+  record.isLate = nextIsLate;
+  record.lateMinutes = nextIsLate ? Math.max(1, nextLateMins) : 0;
+  if (payload.remarks !== undefined) record.remarks = String(payload.remarks).trim();
+  record.updatedBy = user._id;
+
+  await record.save();
+
+  const populated = await StaffAttendance.findById(record._id)
+    .populate('teacher', 'fullName employeeId department designation')
+    .populate('updatedBy', 'fullName role')
+    .lean();
+
+  return {
+    record: populated,
+    message: `Staff attendance record updated from ${prevStatus} to ${nextStatus}.`,
+  };
+};
+
+const getStaffAttendanceHistory = async (query = {}, user) => {
+  assertAuthorizedAttendanceEditor(user);
+  const filter = {};
+  if (query.teacherId && mongoose.Types.ObjectId.isValid(query.teacherId)) {
+    filter.teacher = query.teacherId;
+  }
+  if (query.department && query.department !== 'ALL') {
+    filter.department = String(query.department).trim();
+  }
+  if (query.status && query.status !== 'ALL') {
+    filter.status = String(query.status).trim().toUpperCase();
+  }
+  if (String(query.lateOnly) === 'true') {
+    filter.$or = [{ status: 'LATE' }, { isLate: true }];
+  }
+  if (query.fromDate || query.toDate) {
+    filter.date = {};
+    if (query.fromDate) filter.date.$gte = normalizeDate(query.fromDate);
+    if (query.toDate) {
+      const end = normalizeDate(query.toDate);
+      end.setUTCDate(end.getUTCDate() + 1);
+      filter.date.$lt = end;
+    }
+  }
+
+  const limit = Math.min(500, Math.max(1, parseInt(query.limit, 10) || 200));
+  const records = await StaffAttendance.find(filter)
+    .populate('teacher', 'fullName employeeId department designation staffCategory')
+    .populate('markedBy updatedBy', 'fullName role')
+    .sort({ date: -1, employeeId: 1 })
+    .limit(limit)
+    .lean();
+
+  const searchQ = String(query.search || '').trim().toLowerCase();
+  const filtered = records
+    .filter((r) => {
+      if (!searchQ) return true;
+      const t = r.teacher || {};
+      const hay = `${t.fullName || ''} ${t.employeeId || r.employeeId || ''} ${t.department || r.department || ''} ${r.remarks || ''}`.toLowerCase();
+      return hay.includes(searchQ);
+    })
+    .map((r) => ({
+      ...r,
+      dateStr: r.date ? new Date(r.date).toISOString().slice(0, 10) : '',
+      fullName: r.teacher?.fullName || 'Employee',
+      employeeId: r.teacher?.employeeId || r.employeeId || 'EMP',
+      department: r.teacher?.department || r.department || 'General',
+      designation: r.teacher?.designation || r.designation || 'Staff',
+      correctionCount: r.correctionHistory?.length || 0,
+    }));
+
+  return {
+    total: filtered.length,
+    records: filtered,
+  };
+};
+
+const getStaffMonthlyReport = async (query = {}, user) => {
+  assertAuthorizedAttendanceEditor(user);
+  const now = new Date();
+  const defaultMonthKey = `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, '0')}`;
+  const selectedMonth =
+    query.month && /^\d{4}-\d{2}$/.test(String(query.month).trim())
+      ? String(query.month).trim()
+      : defaultMonthKey;
+
+  const [yStr, mStr] = selectedMonth.split('-');
+  const y = parseInt(yStr, 10);
+  const m = parseInt(mStr, 10);
+  const monthStart = new Date(Date.UTC(y, m - 1, 1, 0, 0, 0, 0));
+  const monthEnd = new Date(Date.UTC(y, m, 1, 0, 0, 0, 0));
+
+  const teacherFilter = {
+    isActive: { $ne: false },
+    status: { $nin: ['RESIGNED', 'RETIRED', 'INACTIVE'] },
+  };
+  if (query.department && query.department !== 'ALL') {
+    teacherFilter.department = String(query.department).trim();
+  }
+
+  const recordFilter = { date: { $gte: monthStart, $lt: monthEnd } };
+  if (query.department && query.department !== 'ALL') {
+    recordFilter.department = String(query.department).trim();
+  }
+
+  const [staffList, records] = await Promise.all([
+    Teacher.find(teacherFilter)
+      .select('employeeId fullName department designation staffCategory')
+      .sort({ employeeId: 1, fullName: 1 })
+      .lean(),
+    StaffAttendance.find(recordFilter).lean(),
+  ]);
+
+  const workingDaysSet = new Set(
+    records.map((r) => (r.date ? new Date(r.date).toISOString().slice(0, 10) : '')).filter(Boolean)
+  );
+
+  const byStaff = new Map();
+  let totalLateArrivals = 0;
+  let totalLeaves = 0;
+  let totalPresentSum = 0;
+  let totalEntries = 0;
+
+  for (const r of records) {
+    const tid = String(r.teacher);
+    if (!byStaff.has(tid)) {
+      byStaff.set(tid, {
+        presentDays: 0,
+        absentDays: 0,
+        leaveDays: 0,
+        lateDays: 0,
+        halfDays: 0,
+        totalLateMinutes: 0,
+        markedDays: 0,
+      });
+    }
+    const agg = byStaff.get(tid);
+    agg.markedDays += 1;
+    totalEntries += 1;
+
+    const st = String(r.status || '').toUpperCase();
+    if (st === 'PRESENT') {
+      agg.presentDays += 1;
+      totalPresentSum += 1;
+    } else if (st === 'LATE') {
+      agg.lateDays += 1;
+      agg.presentDays += 1; // Attended late
+      agg.totalLateMinutes += Number(r.lateMinutes) || 0;
+      totalLateArrivals += 1;
+      totalPresentSum += 1;
+    } else if (st === 'HALF_DAY') {
+      agg.halfDays += 1;
+      totalPresentSum += 0.5;
+    } else if (st === 'LEAVE') {
+      agg.leaveDays += 1;
+      totalLeaves += 1;
+    } else if (st === 'ABSENT') {
+      agg.absentDays += 1;
+    }
+  }
+
+  const rows = staffList.map((t) => {
+    const st = byStaff.get(String(t._id)) || {
+      presentDays: 0,
+      absentDays: 0,
+      leaveDays: 0,
+      lateDays: 0,
+      halfDays: 0,
+      totalLateMinutes: 0,
+      markedDays: 0,
+    };
+    const effectivePresent = st.presentDays + st.halfDays * 0.5;
+    const attendancePercentage =
+      st.markedDays > 0 ? Math.round((effectivePresent / st.markedDays) * 1000) / 10 : null;
+    return {
+      teacherId: t._id,
+      employeeId: t.employeeId || 'EMP',
+      fullName: t.fullName,
+      department: t.department || 'General',
+      designation: t.designation || 'Teacher',
+      ...st,
+      attendancePercentage,
+    };
+  });
+
+  const staffMonthlyTurnout =
+    totalEntries > 0 ? Math.round((totalPresentSum / totalEntries) * 1000) / 10 : null;
+
+  return {
+    selectedMonth,
+    workingDays: workingDaysSet.size,
+    totalStaff: staffList.length,
+    staffMonthlyTurnout,
+    totalLateArrivals,
+    totalLeaves,
+    rows,
+  };
+};
+
 module.exports = {
   normalizeDate,
   getTeacherAssignedClasses,
@@ -1390,5 +2094,12 @@ module.exports = {
   getTodayAbsenteesList,
   getManagementMonthlySummary,
   getManagementCorrections,
+  createAttendanceCorrectionRequest,
+  reviewAttendanceCorrectionRequest,
   getManagementAttendanceAlerts,
+  getStaffDailyAttendance,
+  markStaffDailyAttendance,
+  correctStaffAttendanceRecord,
+  getStaffAttendanceHistory,
+  getStaffMonthlyReport,
 };

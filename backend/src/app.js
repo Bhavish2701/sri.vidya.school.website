@@ -44,6 +44,8 @@ app.use(loggerMiddleware);
 const path = require('path');
 const fs = require('fs');
 const FRONTEND_DIR = path.resolve(__dirname, '../../frontend');
+const WEB_APP_DIST_DIR = path.resolve(__dirname, '../../web-app/dist');
+const WEB_APP_INDEX = path.join(WEB_APP_DIST_DIR, 'index.html');
 
 app.use('/api/v1/health', healthRoutes);
 
@@ -69,7 +71,21 @@ app.use('/api/v1', maintenanceMiddleware, apiV1Router);
 const erpModulesRouter = require('./modules');
 app.use('/api/v1/modules', erpModulesRouter);
 
-if (fs.existsSync(FRONTEND_DIR)) {
+app.use('/uploads', express.static(path.resolve(__dirname, '../uploads')));
+
+if (fs.existsSync(WEB_APP_INDEX) || fs.existsSync(FRONTEND_DIR)) {
+  const hasWebApp = fs.existsSync(WEB_APP_INDEX);
+  const serveWebApp = (fallbackRelativePath) => (req, res) => {
+    if (hasWebApp) {
+      return res.sendFile(WEB_APP_INDEX);
+    }
+    return res.sendFile(path.join(FRONTEND_DIR, fallbackRelativePath));
+  };
+
+  if (hasWebApp) {
+    app.use('/assets', express.static(path.join(WEB_APP_DIST_DIR, 'assets')));
+  }
+
   app.use((req, res, next) => {
     const assetMatch = req.url.match(/^\/(?:public-website|management|teacher|platform-admin|administration-portal|faculty-portal|student|student-portal|parent|parent-portal|future-portals\/[^\/]+)\/(css|js|assets|downloads)\/(.*)$/);
     if (assetMatch) {
@@ -78,15 +94,49 @@ if (fs.existsSync(FRONTEND_DIR)) {
     next();
   });
 
-  app.get(['/', '/public-website', '/index.html'], (req, res) => {
-    res.sendFile(path.join(FRONTEND_DIR, 'public-website', 'index.html'));
-  });
+  app.get([
+    '/',
+    '/public-website',
+    '/index.html',
+    '/academics',
+    '/academics/',
+    '/admissions',
+    '/admissions/',
+    '/portals',
+    '/portals/',
+    '/about',
+    '/about/',
+    '/gallery',
+    '/gallery/',
+    '/appointments',
+    '/appointments/',
+    '/contact',
+    '/contact/',
+    '/facilities',
+    '/facilities/',
+    '/faculty',
+    '/faculty/',
+    '/careers',
+    '/careers/',
+    '/achievements',
+    '/achievements/',
+    '/news-events',
+    '/news-events/',
+    '/news',
+    '/news/',
+    '/notices',
+    '/notices/',
+    '/academic-calendar',
+    '/academic-calendar/',
+    '/events-calendar',
+    '/events-calendar/',
+    '/events',
+    '/events/',
+  ], serveWebApp(path.join('public-website', 'index.html')));
 
-  app.get(['/login', '/login/', '/signin', '/signin/', '/portal-login'], (req, res) => {
-    res.sendFile(path.join(FRONTEND_DIR, 'login.html'));
-  });
+  app.get(['/login', '/login/', '/signin', '/signin/', '/portal-login', '/forgot-password', '/forgot-password/', '/reset-password'], serveWebApp('login.html'));
 
-  app.get(['/forgot-password', '/forgot-password/', '/reset-password', '/forgot-password.html'], (req, res) => {
+  app.get('/forgot-password.html', (req, res) => {
     res.sendFile(path.join(FRONTEND_DIR, 'forgot-password.html'));
   });
 
@@ -114,25 +164,15 @@ if (fs.existsSync(FRONTEND_DIR)) {
     res.sendFile(path.join(FRONTEND_DIR, '404.html'));
   });
 
-  app.get(['/platform-admin', '/platform-admin/', '/admin', '/admin/'], (req, res) => {
-    res.sendFile(path.join(FRONTEND_DIR, 'platform-admin', 'index.html'));
-  });
+  app.get(['/platform-admin', '/platform-admin/', '/platform-admin/*', '/admin', '/admin/'], serveWebApp(path.join('platform-admin', 'index.html')));
 
-  app.get(['/management', '/management/', '/administration-portal', '/administration-portal/', '/portal.html', '/management.html'], (req, res) => {
-    res.sendFile(path.join(FRONTEND_DIR, 'administration-portal', 'index.html'));
-  });
+  app.get(['/management', '/management/', '/management/*', '/administration-portal', '/administration-portal/', '/portal.html', '/management.html'], serveWebApp(path.join('administration-portal', 'index.html')));
 
-  app.get(['/teacher', '/teacher/', '/faculty-portal', '/faculty-portal/', '/teacher-portal.html', '/teacher.html'], (req, res) => {
-    res.sendFile(path.join(FRONTEND_DIR, 'faculty-portal', 'index.html'));
-  });
+  app.get(['/teacher', '/teacher/', '/faculty-portal', '/faculty-portal/', '/teacher-portal.html', '/teacher.html'], serveWebApp(path.join('faculty-portal', 'index.html')));
 
-  app.get(['/student', '/student/', '/student-portal', '/student-portal/', '/future-portals/student-portal'], (req, res) => {
-    res.sendFile(path.join(FRONTEND_DIR, 'future-portals', 'student-portal', 'index.html'));
-  });
+  app.get(['/student', '/student/', '/student/*', '/student-portal', '/student-portal/', '/future-portals/student-portal'], serveWebApp(path.join('future-portals', 'student-portal', 'index.html')));
 
-  app.get(['/parent', '/parent/', '/parent-portal', '/parent-portal/', '/future-portals/parent-portal'], (req, res) => {
-    res.sendFile(path.join(FRONTEND_DIR, 'future-portals', 'parent-portal', 'index.html'));
-  });
+  app.get(['/parent', '/parent/', '/parent/*', '/parent-portal', '/parent-portal/', '/future-portals/parent-portal'], serveWebApp(path.join('future-portals', 'parent-portal', 'index.html')));
 
   app.get(['/tc', '/transfer-certificate', '/transfer-certificate.html'], (req, res) => {
     res.sendFile(path.join(FRONTEND_DIR, 'transfer-certificate.html'));
@@ -151,6 +191,9 @@ if (fs.existsSync(FRONTEND_DIR)) {
   app.use('/images', express.static(path.join(FRONTEND_DIR, 'assets', 'images')));
   app.use('/assets', express.static(path.join(FRONTEND_DIR, 'assets')));
 
+  if (hasWebApp) {
+    app.use(express.static(WEB_APP_DIST_DIR));
+  }
   app.use(express.static(FRONTEND_DIR));
 }
 

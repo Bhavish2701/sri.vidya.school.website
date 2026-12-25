@@ -1,3 +1,4 @@
+const mongoose = require('mongoose');
 const jwt = require('jsonwebtoken');
 const { env } = require('../config/env');
 const { GlobalSettings } = require('../models/globalSettings.model');
@@ -18,6 +19,10 @@ const maintenanceMiddleware = async (req, res, next) => {
       path.startsWith('/settings') ||
       path.startsWith('/global-settings')
     ) {
+      return next();
+    }
+
+    if (mongoose.connection.readyState !== 1) {
       return next();
     }
 

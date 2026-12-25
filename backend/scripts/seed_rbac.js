@@ -1,7 +1,7 @@
 const mongoose = require('mongoose');
 const config = require('../src/config/env');
 const { User } = require('../src/models/user.model');
-const StudentRecord = require('../src/models/studentRecord.model');
+const StudentRecord = require('../models/studentRecord.model');
 
 const resetAndSeed = async () => {
   await mongoose.connect(config.mongodbUri);
@@ -11,146 +11,72 @@ const resetAndSeed = async () => {
   await StudentRecord.deleteMany({});
   console.log('[RBAC Seed] Cleared existing users and student records.');
 
-  const superadmin = await User.create({
-    username: 'superadmin',
-    email: 'superadmin@srividya.edu.in',
-    password: 'SuperAdmin@123',
-    fullName: 'System Super Administrator',
+  await User.create({
+    username: 'superadmin@srividyaschools.in',
+    email: 'superadmin@srividyaschools.in',
+    password: 'SuperAdmin@2027',
+    fullName: 'Super Admin (Principal)',
     role: 'SUPER_ADMIN',
-    phone: '9876543210',
   });
 
-  const principal = await User.create({
-    username: 'principal',
-    email: 'principal@srividya.edu.in',
-    password: 'Principal@123',
-    fullName: 'Smt. Gorle Varalakshmi',
-    role: 'PRINCIPAL',
-    phone: '9876543211',
-  });
-
-  const viceprincipal = await User.create({
-    username: 'viceprincipal',
-    email: 'viceprincipal@srividya.edu.in',
-    password: 'VicePrincipal@123',
-    fullName: 'Sri Navva Anand',
+  await User.create({
+    username: 'subsuperadmin@srividyaschools.in',
+    email: 'subsuperadmin@srividyaschools.in',
+    password: 'SubSuperAdmin@2027',
+    fullName: 'Sub Super Admin (Vice Principal)',
     role: 'VICE_PRINCIPAL',
-    phone: '9876543212',
   });
 
-  const office = await User.create({
-    username: 'officestaff',
-    email: 'office@srividya.edu.in',
-    password: 'Office@123',
-    fullName: 'M. Ramesh (Office Head)',
+  await User.create({
+    username: 'subadmin@srividyaschools.in',
+    email: 'subadmin@srividyaschools.in',
+    password: 'SubAdmin@2027',
+    fullName: 'Sub Admin (Management & Staff)',
     role: 'OFFICE',
-    phone: '9876543213',
   });
 
-  const teacher1 = await User.create({
-    username: 'teacher1',
-    email: 'teacher@srividya.edu.in',
-    password: 'Teacher@123',
-    fullName: 'P. Sunitha (Senior Teacher)',
-    role: 'TEACHER',
-    phone: '9876543214',
-    assignedClasses: [
-      { class: '10', section: 'A', subject: 'Mathematics' },
-    ],
-  });
-
-  const parent1 = await User.create({
-    username: 'parent1',
-    email: 'parent1@srividya.edu.in',
-    password: 'Parent@123',
-    fullName: 'A. Srinivasa Rao (Parent of Rahul)',
+  const parent = await User.create({
+    username: 'parents@srividyaschools.in',
+    email: 'parents@srividyaschools.in',
+    password: 'Parents@2027',
+    fullName: 'Parents (Parent Portal)',
     role: 'PARENT',
-    phone: '9876543216',
     children: [],
   });
 
-  const parent2 = await User.create({
-    username: 'parent2',
-    email: 'parent2@srividya.edu.in',
-    password: 'Parent@123',
-    fullName: 'B. Venkat (Parent of Priya)',
-    role: 'PARENT',
-    phone: '9876543217',
-    children: [],
-  });
-
-  const student1 = await User.create({
-    username: 'student1',
-    email: 'student1@srividya.edu.in',
-    password: 'Student@123',
-    fullName: 'A. Rahul (Student 1 - Class 10-A)',
+  const student = await User.create({
+    username: 'students@srividyaschools.in',
+    email: 'students@srividyaschools.in',
+    password: 'Students@2027',
+    fullName: 'Students (Student Portal)',
     role: 'STUDENT',
-    phone: '9876543215',
     studentProfile: {
       class: '10',
       section: 'A',
       rollNumber: '1001',
-      admissionNo: 'ADM-2025-001',
-      parentUser: parent1._id,
+      admissionNo: 'SV-STU-2027',
+      parentUser: parent._id,
     },
   });
 
-  const student2 = await User.create({
-    username: 'student2',
-    email: 'student2@srividya.edu.in',
-    password: 'Student@123',
-    fullName: 'B. Priya (Student 2 - Class 8-C)',
-    role: 'STUDENT',
-    phone: '9876543218',
-    studentProfile: {
-      class: '8',
-      section: 'C',
-      rollNumber: '8024',
-      admissionNo: 'ADM-2025-045',
-      parentUser: parent2._id,
-    },
-  });
+  parent.children = [student._id];
+  await parent.save({ validateBeforeSave: false });
 
-  parent1.children = [student1._id];
-  await parent1.save({ validateBeforeSave: false });
-
-  parent2.children = [student2._id];
-  await parent2.save({ validateBeforeSave: false });
-
-  const rec1 = await StudentRecord.create({
-    student: student1._id,
+  await StudentRecord.create({
+    student: student._id,
     class: '10',
     section: 'A',
-    academicYear: '2025-2026',
+    academicYear: '2026-2027',
     term: 'Term-1',
     attendancePercentage: 96,
     subjects: [
       { subject: 'Mathematics', score: 94, maxScore: 100, grade: 'A+' },
       { subject: 'Science', score: 88, maxScore: 100, grade: 'A' },
     ],
-    teacherRemarks: 'Excellent analytical aptitude in Mathematics.',
+    teacherRemarks: 'Consistent analytical progress.',
   });
 
-  const rec2 = await StudentRecord.create({
-    student: student2._id,
-    class: '8',
-    section: 'C',
-    academicYear: '2025-2026',
-    term: 'Term-1',
-    attendancePercentage: 92,
-    subjects: [
-      { subject: 'Mathematics', score: 78, maxScore: 100, grade: 'B+' },
-      { subject: 'Social Studies', score: 85, maxScore: 100, grade: 'A' },
-    ],
-    teacherRemarks: 'Consistent performance.',
-  });
-
-  console.log('[RBAC Seed] Seeded successfully:');
-  console.log(`- student1 ID: ${student1._id}`);
-  console.log(`- student2 ID: ${student2._id}`);
-  console.log(`- Record 1 (Student1, Class 10-A) ID: ${rec1._id}`);
-  console.log(`- Record 2 (Student2, Class 8-C) ID: ${rec2._id}`);
-
+  console.log('[RBAC Seed] Seeded 5 authorized accounts successfully.');
   await mongoose.disconnect();
 };
 

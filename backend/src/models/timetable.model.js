@@ -11,7 +11,7 @@ const timetableSchema = new mongoose.Schema(
     },
     academicYear: {
       type: String,
-      default: '2025-2026',
+      default: '2026-2027',
       required: true,
       index: true,
     },
@@ -65,6 +65,11 @@ const timetableSchema = new mongoose.Schema(
       required: [true, 'Subject is required'],
       trim: true,
     },
+    subjectId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Subject',
+      index: true,
+    },
     teacher: {
       type: String,
       required: [true, 'Assigned teacher name is required'],
@@ -100,6 +105,19 @@ const timetableSchema = new mongoose.Schema(
       enum: ['ACTIVE', 'INACTIVE'],
       default: 'ACTIVE',
       index: true,
+    },
+    publicationStatus: {
+      type: String,
+      enum: ['DRAFT', 'PUBLISHED'],
+      default: 'DRAFT',
+      index: true,
+    },
+    publishedAt: {
+      type: Date,
+    },
+    publishedBy: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
     },
   },
   {

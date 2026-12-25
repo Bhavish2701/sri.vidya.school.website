@@ -152,7 +152,16 @@ const SupportTicketSchema = new mongoose.Schema({
       'Integration',
       'Performance',
       'Security incident',
-      'Feature request'
+      'Feature request',
+      'Academic & Timetable',
+      'Homework & Study Materials',
+      'Attendance & Leave',
+      'Examinations & Results',
+      'Fees & Receipts',
+      'Certificates & Documents',
+      'Transport & Bus Pass',
+      'Portal / Login Issue',
+      'General Enquiry'
     ],
     required: true,
     index: true

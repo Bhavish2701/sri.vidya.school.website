@@ -1,47 +1,63 @@
 const express = require('express');
 const router = express.Router();
 const studentController = require('../controllers/student.controller');
-const { authenticateUser, authorizeRoles } = require('../middleware/rbac.middleware');
+const { authenticateUser, authorizeRoles, authorizeModulePermission } = require('../middleware/rbac.middleware');
+
+const DOC_STAFF_ROLES = [
+  'SUPER_ADMIN',
+  'PRINCIPAL',
+  'SUB_SUPER_ADMIN',
+  'VICE_PRINCIPAL',
+  'OFFICE',
+  'SUB_ADMIN',
+  'ADMIN',
+];
 
 router.get(
   '/',
   authenticateUser,
-  authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'TEACHER'),
+  authorizeRoles(...DOC_STAFF_ROLES, 'TEACHER'),
+  authorizeModulePermission('students', 'view'),
   studentController.getAllStudentDocuments
 );
 
 router.get(
   '/student/:id',
   authenticateUser,
-  authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'TEACHER', 'STUDENT', 'PARENT'),
+  authorizeRoles(...DOC_STAFF_ROLES, 'TEACHER', 'STUDENT', 'PARENT'),
+  authorizeModulePermission('students', 'view'),
   studentController.getStudentDocumentsByStudent
 );
 
 router.post(
   '/student/:id',
   authenticateUser,
-  authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'TEACHER'),
+  authorizeRoles(...DOC_STAFF_ROLES, 'TEACHER'),
+  authorizeModulePermission('students', 'create'),
   studentController.uploadStudentDocument
 );
 
 router.patch(
   '/:docId/status',
   authenticateUser,
-  authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'TEACHER'),
+  authorizeRoles(...DOC_STAFF_ROLES, 'TEACHER'),
+  authorizeModulePermission('students', 'edit'),
   studentController.updateDocumentStatus
 );
 
 router.post(
   '/:docId/status',
   authenticateUser,
-  authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'TEACHER'),
+  authorizeRoles(...DOC_STAFF_ROLES, 'TEACHER'),
+  authorizeModulePermission('students', 'edit'),
   studentController.updateDocumentStatus
 );
 
 router.delete(
   '/:docId',
   authenticateUser,
-  authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE'),
+  authorizeRoles(...DOC_STAFF_ROLES),
+  authorizeModulePermission('students', 'delete'),
   studentController.deleteStudentDocument
 );
 

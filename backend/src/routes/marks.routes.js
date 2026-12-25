@@ -14,7 +14,7 @@ const asyncHandler = require('../utils/asyncHandler');
 router.get(
   '/',
   authenticateUser,
-  authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'TEACHER', 'STUDENT', 'PARENT'),
+  authorizeRoles('SUPER_ADMIN', 'PLATFORM_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'SUB_ADMIN', 'ADMIN', 'TEACHER', 'STUDENT', 'PARENT'),
   asyncHandler(async (req, res) => {
     const { examId, class: className, section, studentId, limit = 200 } = req.query;
     const filter = {};
@@ -26,9 +26,11 @@ router.get(
       const stu = await Student.findOne({ user: req.user._id }).lean();
       if (!stu) return sendSuccess(res, { marks: [] }, 'Marks retrieved successfully', 200);
       filter.student = stu._id;
+      filter.isPublished = true;
     } else if (req.user.role === 'PARENT') {
       const children = await Student.find({ parentUser: req.user._id }).select('_id').lean();
       filter.student = { $in: children.map((c) => c._id) };
+      filter.isPublished = true;
     } else if (studentId && mongoose.Types.ObjectId.isValid(studentId)) {
       filter.student = studentId;
     }
@@ -48,7 +50,7 @@ router.get(
 router.post(
   '/',
   authenticateUser,
-  authorizeRoles('TEACHER', 'SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE'),
+  authorizeRoles('TEACHER', 'SUPER_ADMIN', 'PLATFORM_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'SUB_ADMIN', 'ADMIN'),
   (req, res, next) => {
     if (!req.body || !req.body.examId) {
       return next(ApiError.badRequest('examId is required in request body'));
@@ -63,14 +65,14 @@ router.post(
 router.patch(
   '/:markId/subject',
   authenticateUser,
-  authorizeRoles('TEACHER', 'SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE'),
+  authorizeRoles('TEACHER', 'SUPER_ADMIN', 'PLATFORM_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'SUB_ADMIN', 'ADMIN'),
   examController.modifyMark
 );
 
 router.get(
   '/student/:studentId',
   authenticateUser,
-  authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'TEACHER', 'STUDENT', 'PARENT'),
+  authorizeRoles('SUPER_ADMIN', 'PLATFORM_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'SUB_ADMIN', 'ADMIN', 'TEACHER', 'STUDENT', 'PARENT'),
   asyncHandler(async (req, res) => {
     const { studentId } = req.params;
     if (!mongoose.Types.ObjectId.isValid(studentId)) {
@@ -84,7 +86,7 @@ router.get(
 router.get(
   '/exam/:examId/class/:class/:section',
   authenticateUser,
-  authorizeRoles('TEACHER', 'SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE'),
+  authorizeRoles('TEACHER', 'SUPER_ADMIN', 'PLATFORM_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'SUB_ADMIN', 'ADMIN'),
   asyncHandler(async (req, res) => {
     const { examId, class: className, section } = req.params;
     const marks = await examService.getClassMarksDossier(examId, className, section);

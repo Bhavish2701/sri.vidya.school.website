@@ -30,6 +30,34 @@ const subjectSchema = new mongoose.Schema(
         trim: true,
       },
     ],
+    department: {
+      type: String,
+      trim: true,
+      default: 'General',
+    },
+    weeklyPeriods: {
+      type: Number,
+      default: 5,
+      min: 1,
+      max: 20,
+    },
+    maxMarks: {
+      type: Number,
+      default: 100,
+      min: 10,
+      max: 200,
+    },
+    passingMarks: {
+      type: Number,
+      default: 35,
+      min: 0,
+      max: 200,
+    },
+    textbook: {
+      type: String,
+      trim: true,
+      default: '',
+    },
     description: {
       type: String,
       trim: true,

@@ -4,16 +4,48 @@ const { Student } = require('../models/student.model');
 const { StudentDocument, DOC_STATUS_VALUES } = require('../models/studentDocument.model');
 const SmsLog = require('../models/smsLog.model');
 const { PtmRecord } = require('../models/ptmRecord.model');
+const { AuditLog } = require('../models/auditLog.model');
 const ApiError = require('../utils/apiError');
 const { sendSuccess } = require('../utils/apiResponse');
 const asyncHandler = require('../utils/asyncHandler');
 
+function maskPhoneDigits(val) {
+  const s = String(val || '').trim();
+  if (!s || s.length < 4) return s ? '****' : '';
+  return `${'*'.repeat(Math.max(4, s.length - 4))}${s.slice(-4)}`;
+}
+
+function protectStudentPiiIfScoped(studentObj, req) {
+  const eff = req?.effectivePermissions;
+  if (!eff || eff.hierarchyTier !== 'SUB_ADMIN') return studentObj;
+  const canEditStudents = Boolean(eff.modules?.students?.edit);
+  if (canEditStudents && eff.recordScope === 'ALL_RECORDS') return studentObj;
+
+  const copy = typeof studentObj.toObject === 'function' ? studentObj.toObject() : { ...studentObj };
+  if (copy.parentPhone) copy.parentPhone = maskPhoneDigits(copy.parentPhone);
+  if (copy.phone) copy.phone = maskPhoneDigits(copy.phone);
+  if (copy.parentEmail) copy.parentEmail = '***@protected';
+  if (copy.address) copy.address = 'Protected (Restricted PII)';
+  if (copy.guardianDetails && typeof copy.guardianDetails === 'object') {
+    copy.guardianDetails = {
+      ...copy.guardianDetails,
+      phone: copy.guardianDetails.phone ? maskPhoneDigits(copy.guardianDetails.phone) : '',
+      email: copy.guardianDetails.email ? '***@protected' : '',
+      address: copy.guardianDetails.address ? 'Protected (Restricted PII)' : '',
+    };
+  }
+  return copy;
+}
+
 const getStudents = asyncHandler(async (req, res) => {
-  const result = await studentService.getStudents(req.query, req.user);
+  const result = await studentService.getStudents(req.query, req.user, req.effectivePermissions);
+  const protectedRecords = Array.isArray(result.records)
+    ? result.records.map((r) => protectStudentPiiIfScoped(r, req))
+    : result.records;
   sendSuccess(
     res,
     {
-      students: result.records,
+      students: protectedRecords,
       pagination: result.pagination,
     },
     'Students retrieved successfully',
@@ -23,7 +55,32 @@ const getStudents = asyncHandler(async (req, res) => {
 
 const getStudentById = asyncHandler(async (req, res) => {
   const student = await studentService.getStudentById(req.params.id, req.user);
-  sendSuccess(res, { student }, 'Student details retrieved successfully', 200);
+  const eff = req?.effectivePermissions;
+  if (eff && eff.hierarchyTier === 'SUB_ADMIN') {
+    if (eff.recordScope === 'ASSIGNED_CLASSES') {
+      const assigned = (eff.assignedClasses && eff.assignedClasses.length > 0)
+        ? eff.assignedClasses
+        : req.user?.assignedClasses || [];
+      const matches = assigned.some(
+        (a) =>
+          String(a.class || '').replace(/^class\s+/i, '').toLowerCase() ===
+            String(student.class || '').replace(/^class\s+/i, '').toLowerCase() &&
+          (!a.section || String(a.section).toUpperCase() === String(student.section || 'A').toUpperCase())
+      );
+      if (!matches) {
+        throw ApiError.forbidden(
+          `Record scope restriction (ASSIGNED_CLASSES): Class ${student.class}-${student.section || 'A'} is outside your assigned classes.`
+        );
+      }
+    } else if (eff.recordScope === 'OWN_RECORDS') {
+      if (!student.createdBy || String(student.createdBy) !== String(req.user._id)) {
+        throw ApiError.forbidden(
+          'Record scope restriction (OWN_RECORDS): You can only view student records you created.'
+        );
+      }
+    }
+  }
+  sendSuccess(res, { student: protectStudentPiiIfScoped(student, req) }, 'Student details retrieved successfully', 200);
 });
 
 const createStudent = asyncHandler(async (req, res) => {
@@ -122,6 +179,49 @@ const getStudentDocumentsByStudent = asyncHandler(async (req, res) => {
     throw ApiError.notFound(`Student '${id}' not found`);
   }
 
+  const userRole = String(req.user?.role || '').toUpperCase();
+  if (userRole === 'STUDENT') {
+    const isSelf =
+      (student.user && String(student.user) === String(req.user._id)) ||
+      (req.user.studentProfile?.admissionNo &&
+        String(student.admissionNo).toUpperCase() ===
+          String(req.user.studentProfile.admissionNo).toUpperCase());
+    if (!isSelf) {
+      throw ApiError.forbidden('Students may only access their own protected documents.');
+    }
+  } else if (userRole === 'PARENT') {
+    const linkedIds = (req.user.children || []).map(String);
+    const isParent =
+      (student.parentUser && String(student.parentUser) === String(req.user._id)) ||
+      linkedIds.includes(String(student._id)) ||
+      (student.user && linkedIds.includes(String(student.user)));
+    if (!isParent) {
+      throw ApiError.forbidden('Parents may only access protected documents for their linked children.');
+    }
+  } else if (userRole === 'TEACHER') {
+    const assigned = req.user.assignedClasses || [];
+    const matches = assigned.some(
+      (a) =>
+        String(a.class || '').replace(/^class\s+/i, '').toLowerCase() ===
+          String(student.class || '').replace(/^class\s+/i, '').toLowerCase() &&
+        (!a.section || String(a.section).toUpperCase() === String(student.section || 'A').toUpperCase())
+    );
+    if (!matches) {
+      throw ApiError.forbidden('Teachers may only view documents for their allocated classes.');
+    }
+  } else if (req.effectivePermissions?.hierarchyTier === 'SUB_ADMIN' && req.effectivePermissions.recordScope === 'ASSIGNED_CLASSES') {
+    const assigned = req.effectivePermissions.assignedClasses || req.user.assignedClasses || [];
+    const matches = assigned.some(
+      (a) =>
+        String(a.class || '').replace(/^class\s+/i, '').toLowerCase() ===
+          String(student.class || '').replace(/^class\s+/i, '').toLowerCase() &&
+        (!a.section || String(a.section).toUpperCase() === String(student.section || 'A').toUpperCase())
+    );
+    if (!matches) {
+      throw ApiError.forbidden('Document access restricted to assigned classes.');
+    }
+  }
+
   const rawDocuments = await StudentDocument.find({ student: student._id })
     .populate('student', 'admissionNo fullName class section rollNo status')
     .sort({ createdAt: -1 })
@@ -160,6 +260,27 @@ const uploadStudentDocument = asyncHandler(async (req, res) => {
 
   if (!docType && !title) {
     throw ApiError.badRequest('Document type or title is required');
+  }
+
+  const ALLOWED_MIME_TYPES = new Set([
+    'application/pdf',
+    'image/png',
+    'image/jpeg',
+    'image/jpg',
+    'image/webp',
+  ]);
+  const cleanMime = String(mimeType || 'application/pdf').toLowerCase().trim();
+  if (!ALLOWED_MIME_TYPES.has(cleanMime)) {
+    throw ApiError.badRequest('Unsupported document MIME type. Allowed: PDF, PNG, JPG, WebP.');
+  }
+  if (fileName) {
+    const extMatch = String(fileName).toLowerCase().match(/\.[a-z0-9]+$/);
+    if (extMatch && !['.pdf', '.png', '.jpg', '.jpeg', '.webp'].includes(extMatch[0])) {
+      throw ApiError.badRequest('Unsupported file extension. Allowed: .pdf, .png, .jpg, .jpeg, .webp');
+    }
+  }
+  if (fileUrl && String(fileUrl).length > 3200000) {
+    throw ApiError.badRequest('Document payload exceeds maximum permitted size (2 MB).');
   }
 
   const actorName = (req.user && (req.user.fullName || req.user.username)) || 'Office Staff';
@@ -304,6 +425,16 @@ const deleteStudentDocument = asyncHandler(async (req, res) => {
   if (!deleted) {
     throw ApiError.notFound(`Student document '${docId}' not found`);
   }
+  AuditLog.create({
+    user: req.user?.fullName || req.user?.username || 'Staff',
+    userId: req.user?._id,
+    role: req.user?.role || 'OFFICE',
+    action: 'STUDENT_DOCUMENT_DELETED',
+    module: 'STUDENTS',
+    recordReference: `${deleted.admissionNo || docId} (${deleted.docType || deleted.title || 'Document'})`,
+    reason: 'Protected student document permanently deleted by authorised administrator',
+    result: 'SUCCESS',
+  }).catch(() => {});
   sendSuccess(res, { docId, deleted: true }, 'Student document deleted successfully', 200);
 });
 
@@ -381,6 +512,39 @@ const createStudentPtm = asyncHandler(async (req, res) => {
   sendSuccess(res, { ptm }, 'PTM record logged successfully', 201);
 });
 
+const getNextAdmissionNumber = asyncHandler(async (req, res) => {
+  const result = await studentService.getNextAdmissionNumber(req.query.schoolId);
+  sendSuccess(res, result, 'Next admission number retrieved successfully', 200);
+});
+
+const checkAdmissionNumber = asyncHandler(async (req, res) => {
+  const result = await studentService.checkAdmissionNumberAvailability(
+    req.query.admissionNo,
+    req.query.excludeStudentId
+  );
+  sendSuccess(res, result, 'Admission number availability checked', 200);
+});
+
+const updateAdmissionNumber = asyncHandler(async (req, res) => {
+  const student = await studentService.updateAdmissionNumber(req.params.id, req.body, req.user);
+  sendSuccess(res, { student }, 'Admission number updated successfully', 200);
+});
+
+const allocateClassAndSection = asyncHandler(async (req, res) => {
+  const result = await studentService.allocateClassAndSection(req.body, req.user);
+  sendSuccess(
+    res,
+    result,
+    `Allocated ${result.updatedCount} student(s) to Class ${result.targetClass}-${result.targetSection}`,
+    200
+  );
+});
+
+const updateStudentStatus = asyncHandler(async (req, res) => {
+  const student = await studentService.updateStudentStatus(req.params.id, req.body, req.user);
+  sendSuccess(res, { student }, `Student status updated to ${student.status}`, 200);
+});
+
 module.exports = {
   getStudents,
   getStudentById,
@@ -395,4 +559,9 @@ module.exports = {
   deleteStudentDocument,
   getStudentCommunication,
   createStudentPtm,
+  getNextAdmissionNumber,
+  checkAdmissionNumber,
+  updateAdmissionNumber,
+  allocateClassAndSection,
+  updateStudentStatus,
 };

@@ -2,13 +2,18 @@ const crypto = require('crypto');
 const mongoose = require('mongoose');
 const Fee = require('../models/fee.model');
 const FeeStructure = require('../models/feeStructure.model');
+const { FeeCategory } = require('../models/feeCategory.model');
+const { FeeApprovalRequest, HIGHER_AUTHORITY_FEE_ROLES } = require('../models/feeApprovalRequest.model');
 const { Payment } = require('../models/payment.model');
 const Receipt = require('../models/receipt.model');
-const { Student } = require('../models/student.model');
+const { Student, normalizeClassName, normalizeSectionName } = require('../models/student.model');
 const SmsLog = require('../models/smsLog.model');
 const config = require('../config/env');
 const ApiError = require('../utils/apiError');
 const { withSecondaryRead } = require('../utils/dbReadRouting');
+
+const HIGHER_FEE_ROLES_SET = new Set(HIGHER_AUTHORITY_FEE_ROLES);
+const DIRECT_STRUCTURE_ROLES = new Set(['SUPER_ADMIN', 'PLATFORM_ADMIN', 'PRINCIPAL']);
 
 const PAYMENT_SECRET = config.paymentSecret;
 
@@ -31,10 +36,16 @@ const generateReceiptNumber = () => {
 };
 
 const createFeeStructure = async (structureData, user) => {
+  if (['VICE_PRINCIPAL', 'SUB_SUPER_ADMIN'].includes(String(user?.role || '').toUpperCase())) {
+    throw ApiError.forbidden(
+      'Sub Super Admin should not independently create or alter fee structures. Please submit or review a Fee Structure Change request for Principal approval.',
+      'APPROVAL_REQUIRED'
+    );
+  }
   const {
     name,
-    class: className,
-    academicYear = '2025-2026',
+    class: rawClass,
+    academicYear = '2026-2027',
     term = 'Annual',
     tuitionFee = 0,
     transportFee = 0,
@@ -47,6 +58,16 @@ const createFeeStructure = async (structureData, user) => {
     dueDate,
     description = '',
   } = structureData;
+
+  const className = normalizeClassName(rawClass);
+
+  const existing = await FeeStructure.findOne({ class: className, academicYear, term });
+  if (existing && !HIGHER_FEE_ROLES_SET.has(user.role)) {
+    throw ApiError.forbidden(
+      `Fee structure for Class ${className} (${academicYear} ${term}) already exists. Modifying an active fee structure requires higher-level Principal/Admin approval.`,
+      'APPROVAL_REQUIRED'
+    );
+  }
 
   const totalAmount =
     Number(tuitionFee) +
@@ -84,11 +105,35 @@ const createFeeStructure = async (structureData, user) => {
   return feeStructure;
 };
 
+const updateFeeStructureDirect = async (id, updateData, user) => {
+  if (!DIRECT_STRUCTURE_ROLES.has(String(user?.role || '').toUpperCase())) {
+    throw ApiError.forbidden(
+      'Fee structure changes require Super Admin / Principal approval. Please submit or forward a Fee Structure Change approval request.',
+      'APPROVAL_REQUIRED'
+    );
+  }
+  if (!mongoose.Types.ObjectId.isValid(id)) throw ApiError.badRequest('Invalid Fee Structure ID');
+  const fsDoc = await FeeStructure.findById(id);
+  if (!fsDoc) throw ApiError.notFound('Fee structure not found');
+
+  const numFields = ['tuitionFee', 'transportFee', 'labFee', 'computerFee', 'libraryFee', 'examinationFee', 'extracurricularFee', 'admissionFee'];
+  numFields.forEach((f) => {
+    if (updateData[f] !== undefined) fsDoc[f] = Math.max(0, Number(updateData[f]) || 0);
+  });
+  if (updateData.name) fsDoc.name = String(updateData.name).trim();
+  if (updateData.dueDate) fsDoc.dueDate = new Date(updateData.dueDate);
+  if (updateData.description !== undefined) fsDoc.description = String(updateData.description).trim();
+
+  fsDoc.totalAmount = numFields.reduce((sum, f) => sum + (Number(fsDoc[f]) || 0), 0);
+  await fsDoc.save();
+  return fsDoc;
+};
+
 const getFeeStructures = async (query = {}) => {
   const { class: className, academicYear } = query;
   const filter = {};
-  if (className) filter.class = className;
-  if (academicYear) filter.academicYear = academicYear;
+  if (className && className !== 'ALL') filter.class = normalizeClassName(className);
+  if (academicYear && academicYear !== 'ALL') filter.academicYear = academicYear;
 
   const structures = await FeeStructure.find(filter).sort({ class: 1, term: 1 });
   return structures;
@@ -176,18 +221,36 @@ const assignStudentFee = async (feeData, user) => {
   return fee;
 };
 
-const recordStaffPayment = async ({ studentId, feeId, amount, paymentMethod = 'CASH', notes = '' }, user) => {
-  const normalizedMethod = String(paymentMethod || 'CASH').trim().toUpperCase();
+const recordStaffPayment = async (payload = {}, user) => {
+  const {
+    studentId,
+    feeId,
+    amount,
+    paymentMethod,
+    paymentMode,
+    notes = '',
+    remarks = '',
+    transactionRef = '',
+    verificationStatus,
+  } = payload;
+
+  const normalizedMethod = String(paymentMethod || paymentMode || 'CASH').trim().toUpperCase();
   const payAmount = Number(amount);
   if (!payAmount || payAmount <= 0) {
     throw ApiError.badRequest('Payment amount must be a positive number');
   }
 
   let fee = null;
-  if (feeId) {
+  if (feeId && mongoose.Types.ObjectId.isValid(feeId)) {
     fee = await Fee.findById(feeId).populate('student');
   } else if (studentId) {
-    fee = await Fee.findOne({ student: studentId, dueAmount: { $gt: 0 } })
+    let resolvedStudentId = studentId;
+    if (!mongoose.Types.ObjectId.isValid(studentId)) {
+      const stuDoc = await Student.findOne({ admissionNo: String(studentId).trim().toUpperCase() }).select('_id').lean();
+      if (!stuDoc) throw ApiError.notFound(`Student '${studentId}' not found`);
+      resolvedStudentId = stuDoc._id;
+    }
+    fee = await Fee.findOne({ student: resolvedStudentId, dueAmount: { $gt: 0 } })
       .sort({ academicYear: -1, createdAt: -1 })
       .populate('student');
   }
@@ -200,9 +263,15 @@ const recordStaffPayment = async ({ studentId, feeId, amount, paymentMethod = 'C
 
   const staffName = (user && (user.fullName || user.username || user.email)) || 'Office Staff';
   const orderId = `OFF_${Date.now()}_${Math.floor(1000 + Math.random() * 9000)}`;
-  const paymentId = `PAY_OFF_${Date.now()}`;
+  const paymentId = transactionRef ? String(transactionRef).trim() : `PAY_OFF_${Date.now()}`;
   const year = new Date().getFullYear();
   const receiptNumber = `REC-${year}-${Math.floor(1000 + Math.random() * 9000)}-${String(Date.now()).slice(-3)}`;
+
+  const resolvedVerifStatus = ['PENDING_VERIFICATION', 'VERIFIED', 'DISPUTED'].includes(verificationStatus)
+    ? verificationStatus
+    : ['UPI', 'BANK_TRANSFER', 'CHEQUE', 'DEMAND_DRAFT'].includes(normalizedMethod)
+    ? 'PENDING_VERIFICATION'
+    : 'VERIFIED';
 
   const payment = await Payment.create({
     orderId,
@@ -213,10 +282,15 @@ const recordStaffPayment = async ({ studentId, feeId, amount, paymentMethod = 'C
     amount: payAmount,
     currency: 'INR',
     paymentMethod: normalizedMethod,
+    paymentChannel: normalizedMethod === 'CASH' ? 'OFFLINE_COUNTER' : 'BANK_TRANSFER',
+    collectedBy: user._id,
     status: 'SUCCESS',
-    verifiedBy: user._id,
-    verifiedAt: new Date(),
-    notes: notes || `Recorded by ${staffName}`,
+    receiptNumber,
+    verifiedBy: resolvedVerifStatus === 'VERIFIED' ? user._id : undefined,
+    verifiedAt: resolvedVerifStatus === 'VERIFIED' ? new Date() : undefined,
+    verifiedByName: resolvedVerifStatus === 'VERIFIED' ? staffName : '',
+    verificationStatus: resolvedVerifStatus,
+    notes: remarks || notes || `Recorded by ${staffName}`,
   });
 
   fee.paidAmount += payAmount;
@@ -228,7 +302,8 @@ const recordStaffPayment = async ({ studentId, feeId, amount, paymentMethod = 'C
     date: new Date(),
     method: normalizedMethod,
     receiptNumber,
-    verifiedBy: `Staff (${staffName})`,
+    verifiedBy: resolvedVerifStatus === 'VERIFIED' ? `Staff (${staffName})` : 'Pending Verification',
+    verificationStatus: resolvedVerifStatus,
     reconciledBy: user._id,
     reconciledByName: staffName,
   });
@@ -245,8 +320,8 @@ const recordStaffPayment = async ({ studentId, feeId, amount, paymentMethod = 'C
     amountPaid: payAmount,
     remainingDue: fee.dueAmount,
     paymentDate: new Date(),
-    paymentMode: paymentMethod,
-    description: `Fee payment for ${fee.term} (${fee.academicYear})`,
+    paymentMode: normalizedMethod,
+    description: remarks || notes || `Fee payment for ${fee.term} (${fee.academicYear})`,
     issuedBy: staffName,
   });
 
@@ -258,6 +333,7 @@ const recordStaffPayment = async ({ studentId, feeId, amount, paymentMethod = 'C
     amountPaid: payAmount,
     remainingDue: fee.dueAmount,
     feeStatus: fee.status,
+    verificationStatus: resolvedVerifStatus,
   };
 };
 
@@ -354,6 +430,23 @@ const createPaymentOrder = async (feeId, amount, paymentMethod = 'UPI', notes = 
     throw ApiError.notFound('Fee record not found');
   }
 
+  if (user.role === 'STUDENT') {
+    const stu = await Student.findOne({ user: user._id }).select('_id').lean();
+    if (!stu || String(fee.student?._id) !== String(stu._id)) {
+      throw ApiError.forbidden('Access denied: You can initiate fee payments only for your own student ledger.');
+    }
+  } else if (user.role === 'PARENT') {
+    const registeredChildren = (user.children || []).map((id) => id.toString());
+    const studentParentId = fee.student?.parentUser ? fee.student.parentUser.toString() : null;
+    const isLinkedChild =
+      studentParentId === user._id.toString() ||
+      registeredChildren.includes(String(fee.student?._id)) ||
+      (fee.student?.user && registeredChildren.includes(String(fee.student.user)));
+    if (!isLinkedChild) {
+      throw ApiError.forbidden('Access denied: Parents can initiate fee payments only for their linked children.');
+    }
+  }
+
   if (fee.dueAmount <= 0) {
     throw ApiError.badRequest('This fee has already been fully settled. No dues pending.');
   }
@@ -402,6 +495,24 @@ const verifyPayment = async (orderId, paymentId, signature, user) => {
   const payment = await Payment.findOne({ orderId }).populate('fee student');
   if (!payment) {
     throw ApiError.notFound(`Payment order with ID '${orderId}' not found on server`);
+  }
+
+  if (user.role === 'STUDENT') {
+    const stu = await Student.findOne({ user: user._id }).select('_id').lean();
+    if (!stu || String(payment.student?._id) !== String(stu._id)) {
+      throw ApiError.forbidden('Access denied: You cannot verify a payment belonging to another student.');
+    }
+  } else if (user.role === 'PARENT') {
+    const registeredChildren = (user.children || []).map((id) => id.toString());
+    const studentParentId = payment.student?.parentUser ? payment.student.parentUser.toString() : null;
+    const isLinkedChild =
+      String(payment.payer) === user._id.toString() ||
+      studentParentId === user._id.toString() ||
+      registeredChildren.includes(String(payment.student?._id)) ||
+      (payment.student?.user && registeredChildren.includes(String(payment.student.user)));
+    if (!isLinkedChild) {
+      throw ApiError.forbidden('Access denied: Parents can verify payments only for their linked children.');
+    }
   }
 
   if (payment.status === 'SUCCESS') {
@@ -521,7 +632,7 @@ const verifyPayment = async (orderId, paymentId, signature, user) => {
 };
 
 const getPaymentHistory = async (query = {}, user) => {
-  const { studentId, status, page = 1, limit = 20 } = query;
+  const { studentId, status, verificationStatus, paymentMethod, fromDate, toDate, page = 1, limit = 50 } = query;
   const filter = {};
 
   if (user.role === 'STUDENT') {
@@ -534,11 +645,22 @@ const getPaymentHistory = async (query = {}, user) => {
       $or: [{ parentUser: user._id }, { _id: { $in: childrenIds } }],
     });
     filter.student = { $in: studentDocs.map((s) => s._id) };
-  } else if (studentId) {
+  } else if (studentId && mongoose.Types.ObjectId.isValid(studentId)) {
     filter.student = studentId;
   }
 
-  if (status) filter.status = status;
+  if (status && status !== 'ALL') filter.status = status;
+  if (verificationStatus && verificationStatus !== 'ALL') filter.verificationStatus = verificationStatus;
+  if (paymentMethod && paymentMethod !== 'ALL') filter.paymentMethod = paymentMethod;
+  if (fromDate || toDate) {
+    filter.createdAt = {};
+    if (fromDate) filter.createdAt.$gte = new Date(fromDate);
+    if (toDate) {
+      const end = new Date(toDate);
+      end.setUTCHours(23, 59, 59, 999);
+      filter.createdAt.$lte = end;
+    }
+  }
 
   const skip = (Math.max(1, parseInt(page, 10)) - 1) * Math.max(1, parseInt(limit, 10));
   const parsedLimit = Math.max(1, parseInt(limit, 10));
@@ -547,6 +669,7 @@ const getPaymentHistory = async (query = {}, user) => {
     Payment.find(filter)
       .populate('student', 'admissionNo fullName class section rollNo')
       .populate('payer', 'fullName role')
+      .populate('verifiedBy', 'fullName role')
       .sort({ createdAt: -1 })
       .skip(skip)
       .limit(parsedLimit),
@@ -566,7 +689,7 @@ const getPaymentHistory = async (query = {}, user) => {
 
 const getReceiptByNumber = async (receiptNumber, user) => {
   const receipt = await Receipt.findOne({ receiptNumber: receiptNumber.toUpperCase() })
-    .populate('student', 'admissionNo fullName class section rollNo parentName parentPhone')
+    .populate('student', 'admissionNo fullName class section rollNo parentName parentPhone parentUser user')
     .populate('payer', 'fullName email phone role')
     .populate('fee', 'academicYear term totalAmount concessionAmount paidAmount dueAmount breakdown');
 
@@ -583,6 +706,7 @@ const getReceiptByNumber = async (receiptNumber, user) => {
     const childrenIds = (user.children || []).map((id) => id.toString());
     const isChild =
       childrenIds.includes(receipt.student._id.toString()) ||
+      (receipt.student.user && childrenIds.includes(receipt.student.user.toString())) ||
       (receipt.student.parentUser && receipt.student.parentUser.toString() === user._id.toString());
     if (!isChild) {
       throw ApiError.forbidden('Unauthorized: You can only access payment receipts for your own children');
@@ -858,9 +982,452 @@ const broadcastFeeReminders = async (user) => {
   };
 };
 
+const getFeeCategories = async (query = {}) => {
+  const filter = {};
+  if (query.status && query.status !== 'ALL') filter.status = query.status;
+  let categories = await FeeCategory.find(filter).sort({ name: 1 }).lean();
+  if (categories.length === 0 && !query.skipSeed) {
+    categories = await seedDefaultFeeCategories();
+  }
+  return { categories };
+};
+
+const seedDefaultFeeCategories = async () => {
+  const defaults = [
+    { code: 'FEE-TUI', name: 'Tuition Fee', frequency: 'ANNUAL', defaultAmount: 24000, isRefundable: false },
+    { code: 'FEE-TRN', name: 'Transport / Bus Fee', frequency: 'TERM', defaultAmount: 6000, isRefundable: true },
+    { code: 'FEE-EXM', name: 'Examination Fee', frequency: 'TERM', defaultAmount: 1500, isRefundable: false },
+    { code: 'FEE-LAB', name: 'Science & Computer Lab Fee', frequency: 'ANNUAL', defaultAmount: 3000, isRefundable: false },
+    { code: 'FEE-LIB', name: 'Library & Digital Access', frequency: 'ANNUAL', defaultAmount: 1200, isRefundable: false },
+    { code: 'FEE-ADM', name: 'Admission & Registration', frequency: 'ONE_TIME', defaultAmount: 5000, isRefundable: false },
+  ];
+  for (const d of defaults) {
+    await FeeCategory.updateOne({ code: d.code }, { $setOnInsert: { ...d, status: 'ACTIVE' } }, { upsert: true });
+  }
+  return FeeCategory.find().sort({ name: 1 }).lean();
+};
+
+const createFeeCategory = async (data = {}) => {
+  const code = String(data.code || '').trim().toUpperCase();
+  if (!code || !data.name) throw ApiError.badRequest('Category code and name are required');
+  const dup = await FeeCategory.findOne({ code }).lean();
+  if (dup) throw ApiError.conflict(`Fee category code '${code}' already exists`);
+  return FeeCategory.create({
+    code,
+    name: String(data.name).trim(),
+    frequency: data.frequency || 'ANNUAL',
+    defaultAmount: Math.max(0, Number(data.defaultAmount) || 0),
+    isRefundable: Boolean(data.isRefundable),
+    description: String(data.description || '').trim(),
+    status: data.status === 'INACTIVE' ? 'INACTIVE' : 'ACTIVE',
+  });
+};
+
+const updateFeeCategory = async (id, updateData = {}) => {
+  if (!mongoose.Types.ObjectId.isValid(id)) throw ApiError.badRequest('Invalid FeeCategory ID');
+  const cat = await FeeCategory.findById(id);
+  if (!cat) throw ApiError.notFound('Fee category not found');
+  if (updateData.code) cat.code = String(updateData.code).trim().toUpperCase();
+  if (updateData.name) cat.name = String(updateData.name).trim();
+  if (updateData.frequency) cat.frequency = updateData.frequency;
+  if (updateData.defaultAmount !== undefined) cat.defaultAmount = Math.max(0, Number(updateData.defaultAmount) || 0);
+  if (updateData.isRefundable !== undefined) cat.isRefundable = Boolean(updateData.isRefundable);
+  if (updateData.description !== undefined) cat.description = String(updateData.description).trim();
+  if (updateData.status && ['ACTIVE', 'INACTIVE'].includes(updateData.status)) cat.status = updateData.status;
+  await cat.save();
+  return cat;
+};
+
+const deleteFeeCategory = async (id) => {
+  if (!mongoose.Types.ObjectId.isValid(id)) throw ApiError.badRequest('Invalid FeeCategory ID');
+  const cat = await FeeCategory.findByIdAndDelete(id);
+  if (!cat) throw ApiError.notFound('Fee category not found');
+  return { id: cat._id, deleted: true };
+};
+
+const verifyRecordedPayment = async (paymentId, { verificationStatus = 'VERIFIED', remarks = '' } = {}, user) => {
+  if (!mongoose.Types.ObjectId.isValid(paymentId)) throw ApiError.badRequest('Invalid Payment ID');
+  const nextStatus = ['VERIFIED', 'DISPUTED', 'PENDING_VERIFICATION'].includes(verificationStatus)
+    ? verificationStatus
+    : 'VERIFIED';
+
+  const payment = await Payment.findById(paymentId);
+  if (!payment) throw ApiError.notFound('Payment transaction not found');
+
+  const verifierName = user?.fullName || user?.username || 'Accounts Officer';
+  payment.verificationStatus = nextStatus;
+  payment.verifiedBy = user._id;
+  payment.verifiedAt = new Date();
+  payment.verifiedByName = verifierName;
+  if (remarks) payment.verificationRemarks = String(remarks).trim();
+  await payment.save();
+
+  await Fee.updateOne(
+    { _id: payment.fee, 'payments.receiptNumber': payment.receiptNumber },
+    {
+      $set: {
+        'payments.$.verificationStatus': nextStatus,
+        'payments.$.verifiedBy': nextStatus === 'VERIFIED' ? `Verified (${verifierName})` : `Flagged (${nextStatus})`,
+      },
+    }
+  );
+
+  const populated = await Payment.findById(payment._id)
+    .populate('student', 'admissionNo fullName class section')
+    .populate('verifiedBy', 'fullName role');
+
+  return {
+    payment: populated,
+    message: `Payment ${payment.receiptNumber || payment.paymentId} marked ${nextStatus}.`,
+  };
+};
+
+const getFeeCollectionReport = async (query = {}) => {
+  const feeFilter = {};
+  if (query.academicYear && query.academicYear !== 'ALL') {
+    feeFilter.academicYear = String(query.academicYear).trim();
+  }
+
+  const payFilter = { status: { $in: ['SUCCESS', 'REFUNDED'] } };
+  if (query.fromDate || query.toDate) {
+    payFilter.createdAt = {};
+    if (query.fromDate) payFilter.createdAt.$gte = new Date(query.fromDate);
+    if (query.toDate) {
+      const end = new Date(query.toDate);
+      end.setUTCHours(23, 59, 59, 999);
+      payFilter.createdAt.$lte = end;
+    }
+  }
+
+  const now = new Date();
+  const istOffsetMs = 5.5 * 60 * 60 * 1000;
+  const nowIst = new Date(Date.now() + istOffsetMs);
+  const todayStart = new Date(
+    Date.UTC(nowIst.getUTCFullYear(), nowIst.getUTCMonth(), nowIst.getUTCDate(), 0, 0, 0, 0) - istOffsetMs
+  );
+  const monthStart = new Date(
+    Date.UTC(nowIst.getUTCFullYear(), nowIst.getUTCMonth(), 1, 0, 0, 0, 0) - istOffsetMs
+  );
+
+  const [fees, payments, allSuccessPayments] = await Promise.all([
+    Fee.find(feeFilter).populate('student', 'admissionNo fullName class section').lean(),
+    Payment.find(payFilter).populate('student', 'admissionNo fullName class section').sort({ createdAt: -1 }).lean(),
+    Payment.find({ status: 'SUCCESS' }).select('amount paymentMethod paymentChannel verificationStatus createdAt verifiedAt').lean(),
+  ]);
+
+  const classFilter = query.className && query.className !== 'ALL' ? normalizeClassName(query.className) : null;
+  const filteredFees = fees.filter((f) => {
+    if (!classFilter) return true;
+    return f.student && normalizeClassName(f.student.class) === classFilter;
+  });
+
+  const totalBilled = filteredFees.reduce((s, f) => s + (f.totalAmount || 0), 0);
+  const totalConcessions = filteredFees.reduce((s, f) => s + (f.concessionAmount || 0), 0);
+  const totalCollected = filteredFees.reduce((s, f) => s + (f.paidAmount || 0), 0);
+  const totalOutstanding = filteredFees.reduce((s, f) => s + (f.dueAmount || 0), 0);
+  const totalRefunded = payments
+    .filter((p) => p.status === 'REFUNDED')
+    .reduce((s, p) => s + (p.amount || 0), 0);
+  const netExpected = Math.max(0, totalBilled - totalConcessions);
+  const collectionRate = netExpected > 0 ? Math.round((totalCollected / netExpected) * 1000) / 10 : 0;
+
+  let dailyCollected = 0;
+  let dailyCount = 0;
+  let monthlyCollected = 0;
+  let monthlyCount = 0;
+  const trendMap = new Map();
+  const gatewayMap = new Map();
+
+  for (let i = 5; i >= 0; i--) {
+    const dt = new Date(Date.UTC(nowIst.getUTCFullYear(), nowIst.getUTCMonth() - i, 1));
+    const key = dt.toISOString().slice(0, 7);
+    const label = dt.toLocaleString('en-IN', { month: 'short', year: '2-digit', timeZone: 'UTC' });
+    trendMap.set(key, { monthKey: key, label, amount: 0, count: 0 });
+  }
+
+  for (const p of allSuccessPayments) {
+    const pDate = new Date(p.verifiedAt || p.createdAt);
+    const amt = Number(p.amount || 0);
+    if (!Number.isNaN(pDate.getTime())) {
+      if (pDate >= todayStart) {
+        dailyCollected += amt;
+        dailyCount += 1;
+      }
+      if (pDate >= monthStart) {
+        monthlyCollected += amt;
+        monthlyCount += 1;
+      }
+      const mKey = new Date(pDate.getTime() + istOffsetMs).toISOString().slice(0, 7);
+      if (trendMap.has(mKey)) {
+        const tr = trendMap.get(mKey);
+        tr.amount += amt;
+        tr.count += 1;
+      }
+    }
+    const ch = p.paymentChannel || 'ONLINE_GATEWAY';
+    if (!gatewayMap.has(ch)) gatewayMap.set(ch, { channel: ch, count: 0, amount: 0, verifiedCount: 0, pendingCount: 0 });
+    const gw = gatewayMap.get(ch);
+    gw.count += 1;
+    gw.amount += amt;
+    if (p.verificationStatus === 'VERIFIED') gw.verifiedCount += 1;
+    else if (p.verificationStatus === 'PENDING_VERIFICATION') gw.pendingCount += 1;
+  }
+
+  const byModeMap = new Map();
+  for (const p of payments.filter((x) => x.status === 'SUCCESS')) {
+    const mode = p.paymentMethod || 'CASH';
+    if (!byModeMap.has(mode)) byModeMap.set(mode, { method: mode, count: 0, amount: 0 });
+    const row = byModeMap.get(mode);
+    row.count += 1;
+    row.amount += p.amount || 0;
+  }
+
+  const byCategoryMap = new Map();
+  for (const f of filteredFees) {
+    const items = Array.isArray(f.breakdown) && f.breakdown.length > 0
+      ? f.breakdown
+      : [{ item: f.term || 'Tuition & Composite Fee', amount: f.totalAmount || 0 }];
+    const billedRatio = f.totalAmount > 0 ? (f.paidAmount || 0) / f.totalAmount : 0;
+    for (const b of items) {
+      const catName = String(b.item || 'General Fee').trim();
+      if (!byCategoryMap.has(catName)) {
+        byCategoryMap.set(catName, { category: catName, billed: 0, estimatedCollected: 0, ledgersCount: 0 });
+      }
+      const cr = byCategoryMap.get(catName);
+      const amt = Number(b.amount || 0);
+      cr.billed += amt;
+      cr.estimatedCollected += Math.round(amt * billedRatio);
+      cr.ledgersCount += 1;
+    }
+  }
+
+  const byClassMap = new Map();
+  for (const f of filteredFees) {
+    const cls = f.student?.class ? normalizeClassName(f.student.class) : 'General';
+    if (!byClassMap.has(cls)) {
+      byClassMap.set(cls, { className: cls, ledgersCount: 0, billed: 0, concessions: 0, collected: 0, outstanding: 0 });
+    }
+    const c = byClassMap.get(cls);
+    c.ledgersCount += 1;
+    c.billed += f.totalAmount || 0;
+    c.concessions += f.concessionAmount || 0;
+    c.collected += f.paidAmount || 0;
+    c.outstanding += f.dueAmount || 0;
+  }
+
+  return {
+    summary: {
+      totalLedgers: filteredFees.length,
+      totalBilled,
+      totalConcessions,
+      totalCollected,
+      totalRefunded,
+      totalOutstanding,
+      collectionRate,
+      dailyCollected,
+      dailyCount,
+      monthlyCollected,
+      monthlyCount,
+      verifiedPaymentsCount: payments.filter((p) => p.verificationStatus === 'VERIFIED').length,
+      pendingVerificationCount: payments.filter((p) => p.verificationStatus === 'PENDING_VERIFICATION').length,
+      disputedPaymentsCount: payments.filter((p) => p.verificationStatus === 'DISPUTED').length,
+      failedPaymentsCount: payments.filter((p) => p.status === 'FAILED').length,
+    },
+    byPaymentMode: Array.from(byModeMap.values()),
+    byCategory: Array.from(byCategoryMap.values()),
+    byClass: Array.from(byClassMap.values()),
+    byGatewayChannel: Array.from(gatewayMap.values()),
+    monthlyTrend: Array.from(trendMap.values()),
+  };
+};
+
+const getFeeApprovalRequests = async (query = {}) => {
+  const filter = {};
+  if (query.status && query.status !== 'ALL') filter.status = query.status;
+  if (query.requestType && query.requestType !== 'ALL') filter.requestType = query.requestType;
+
+  const requests = await FeeApprovalRequest.find(filter)
+    .populate('student', 'admissionNo fullName class section')
+    .populate('fee', 'academicYear term totalAmount paidAmount dueAmount concessionAmount')
+    .populate('feeStructure', 'name class academicYear term totalAmount')
+    .populate('requestedBy reviewedBy', 'fullName role')
+    .sort({ createdAt: -1 })
+    .lean();
+
+  return {
+    total: requests.length,
+    pendingCount: requests.filter((r) => r.status === 'PENDING_APPROVAL').length,
+    requests,
+  };
+};
+
+const createFeeApprovalRequest = async (payload = {}, user) => {
+  const {
+    requestType,
+    studentId,
+    feeId,
+    paymentId,
+    feeStructureId,
+    amount = 0,
+    adjustmentType = 'NONE',
+    proposedChanges = {},
+    reason,
+  } = payload;
+
+  if (!['REFUND', 'FEE_STRUCTURE_CHANGE', 'FINANCIAL_ADJUSTMENT', 'FINANCIAL_EXCEPTION'].includes(requestType)) {
+    throw ApiError.badRequest('requestType must be REFUND, FEE_STRUCTURE_CHANGE, FINANCIAL_ADJUSTMENT, or FINANCIAL_EXCEPTION');
+  }
+  if (!reason || !String(reason).trim()) {
+    throw ApiError.badRequest('Reason is required for financial approval requests');
+  }
+
+  let resolvedFee = null;
+  if (feeId && mongoose.Types.ObjectId.isValid(feeId)) {
+    resolvedFee = await Fee.findById(feeId);
+    if (!resolvedFee) throw ApiError.notFound('Target fee ledger not found');
+  }
+  if (requestType === 'REFUND') {
+    const refundAmt = Number(amount);
+    if (!refundAmt || refundAmt <= 0) throw ApiError.badRequest('Refund amount must be positive');
+    if (resolvedFee && refundAmt > resolvedFee.paidAmount) {
+      throw ApiError.badRequest(`Refund ₹${refundAmt} exceeds paid amount ₹${resolvedFee.paidAmount}`);
+    }
+  }
+  if (requestType === 'FEE_STRUCTURE_CHANGE' && (!feeStructureId || !mongoose.Types.ObjectId.isValid(feeStructureId))) {
+    throw ApiError.badRequest('Valid feeStructureId is required for fee structure changes');
+  }
+
+  const requestId = `FEE-REQ-${Date.now().toString().slice(-6)}${Math.floor(10 + Math.random() * 89)}`;
+  const doc = await FeeApprovalRequest.create({
+    requestId,
+    requestType,
+    student: studentId || resolvedFee?.student || undefined,
+    fee: resolvedFee?._id || undefined,
+    payment: paymentId || undefined,
+    feeStructure: feeStructureId || undefined,
+    amount: Math.max(0, Number(amount) || 0),
+    adjustmentType: requestType === 'REFUND' ? 'REFUND' : adjustmentType || 'CONCESSION',
+    proposedChanges,
+    reason: String(reason).trim(),
+    status: 'PENDING_APPROVAL',
+    requestedBy: user._id,
+    requestedByName: user.fullName || user.username || 'Sub Admin',
+    requestedByRole: user.role,
+  });
+
+  return doc;
+};
+
+const reviewFeeApprovalRequest = async (id, { decision, remarks = '' } = {}, user) => {
+  if (!HIGHER_FEE_ROLES_SET.has(user.role)) {
+    throw ApiError.forbidden(
+      'Higher-level approval (Principal, Vice Principal, or Super Admin) is required to approve or reject refunds, fee structure changes, and financial adjustments.',
+      'HIGHER_APPROVAL_REQUIRED'
+    );
+  }
+
+  const filter = mongoose.Types.ObjectId.isValid(id)
+    ? { $or: [{ _id: id }, { requestId: String(id).toUpperCase() }] }
+    : { requestId: String(id).toUpperCase() };
+
+  const reqDoc = await FeeApprovalRequest.findOne(filter);
+  if (!reqDoc) throw ApiError.notFound('Fee approval request not found');
+  if (reqDoc.status !== 'PENDING_APPROVAL' && reqDoc.status !== 'FORWARDED_TO_PRINCIPAL') {
+    throw ApiError.badRequest(`Request ${reqDoc.requestId} is already ${reqDoc.status}`);
+  }
+
+  const callerRole = String(user?.role || '').toUpperCase();
+  const isVpTier = ['VICE_PRINCIPAL', 'SUB_SUPER_ADMIN'].includes(callerRole);
+  const normDecision = String(decision || '').trim().toUpperCase();
+  if (!['APPROVED', 'REJECTED'].includes(normDecision)) {
+    throw ApiError.badRequest('Decision must be APPROVED or REJECTED');
+  }
+
+  if (isVpTier && normDecision === 'APPROVED') {
+    if (reqDoc.requestType === 'FEE_STRUCTURE_CHANGE') {
+      throw ApiError.forbidden(
+        'Fee structure changes require Principal / Super Admin approval. Forward to Principal instead.',
+        'PRINCIPAL_APPROVAL_REQUIRED'
+      );
+    }
+    if (user?._id) {
+      const { SubAdminPermission } = require('../models/subAdminPermission.model');
+      const pbac = await SubAdminPermission.findOne({ user: user._id }).select('modulePermissions delegationStatus').lean();
+      if (pbac?.delegationStatus === 'SUSPENDED' || pbac?.delegationStatus === 'REVOKED' || !pbac?.modulePermissions?.fees?.approve) {
+        throw ApiError.forbidden(
+          'Financial approval authority is not explicitly delegated to this Vice Principal account. Forward to Principal.',
+          'FEE_APPROVAL_NOT_DELEGATED'
+        );
+      }
+    }
+  }
+
+  if (normDecision === 'APPROVED') {
+    if (reqDoc.requestType === 'REFUND') {
+      const fee = await Fee.findById(reqDoc.fee);
+      if (!fee) throw ApiError.notFound('Target fee ledger not found');
+      const refundAmt = Math.min(Number(reqDoc.amount) || 0, fee.paidAmount);
+      fee.paidAmount = Math.max(0, fee.paidAmount - refundAmt);
+      fee.dueAmount = Math.max(0, fee.totalAmount - (fee.concessionAmount || 0) - fee.paidAmount);
+      fee.status = fee.dueAmount === 0 ? 'Paid' : fee.paidAmount > 0 ? 'Partial' : 'Pending';
+      fee.remarks = `Refund ₹${refundAmt} approved (${reqDoc.requestId}): ${reqDoc.reason}`;
+      await fee.save();
+      await Student.findByIdAndUpdate(fee.student, { feeStatus: fee.status });
+
+      if (reqDoc.payment) {
+        await Payment.findByIdAndUpdate(reqDoc.payment, {
+          $set: { status: 'REFUNDED', notes: `Refund approved via ${reqDoc.requestId}` },
+        });
+      }
+    } else if (reqDoc.requestType === 'FINANCIAL_ADJUSTMENT' || reqDoc.requestType === 'FINANCIAL_EXCEPTION') {
+      const fee = await Fee.findById(reqDoc.fee);
+      if (!fee) throw ApiError.notFound('Target fee ledger not found');
+      const adjAmt = Number(reqDoc.amount) || 0;
+      if (reqDoc.adjustmentType === 'EXTRA_CHARGE') {
+        fee.totalAmount += adjAmt;
+      } else {
+        fee.concessionAmount = (fee.concessionAmount || 0) + adjAmt;
+      }
+      fee.dueAmount = Math.max(0, fee.totalAmount - (fee.concessionAmount || 0) - fee.paidAmount);
+      fee.status = fee.dueAmount === 0 ? 'Paid' : fee.paidAmount > 0 ? 'Partial' : 'Pending';
+      fee.remarks = `Financial adjustment (${reqDoc.adjustmentType} ₹${adjAmt}) approved via ${reqDoc.requestId}`;
+      await fee.save();
+      await Student.findByIdAndUpdate(fee.student, { feeStatus: fee.status });
+    } else if (reqDoc.requestType === 'FEE_STRUCTURE_CHANGE') {
+      const fsDoc = await FeeStructure.findById(reqDoc.feeStructure);
+      if (!fsDoc) throw ApiError.notFound('Target fee structure not found');
+      const changes = reqDoc.proposedChanges || {};
+      const numFields = ['tuitionFee', 'transportFee', 'labFee', 'computerFee', 'libraryFee', 'examinationFee', 'extracurricularFee', 'admissionFee'];
+      numFields.forEach((f) => {
+        if (changes[f] !== undefined) fsDoc[f] = Math.max(0, Number(changes[f]) || 0);
+      });
+      if (changes.name) fsDoc.name = String(changes.name).trim();
+      if (changes.description !== undefined) fsDoc.description = String(changes.description).trim();
+      fsDoc.totalAmount =
+        changes.totalAmount !== undefined && Number(changes.totalAmount) > 0 && !numFields.some((f) => changes[f] !== undefined)
+          ? Number(changes.totalAmount)
+          : numFields.reduce((s, f) => s + (Number(fsDoc[f]) || 0), 0);
+      await fsDoc.save();
+    }
+  }
+
+  reqDoc.status = normDecision;
+  reqDoc.reviewedBy = user._id;
+  reqDoc.reviewedByName = user.fullName || user.username || 'Principal';
+  reqDoc.reviewedAt = new Date();
+  reqDoc.reviewRemarks = String(remarks || '').trim();
+  await reqDoc.save();
+
+  return {
+    request: reqDoc,
+    message: `Financial request ${reqDoc.requestId} ${normDecision.toLowerCase()}.`,
+  };
+};
+
 module.exports = {
   generatePaymentSignature,
   createFeeStructure,
+  updateFeeStructureDirect,
   getFeeStructures,
   assignStudentFee,
   recordStaffPayment,
@@ -873,4 +1440,14 @@ module.exports = {
   getFeeDashboardOverview,
   sendFeeReminder,
   broadcastFeeReminders,
+  getFeeCategories,
+  seedDefaultFeeCategories,
+  createFeeCategory,
+  updateFeeCategory,
+  deleteFeeCategory,
+  verifyRecordedPayment,
+  getFeeCollectionReport,
+  getFeeApprovalRequests,
+  createFeeApprovalRequest,
+  reviewFeeApprovalRequest,
 };

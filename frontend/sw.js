@@ -1,4 +1,4 @@
-const CACHE_NAME = 'srividya-erp-v1';
+const CACHE_NAME = 'srividya-erp-v2';
 const PRECACHE_URLS = [
   '/manifest.json',
   '/offline.html',

@@ -1,6 +1,8 @@
 const express = require('express');
+const mongoose = require('mongoose');
 const router = express.Router();
 const academicController = require('../controllers/academic.controller');
+const AcademicYear = require('../models/academicYear.model');
 const { SchoolClass } = require('../models/schoolClass.model');
 const { sendSuccess } = require('../utils/apiResponse');
 const asyncHandler = require('../utils/asyncHandler');
@@ -26,12 +28,33 @@ router.get(
   })
 );
 
+// Publicly readable active academic year controlled by school administration
+router.get(
+  '/public-context',
+  asyncHandler(async (req, res) => {
+    let academicYear = '2026–2027';
+    if (mongoose.connection.readyState === 1) {
+      const current = await AcademicYear.findOne({ isCurrent: true }).lean();
+      const latest = current || (await AcademicYear.findOne({}).sort({ createdAt: -1 }).lean());
+      if (latest?.name) {
+        academicYear = String(latest.name).replace(/-/g, '–');
+      }
+    }
+    return sendSuccess(
+      res,
+      { academicYear, admissionsOpen: true },
+      'Public academic context retrieved successfully',
+      200
+    );
+  })
+);
+
 router.use(authenticateUser);
 
-// Principal-only Grade Management (add/enable e.g. Class 11, 12)
+// Grade Management (Sub Admin / Principal / Super Admin)
 router.post(
   '/grades',
-  authorizeRoles('PRINCIPAL', 'SUPER_ADMIN'),
+  authorizeRoles('PRINCIPAL', 'SUPER_ADMIN', 'VICE_PRINCIPAL', 'OFFICE', 'SUB_ADMIN', 'ADMIN'),
   asyncHandler(async (req, res) => {
     const schoolId = (req.body.schoolId || process.env.DEFAULT_SCHOOL_ID || 'SCH-SRIVIDYA-001').toString().trim().toUpperCase();
     await SchoolClass.ensureDefaultGrades(schoolId);
@@ -58,7 +81,7 @@ router.post(
 
 router.patch(
   '/grades/:id',
-  authorizeRoles('PRINCIPAL', 'SUPER_ADMIN'),
+  authorizeRoles('PRINCIPAL', 'SUPER_ADMIN', 'VICE_PRINCIPAL', 'OFFICE', 'SUB_ADMIN', 'ADMIN'),
   asyncHandler(async (req, res) => {
     const updates = {};
     if (req.body.isActive !== undefined) updates.isActive = Boolean(req.body.isActive);
@@ -79,14 +102,20 @@ router
   .route('/years')
   .get(academicController.getAcademicYears)
   .post(
-    authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL'),
+    authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'SUB_ADMIN', 'ADMIN'),
     validateCreateAcademicYear,
     academicController.createAcademicYear
   );
 
 router.patch(
+  '/years/:id',
+  authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'SUB_ADMIN', 'ADMIN'),
+  academicController.updateAcademicYear
+);
+
+router.patch(
   '/years/:id/set-current',
-  authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL'),
+  authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'SUB_ADMIN', 'ADMIN'),
   academicController.setCurrentYear
 );
 
@@ -94,22 +123,34 @@ router
   .route('/classes')
   .get(academicController.getClasses)
   .post(
-    authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE'),
+    authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'SUB_ADMIN', 'ADMIN'),
     validateCreateClass,
     academicController.createClass
   );
+
+router.post(
+  '/classes/seed-defaults',
+  authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'SUB_ADMIN', 'ADMIN'),
+  academicController.seedDefaultSections
+);
 
 router
   .route('/classes/:id')
   .get(academicController.getClassById)
   .patch(
-    authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE'),
+    authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'SUB_ADMIN', 'ADMIN'),
     academicController.updateClass
   );
 
 router.post(
+  '/classes/:id/allocate-students',
+  authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'SUB_ADMIN', 'ADMIN'),
+  academicController.allocateClassStudents
+);
+
+router.post(
   '/classes/:id/assign-teacher',
-  authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL'),
+  authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'SUB_ADMIN', 'ADMIN'),
   validateAssignTeacher,
   academicController.assignTeacher
 );
@@ -118,21 +159,87 @@ router
   .route('/subjects')
   .get(academicController.getSubjects)
   .post(
-    authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE'),
+    authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'SUB_ADMIN', 'ADMIN'),
     validateCreateSubject,
     academicController.createSubject
   );
 
+router.post(
+  '/subjects/seed-defaults',
+  authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'SUB_ADMIN', 'ADMIN'),
+  academicController.seedDefaultSubjects
+);
+
+router.post(
+  '/subjects/allocate',
+  authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'SUB_ADMIN', 'ADMIN'),
+  academicController.allocateSubjectToClass
+);
+
 router
   .route('/subjects/:id')
   .patch(
-    authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL'),
+    authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'SUB_ADMIN', 'ADMIN'),
     academicController.updateSubject
   )
   .delete(
-    authorizeRoles('SUPER_ADMIN', 'PRINCIPAL'),
+    authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'OFFICE', 'SUB_ADMIN', 'ADMIN'),
     academicController.deleteSubject
   );
+
+// Syllabus, Chapters, Document Uploads & Subject-Wise Progress Reports
+router.get('/syllabus/reports', academicController.getSyllabusProgressReports);
+
+router.get(
+  '/reports',
+  authorizeRoles('SUPER_ADMIN', 'PLATFORM_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'SUB_ADMIN', 'ADMIN'),
+  academicController.getComprehensiveAcademicReports
+);
+
+router
+  .route('/syllabus')
+  .get(academicController.getSyllabusPlans)
+  .post(
+    authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'SUB_ADMIN', 'ADMIN', 'TEACHER'),
+    academicController.upsertSyllabusPlan
+  );
+
+router
+  .route('/syllabus/:id')
+  .get(academicController.getSyllabusPlanById)
+  .delete(
+    authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'SUB_ADMIN', 'ADMIN'),
+    academicController.deleteSyllabusPlan
+  );
+
+router.post(
+  '/syllabus/:id/chapters',
+  authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'SUB_ADMIN', 'ADMIN', 'TEACHER'),
+  academicController.addSyllabusChapter
+);
+
+router
+  .route('/syllabus/:id/chapters/:chapterId')
+  .patch(
+    authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'SUB_ADMIN', 'ADMIN', 'TEACHER'),
+    academicController.updateSyllabusChapter
+  )
+  .delete(
+    authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'SUB_ADMIN', 'ADMIN'),
+    academicController.deleteSyllabusChapter
+  );
+
+router.post(
+  '/syllabus/:id/documents',
+  authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'SUB_ADMIN', 'ADMIN', 'TEACHER'),
+  academicController.uploadSyllabusDocument
+);
+
+router.delete(
+  '/syllabus/:id/documents/:docId',
+  authorizeRoles('SUPER_ADMIN', 'PRINCIPAL', 'VICE_PRINCIPAL', 'OFFICE', 'SUB_ADMIN', 'ADMIN'),
+  academicController.deleteSyllabusDocument
+);
 
 router
   .route('/assignments')

@@ -139,13 +139,48 @@ const getTodayAbsentees = asyncHandler(async (req, res) => {
 
 const getManagementMonthlySummary = asyncHandler(async (req, res) => {
   const { month } = req.query;
-  const result = await attendanceService.getManagementMonthlySummary(month);
+  const result = await attendanceService.getManagementMonthlySummary(month, req.query);
   return sendSuccess(res, result, 'Monthly attendance summary retrieved successfully', 200);
 });
 
 const getManagementCorrections = asyncHandler(async (req, res) => {
   const result = await attendanceService.getManagementCorrections();
   return sendSuccess(res, result, 'Attendance correction requests retrieved successfully', 200);
+});
+
+const createCorrectionRequest = asyncHandler(async (req, res) => {
+  const doc = await attendanceService.createAttendanceCorrectionRequest(req.body, req.user);
+  return sendSuccess(res, { request: doc }, 'Attendance correction request submitted successfully', 201);
+});
+
+const reviewCorrectionRequest = asyncHandler(async (req, res) => {
+  const result = await attendanceService.reviewAttendanceCorrectionRequest(req.params.id, req.body, req.user);
+  return sendSuccess(res, result, result.message, 200);
+});
+
+const getStaffDailyAttendance = asyncHandler(async (req, res) => {
+  const result = await attendanceService.getStaffDailyAttendance(req.query, req.user);
+  return sendSuccess(res, result, 'Staff daily attendance roster retrieved successfully', 200);
+});
+
+const markStaffDailyAttendance = asyncHandler(async (req, res) => {
+  const result = await attendanceService.markStaffDailyAttendance(req.body, req.user);
+  return sendSuccess(res, result, result.message, 201);
+});
+
+const correctStaffAttendanceRecord = asyncHandler(async (req, res) => {
+  const result = await attendanceService.correctStaffAttendanceRecord(req.params.id, req.body, req.user);
+  return sendSuccess(res, result, result.message, 200);
+});
+
+const getStaffAttendanceHistory = asyncHandler(async (req, res) => {
+  const result = await attendanceService.getStaffAttendanceHistory(req.query, req.user);
+  return sendSuccess(res, result, 'Staff attendance history retrieved successfully', 200);
+});
+
+const getStaffMonthlyReport = asyncHandler(async (req, res) => {
+  const result = await attendanceService.getStaffMonthlyReport(req.query, req.user);
+  return sendSuccess(res, result, 'Monthly staff attendance report retrieved successfully', 200);
 });
 
 const getManagementAlerts = asyncHandler(async (req, res) => {
@@ -259,7 +294,14 @@ module.exports = {
   getTodayAbsentees,
   getManagementMonthlySummary,
   getManagementCorrections,
+  createCorrectionRequest,
+  reviewCorrectionRequest,
   getManagementAlerts,
   dispatchAbsenteeNotifications,
   resendAbsenteeNotification,
+  getStaffDailyAttendance,
+  markStaffDailyAttendance,
+  correctStaffAttendanceRecord,
+  getStaffAttendanceHistory,
+  getStaffMonthlyReport,
 };

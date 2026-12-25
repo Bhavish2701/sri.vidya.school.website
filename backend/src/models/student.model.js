@@ -57,14 +57,12 @@ const studentSchema = new mongoose.Schema(
       required: [true, 'Admission number is required'],
       trim: true,
       uppercase: true,
-      immutable: true,
       index: true,
     },
     studentId: {
       type: String,
       trim: true,
       uppercase: true,
-      immutable: true,
       index: true,
     },
     applicationNumber: {
@@ -189,6 +187,41 @@ const studentSchema = new mongoose.Schema(
       default: '',
     },
     address: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+    motherTongue: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+    nationality: {
+      type: String,
+      trim: true,
+      default: 'Indian',
+    },
+    admissionCategory: {
+      type: String,
+      trim: true,
+      default: 'General Merit',
+    },
+    feeCategory: {
+      type: String,
+      trim: true,
+      default: 'Standard Board Fee',
+    },
+    previousSchool: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+    supportInfo: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+    admissionDate: {
       type: String,
       trim: true,
       default: '',

@@ -1,5 +1,5 @@
 const mongoose = require('mongoose');
-const { Student, normalizeClassName, normalizeSectionName } = require('../models/student.model');
+const { Student, STATUS_VALUES, normalizeClassName, normalizeSectionName } = require('../models/student.model');
 const { User } = require('../models/user.model');
 const { Teacher } = require('../models/teacher.model');
 const ClassSection = require('../models/classSection.model');
@@ -8,6 +8,7 @@ const { Exam, ExamMark } = require('../models/exam.model');
 const Fee = require('../models/fee.model');
 const Receipt = require('../models/receipt.model');
 const { StudentDocument } = require('../models/studentDocument.model');
+const StudentExit = require('../models/studentExit.model');
 const SmsLog = require('../models/smsLog.model');
 const { PtmRecord } = require('../models/ptmRecord.model');
 const QueryFeatures = require('../utils/queryFeatures');
@@ -407,7 +408,7 @@ class StudentService {
     }));
   }
 
-  async getStudents(queryString = {}, currentUser = null) {
+  async getStudents(queryString = {}, currentUser = null, effectivePermissions = null) {
     const baseFilter = {};
 
     if (currentUser) {
@@ -432,6 +433,22 @@ class StudentService {
             class: a.class,
             ...(a.section ? { section: a.section } : {}),
           }));
+        }
+      } else if (effectivePermissions?.hierarchyTier === 'SUB_ADMIN') {
+        if (effectivePermissions.recordScope === 'ASSIGNED_CLASSES') {
+          const assigned = (effectivePermissions.assignedClasses && effectivePermissions.assignedClasses.length > 0)
+            ? effectivePermissions.assignedClasses
+            : currentUser.assignedClasses || [];
+          if (assigned.length === 0) {
+            baseFilter._id = null;
+          } else {
+            baseFilter.$or = assigned.map((a) => ({
+              class: String(a.class || '').replace(/^class\s+/i, '').trim(),
+              ...(a.section ? { section: String(a.section).trim().toUpperCase() } : {}),
+            }));
+          }
+        } else if (effectivePermissions.recordScope === 'OWN_RECORDS') {
+          baseFilter.createdBy = currentUser._id;
         }
       }
     }
@@ -635,8 +652,22 @@ class StudentService {
     const normSec = normalizeSectionName(studentData.section || 'A');
     const normAy = studentData.academicYear || '2026-2027';
 
+    const cleanPayload = { ...studentData };
+    if (!cleanPayload.bloodGroup) delete cleanPayload.bloodGroup;
+    if (!cleanPayload.guardianDetails && (cleanPayload.parentName || cleanPayload.parentPhone || cleanPayload.email)) {
+      cleanPayload.guardianDetails = {
+        name: cleanPayload.parentName || '',
+        relation: cleanPayload.guardianRelationship || 'Parent',
+        phone: cleanPayload.parentPhone || cleanPayload.phone || '',
+        email: cleanPayload.email || '',
+        isVerified: true,
+        verifiedAt: new Date(),
+        verifiedBy: currentUser ? currentUser._id : undefined,
+      };
+    }
+
     const newStudent = await Student.create({
-      ...studentData,
+      ...cleanPayload,
       admissionNo,
       studentId: studentData.studentId || `STU-${admissionNo}`,
       class: normClass,
@@ -705,11 +736,39 @@ class StudentService {
       });
     }
 
-    // Enforce strict immutability of admissionNo and studentId
+    // Enforce strict immutability of admissionNo and studentId on generic PATCH
+    const auditReason = updateData.auditReason || updateData.reason || '';
+    delete updateData.auditReason;
+    delete updateData.reason;
     delete updateData.admissionNo;
     delete updateData.studentId;
+    if (updateData.bloodGroup === '') delete updateData.bloodGroup;
     if (updateData.class !== undefined) updateData.class = normalizeClassName(updateData.class);
     if (updateData.section !== undefined) updateData.section = normalizeSectionName(updateData.section);
+
+    if (updateData.guardianDetails && typeof updateData.guardianDetails === 'object') {
+      const existingGd = student.guardianDetails ? (student.guardianDetails.toObject ? student.guardianDetails.toObject() : { ...student.guardianDetails }) : {};
+      updateData.guardianDetails = {
+        ...existingGd,
+        ...updateData.guardianDetails,
+      };
+      if (updateData.guardianDetails.name && updateData.parentName === undefined) {
+        updateData.parentName = updateData.guardianDetails.name;
+      }
+      if (updateData.guardianDetails.phone && updateData.parentPhone === undefined) {
+        updateData.parentPhone = updateData.guardianDetails.phone;
+      }
+    } else if (updateData.parentName !== undefined || updateData.parentPhone !== undefined || updateData.guardianRelationship !== undefined) {
+      const existingGd = student.guardianDetails ? (student.guardianDetails.toObject ? student.guardianDetails.toObject() : { ...student.guardianDetails }) : {};
+      updateData.guardianDetails = {
+        ...existingGd,
+        name: updateData.parentName !== undefined ? updateData.parentName : (existingGd.name || student.parentName || ''),
+        relation: updateData.guardianRelationship || existingGd.relation || 'Parent',
+        phone: updateData.parentPhone !== undefined ? updateData.parentPhone : (existingGd.phone || student.parentPhone || student.phone || ''),
+        email: updateData.email !== undefined ? updateData.email : (existingGd.email || student.email || ''),
+      };
+    }
+    delete updateData.guardianRelationship;
 
     const prevClass = student.class;
     const prevSection = student.section;
@@ -719,6 +778,23 @@ class StudentService {
 
     Object.assign(student, updateData);
     await student.save();
+
+    if (auditReason && currentUser) {
+      try {
+        const auditLogService = require('./auditLog.service');
+        await auditLogService.logSensitiveChange({
+          user: currentUser.fullName || currentUser.username || 'Staff',
+          userId: currentUser._id,
+          role: currentUser.role || 'OFFICE',
+          action: 'STUDENT_RECORD_UPDATED',
+          module: 'STUDENTS',
+          recordReference: `${student.admissionNo} (${student.fullName})`,
+          reason: auditReason,
+          changedFields: Object.keys(updateData).map((k) => ({ field: k, oldValue: 'Previous', newValue: String(updateData[k] ?? '') })),
+          result: 'SUCCESS',
+        });
+      } catch (_) {}
+    }
 
     const sectionChanged =
       prevClass !== student.class ||
@@ -856,6 +932,255 @@ class StudentService {
       classDistribution,
       recentAdmissions,
     };
+  }
+
+  async getNextAdmissionNumber(schoolId = process.env.DEFAULT_SCHOOL_ID || 'SCH-SRIVIDYA-001') {
+    const normSchoolId = String(schoolId).trim().toUpperCase();
+    const students = await Student.find({ schoolId: normSchoolId })
+      .select('admissionNo')
+      .lean();
+
+    let maxNum = 0;
+    for (const s of students) {
+      const m = /^SV-(\d+)$/i.exec(String(s.admissionNo || '').trim());
+      if (m) {
+        const n = parseInt(m[1], 10);
+        if (!Number.isNaN(n) && n > maxNum) maxNum = n;
+      }
+    }
+
+    let seq = maxNum + 1;
+    let candidate = `SV-${String(seq).padStart(4, '0')}`;
+    while (await Student.exists({ admissionNo: candidate })) {
+      seq += 1;
+      candidate = `SV-${String(seq).padStart(4, '0')}`;
+    }
+
+    return {
+      nextAdmissionNo: candidate,
+      prefix: 'SV-',
+      highestSequence: maxNum,
+      totalStudents: students.length,
+    };
+  }
+
+  async checkAdmissionNumberAvailability(admissionNo, excludeStudentId = null) {
+    const cleaned = String(admissionNo || '').trim().toUpperCase();
+    if (!cleaned || cleaned.length < 3) {
+      throw ApiError.badRequest('Admission number must be at least 3 characters.');
+    }
+
+    const query = { admissionNo: cleaned };
+    if (excludeStudentId && mongoose.Types.ObjectId.isValid(excludeStudentId)) {
+      query._id = { $ne: excludeStudentId };
+    }
+
+    const conflict = await Student.findOne(query)
+      .select('_id admissionNo fullName class section status')
+      .lean();
+
+    return {
+      admissionNo: cleaned,
+      available: !conflict,
+      conflict: conflict || null,
+    };
+  }
+
+  async updateAdmissionNumber(id, { admissionNo, reason = '' } = {}, currentUser = null) {
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      throw ApiError.badRequest(`Invalid student ID format: '${id}'`);
+    }
+
+    const nextAdmNo = String(admissionNo || '').trim().toUpperCase();
+    if (!nextAdmNo || nextAdmNo.length < 3) {
+      throw ApiError.badRequest('New admission number must be at least 3 characters.');
+    }
+
+    const student = await Student.findById(id);
+    if (!student) {
+      throw ApiError.notFound(`Student with ID '${id}' not found`);
+    }
+
+    const oldAdmNo = student.admissionNo;
+    if (oldAdmNo === nextAdmNo) {
+      return student;
+    }
+
+    const duplicate = await Student.findOne({ admissionNo: nextAdmNo, _id: { $ne: student._id } }).lean();
+    if (duplicate) {
+      throw ApiError.conflict(`Admission number '${nextAdmNo}' is already assigned to ${duplicate.fullName}.`);
+    }
+
+    const nextStudentId = `STU-${nextAdmNo}`;
+    await Student.updateOne(
+      { _id: student._id },
+      { $set: { admissionNo: nextAdmNo, studentId: nextStudentId } }
+    );
+
+    await Promise.all([
+      StudentDocument.updateMany({ student: student._id }, { $set: { admissionNo: nextAdmNo } }),
+      StudentExit.updateMany({ studentRef: student._id }, { $set: { admissionNo: nextAdmNo } }),
+    ]);
+
+    try {
+      const auditLogService = require('./auditLog.service');
+      await auditLogService.logSensitiveChange({
+        user: currentUser?.fullName || currentUser?.username || 'Sub Admin',
+        userId: currentUser?._id,
+        role: currentUser?.role || 'OFFICE',
+        action: 'ADMISSION_NUMBER_UPDATED',
+        module: 'STUDENTS',
+        recordReference: `${nextAdmNo} (${student.fullName})`,
+        reason: reason || `Admission number updated from ${oldAdmNo} to ${nextAdmNo}`,
+        changedFields: [{ field: 'admissionNo', oldValue: oldAdmNo, newValue: nextAdmNo }],
+        result: 'SUCCESS',
+      });
+    } catch (_) {}
+
+    return await this.getStudentById(student._id, currentUser);
+  }
+
+  async allocateClassAndSection({ studentIds = [], targetClass, targetSection = 'A', academicYear, reason = '' } = {}, currentUser = null) {
+    if (!Array.isArray(studentIds) || studentIds.length === 0) {
+      throw ApiError.badRequest('Please select at least one student for class and section allocation.');
+    }
+
+    const normClass = normalizeClassName(targetClass);
+    const normSec = normalizeSectionName(targetSection || 'A');
+    if (!normClass) {
+      throw ApiError.badRequest('Target class is required.');
+    }
+    if (!/^[A-Z]$/.test(normSec)) {
+      throw ApiError.badRequest('Target section must be a single letter (A-Z).');
+    }
+
+    const validIds = studentIds.filter((sid) => mongoose.Types.ObjectId.isValid(sid));
+    if (validIds.length === 0) {
+      throw ApiError.badRequest('No valid student IDs provided.');
+    }
+
+    const students = await Student.find({ _id: { $in: validIds } });
+    if (students.length === 0) {
+      throw ApiError.notFound('No matching students found for allocation.');
+    }
+
+    const affectedSections = new Set();
+    const updatedRecords = [];
+
+    for (const stu of students) {
+      affectedSections.add(`${stu.academicYear}|${stu.class}|${stu.section}|${stu.schoolId}`);
+      const nextAy = academicYear || stu.academicYear || '2026-2027';
+
+      stu.class = normClass;
+      stu.section = normSec;
+      stu.academicYear = nextAy;
+
+      if (!Array.isArray(stu.enrolmentHistory)) stu.enrolmentHistory = [];
+      const curIdx = stu.enrolmentHistory.findIndex((h) => h.isCurrent && h.academicYear === nextAy);
+      if (curIdx >= 0) {
+        stu.enrolmentHistory[curIdx].class = normClass;
+        stu.enrolmentHistory[curIdx].section = normSec;
+      } else {
+        stu.enrolmentHistory.forEach((h) => { h.isCurrent = false; });
+        stu.enrolmentHistory.push({
+          academicYear: nextAy,
+          class: normClass,
+          section: normSec,
+          finalStanding: stu.status === 'ACTIVE' ? 'Current Active' : stu.status,
+          clearance: stu.feeStatus === 'Paid' ? 'Cleared' : 'Pending',
+          isCurrent: true,
+        });
+      }
+
+      await stu.save();
+      affectedSections.add(`${stu.academicYear}|${stu.class}|${stu.section}|${stu.schoolId}`);
+      updatedRecords.push(stu);
+    }
+
+    for (const secKey of affectedSections) {
+      const [ay, cls, sec, schoolId] = secKey.split('|');
+      await this.recalculateSectionRollNumbers({ academicYear: ay, className: cls, section: sec, schoolId });
+    }
+
+    try {
+      const auditLogService = require('./auditLog.service');
+      await auditLogService.logSensitiveChange({
+        user: currentUser?.fullName || currentUser?.username || 'Sub Admin',
+        userId: currentUser?._id,
+        role: currentUser?.role || 'OFFICE',
+        action: 'BULK_CLASS_SECTION_ALLOCATED',
+        module: 'STUDENTS',
+        recordReference: `${updatedRecords.length} student(s) -> Class ${normClass}-${normSec}`,
+        reason: reason || `Allocated ${updatedRecords.length} student(s) to Class ${normClass}-${normSec}`,
+        changedFields: [
+          { field: 'class', oldValue: 'Mixed', newValue: normClass },
+          { field: 'section', oldValue: 'Mixed', newValue: normSec },
+        ],
+        result: 'SUCCESS',
+      });
+    } catch (_) {}
+
+    const refreshed = await Student.find({ _id: { $in: validIds } }).lean();
+    return {
+      updatedCount: refreshed.length,
+      targetClass: normClass,
+      targetSection: normSec,
+      students: refreshed,
+    };
+  }
+
+  async updateStudentStatus(id, { status, reason = '' } = {}, currentUser = null) {
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      throw ApiError.badRequest(`Invalid student ID format: '${id}'`);
+    }
+
+    const nextStatus = String(status || '').trim().toUpperCase();
+    if (!STATUS_VALUES.includes(nextStatus)) {
+      throw ApiError.badRequest(`Invalid status '${status}'. Allowed: ${STATUS_VALUES.join(', ')}`);
+    }
+
+    const student = await Student.findById(id);
+    if (!student) {
+      throw ApiError.notFound(`Student with ID '${id}' not found`);
+    }
+
+    const prevStatus = student.status;
+    student.status = nextStatus;
+
+    if (Array.isArray(student.enrolmentHistory) && student.enrolmentHistory.length > 0) {
+      const cur = student.enrolmentHistory.find((h) => h.isCurrent) || student.enrolmentHistory[0];
+      if (cur) {
+        cur.finalStanding = nextStatus === 'ACTIVE' ? 'Current Active' : nextStatus;
+      }
+    }
+
+    await student.save();
+
+    if (prevStatus !== nextStatus && (prevStatus === 'ACTIVE' || nextStatus === 'ACTIVE')) {
+      await this.recalculateSectionRollNumbers({
+        academicYear: student.academicYear,
+        className: student.class,
+        section: student.section,
+        schoolId: student.schoolId,
+      });
+    }
+
+    try {
+      const auditLogService = require('./auditLog.service');
+      await auditLogService.logSensitiveChange({
+        user: currentUser?.fullName || currentUser?.username || 'Sub Admin',
+        userId: currentUser?._id,
+        role: currentUser?.role || 'OFFICE',
+        action: 'STUDENT_STATUS_CHANGED',
+        module: 'STUDENTS',
+        recordReference: `${student.admissionNo} (${student.fullName})`,
+        reason: reason || `Status updated from ${prevStatus} to ${nextStatus}`,
+        changedFields: [{ field: 'status', oldValue: prevStatus, newValue: nextStatus }],
+        result: 'SUCCESS',
+      });
+    } catch (_) {}
+
+    return await this.getStudentById(student._id, currentUser);
   }
 }
 

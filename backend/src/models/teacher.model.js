@@ -69,6 +69,26 @@ const teacherSchema = new mongoose.Schema(
       default: 'B.Ed, M.Sc',
       trim: true,
     },
+    staffCategory: {
+      type: String,
+      enum: ['Teaching', 'Non-Teaching'],
+      default: 'Teaching',
+    },
+    designation: {
+      type: String,
+      default: 'Teaching Faculty',
+      trim: true,
+    },
+    department: {
+      type: String,
+      default: 'Academics',
+      trim: true,
+    },
+    employmentType: {
+      type: String,
+      enum: ['Permanent', 'Probation', 'Contract', 'Guest Faculty'],
+      default: 'Permanent',
+    },
     experienceYears: {
       type: Number,
       default: 5,
@@ -91,6 +111,11 @@ const teacherSchema = new mongoose.Schema(
       required: [true, 'Phone number is required'],
       trim: true,
     },
+    emergencyContact: {
+      name: { type: String, trim: true, default: '' },
+      relation: { type: String, trim: true, default: '' },
+      phone: { type: String, trim: true, default: '' },
+    },
     address: {
       type: String,
       default: 'Visakhapatnam, Andhra Pradesh',
@@ -111,10 +136,25 @@ const teacherSchema = new mongoose.Schema(
       default: 'ACTIVE',
       index: true,
     },
+    accountStatus: {
+      type: String,
+      enum: ['ACTIVE', 'PENDING_PROVISIONING', 'SUSPENDED', 'DISABLED'],
+      default: 'PENDING_PROVISIONING',
+      index: true,
+    },
     user: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'User',
       index: true,
+    },
+    permissions: {
+      canMarkAttendance: { type: Boolean, default: true },
+      canEnterMarks: { type: Boolean, default: true },
+      canCreateExams: { type: Boolean, default: false },
+      canViewAllStudents: { type: Boolean, default: false },
+      canManageMaterials: { type: Boolean, default: true },
+      canSendAnnouncements: { type: Boolean, default: true },
+      canViewReports: { type: Boolean, default: true },
     },
     assignedClasses: [assignedClassSchema],
     assignedSubjects: [{ type: String, trim: true }],

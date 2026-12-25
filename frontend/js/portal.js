@@ -2148,12 +2148,12 @@ const FEE_CATEGORY_AUDIT_DATA = [
       badgeText: 'VICE PRINCIPAL EXECUTIVE PORTAL'
     },
     'admin': {
-      title: 'Office / Clerk',
-      holder: 'Office Staff & Accounts',
+      title: 'Sub Admin',
+      holder: 'Sub Admin & Office Desk',
       avatarIcon: 'fa-solid fa-id-badge',
-      greeting: 'Good Morning, Office Administrator / Clerk',
-      subtext: 'Daily fee counter, new admissions queue, transfer certificates, parent communication logs, and official records.',
-      badgeText: 'SCHOOL OFFICE & CLERK PORTAL'
+      greeting: 'Good Morning, Sub Admin',
+      subtext: 'Student directory, new admissions, documents, class allocation, parent records, transfer certificates, and daily office operations.',
+      badgeText: 'SUB ADMIN MANAGEMENT PORTAL'
     }
   };
 
@@ -3787,7 +3787,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
             section: s.section || 'A',
             rollNo: s.rollNo || '',
             dob: s.dob || '',
-            status: s.status === 'ACTIVE' ? 'Active' : (s.status === 'INACTIVE' ? 'Inactive' : (s.status || 'Active')),
+            status: s.status === 'ACTIVE' ? 'Active' : (s.status === 'INACTIVE' ? 'Inactive' : (s.status === 'SUSPENDED' ? 'Suspended' : (s.status === 'TRANSFERRED' ? 'Transferred' : (s.status === 'WITHDRAWN' ? 'Withdrawn' : (s.status === 'ALUMNI' ? 'Alumni' : (s.status || 'Active')))))),
             feeStatus: s.feeStatus || 'Pending',
             parent: s.parentName || s.parent || (s.emergencyContact && s.emergencyContact.name) || '',
             parentName: s.parentName || s.parent || '',
@@ -3861,6 +3861,12 @@ const FEE_CATEGORY_AUDIT_DATA = [
               subjects: sub,
               email: t.email || '',
               phone: t.phone || '',
+              employmentType: t.employmentType || 'Permanent',
+              staffCategory: t.staffCategory || 'Teaching',
+              accountStatus: t.accountStatus || (t.user ? 'ACTIVE' : 'PENDING_PROVISIONING'),
+              permissions: t.permissions || null,
+              address: t.address || '',
+              experienceYears: t.experienceYears || 0,
               status: t.status === 'ACTIVE' ? 'Active' : (t.status === 'ON_LEAVE' ? 'On Leave' : (t.status || 'Active')),
               joiningDate: t.joiningDate ? new Date(t.joiningDate).toISOString().split('T')[0] : '',
               weeklyPeriods: Array.isArray(t.timetable) ? t.timetable.reduce((sum, d) => sum + (Array.isArray(d.periods) ? d.periods.length : 0), 0) : (classes.length * 6 || 18),
@@ -4724,7 +4730,7 @@ const FEE_CATEGORY_AUDIT_DATA = [
 
     if (normRole === 'VICE_PRINCIPAL' || normRole === 'VP') {
       authRole = 'vice-principal';
-    } else if (normRole === 'OFFICE' || normRole === 'ADMIN' || normRole === 'CLERK' || normRole === 'OFFICESTAFF') {
+    } else if (normRole === 'OFFICE' || normRole === 'ADMIN' || normRole === 'SUB_ADMIN' || normRole === 'CLERK' || normRole === 'OFFICESTAFF') {
       authRole = 'admin';
     } else if (normRole === 'ACCOUNTS' || normRole === 'ACCOUNTANT') {
       authRole = 'admin';
@@ -4866,6 +4872,9 @@ const FEE_CATEGORY_AUDIT_DATA = [
 
     if (state.activeModule === 'fees' && typeof renderFeeTransactionsTable === 'function') {
       renderFeeTransactionsTable();
+    }
+    if (typeof syncTabStripPermissions === 'function') {
+      syncTabStripPermissions();
     }
   }
 
@@ -6641,14 +6650,30 @@ const FEE_CATEGORY_AUDIT_DATA = [
     const trans = document.getElementById('wizTransportReq')?.value || 'Self Commute';
     const admDate = document.getElementById('wizAdmDate')?.value || getTodayISTDateISO();
 
-    const activeYear = (state.latestDashboardData && state.latestDashboardData.academic && state.latestDashboardData.academic.academicYear) || '2025-2026';
+    const activeYear = (state.latestDashboardData && state.latestDashboardData.academic && state.latestDashboardData.academic.academicYear) || '2026-2027';
     const rollVal = document.getElementById('wizRollNo')?.value || String((state.students ? state.students.length : 0) + 1);
+    const token = localStorage.getItem('sv_token_access') || sessionStorage.getItem('sv_token_access');
+    const authHeaders = { 'Content-Type': 'application/json' };
+    if (token) authHeaders['Authorization'] = 'Bearer ' + token;
+
+    let admissionNoVal = (document.getElementById('wizAdmissionNo')?.value || '').trim().toUpperCase();
+    if (!admissionNoVal) {
+      try {
+        const nextResp = await fetch('/api/v1/students/admission-numbers/next', { headers: authHeaders });
+        if (nextResp.ok) {
+          const nextJson = await nextResp.json();
+          admissionNoVal = (nextJson && nextJson.data && nextJson.data.nextAdmissionNo) || '';
+        }
+      } catch (_) {}
+      if (!admissionNoVal) admissionNoVal = getNextAdmissionNumber();
+    }
 
     try {
       const res = await fetch('/api/v1/students', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: authHeaders,
         body: JSON.stringify({
+          admissionNo: admissionNoVal,
           fullName,
           class: cls,
           section: sec,
@@ -6659,12 +6684,15 @@ const FEE_CATEGORY_AUDIT_DATA = [
           phone,
           email,
           address: addr,
-          dateOfBirth: dob || undefined,
+          dob: dob || undefined,
           gender: gender.toLowerCase(),
-          bloodGroup: blood,
+          bloodGroup: blood === 'Unknown' ? undefined : blood,
+          motherTongue: document.getElementById('wizMotherTongue')?.value || 'Telugu',
+          nationality: document.getElementById('wizNationality')?.value || 'Indian',
+          previousSchool: document.getElementById('wizPrevSchool')?.value || '',
+          supportInfo: document.getElementById('wizSupportInfo')?.value || '',
           admissionCategory: admCat,
           feeCategory: feeCat,
-          transportAllocation: trans,
           admissionDate: admDate,
           academicYear: activeYear,
           status: 'ACTIVE',
@@ -10833,11 +10861,14 @@ const FEE_CATEGORY_AUDIT_DATA = [
             class: newClass,
             section: newSec,
             rollNo: newRoll,
-            status: newStatus.toUpperCase() === 'ACTIVE' ? 'ACTIVE' : (newStatus.toUpperCase() === 'INACTIVE' ? 'INACTIVE' : newStatus.toUpperCase()),
+            parentName: newGuardian,
+            parentPhone: newPhone,
+            status: newStatus.toUpperCase(),
             feeStatus: newFeeStatus,
             dob: newDob,
             phone: newPhone,
-            address: newAddress
+            address: newAddress,
+            auditReason
           })
         });
         const payload = await resp.json().catch(() => ({}));
@@ -21340,10 +21371,18 @@ function initAdmissions() {
     const subjGroup = document.getElementById('tfSubjectGroup');
     if (subjGroup) subjGroup.style.display = 'block';
 
+    const createAccCb = document.getElementById('tfCreateUserAccount');
+    const isRestrictedRole = state.currentRole === 'admin';
+    if (createAccCb) {
+      createAccCb.checked = !isRestrictedRole;
+      createAccCb.disabled = isRestrictedRole;
+      createAccCb.title = isRestrictedRole ? 'Account creation is restricted to Principal, Vice Principal, or Super Admin' : '';
+    }
+
     openModal('addTeacherModal');
   }
 
-  function handleAddTeacher(e) {
+  async function handleAddTeacher(e) {
     if (e && e.preventDefault) e.preventDefault();
     ensureTeachersEnriched();
 
@@ -21358,12 +21397,60 @@ function initAdmissions() {
     const joinDate = document.getElementById('tfJoiningDate')?.value || '2025-06-12';
     const emergency = document.getElementById('tfEmergencyContact')?.value || 'Spouse: 9848099887';
     const address = document.getElementById('tfAddress')?.value || 'Visakhapatnam, AP';
-    const createAccount = document.getElementById('tfCreateUserAccount')?.checked !== false;
+    const isAuthorizedForAccount = (state.currentRole === 'principal' || state.currentRole === 'vice-principal' || state.currentRole === 'superadmin');
+    const createAccount = isAuthorizedForAccount && (document.getElementById('tfCreateUserAccount')?.checked !== false);
 
     const classCheckboxes = document.querySelectorAll('input[name="tfClassCheck"]:checked');
     const assignedClasses = Array.from(classCheckboxes).map(cb => cb.value);
     if (assignedClasses.length === 0) {
       assignedClasses.push('Class X-A');
+    }
+
+    const token = localStorage.getItem('sv_token_access') || sessionStorage.getItem('sv_token_access');
+    if (token) {
+      try {
+        const mappedClasses = assignedClasses.map(label => {
+          const m = String(label).match(/Class\s+([A-Za-z0-9]+)(?:-([A-Z]))?/i);
+          return {
+            class: m ? m[1] : '10',
+            section: (m && m[2]) ? m[2].toUpperCase() : 'A',
+            subject: subj.split(',')[0].trim() || 'General',
+            isClassTeacher: false,
+          };
+        });
+        const resp = await fetch('/api/v1/teachers', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+          body: JSON.stringify({
+            employeeId: empId,
+            fullName: name,
+            gender: 'other',
+            designation: 'Teaching Faculty',
+            department: dept,
+            employmentType: empType.includes('Permanent') ? 'Permanent' : 'Probation',
+            qualification: qual,
+            specialization: subj.split(',')[0].trim() || 'General',
+            assignedSubjects: subj.split(',').map(x => x.trim()).filter(Boolean),
+            assignedClasses: mappedClasses,
+            phone,
+            email,
+            address,
+            joiningDate: joinDate,
+            ...(isAuthorizedForAccount ? { createAccount } : {}),
+          })
+        });
+        const payload = await resp.json().catch(() => ({}));
+        if (!resp.ok || payload.success === false) {
+          showToast(payload.message || 'Could not save faculty profile.', 'error');
+          return;
+        }
+        closeModal('addTeacherModal');
+        if (typeof loadLiveManagementData === 'function') await loadLiveManagementData();
+        showToast(`Faculty profile ${name} (${empId}) saved.${isAuthorizedForAccount ? '' : ' Account provisioning restricted to Principal / Vice Principal.'}`, 'success');
+        return;
+      } catch (apiErr) {
+        console.warn('[Add Teacher API Fallback]:', apiErr);
+      }
     }
 
     const newTeacher = {
@@ -49070,8 +49157,10 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       subs: [
         { key: 'all', label: 'All Students', desc: 'Active student roster register' },
         { key: 'profiles', label: 'Student Profiles', desc: 'Comprehensive student dossiers' },
+        { key: 'documents', label: 'Student Documents', desc: 'Document uploads & verification' },
         { key: 'admissions', label: 'Admissions', desc: 'New admission application processing' },
         { key: 'transfers', label: 'Transfers (TC)', desc: 'Transfer Certificate issuance & clearance' },
+        { key: 'parents', label: 'Parent / Guardian Records', desc: 'Parent & legal guardian directory' },
         { key: 'performance', label: 'Student Performance', desc: 'Academic grading & assessment metrics' }
       ]
     },
@@ -49322,19 +49411,21 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
   const DEFAULT_CLERK_SUBMENU_PERMISSIONS = {
     'students.all': true,
     'students.profiles': true,
-    'students.admissions': false,
-    'students.transfers': false,
-    'students.performance': false,
+    'students.documents': true,
+    'students.admissions': true,
+    'students.transfers': true,
+    'students.parents': true,
+    'students.performance': true,
 
-    'teachers.faculty': false,
-    'teachers.staff': false,
+    'teachers.faculty': true,
+    'teachers.staff': true,
     'teachers.attendance': false,
     'teachers.leave': false,
     'teachers.performance': false,
     'teachers.workload': true,
     'teachers.documents': true,
 
-    'academics.classes': false,
+    'academics.classes': true,
     'academics.subjects': false,
     'academics.timetable': false,
     'academics.exams': false,
@@ -49534,6 +49625,10 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
   }
 
   function saveTeacherPermissions(teacherId, perms) {
+    if (state.currentRole === 'admin') {
+      showToast('Permission assignment is restricted to Principal, Vice Principal, or Super Admin.', 'error');
+      return;
+    }
     try {
       localStorage.setItem('sv_teacher_permissions_' + teacherId, JSON.stringify(perms));
       renderTeacherRosterPermissionsTable();
@@ -50801,6 +50896,41 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     return academicClassesRegistry;
   }
 
+  function normalizeClassNameForAcademicApi(val) {
+    const raw = String(val || '').trim();
+    const upper = raw.toUpperCase();
+    if (upper === 'NURSERY') return 'Nursery';
+    if (upper === 'LKG') return 'LKG';
+    if (upper === 'UKG') return 'UKG';
+    const roman = { X: '10', IX: '9', VIII: '8', VII: '7', VI: '6', V: '5', IV: '4', III: '3', II: '2', I: '1' };
+    const clean = upper.replace(/^CLASS\s+/i, '').trim();
+    return roman[clean] || clean || raw;
+  }
+
+  function normalizeAcademicYearForApi(val) {
+    const s = String(val || '2026-2027').trim().replace(/[–—]/g, '-');
+    if (/^\d{4}-\d{2}$/.test(s)) {
+      const start = s.slice(0, 4);
+      const endPrefix = start.slice(0, 2);
+      return start + '-' + endPrefix + s.slice(5);
+    }
+    return s;
+  }
+
+  async function syncAcademicClassToBackend(method, url, payload) {
+    try {
+      const res = await fetch(url, {
+        method,
+        headers: { 'Content-Type': 'application/json' },
+        body: payload ? JSON.stringify(payload) : undefined,
+      });
+      if (!res.ok) return null;
+      return await res.json();
+    } catch (e) {
+      return null;
+    }
+  }
+
   function formatNumericClassName(val) {
     const str = String(val || '').trim();
     const romanToNum = {
@@ -51400,6 +51530,22 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     try {
       localStorage.setItem('sv_academic_classes_registry_v3', JSON.stringify(list));
     } catch (e) {}
+    syncAcademicClassToBackend('POST', '/api/v1/academic/classes', {
+      className: normalizeClassNameForAcademicApi(className),
+      section: normalizeSectionKey(section),
+      academicYear: normalizeAcademicYearForApi(year),
+      roomNumber: room,
+      capacity: capacity,
+      status: String(status).toLowerCase().includes('inactive') ? 'INACTIVE' : 'ACTIVE',
+    }).then((resp) => {
+      const created = resp && resp.data && resp.data.class;
+      if (created && created._id) {
+        newClass.dbId = created._id;
+        try {
+          localStorage.setItem('sv_academic_classes_registry_v3', JSON.stringify(list));
+        } catch (e) {}
+      }
+    });
     closeModal('createClassSectionModal');
     renderAcademicClasses();
     showToast(`Created ${className} ${section} for AY ${year} successfully!`, 'success');
@@ -51506,6 +51652,9 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
       try {
         localStorage.setItem('sv_academic_classes_registry_v3', JSON.stringify(list));
       } catch (e) {}
+      if (cls.dbId) {
+        syncAcademicClassToBackend('PATCH', '/api/v1/academic/classes/' + cls.dbId, { capacity: newCap });
+      }
       closeModal('setClassCapacityModal');
       renderAcademicClasses();
       showToast(`Updated sanctioned capacity for ${cls.className} to ${newCap} seats`, 'success');
@@ -51567,10 +51716,13 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     const cls = list.find(c => c.id === classId);
     if (!cls) return;
 
-    cls.status = 'Archived / Completed';
+    cls.status = 'Inactive';
     saveAcademicClassesRegistry(list);
+    if (cls.dbId) {
+      syncAcademicClassToBackend('PATCH', '/api/v1/academic/classes/' + cls.dbId, { status: 'INACTIVE' });
+    }
     filterAcademicClasses();
-    showToast(`Closed and archived ${cls.className} ${cls.section} for completed academic term`, 'info');
+    showToast(`Marked ${cls.className} ${cls.section} as Inactive`, 'info');
   }
 
   function restoreClass(classId) {
@@ -51580,6 +51732,9 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
 
     cls.status = 'Active';
     saveAcademicClassesRegistry(list);
+    if (cls.dbId) {
+      syncAcademicClassToBackend('PATCH', '/api/v1/academic/classes/' + cls.dbId, { status: 'ACTIVE' });
+    }
     filterAcademicClasses();
     showToast(`Restored ${cls.className} ${cls.section} to Active status`, 'success');
   }
@@ -52937,6 +53092,13 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
         date: `Target: ${new Date().toLocaleDateString('en-GB')}`
       });
 
+      if (subj.dbPlanId) {
+        syncAcademicClassToBackend('POST', '/api/v1/academic/syllabus/' + subj.dbPlanId + '/chapters', {
+          title: title,
+          plannedPeriods: periods,
+          status: 'NOT_STARTED',
+        });
+      }
       recalculateSubjectProgress(subj);
       openManageChaptersModal(subj.id);
       renderAcademicSubjects();
@@ -53033,6 +53195,30 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     };
 
     list.unshift(newSubject);
+    syncAcademicClassToBackend('POST', '/api/v1/academic/subjects', {
+      code: String(code || '').trim().toUpperCase(),
+      name: String(name || '').trim(),
+      type: 'CORE',
+      weeklyPeriods: periods,
+      textbook: textbook,
+      applicableClasses: [normalizeClassNameForAcademicApi(className)],
+    }).then((resp) => {
+      const savedSubj = resp && resp.data && resp.data.subject;
+      if (savedSubj && savedSubj._id) {
+        newSubject.dbSubjectId = savedSubj._id;
+        syncAcademicClassToBackend('POST', '/api/v1/academic/subjects/allocate', {
+          subjectId: savedSubj._id,
+          className: normalizeClassNameForAcademicApi(className),
+          section: 'A',
+          academicYear: normalizeAcademicYearForApi(year),
+          weeklyPeriods: periods,
+          syllabusVersion: version,
+        }).then((allocResp) => {
+          const plan = allocResp && allocResp.data && allocResp.data.plan;
+          if (plan && plan._id) newSubject.dbPlanId = plan._id;
+        });
+      }
+    });
     closeModal('createSubjectModal');
     renderAcademicSubjects();
     showToast(`Created ${code}: ${name} for ${className} successfully!`, 'success');
@@ -53064,6 +53250,14 @@ Audit Digital Stamp: SHA256#${record.id}-${member.id}-${Date.now().toString(16)}
     const subj = list.find(s => s.id === subjId);
     if (subj) {
       subj.version = version;
+      if (subj.dbPlanId) {
+        syncAcademicClassToBackend('POST', '/api/v1/academic/syllabus/' + subj.dbPlanId + '/documents', {
+          title: `${subj.name} Syllabus ${version}`,
+          version: version,
+          fileUrl: gazette,
+          notes: gazette,
+        });
+      }
       closeModal('uploadSyllabusModal');
       renderAcademicSubjects();
       showToast(`Activated ${version} syllabus document for ${subj.code} (Ref: ${gazette})`, 'success');

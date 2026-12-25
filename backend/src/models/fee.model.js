@@ -14,6 +14,7 @@ const paymentRecordSchema = new mongoose.Schema({
   method: { type: String, default: 'UPI' },
   receiptNumber: { type: String, required: true, trim: true },
   verifiedBy: { type: String, default: 'Gateway Server' },
+  verificationStatus: { type: String, enum: ['PENDING_VERIFICATION', 'VERIFIED', 'DISPUTED'], default: 'VERIFIED' },
   reconciledBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
   reconciledByName: { type: String, trim: true, default: '' },
 });
